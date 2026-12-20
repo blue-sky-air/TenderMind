@@ -1,0 +1,14 @@
+[
+  {
+    "name": "candidate-a",
+    "base_url_env": "CANDIDATE_A_BASE_URL",
+    "api_key_env": "CANDIDATE_A_API_KEY",
+    "model_env": "CANDIDATE_A_MODEL"
+  },
+  {
+    "name": "candidate-b",
+    "base_url_env": "CANDIDATE_B_BASE_URL",
+    "api_key_env": "CANDIDATE_B_API_KEY",
+    "model_env": "CANDIDATE_B_MODEL"
+  }
+]

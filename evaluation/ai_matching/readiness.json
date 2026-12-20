@@ -1,0 +1,67 @@
+{
+  "prompts": {
+    "select_requirements": {
+      "file": "select_requirement_candidates_v1.txt",
+      "version": "select_requirement_candidates_v1",
+      "chars": 428
+    },
+    "extract_requirements": {
+      "file": "extract_requirements_v1.txt",
+      "version": "extract_requirements_v1",
+      "chars": 1236
+    },
+    "extract_materials": {
+      "file": "extract_material_facts_v1.txt",
+      "version": "extract_material_facts_v1",
+      "chars": 1519
+    },
+    "match_evidence": {
+      "file": "match_evidence_v1.txt",
+      "version": "match_evidence_v1",
+      "chars": 1020
+    }
+  },
+  "prompt_versions_unique": true,
+  "ground_truth_requirement_count": 25,
+  "ground_truth_grounded": 25,
+  "ground_truth_ungrounded": [],
+  "ground_truth_category_counts": {
+    "qualification": 6,
+    "business": 4,
+    "technical": 6,
+    "scoring": 4,
+    "submission": 5
+  },
+  "matching_case_count": 10,
+  "matching_case_status_counts": {
+    "matched": 3,
+    "missing": 2,
+    "mismatch": 2,
+    "expired": 1,
+    "pending_review": 1,
+    "partially_matched": 1
+  },
+  "matching_case_errors": [],
+  "synthetic_material_count": 9,
+  "synthetic_all_marked": true,
+  "seed_reference_date": "2025-08-28",
+  "profiles": [
+    {
+      "name": "default",
+      "base_url_env": "LLM_BASE_URL",
+      "api_key_env": "LLM_API_KEY",
+      "model_env": "LLM_MODEL",
+      "model": null,
+      "available": false,
+      "missing_env": [
+        "LLM_BASE_URL",
+        "LLM_API_KEY",
+        "LLM_MODEL"
+      ]
+    }
+  ],
+  "real_model_configured": false,
+  "real_model_status": "not_configured",
+  "network_calls_made": 0,
+  "ready_for_real_eval": false
+}

@@ -1,0 +1,131 @@
+"""Analysis job creation and query services."""
+
+from __future__ import annotations
+
+from datetime import datetime
+
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from app.core.errors import ConflictError, NotFoundError, UnprocessableError
+from app.core.time import utcnow
+from app.repositories import analysis as analysis_repo
+from app.repositories import documents as document_repo
+from app.schemas.analysis_job import AnalysisJob
+from app.schemas.api import AnalysisCreateRequest
+from app.schemas.enums import DocumentRole, MatchStatus, RiskSeverity, TaskStatus
+from app.schemas.matching import MatchResult
+from app.schemas.requirement import Requirement
+from app.schemas.risk import Risk
+from app.schemas.task import Task
+from app.services.projects.projects import require_project
+
+
+def create_analysis_job(
+    session: Session,
+    *,
+    project_id: str,
+    request: AnalysisCreateRequest,
+    now: datetime | None = None,
+) -> AnalysisJob:
+    require_project(session, project_id)
+    timestamp = now or utcnow()
+
+    active = analysis_repo.get_active_job_row(session, project_id)
+    if active is not None:
+        raise ConflictError(
+            "analysis_already_active",
+            "项目已有进行中的分析任务",
+            details={"analysis_job_id": active.id, "status": active.status},
+        )
+
+    documents = document_repo.list_document_rows(session, project_id)
+    tenders = [doc for doc in documents if doc.document_role == DocumentRole.tender.value]
+    if not tenders:
+        raise UnprocessableError(
+            "tender_document_required",
+            "创建分析任务前至少需要上传一份招标文件",
+        )
+    if len(tenders) > 1:
+        raise UnprocessableError(
+            "multiple_tender_documents_unsupported",
+            "当前阶段每个项目仅支持一份招标文件",
+        )
+
+    base_date = request.base_date or timestamp.date()
+    analysis_repo.clear_project_analysis_results(session, project_id)
+    analysis_repo.create_analysis_job_row(
+        session,
+        project_id=project_id,
+        base_date=base_date,
+        now=timestamp,
+    )
+    try:
+        session.commit()
+    except IntegrityError as exc:
+        session.rollback()
+        raise ConflictError(
+            "analysis_already_active",
+            "项目已有进行中的分析任务",
+        ) from exc
+
+    latest = analysis_repo.get_latest_job_row(session, project_id)
+    if latest is None:
+        raise NotFoundError("analysis_job_not_found", "未找到分析任务")
+    return analysis_repo.analysis_job_to_schema(latest)
+
+
+def get_current_analysis_job(session: Session, project_id: str) -> AnalysisJob:
+    require_project(session, project_id)
+    row = analysis_repo.get_latest_job_row(session, project_id)
+    if row is None:
+        raise NotFoundError("analysis_job_not_found", "项目尚未创建分析任务")
+    return analysis_repo.analysis_job_to_schema(row)
+
+
+def list_requirements(session: Session, project_id: str) -> list[Requirement]:
+    require_project(session, project_id)
+    return analysis_repo.list_requirement_schemas(session, project_id)
+
+
+def list_matches(
+    session: Session,
+    project_id: str,
+    *,
+    status: MatchStatus | None = None,
+    severity: RiskSeverity | None = None,
+) -> list[MatchResult]:
+    require_project(session, project_id)
+    return analysis_repo.list_match_schemas(session, project_id, status=status, severity=severity)
+
+
+def list_risks(
+    session: Session,
+    project_id: str,
+    *,
+    severity: RiskSeverity | None = None,
+) -> list[Risk]:
+    require_project(session, project_id)
+    return analysis_repo.list_risk_schemas(session, project_id, severity=severity)
+
+
+def list_tasks(
+    session: Session,
+    project_id: str,
+    *,
+    status: TaskStatus | None = None,
+) -> list[Task]:
+    require_project(session, project_id)
+    return analysis_repo.list_task_schemas(session, project_id, status=status)
+
+
+def resolve_severity_filter(
+    risk: RiskSeverity | None,
+    severity: RiskSeverity | None,
+) -> RiskSeverity | None:
+    if risk is not None and severity is not None and risk != severity:
+        raise UnprocessableError(
+            "conflicting_severity_filters",
+            "risk 与 severity 筛选条件冲突，请只提交一个",
+        )
+    return risk or severity

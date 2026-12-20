@@ -1,0 +1,157 @@
+"""Document upload validation and local file persistence."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+from datetime import datetime
+from pathlib import Path
+from uuid import uuid4
+
+from fastapi import UploadFile
+from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
+
+from app.core.config import Settings
+from app.core.errors import AppError, ConflictError, UnprocessableError
+from app.core.time import utcnow
+from app.models.tables import DocumentRow
+from app.repositories import documents as document_repo
+from app.schemas.api import DocumentUploadMetadata
+from app.schemas.document import Document
+from app.schemas.enums import ParseStatus
+from app.services.projects.projects import require_project
+from app.services.projects.storage import storage_display_path
+
+PDF_MAGIC = b"%PDF-"
+READ_CHUNK_BYTES = 1024 * 1024
+
+
+def _safe_file_name(raw_name: str | None) -> str:
+    if not raw_name:
+        return ""
+    normalized = raw_name.replace("\\", "/")
+    return normalized.rsplit("/", 1)[-1].strip()
+
+
+def _check_pdf_name(file_name: str) -> None:
+    if not file_name or Path(file_name).suffix.lower() != ".pdf":
+        raise UnprocessableError("invalid_file_type", "仅支持上传扩展名为 .pdf 的 PDF 文件")
+
+
+def list_documents(session: Session, project_id: str) -> list[Document]:
+    require_project(session, project_id)
+    return document_repo.list_document_schemas(session, project_id)
+
+
+def upload_document(
+    session: Session,
+    *,
+    settings: Settings,
+    project_id: str,
+    upload: UploadFile,
+    metadata: DocumentUploadMetadata,
+    now: datetime | None = None,
+) -> Document:
+    require_project(session, project_id)
+    timestamp = now or utcnow()
+    file_name = _safe_file_name(upload.filename)
+    _check_pdf_name(file_name)
+
+    project_dir = settings.resolved_upload_dir / project_id
+    project_dir.mkdir(parents=True, exist_ok=True)
+    temp_path = project_dir / f".upload-{uuid4().hex}.part"
+    final_path: Path | None = None
+    try:
+        digest = hashlib.sha256()
+        total_bytes = 0
+        first_bytes = b""
+        try:
+            with temp_path.open("wb") as target:
+                while True:
+                    chunk = upload.file.read(READ_CHUNK_BYTES)
+                    if not chunk:
+                        break
+                    if not first_bytes:
+                        first_bytes = chunk[: len(PDF_MAGIC)]
+                    total_bytes += len(chunk)
+                    if total_bytes > settings.max_upload_bytes:
+                        raise AppError(
+                            status_code=413,
+                            code="file_too_large",
+                            message=(f"上传文件超过大小上限 {settings.max_upload_bytes} 字节"),
+                        )
+                    digest.update(chunk)
+                    target.write(chunk)
+        except AppError:
+            raise
+        except OSError as exc:
+            raise UnprocessableError("file_unreadable", "无法读取上传文件") from exc
+
+        if total_bytes == 0:
+            raise UnprocessableError("empty_file", "上传文件为空")
+        if not first_bytes.startswith(PDF_MAGIC):
+            raise UnprocessableError("invalid_pdf", "文件内容不是可读取的 PDF")
+
+        sha256 = digest.hexdigest()
+        existing = document_repo.find_document_by_sha256(session, project_id, sha256)
+        if existing is not None:
+            raise ConflictError(
+                "duplicate_document",
+                "该项目已存在相同内容的文件",
+                details={"document_id": existing.id, "sha256": sha256},
+            )
+
+        document_id = f"doc_{uuid4().hex}"
+        final_path = project_dir / f"{document_id}.pdf"
+        os.replace(temp_path, final_path)
+        temp_path = None
+        storage_path = storage_display_path(final_path)
+
+        document = Document(
+            id=document_id,
+            project_id=project_id,
+            file_name=file_name,
+            file_type="pdf",
+            document_role=metadata.document_role,
+            material_type=metadata.material_type,
+            data_origin=metadata.data_origin,
+            external_processing_allowed=metadata.external_processing_allowed,
+            external_processing_note=metadata.external_processing_note,
+            sha256=sha256,
+            size_bytes=total_bytes,
+            storage_path=storage_path,
+            page_count=None,
+            parse_status=ParseStatus.uploaded,
+            created_at=timestamp,
+        )
+        row = document_repo.create_document_row(session, document, timestamp)
+        session.commit()
+        return document_repo.document_to_schema(row)
+    except IntegrityError as exc:
+        session.rollback()
+        if final_path is not None:
+            final_path.unlink(missing_ok=True)
+        raise ConflictError(
+            "duplicate_document",
+            "该项目已存在相同内容的文件",
+        ) from exc
+    except Exception:
+        session.rollback()
+        if final_path is not None:
+            final_path.unlink(missing_ok=True)
+        raise
+    finally:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+
+
+def require_document(session: Session, project_id: str, document_id: str) -> DocumentRow:
+    row = document_repo.get_document_row(session, project_id, document_id)
+    if row is None:
+        raise AppError(
+            status_code=404,
+            code="document_not_found",
+            message="未找到指定文档",
+        )
+    return row

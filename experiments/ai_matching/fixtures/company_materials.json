@@ -1,0 +1,104 @@
+{
+  "company_id": "synth_company_001",
+  "company_name": "华信智联科技有限公司",
+  "is_synthetic": true,
+  "source_note": "以下 7 份企业材料均为 EXP-04 合成的短材料；企业名称、统一社会信用代码、证书编号、人员姓名、合同项目和金额均为虚构，不冒充任何真实证明。",
+  "documents": [
+    {
+      "document_id": "material_001",
+      "title": "营业执照（合成）",
+      "doc_type": "business_license",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "营业执照（合成演示材料，非真实证照）\n名称：华信智联科技有限公司\n统一社会信用代码：SYNTH-91110000-DEMO0001\n类型：有限责任公司\n注册资本：人民币5000万元（虚构）\n成立日期：2018年3月12日\n营业期限：2018年3月12日至长期\n登记机关：合成市市场监督管理局（虚构）"
+        }
+      ]
+    },
+    {
+      "document_id": "material_002",
+      "title": "建筑业企业资质证书（合成）",
+      "doc_type": "qualification_certificate",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "建筑业企业资质证书（合成演示材料，非真实证照）\n企业名称：华信智联科技有限公司\n资质类别及等级：电子与智能化工程专业承包二级\n证书编号：SYNTH-ZZ-2023-0002\n有效期至：2026年6月30日"
+        }
+      ]
+    },
+    {
+      "document_id": "material_003",
+      "title": "安全生产许可证（合成）",
+      "doc_type": "safety_license",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "安全生产许可证（合成演示材料，非真实证照）\n企业名称：华信智联科技有限公司\n许可证编号：SYNTH-AQ-2025-0003\n有效期至：2028年3月31日"
+        }
+      ]
+    },
+    {
+      "document_id": "material_004",
+      "title": "类似项目业绩及合同材料（合成）",
+      "doc_type": "performance_and_contract",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "类似项目业绩表（合成演示数据）\n投标人名称：华信智联科技有限公司\n业绩一：合成园区网络改造项目，合同金额人民币128万元，合同签订日期2024年5月20日，已完工验收。\n业绩二：合成办公楼安防升级项目，合同金额人民币86万元，合同签订日期2025年3月10日，已完工验收。"
+        },
+        {
+          "page_number": 2,
+          "text": "合同协议书（节选，合成演示数据）\n项目名称：合成园区网络改造项目\n发包人：合成园区管理委员会（虚构）\n承包人：华信智联科技有限公司\n合同金额：人民币128万元\n说明：本页仅为合同协议书首页节选，未附中标通知书，签字盖章页略。"
+        }
+      ]
+    },
+    {
+      "document_id": "material_005",
+      "title": "拟派项目经理证书及简历（合成）",
+      "doc_type": "personnel",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "拟派项目经理证书（合成演示材料，非真实证书）\n姓名：张明（虚构）\n注册证书：机电工程专业二级注册建造师\n注册编号：SYNTH-JZ-2024-0055\n注册单位：华信智联科技有限公司\n备注：本材料未包含社会保险缴纳证明。"
+        }
+      ]
+    },
+    {
+      "document_id": "material_006",
+      "title": "信用承诺及体系认证材料（合成）",
+      "doc_type": "credit_and_certificate",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "信用承诺函（合成演示材料）\n承诺单位：华信智联科技（北京）有限公司\n我单位承诺：未被列入失信被执行人名单，无重大违法记录。\n落款日期：2026年10月8日"
+        },
+        {
+          "page_number": 2,
+          "text": "质量管理体系认证证书（合成演示材料，非真实证书）\n获证单位：华信智联科技有限公司\n认证标准：ISO 9001:2015\n证书编号：SYNTH-ISO-2025-0006\n有效期至：2027年12月31日"
+        }
+      ]
+    },
+    {
+      "document_id": "material_007",
+      "title": "技术方案及服务承诺（合成）",
+      "doc_type": "technical_and_commitment",
+      "is_synthetic": true,
+      "pages": [
+        {
+          "page_number": 1,
+          "text": "技术方案（节选，合成演示材料）\n项目实施方案进度计划：项目分为准备、实施、验收三个阶段，总工期90日历天。\n说明：本方案节选未包含人员配置章节。"
+        },
+        {
+          "page_number": 2,
+          "text": "服务承诺函（合成演示材料）\n承诺单位：华信智联科技有限公司\n我单位承诺：为本项目提供免费质保期2年，质保期内免费维修。\n项目工期：合同签订后90日历天内完成。"
+        }
+      ]
+    }
+  ]
+}

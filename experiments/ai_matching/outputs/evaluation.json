@@ -1,0 +1,265 @@
+{
+  "golden_version": "golden_v1",
+  "provider_info": {
+    "provider": "mock",
+    "provider_detail": "deterministic_heuristic_mock",
+    "prompt_version": "extract_requirements_v1",
+    "data_authenticity": "合成 fixture；Mock Provider，未调用真实模型"
+  },
+  "scope_note": "本评测只描述该合成小样本（17 条要求），不外推为产品准确率；Mock 结果不是真实模型实测。",
+  "metrics": {
+    "extraction": {
+      "extracted_count": 17,
+      "expected_count": 17,
+      "fields_correct": 68,
+      "fields_total": 68,
+      "issues": []
+    },
+    "citation": {
+      "golden_evidence_matched": 13,
+      "golden_evidence_total": 13,
+      "actual_evidence_refs": 13,
+      "grounded_evidence_refs": 13,
+      "invalid_evidence_refs": [],
+      "details": [
+        {
+          "requirement_id": "R001",
+          "expected": {
+            "document_id": "material_001",
+            "page_number": 1,
+            "expected_contains": "名称：华信智联科技有限公司"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_001",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R002",
+          "expected": {
+            "document_id": "material_002",
+            "page_number": 1,
+            "expected_contains": "电子与智能化工程专业承包二级"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_002",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R003",
+          "expected": {
+            "document_id": "material_002",
+            "page_number": 1,
+            "expected_contains": "有效期至：2026年6月30日"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_002",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R004",
+          "expected": {
+            "document_id": "material_003",
+            "page_number": 1,
+            "expected_contains": "有效期至：2028年3月31日"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_003",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R005",
+          "expected": {
+            "document_id": "material_005",
+            "page_number": 1,
+            "expected_contains": "机电工程专业二级注册建造师"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_005",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R007",
+          "expected": {
+            "document_id": "material_006",
+            "page_number": 1,
+            "expected_contains": "未被列入失信被执行人名单"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_006",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R008",
+          "expected": {
+            "document_id": "material_004",
+            "page_number": 2,
+            "expected_contains": "未附中标通知书"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_004",
+              "page_number": 2
+            }
+          ]
+        },
+        {
+          "requirement_id": "R009",
+          "expected": {
+            "document_id": "material_004",
+            "page_number": 1,
+            "expected_contains": "业绩一：合成园区网络改造项目"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_004",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R010",
+          "expected": {
+            "document_id": "material_004",
+            "page_number": 1,
+            "expected_contains": "合同金额人民币128万元"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_004",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R011",
+          "expected": {
+            "document_id": "material_007",
+            "page_number": 2,
+            "expected_contains": "90日历天"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_007",
+              "page_number": 2
+            }
+          ]
+        },
+        {
+          "requirement_id": "R012",
+          "expected": {
+            "document_id": "material_007",
+            "page_number": 2,
+            "expected_contains": "免费质保期2年"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_007",
+              "page_number": 2
+            }
+          ]
+        },
+        {
+          "requirement_id": "R013",
+          "expected": {
+            "document_id": "material_007",
+            "page_number": 1,
+            "expected_contains": "未包含人员配置章节"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_007",
+              "page_number": 1
+            }
+          ]
+        },
+        {
+          "requirement_id": "R014",
+          "expected": {
+            "document_id": "material_006",
+            "page_number": 2,
+            "expected_contains": "ISO 9001:2015"
+          },
+          "matched": true,
+          "actual_evidence": [
+            {
+              "document_id": "material_006",
+              "page_number": 2
+            }
+          ]
+        }
+      ]
+    },
+    "matching": {
+      "status_correct": 15,
+      "total": 17,
+      "review_flag_correct": 15,
+      "no_evidence_conclusions": 0,
+      "no_evidence_details": []
+    },
+    "rules": {
+      "correct": 15,
+      "total": 15,
+      "mismatches": [],
+      "unexpected_rules": []
+    }
+  },
+  "failure_cases": [
+    {
+      "requirement_id": "R008",
+      "source_text": "投标人须提供类似项目合同协议书和中标通知书",
+      "expected_status": "partially_matched",
+      "actual_status": "matched",
+      "actual_reasoning": "证据页面出现全部要点（合同协议书、中标通知书），判定为满足要求。",
+      "actual_evidence": [
+        {
+          "document_id": "material_004",
+          "page_number": 2
+        }
+      ]
+    },
+    {
+      "requirement_id": "R013",
+      "source_text": "投标人须提供项目实施方案，包含进度计划和人员配置",
+      "expected_status": "partially_matched",
+      "actual_status": "matched",
+      "actual_reasoning": "证据页面出现全部要点（进度计划、人员配置），判定为满足要求。",
+      "actual_evidence": [
+        {
+          "document_id": "material_007",
+          "page_number": 1
+        }
+      ]
+    }
+  ],
+  "extraction_issues": []
+}

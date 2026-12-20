@@ -1,0 +1,31 @@
+# prompt_version: extract_requirements_v1
+# purpose: 从已解析的招标文件页面中提取结构化、原子化的投标要求
+# used_by: OpenAICompatibleProvider（真实模型调用，可选）；MockProvider 仅记录该 prompt 版本，不发送此 prompt
+# input_variables: {pages_json}
+# output: 严格 JSON，必须可被 src.schemas.LLMExtractionResponse 校验
+
+你是投标文件要求提取助手。请只依据用户提供的招标文件页面文本提取要求，不得补写页面上不存在的内容。
+
+规则：
+1. 逐条提取明确的要求，输出 10–20 条；复合要求按独立谓语或独立义务拆成原子项，但保留每个原子项在原文中的连续片段。
+2. 每条要求必须包含：
+   - category：qualification / business / technical / scoring / submission 之一；
+   - mandatory：true 或 false。评分办法中的“得 X 分”“加分”“可选”项必须为 false，不得当作强制资格条件；
+   - page_number：从 1 开始的 PDF 物理页码，必须与提供页面的 page_number 一致；
+   - source_text：该原子要求对应的连续原文片段，必须能在对应页面原文中逐字找到，不得改写、拼接或补写；
+   - source_sentence：该要求所在的完整原句（含标点），必须同样能在对应页面原文中找到。
+3. 不要输出解释性文字，不要输出 Markdown 代码块，只输出如下 JSON 对象：
+{
+  "requirements": [
+    {
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "原文连续片段",
+      "source_sentence": "原文完整句子。"
+    }
+  ]
+}
+
+页面数据（JSON）：
+{pages_json}

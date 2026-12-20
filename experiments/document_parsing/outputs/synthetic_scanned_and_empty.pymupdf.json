@@ -1,0 +1,147 @@
+{
+  "schema_version": "0.1",
+  "document_id": "synthetic_scanned_and_empty",
+  "file_name": "synthetic_scanned_and_empty.pdf",
+  "document_type": "tender_document",
+  "page_count": 3,
+  "source": {
+    "sha256": "d2383f8f787c5e7a8355ebf217fb6608922149e8185fe637e349d50658784690",
+    "size_bytes": 66340
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "printed_page_number": null,
+      "width": 595.0,
+      "height": 842.0,
+      "text": "",
+      "needs_ocr": true,
+      "blocks": [],
+      "tables": [],
+      "warnings": [
+        {
+          "code": "needs_ocr",
+          "message": "No extractable text found, but the page contains 1 image(s); likely a scanned page that needs OCR."
+        }
+      ]
+    },
+    {
+      "page_number": 2,
+      "printed_page_number": null,
+      "width": 595.0,
+      "height": 842.0,
+      "text": "",
+      "needs_ocr": true,
+      "blocks": [],
+      "tables": [],
+      "warnings": [
+        {
+          "code": "needs_ocr",
+          "message": "No extractable text found and no images detected; the page may be blank. Verify the source before running OCR."
+        }
+      ]
+    },
+    {
+      "page_number": 3,
+      "printed_page_number": null,
+      "width": 595.0,
+      "height": 842.0,
+      "text": "异常样本中的正常文本页（合成样例）\n第1页为仅有图像的扫描模拟页，第2页为空白页。\n本页用于验证正常页面不会被误报为需要OCR。",
+      "needs_ocr": false,
+      "blocks": [
+        {
+          "block_index": 0,
+          "bbox": [
+            56.0,
+            56.92,
+            277.0,
+            75.744
+          ],
+          "text": "异常样本中的正常文本页（合成样例）",
+          "lines": [
+            {
+              "bbox": [
+                56.0,
+                56.92,
+                277.0,
+                75.744
+              ],
+              "text": "异常样本中的正常文本页（合成样例）"
+            }
+          ]
+        },
+        {
+          "block_index": 1,
+          "bbox": [
+            56.0,
+            84.92,
+            343.43,
+            103.744
+          ],
+          "text": "第1页为仅有图像的扫描模拟页，第2页为空白页。",
+          "lines": [
+            {
+              "bbox": [
+                56.0,
+                84.92,
+                343.43,
+                103.744
+              ],
+              "text": "第1页为仅有图像的扫描模拟页，第2页为空白页。"
+            }
+          ]
+        },
+        {
+          "block_index": 2,
+          "bbox": [
+            56.0,
+            112.92,
+            329.195,
+            131.744
+          ],
+          "text": "本页用于验证正常页面不会被误报为需要OCR。",
+          "lines": [
+            {
+              "bbox": [
+                56.0,
+                112.92,
+                329.195,
+                131.744
+              ],
+              "text": "本页用于验证正常页面不会被误报为需要OCR。"
+            }
+          ]
+        }
+      ],
+      "tables": [],
+      "warnings": []
+    }
+  ],
+  "parser": {
+    "name": "pymupdf",
+    "package": "pymupdf",
+    "version": "2.1",
+    "options": {
+      "text_sort": true,
+      "layout_analyzer": "disabled",
+      "table_extraction": "Page.find_tables(use_layout=False)"
+    },
+    "coordinate_system": {
+      "origin": "top-left",
+      "y_axis": "down",
+      "unit": "point (1/72 inch)",
+      "bbox_order": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ]
+    }
+  },
+  "warnings": [
+    {
+      "code": "pages_need_ocr",
+      "message": "Pages with no extractable text (1-based physical page numbers): 1, 2"
+    }
+  ]
+}

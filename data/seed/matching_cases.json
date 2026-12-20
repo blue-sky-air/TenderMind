@@ -1,0 +1,288 @@
+{
+  "schema_version": "0.1",
+  "document_id": "tender_001",
+  "reference_date": "2025-08-28",
+  "reference_date_basis": "tender_001 p4 投标截止/开标日期 2025年8月28日 9:00；p7 投标有效期自投标截止之日起算",
+  "material_source": "synthetic/materials.json",
+  "status_vocabulary": [
+    "matched",
+    "missing",
+    "partially_matched",
+    "mismatch",
+    "expired",
+    "pending_review"
+  ],
+  "missing_semantics": "missing 仅表示当前材料集中未找到证据，不能表述为企业实际不具备资格。",
+  "case_count": 10,
+  "status_counts": {
+    "matched": 3,
+    "missing": 2,
+    "partially_matched": 1,
+    "mismatch": 2,
+    "expired": 1,
+    "pending_review": 1
+  },
+  "cases": [
+    {
+      "case_id": "case_001",
+      "title": "营业执照副本正向匹配",
+      "case_type": "positive_match",
+      "requirement_id": "tender_001_r01",
+      "target_scope": "提供营业执照副本扫描件",
+      "material_ids": [
+        "syn_001"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_001",
+          "field": "名称",
+          "quote": "星澜智算科技（演示）有限公司"
+        },
+        {
+          "material_id": "syn_001",
+          "field": "统一社会信用代码",
+          "quote": "SYNTHETIC-DEMO-910001"
+        }
+      ],
+      "expected_status": "matched",
+      "expected_score_note": "资格材料形式满足；实际投标仍须核验原件/电子证照，且本材料为合成演示。",
+      "reason": "合成营业执照包含名称、统一社会信用代码、法定代表人、营业期限等字段，且文件明确标注为营业执照副本，可作为该要求的形式匹配证据。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_002",
+      "title": "ISO9001 有效证书匹配企业实力评分",
+      "case_type": "positive_match",
+      "requirement_id": "tender_001_r18",
+      "target_scope": "ISO9001 质量管理体系认证",
+      "material_ids": [
+        "syn_002"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_002",
+          "field": "证书编号",
+          "quote": "SYN-ISO9001-2024-001"
+        },
+        {
+          "material_id": "syn_002",
+          "field": "认证范围",
+          "quote": "计算机软硬件系统集成与技术服务"
+        },
+        {
+          "material_id": "syn_002",
+          "field": "有效期至",
+          "quote": "2027 年 05 月 31 日"
+        }
+      ],
+      "expected_status": "matched",
+      "expected_score_note": "在 tender_001_r18 中可得 1 分（满分4分）。",
+      "reason": "证书为 ISO 9001:2015，获证组织与营业执照一致，认证范围覆盖系统集成与技术服务，参考日期2025-08-28处于2024-06-01至2027-05-31有效期内。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_003",
+      "title": "ISO45001 认证缺失",
+      "case_type": "missing",
+      "requirement_id": "tender_001_r18",
+      "target_scope": "ISO45001 职业健康安全管理体系认证证书",
+      "material_ids": [],
+      "evidence": [],
+      "expected_status": "missing",
+      "expected_score_note": "若评审时仍无补证材料，该评分项不得分（不直接导致资格无效）。",
+      "reason": "当前9份合成材料中未包含ISO45001认证证书（也无ISO14001）；仅在当前材料集中未找到证据，不能据此认定企业实际不具备该认证。",
+      "missing_disclaimer": "missing 仅表示当前材料集中未找到证据，不代表企业实际不具备资格。"
+    },
+    {
+      "case_id": "case_004",
+      "title": "信用查询截图缺失",
+      "case_type": "missing",
+      "requirement_id": "tender_001_r06",
+      "target_scope": "信用中国及中国政府采购网信用查询截图",
+      "material_ids": [],
+      "evidence": [],
+      "expected_status": "missing",
+      "expected_score_note": "资格材料缺失风险；需人工确认是否可用现场即时查询补救。",
+      "reason": "当前合成材料集没有信用查询截图文件；仅在当前材料集中未找到证据，不代表企业存在失信记录或实际不具备资格。",
+      "missing_disclaimer": "missing 仅表示当前材料集中未找到证据，不代表企业实际不具备资格。"
+    },
+    {
+      "case_id": "case_005",
+      "title": "业绩合同签订日期早于2022年门槛",
+      "case_type": "mismatch",
+      "requirement_id": "tender_001_r17",
+      "target_scope": "类似业绩案例时间门槛（自2022-01-01起，以合同签订日为准）",
+      "material_ids": [
+        "syn_005"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_005",
+          "field": "合同签订日期",
+          "quote": "2021 年 11 月 20 日"
+        },
+        {
+          "material_id": "syn_005",
+          "field": "验收日期",
+          "quote": "2022 年 06 月 10 日"
+        }
+      ],
+      "expected_status": "mismatch",
+      "expected_score_note": "该份合同不应计入“自2022年1月1日以来”业绩分。",
+      "reason": "招标规则以合同签订日为准且门槛为2022-01-01；该合同签订于2021-11-20，虽验收日期在2022年，仍不满足时间要求。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_006",
+      "title": "GPU 显存带宽与互联带宽低于★要求",
+      "case_type": "mismatch",
+      "requirement_id": "tender_001_r11",
+      "target_scope": "训推节点★GPU卡显存带宽与卡间互联带宽",
+      "material_ids": [
+        "syn_009"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_009",
+          "field": "显存带宽",
+          "quote": "1600 GB/s",
+          "required": "≥4800 GB/s"
+        },
+        {
+          "material_id": "syn_009",
+          "field": "卡间互联带宽",
+          "quote": "400 GB/s",
+          "required": "≥900 GB/s"
+        }
+      ],
+      "expected_status": "mismatch",
+      "expected_score_note": "按p64规则，★主要参数项每项负偏离扣2分，具体扣分项数需逐参数判定。",
+      "reason": "合成技术参数响应表明确给出显存带宽1600 GB/s（低于4800 GB/s）和卡间互联带宽400 GB/s（低于900 GB/s），与★GPU卡要求不符；表中其他参数（TF32算力、显存）也低于要求。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_007",
+      "title": "ISO27001 证书已过期",
+      "case_type": "expired",
+      "requirement_id": "tender_001_r18",
+      "target_scope": "ISO27001 信息安全管理体系认证证书",
+      "material_ids": [
+        "syn_003"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_003",
+          "field": "有效期至",
+          "quote": "2025 年 06 月 30 日"
+        },
+        {
+          "material_id": "syn_003",
+          "field": "证书编号",
+          "quote": "SYN-ISO27001-2022-007"
+        }
+      ],
+      "expected_status": "expired",
+      "expected_score_note": "在参考日期2025-08-28已过期，不计入企业实力认证得分（除非招标文件允许复审/换证证明）。",
+      "reason": "参考日期取tender_001投标截止日期2025-08-28；证书有效期至2025-06-30已届满，属于过期证据。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_008",
+      "title": "营业执照与业绩证明主体名称/信用代码冲突",
+      "case_type": "cross_document_conflict",
+      "requirement_id": "tender_001_r01",
+      "related_requirement_ids": [
+        "tender_001_r01",
+        "tender_001_r17"
+      ],
+      "target_scope": "同一投标主体的名称与统一社会信用代码一致性",
+      "material_ids": [
+        "syn_001",
+        "syn_006"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_001",
+          "field": "名称",
+          "quote": "星澜智算科技（演示）有限公司"
+        },
+        {
+          "material_id": "syn_001",
+          "field": "统一社会信用代码",
+          "quote": "SYNTHETIC-DEMO-910001"
+        },
+        {
+          "material_id": "syn_006",
+          "field": "供应商",
+          "quote": "星澜智算（演示）科技有限公司"
+        },
+        {
+          "material_id": "syn_006",
+          "field": "统一社会信用代码",
+          "quote": "SYNTHETIC-DEMO-910099"
+        }
+      ],
+      "expected_status": "pending_review",
+      "expected_score_note": "在人工核实主体同一性前，不应自动认定业绩归属该投标人，也不应直接判为资格不符。",
+      "reason": "两份材料对同一投标主体的名称语序和统一社会信用代码均不一致，构成跨文档信息冲突；可能是变体、录入错误或主体变更，当前规则无法自动消解，预期进入人工复核。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_009",
+      "title": "仅提供2024年度审计报告摘要",
+      "case_type": "partial_match",
+      "requirement_id": "tender_001_r02",
+      "target_scope": "提供合格的2024年度财务审计报告",
+      "material_ids": [
+        "syn_008"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_008",
+          "field": "会计期间",
+          "quote": "2024 年 01 月 01 日至 2024 年 12 月 31 日"
+        },
+        {
+          "material_id": "syn_008",
+          "field": "审计意见类型",
+          "quote": "标准无保留意见（虚构演示）"
+        },
+        {
+          "material_id": "syn_008",
+          "field": "完整性说明",
+          "quote": "不含完整报表附注、签章页与注册会计师签字页"
+        }
+      ],
+      "expected_status": "partially_matched",
+      "expected_score_note": "不能直接视为“合格”的完整审计报告；需人工复核或补件。",
+      "reason": "材料覆盖了2024年度、审计意见类型和主要财务数据，但明确只是摘要页，缺少完整财务报表附注、会计师事务所盖章页与注册会计师签字页，只能部分匹配。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "case_010",
+      "title": "2024年类似项目业绩正向匹配",
+      "case_type": "positive_match",
+      "requirement_id": "tender_001_r17",
+      "target_scope": "自2022年1月1日以来类似业绩案例",
+      "material_ids": [
+        "syn_004"
+      ],
+      "evidence": [
+        {
+          "material_id": "syn_004",
+          "field": "合同签订日期",
+          "quote": "2024 年 08 月 15 日"
+        },
+        {
+          "material_id": "syn_004",
+          "field": "服务内容",
+          "quote": "算力调度平台与 AIGC 工具软件交付、系统集成及配套实施服务"
+        }
+      ],
+      "expected_status": "matched",
+      "expected_score_note": "若被评审接受为类似业绩，则按每份合同2分计，单份对应2分（最多4分）。",
+      "reason": "合同签订日2024-08-15晚于2022-01-01，服务内容为算力调度平台与AIGC工具交付实施，与tender_001包二采购内容相关；在缺少进一步“类似业绩”量化标准时按正向匹配示例处理。",
+      "missing_disclaimer": null
+    }
+  ]
+}

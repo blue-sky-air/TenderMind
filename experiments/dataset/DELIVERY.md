@@ -168,6 +168,6 @@ git diff --check
 
 - 基线 commit：`70f26b3`（`docs: add parallel exploration tasks`）
 - 最终分支：`explore/dataset`
-- 交付 commit：`<待首次提交后回填>`（包含全部交付物和本文件；随后仅回填本字段的文档提交不改变程序/数据内容）
-- 本字段回填提交后的最终 HEAD 准确 hash 见交付回报与 `git rev-parse HEAD`。
+- 交付 commit（包含全部代码、数据、文档与合成材料）：`01650b791f3946d218fc27fc88c27bd78020e3e9`（提交信息 `explore(dataset): add verified tender seed corpus and synthetic materials`）
+- 其上仅追加一次回填本 DELIVERY Git 字段的文档提交；最终分支 HEAD 准确 hash 见交付回报与 `git rev-parse HEAD`（回填提交不改变程序/数据文件内容）。
 - 提交约定：仅本地 commit，未 push、未 merge/rebase main、未创建 PR。

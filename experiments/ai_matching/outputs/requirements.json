@@ -1,0 +1,161 @@
+{
+  "document_id": "synth_tender_001",
+  "provider": "mock",
+  "provider_detail": "deterministic_heuristic_mock",
+  "prompt_version": "extract_requirements_v1",
+  "requirements": [
+    {
+      "requirement_id": "R001",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "投标人须具有有效的营业执照",
+      "source_sentence": "投标人须具有有效的营业执照。"
+    },
+    {
+      "requirement_id": "R002",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "投标人须具备电子与智能化工程专业承包二级及以上资质",
+      "source_sentence": "投标人须具备电子与智能化工程专业承包二级及以上资质。"
+    },
+    {
+      "requirement_id": "R003",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "资质证书须在有效期内",
+      "source_sentence": "资质证书须在有效期内。"
+    },
+    {
+      "requirement_id": "R004",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "投标人须具有有效的安全生产许可证",
+      "source_sentence": "投标人须具有有效的安全生产许可证。"
+    },
+    {
+      "requirement_id": "R005",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "拟派项目经理须具备机电工程专业二级及以上注册建造师证书",
+      "source_sentence": "拟派项目经理须具备机电工程专业二级及以上注册建造师证书，并提供近3个月在本单位缴纳社保证明。"
+    },
+    {
+      "requirement_id": "R006",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "提供近3个月在本单位缴纳社保证明",
+      "source_sentence": "拟派项目经理须具备机电工程专业二级及以上注册建造师证书，并提供近3个月在本单位缴纳社保证明。"
+    },
+    {
+      "requirement_id": "R007",
+      "document_id": "synth_tender_001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "投标人未被列入失信被执行人名单",
+      "source_sentence": "投标人未被列入失信被执行人名单。"
+    },
+    {
+      "requirement_id": "R008",
+      "document_id": "synth_tender_001",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "投标人须提供类似项目合同协议书和中标通知书",
+      "source_sentence": "投标人须提供类似项目合同协议书和中标通知书。"
+    },
+    {
+      "requirement_id": "R009",
+      "document_id": "synth_tender_001",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 3,
+      "source_text": "投标人近三年（2023年1月1日以来）须完成至少2项类似项目业绩",
+      "source_sentence": "投标人近三年（2023年1月1日以来）须完成至少2项类似项目业绩。"
+    },
+    {
+      "requirement_id": "R010",
+      "document_id": "synth_tender_001",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 3,
+      "source_text": "投标人近三年类似项目合同累计金额不低于人民币300万元",
+      "source_sentence": "投标人近三年类似项目合同累计金额不低于人民币300万元。"
+    },
+    {
+      "requirement_id": "R011",
+      "document_id": "synth_tender_001",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 3,
+      "source_text": "投标人须承诺项目工期不超过90日历天",
+      "source_sentence": "投标人须承诺项目工期不超过90日历天。"
+    },
+    {
+      "requirement_id": "R012",
+      "document_id": "synth_tender_001",
+      "category": "technical",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标人须承诺免费质保期不少于2年",
+      "source_sentence": "投标人须承诺免费质保期不少于2年。"
+    },
+    {
+      "requirement_id": "R013",
+      "document_id": "synth_tender_001",
+      "category": "technical",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标人须提供项目实施方案，包含进度计划和人员配置",
+      "source_sentence": "投标人须提供项目实施方案，包含进度计划和人员配置。"
+    },
+    {
+      "requirement_id": "R014",
+      "document_id": "synth_tender_001",
+      "category": "scoring",
+      "mandatory": false,
+      "page_number": 4,
+      "source_text": "提供ISO 9001质量管理体系认证证书的得2分",
+      "source_sentence": "提供ISO 9001质量管理体系认证证书的得2分。"
+    },
+    {
+      "requirement_id": "R015",
+      "document_id": "synth_tender_001",
+      "category": "submission",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标文件须在2027年1月15日9时00分前递交",
+      "source_sentence": "投标文件须在2027年1月15日9时00分前递交。"
+    },
+    {
+      "requirement_id": "R016",
+      "document_id": "synth_tender_001",
+      "category": "submission",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标保证金为人民币20000元",
+      "source_sentence": "投标保证金为人民币20000元。"
+    },
+    {
+      "requirement_id": "R017",
+      "document_id": "synth_tender_001",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标人须提供法定代表人授权委托书原件",
+      "source_sentence": "投标人须提供法定代表人授权委托书原件。"
+    }
+  ]
+}

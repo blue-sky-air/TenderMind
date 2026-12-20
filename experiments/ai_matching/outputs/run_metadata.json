@@ -1,0 +1,17 @@
+{
+  "generated_at_utc": "2026-12-20T07:09:22Z",
+  "base_date": "2026-12-20",
+  "provider": "mock",
+  "provider_detail": "deterministic_heuristic_mock",
+  "prompt_version": "extract_requirements_v1",
+  "meta": {
+    "mode": "mock",
+    "real_model_called": false,
+    "match_prompt_version_recorded": "match_evidence_v1",
+    "call_count": 0,
+    "token_usage": null,
+    "cost": null,
+    "note": "确定性启发式 Mock，不是 LLM 输出，不代表模型实测。"
+  },
+  "data_note": "全部输入为合成 fixture；Mock 结果不代表真实模型实测。"
+}

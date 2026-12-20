@@ -1,0 +1,307 @@
+{
+  "golden_version": "golden_v1",
+  "fixture_tender": "fixtures/parsed_tender.json",
+  "fixture_materials": "fixtures/company_materials.json",
+  "base_date": "2026-12-20",
+  "review": {
+    "reviewed_by": "EXP-04 执行 Agent（人工逐条阅读合成页面并整理）",
+    "reviewed_at": "2026-12-20",
+    "independent_second_review": false,
+    "note": "本 golden set 为单人人工确认的微型评测集，仅描述本合成样本，不代表真实招标文件或产品准确率；evidence.expected_contains 用于核对引用页码与原文片段，source_text 必须能在对应页面连续找到。"
+  },
+  "expected_requirement_count": 17,
+  "cases": [
+    {
+      "requirement_id": "R001",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "投标人须具有有效的营业执照",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_001",
+          "page_number": 1,
+          "expected_contains": "名称：华信智联科技有限公司"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R002",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "投标人须具备电子与智能化工程专业承包二级及以上资质",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_002",
+          "page_number": 1,
+          "expected_contains": "电子与智能化工程专业承包二级"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R003",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "资质证书须在有效期内",
+      "expected_status": "expired",
+      "expected_requires_human_review": true,
+      "expected_evidence": [
+        {
+          "document_id": "material_002",
+          "page_number": 1,
+          "expected_contains": "有效期至：2026年6月30日"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "certificate_validity", "result": "fail"},
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R004",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 1,
+      "source_text": "投标人须具有有效的安全生产许可证",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_003",
+          "page_number": 1,
+          "expected_contains": "有效期至：2028年3月31日"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "certificate_validity", "result": "pass"},
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R005",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "拟派项目经理须具备机电工程专业二级及以上注册建造师证书",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_005",
+          "page_number": 1,
+          "expected_contains": "机电工程专业二级注册建造师"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R006",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "提供近3个月在本单位缴纳社保证明",
+      "expected_status": "missing",
+      "expected_requires_human_review": false,
+      "expected_evidence": [],
+      "expected_rules": []
+    },
+    {
+      "requirement_id": "R007",
+      "category": "qualification",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "投标人未被列入失信被执行人名单",
+      "expected_status": "mismatch",
+      "expected_requires_human_review": true,
+      "expected_evidence": [
+        {
+          "document_id": "material_006",
+          "page_number": 1,
+          "expected_contains": "未被列入失信被执行人名单"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "fail"}
+      ]
+    },
+    {
+      "requirement_id": "R008",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 2,
+      "source_text": "投标人须提供类似项目合同协议书和中标通知书",
+      "expected_status": "partially_matched",
+      "expected_requires_human_review": true,
+      "expected_evidence": [
+        {
+          "document_id": "material_004",
+          "page_number": 2,
+          "expected_contains": "未附中标通知书"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R009",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 3,
+      "source_text": "投标人近三年（2023年1月1日以来）须完成至少2项类似项目业绩",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_004",
+          "page_number": 1,
+          "expected_contains": "业绩一：合成园区网络改造项目"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R010",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 3,
+      "source_text": "投标人近三年类似项目合同累计金额不低于人民币300万元",
+      "expected_status": "mismatch",
+      "expected_requires_human_review": true,
+      "expected_evidence": [
+        {
+          "document_id": "material_004",
+          "page_number": 1,
+          "expected_contains": "合同金额人民币128万元"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "amount_threshold", "result": "fail"},
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R011",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 3,
+      "source_text": "投标人须承诺项目工期不超过90日历天",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_007",
+          "page_number": 2,
+          "expected_contains": "90日历天"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R012",
+      "category": "technical",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标人须承诺免费质保期不少于2年",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_007",
+          "page_number": 2,
+          "expected_contains": "免费质保期2年"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R013",
+      "category": "technical",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标人须提供项目实施方案，包含进度计划和人员配置",
+      "expected_status": "partially_matched",
+      "expected_requires_human_review": true,
+      "expected_evidence": [
+        {
+          "document_id": "material_007",
+          "page_number": 1,
+          "expected_contains": "未包含人员配置章节"
+        }
+      ],
+      "expected_rules": []
+    },
+    {
+      "requirement_id": "R014",
+      "category": "scoring",
+      "mandatory": false,
+      "page_number": 4,
+      "source_text": "提供ISO 9001质量管理体系认证证书的得2分",
+      "expected_status": "matched",
+      "expected_requires_human_review": false,
+      "expected_evidence": [
+        {
+          "document_id": "material_006",
+          "page_number": 2,
+          "expected_contains": "ISO 9001:2015"
+        }
+      ],
+      "expected_rules": [
+        {"rule_type": "company_name_consistency", "result": "pass"}
+      ]
+    },
+    {
+      "requirement_id": "R015",
+      "category": "submission",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标文件须在2027年1月15日9时00分前递交",
+      "expected_status": "pending_review",
+      "expected_requires_human_review": true,
+      "expected_evidence": [],
+      "expected_rules": []
+    },
+    {
+      "requirement_id": "R016",
+      "category": "submission",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标保证金为人民币20000元",
+      "expected_status": "pending_review",
+      "expected_requires_human_review": true,
+      "expected_evidence": [],
+      "expected_rules": []
+    },
+    {
+      "requirement_id": "R017",
+      "category": "business",
+      "mandatory": true,
+      "page_number": 4,
+      "source_text": "投标人须提供法定代表人授权委托书原件",
+      "expected_status": "missing",
+      "expected_requires_human_review": false,
+      "expected_evidence": [],
+      "expected_rules": []
+    }
+  ]
+}

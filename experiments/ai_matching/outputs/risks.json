@@ -1,0 +1,310 @@
+{
+  "provider": "deterministic_rule",
+  "base_date": "2026-12-20",
+  "rule_engine_note": "日期、企业名称、金额阈值均由确定性规则计算，不依赖 LLM。",
+  "rule_results": [
+    {
+      "requirement_id": "R001",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "名称",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R002",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "企业名称",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R003",
+      "rule_type": "certificate_validity",
+      "inputs": {
+        "base_date": "2026-12-20",
+        "expiry_date": "2026-06-30"
+      },
+      "result": "fail",
+      "reason": "证书有效期至 2026-06-30，早于基准日期 2026-12-20，证书已过期",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R003",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "企业名称",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R004",
+      "rule_type": "certificate_validity",
+      "inputs": {
+        "base_date": "2026-12-20",
+        "expiry_date": "2028-03-31"
+      },
+      "result": "pass",
+      "reason": "证书有效期至 2028-03-31，不早于基准日期 2026-12-20，证书在有效期内",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R004",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "企业名称",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R005",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "注册单位",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R007",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "承诺单位",
+            "value": "华信智联科技（北京）有限公司"
+          }
+        ]
+      },
+      "result": "fail",
+      "reason": "证据中的企业名称（承诺单位：华信智联科技（北京）有限公司）与营业执照登记名称（华信智联科技有限公司）不一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R008",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "承包人",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R009",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "投标人名称",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R010",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "投标人名称",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R010",
+      "rule_type": "amount_threshold",
+      "inputs": {
+        "threshold_wan": 300.0,
+        "observed_amounts_wan": [
+          128.0,
+          86.0
+        ],
+        "observed_total_wan": 214.0
+      },
+      "result": "fail",
+      "reason": "证据中合同金额合计 214 万元，低于要求阈值 300 万元",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R011",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "承诺单位",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R012",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "承诺单位",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    },
+    {
+      "requirement_id": "R014",
+      "rule_type": "company_name_consistency",
+      "inputs": {
+        "registered_name": "华信智联科技有限公司",
+        "observed_names": [
+          {
+            "label": "获证单位",
+            "value": "华信智联科技有限公司"
+          }
+        ]
+      },
+      "result": "pass",
+      "reason": "证据中的企业名称与营业执照登记名称（华信智联科技有限公司）一致",
+      "provider": "deterministic_rule"
+    }
+  ],
+  "failed_rule_count": 3,
+  "risk_items": [
+    {
+      "requirement_id": "R003",
+      "status": "expired",
+      "severity": "high",
+      "requires_human_review": true,
+      "summary": "规则检查发现证书过期：证书有效期至 2026-06-30，早于基准日期 2026-12-20，证书已过期",
+      "evidence_refs": [
+        {
+          "document_id": "material_002",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "requirement_id": "R006",
+      "status": "missing",
+      "severity": "info",
+      "requires_human_review": false,
+      "summary": "当前材料集中未检索到与该要求匹配的证据；missing 仅表示当前材料未找到，不代表企业实际不具备。",
+      "evidence_refs": []
+    },
+    {
+      "requirement_id": "R007",
+      "status": "mismatch",
+      "severity": "high",
+      "requires_human_review": true,
+      "summary": "规则检查发现证据与要求冲突：证据中的企业名称（承诺单位：华信智联科技（北京）有限公司）与营业执照登记名称（华信智联科技有限公司）不一致",
+      "evidence_refs": [
+        {
+          "document_id": "material_006",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "requirement_id": "R010",
+      "status": "mismatch",
+      "severity": "high",
+      "requires_human_review": true,
+      "summary": "规则检查发现证据与要求冲突：证据中合同金额合计 214 万元，低于要求阈值 300 万元",
+      "evidence_refs": [
+        {
+          "document_id": "material_004",
+          "page_number": 1
+        }
+      ]
+    },
+    {
+      "requirement_id": "R015",
+      "status": "pending_review",
+      "severity": "medium",
+      "requires_human_review": true,
+      "summary": "提交类要求需人工核对投标文件与开标流程，未使用企业材料进行匹配。",
+      "evidence_refs": []
+    },
+    {
+      "requirement_id": "R016",
+      "status": "pending_review",
+      "severity": "medium",
+      "requires_human_review": true,
+      "summary": "提交类要求需人工核对投标文件与开标流程，未使用企业材料进行匹配。",
+      "evidence_refs": []
+    },
+    {
+      "requirement_id": "R017",
+      "status": "missing",
+      "severity": "info",
+      "requires_human_review": false,
+      "summary": "当前材料集中未检索到与该要求匹配的证据；missing 仅表示当前材料未找到，不代表企业实际不具备。",
+      "evidence_refs": []
+    }
+  ]
+}

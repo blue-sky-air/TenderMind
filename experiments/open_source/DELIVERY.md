@@ -129,5 +129,6 @@
 
 - 基线 commit：`70f26b3`（`docs: add parallel exploration tasks`）
 - 工作分支：`explore/open-source`（通过独立 worktree `/home/blue/code/TenderMind-open-source` 开发与提交，位于同一仓库下；工作结束后可清理 worktree，分支保留）
-- 交付提交：见本分支最新 `git log -1`；本文件随交付提交一并提交（若需精确 hash 请以 `git log -1 --format=%H` 为准）
-- 提交前检查：`git diff --check` 与 `git status --short` 结果见最终交付回报；仅提交 `experiments/open_source/` 下文件，不 push、不 merge。
+- 交付内容提交（包含全部交付文档、复现脚本与结果）：`7b92520d8b3c85b71f5a289e18b610901239800b`
+- 最终分支 HEAD：本文件补记该 hash 后形成的最后一次提交（`git log -1 --format=%H explore/open-source`；交付回报中给出具体 hash）
+- 提交前检查：`git diff --cached --check` 通过；`git status --short` 仅包含 `experiments/open_source/`；不 push、不 merge。本地忽略目录 `repro/out/` 已清理（脚本可重新生成），无其他有意保留的本地忽略文件。

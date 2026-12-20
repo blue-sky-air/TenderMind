@@ -1,0 +1,112 @@
+{
+  "document_id": "doc_demo_tender",
+  "file_name": "synthetic_tender_contract_example.pdf",
+  "document_role": "tender",
+  "material_type": null,
+  "page_count": 1,
+  "pages": [
+    {
+      "page_number": 1,
+      "printed_page_number": 1,
+      "text": "某市政务云安全运维服务采购项目招标文件（合成演示材料，非真实文件）\n1. 投标人须具备有效的ISO27001信息安全管理体系认证证书。\n2. 投标人须提供有效的营业执照副本扫描件。\n3. 投标人须具备有效的ISO45001职业健康安全管理体系认证证书。\n4. 自2022年1月1日起（以合同签订日期为准），投标人须具有至少1个类似政务云运维项目业绩。",
+      "needs_ocr": false,
+      "blocks": [
+        {
+          "block_id": "block_0001_0001",
+          "page_number": 1,
+          "block_type": "heading",
+          "text": "某市政务云安全运维服务采购项目招标文件（合成演示材料，非真实文件）",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 80.0,
+            "x1": 900.0,
+            "y1": 120.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "lines": [],
+          "table": null,
+          "warnings": []
+        },
+        {
+          "block_id": "block_0001_0002",
+          "page_number": 1,
+          "block_type": "text",
+          "text": "1. 投标人须具备有效的ISO27001信息安全管理体系认证证书。",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 180.0,
+            "x1": 900.0,
+            "y1": 230.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "lines": [],
+          "table": null,
+          "warnings": []
+        },
+        {
+          "block_id": "block_0001_0003",
+          "page_number": 1,
+          "block_type": "text",
+          "text": "2. 投标人须提供有效的营业执照副本扫描件。",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 280.0,
+            "x1": 900.0,
+            "y1": 330.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "lines": [],
+          "table": null,
+          "warnings": []
+        },
+        {
+          "block_id": "block_0001_0004",
+          "page_number": 1,
+          "block_type": "text",
+          "text": "3. 投标人须具备有效的ISO45001职业健康安全管理体系认证证书。",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 380.0,
+            "x1": 900.0,
+            "y1": 430.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "lines": [],
+          "table": null,
+          "warnings": []
+        },
+        {
+          "block_id": "block_0001_0005",
+          "page_number": 1,
+          "block_type": "text",
+          "text": "4. 自2022年1月1日起（以合同签订日期为准），投标人须具有至少1个类似政务云运维项目业绩。",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 480.0,
+            "x1": 900.0,
+            "y1": 540.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "lines": [],
+          "table": null,
+          "warnings": []
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "parser": {
+    "provider": "contract_example_fixture",
+    "version": "1.0",
+    "mode": "local",
+    "external_processing_used": false,
+    "duration_ms": 0,
+    "raw_output_path": null
+  },
+  "warnings": []
+}

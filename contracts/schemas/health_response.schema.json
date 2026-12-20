@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "demo_mode": {
+      "title": "Demo Mode",
+      "type": "boolean"
+    },
+    "status": {
+      "const": "ok",
+      "default": "ok",
+      "title": "Status",
+      "type": "string"
+    }
+  },
+  "required": [
+    "demo_mode"
+  ],
+  "title": "HealthResponse",
+  "type": "object"
+}

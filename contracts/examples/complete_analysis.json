@@ -1,0 +1,830 @@
+{
+  "project": {
+    "id": "proj_demo_001",
+    "name": "某市政务云安全运维服务采购项目（合成演示）",
+    "project_code": "SYN-TENDER-2025-001（虚构）",
+    "purchaser": "某市大数据发展管理局（虚构）",
+    "description": "P1-00 共享契约完整示例；项目、企业、证书编号、金额与日期均为合成演示数据，未调用真实模型或 MinerU。",
+    "created_at": "2025-08-28T08:40:00Z",
+    "updated_at": "2025-08-28T09:00:06Z"
+  },
+  "documents": [
+    {
+      "data_origin": "synthetic",
+      "external_processing_allowed": false,
+      "external_processing_note": "合成演示数据，默认禁止外发；仅用于共享契约与前端 fixture 校验。",
+      "id": "doc_demo_tender",
+      "project_id": "proj_demo_001",
+      "file_name": "synthetic_tender_contract_example.pdf",
+      "file_type": "pdf",
+      "document_role": "tender",
+      "material_type": null,
+      "sha256": "5a6b81d632ed93a1a677226f748cdf50e0db55c874bf33c98ed507fec9921a9b",
+      "size_bytes": 4096,
+      "storage_path": "data/uploads/proj_demo_001/doc_demo_tender.pdf",
+      "page_count": 1,
+      "parse_status": "parsed",
+      "created_at": "2025-08-28T08:50:00Z"
+    },
+    {
+      "data_origin": "synthetic",
+      "external_processing_allowed": false,
+      "external_processing_note": "合成演示数据，默认禁止外发；仅用于共享契约与前端 fixture 校验。",
+      "id": "doc_demo_license",
+      "project_id": "proj_demo_001",
+      "file_name": "synthetic_business_license_example.pdf",
+      "file_type": "pdf",
+      "document_role": "enterprise_material",
+      "material_type": "business_license",
+      "sha256": "5e200ac82a24c5268bafb26dcb3c27619e4c3dc34ac60e11891df70616e66984",
+      "size_bytes": 4096,
+      "storage_path": "data/uploads/proj_demo_001/doc_demo_license.pdf",
+      "page_count": 1,
+      "parse_status": "parsed",
+      "created_at": "2025-08-28T08:50:00Z"
+    },
+    {
+      "data_origin": "synthetic",
+      "external_processing_allowed": false,
+      "external_processing_note": "合成演示数据，默认禁止外发；仅用于共享契约与前端 fixture 校验。",
+      "id": "doc_demo_iso27001",
+      "project_id": "proj_demo_001",
+      "file_name": "synthetic_iso27001_expired_example.pdf",
+      "file_type": "pdf",
+      "document_role": "enterprise_material",
+      "material_type": "certification",
+      "sha256": "2ffb0073c786382c77b3b1aacfbb32e0cfabc7631cd171ca220c5bdb71121bc5",
+      "size_bytes": 4096,
+      "storage_path": "data/uploads/proj_demo_001/doc_demo_iso27001.pdf",
+      "page_count": 1,
+      "parse_status": "parsed",
+      "created_at": "2025-08-28T08:50:00Z"
+    },
+    {
+      "data_origin": "synthetic",
+      "external_processing_allowed": false,
+      "external_processing_note": "合成演示数据，默认禁止外发；仅用于共享契约与前端 fixture 校验。",
+      "id": "doc_demo_performance",
+      "project_id": "proj_demo_001",
+      "file_name": "synthetic_project_performance_example.pdf",
+      "file_type": "pdf",
+      "document_role": "enterprise_material",
+      "material_type": "project_experience",
+      "sha256": "af4708603c5b4728b33ebcefe81b10cf6b0f9eb86eac213c5731fae0090df8ff",
+      "size_bytes": 4096,
+      "storage_path": "data/uploads/proj_demo_001/doc_demo_performance.pdf",
+      "page_count": 1,
+      "parse_status": "parsed",
+      "created_at": "2025-08-28T08:50:00Z"
+    }
+  ],
+  "parsed_documents": [
+    {
+      "document_id": "doc_demo_tender",
+      "file_name": "synthetic_tender_contract_example.pdf",
+      "document_role": "tender",
+      "material_type": null,
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "printed_page_number": 1,
+          "text": "某市政务云安全运维服务采购项目招标文件（合成演示材料，非真实文件）\n1. 投标人须具备有效的ISO27001信息安全管理体系认证证书。\n2. 投标人须提供有效的营业执照副本扫描件。\n3. 投标人须具备有效的ISO45001职业健康安全管理体系认证证书。\n4. 自2022年1月1日起（以合同签订日期为准），投标人须具有至少1个类似政务云运维项目业绩。",
+          "needs_ocr": false,
+          "blocks": [
+            {
+              "block_id": "block_0001_0001",
+              "page_number": 1,
+              "block_type": "heading",
+              "text": "某市政务云安全运维服务采购项目招标文件（合成演示材料，非真实文件）",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 80.0,
+                "x1": 900.0,
+                "y1": 120.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0002",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "1. 投标人须具备有效的ISO27001信息安全管理体系认证证书。",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 180.0,
+                "x1": 900.0,
+                "y1": 230.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0003",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "2. 投标人须提供有效的营业执照副本扫描件。",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 280.0,
+                "x1": 900.0,
+                "y1": 330.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0004",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "3. 投标人须具备有效的ISO45001职业健康安全管理体系认证证书。",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 380.0,
+                "x1": 900.0,
+                "y1": 430.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0005",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "4. 自2022年1月1日起（以合同签订日期为准），投标人须具有至少1个类似政务云运维项目业绩。",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 480.0,
+                "x1": 900.0,
+                "y1": 540.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "parser": {
+        "provider": "contract_example_fixture",
+        "version": "1.0",
+        "mode": "local",
+        "external_processing_used": false,
+        "duration_ms": 0,
+        "raw_output_path": null
+      },
+      "warnings": []
+    },
+    {
+      "document_id": "doc_demo_license",
+      "file_name": "synthetic_business_license_example.pdf",
+      "document_role": "enterprise_material",
+      "material_type": "business_license",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "printed_page_number": 1,
+          "text": "营业执照（合成演示材料，非真实文件）\n名称：星澜智算科技（演示）有限公司\n统一社会信用代码：SYNTHETIC-DEMO-910001\n营业期限：长期",
+          "needs_ocr": false,
+          "blocks": [
+            {
+              "block_id": "block_0001_0001",
+              "page_number": 1,
+              "block_type": "heading",
+              "text": "营业执照（合成演示材料，非真实文件）",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0002",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "名称：星澜智算科技（演示）有限公司",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 200.0,
+                "x1": 900.0,
+                "y1": 250.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0003",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "统一社会信用代码：SYNTHETIC-DEMO-910001",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0004",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "营业期限：长期",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "parser": {
+        "provider": "contract_example_fixture",
+        "version": "1.0",
+        "mode": "local",
+        "external_processing_used": false,
+        "duration_ms": 0,
+        "raw_output_path": null
+      },
+      "warnings": []
+    },
+    {
+      "document_id": "doc_demo_iso27001",
+      "file_name": "synthetic_iso27001_expired_example.pdf",
+      "document_role": "enterprise_material",
+      "material_type": "certification",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "printed_page_number": 1,
+          "text": "信息安全管理体系认证证书（合成演示材料，非真实文件）\n兹证明星澜智算科技（演示）有限公司持有ISO27001信息安全管理体系认证证书，证书编号：SYN-ISO27001-2022-001，有效期至2025年6月30日。",
+          "needs_ocr": false,
+          "blocks": [
+            {
+              "block_id": "block_0001_0001",
+              "page_number": 1,
+              "block_type": "heading",
+              "text": "信息安全管理体系认证证书（合成演示材料，非真实文件）",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0002",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "兹证明星澜智算科技（演示）有限公司持有ISO27001信息安全管理体系认证证书，证书编号：SYN-ISO27001-2022-001，有效期至2025年6月30日。",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 200.0,
+                "x1": 900.0,
+                "y1": 280.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            }
+          ],
+          "warnings": [
+            {
+              "code": "synthetic_example",
+              "message": "合成演示材料，非真实证书。",
+              "severity": "info",
+              "page_number": 1,
+              "block_ids": []
+            }
+          ]
+        }
+      ],
+      "parser": {
+        "provider": "contract_example_fixture",
+        "version": "1.0",
+        "mode": "local",
+        "external_processing_used": false,
+        "duration_ms": 0,
+        "raw_output_path": null
+      },
+      "warnings": []
+    },
+    {
+      "document_id": "doc_demo_performance",
+      "file_name": "synthetic_project_performance_example.pdf",
+      "document_role": "enterprise_material",
+      "material_type": "project_experience",
+      "page_count": 1,
+      "pages": [
+        {
+          "page_number": 1,
+          "printed_page_number": 1,
+          "text": "项目业绩证明（合成演示材料，非真实文件）\n项目名称：某市政务云平台运维服务项目（虚构）\n合同签订日期：2021年11月20日\n供应商名称：星澜智算科技（演示）有限公司",
+          "needs_ocr": false,
+          "blocks": [
+            {
+              "block_id": "block_0001_0001",
+              "page_number": 1,
+              "block_type": "heading",
+              "text": "项目业绩证明（合成演示材料，非真实文件）",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0002",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "项目名称：某市政务云平台运维服务项目（虚构）",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0003",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "合同签订日期：2021年11月20日",
+              "bbox": {
+                "x0": 100.0,
+                "y0": 220.0,
+                "x1": 900.0,
+                "y1": 260.0,
+                "origin": "top_left",
+                "unit": "normalized_1000"
+              },
+              "lines": [],
+              "table": null,
+              "warnings": []
+            },
+            {
+              "block_id": "block_0001_0004",
+              "page_number": 1,
+              "block_type": "text",
+              "text": "供应商名称：星澜智算科技（演示）有限公司",
+              "bbox": null,
+              "lines": [],
+              "table": null,
+              "warnings": []
+            }
+          ],
+          "warnings": []
+        }
+      ],
+      "parser": {
+        "provider": "contract_example_fixture",
+        "version": "1.0",
+        "mode": "local",
+        "external_processing_used": false,
+        "duration_ms": 0,
+        "raw_output_path": null
+      },
+      "warnings": []
+    }
+  ],
+  "analysis_job": {
+    "id": "job_demo_001",
+    "project_id": "proj_demo_001",
+    "status": "completed",
+    "current_step": null,
+    "base_date": "2025-08-28",
+    "attempt": 1,
+    "error_code": null,
+    "error_message": null,
+    "created_at": "2025-08-28T09:00:00Z",
+    "started_at": "2025-08-28T09:00:01Z",
+    "heartbeat_at": "2025-08-28T09:00:05Z",
+    "completed_at": "2025-08-28T09:00:06Z",
+    "step_completed_at": {
+      "parsing": "2025-08-28T09:00:01Z",
+      "extracting_requirements": "2025-08-28T09:00:02Z",
+      "extracting_materials": "2025-08-28T09:00:03Z",
+      "retrieving_evidence": "2025-08-28T09:00:04Z",
+      "matching": "2025-08-28T09:00:05Z",
+      "checking_rules": "2025-08-28T09:00:06Z"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req_001",
+      "project_id": "proj_demo_001",
+      "category": "qualification",
+      "name": "ISO27001 信息安全管理体系认证",
+      "description": "投标人须具备有效的ISO27001信息安全管理体系认证证书。",
+      "mandatory": true,
+      "condition": {
+        "certificate_type": "ISO27001",
+        "validity_required": true
+      },
+      "source": {
+        "document_id": "doc_demo_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0002"
+        ],
+        "source_text": "投标人须具备有效的ISO27001信息安全管理体系认证证书。",
+        "bbox": {
+          "x0": 100.0,
+          "y0": 180.0,
+          "x1": 900.0,
+          "y1": 230.0,
+          "origin": "top_left",
+          "unit": "normalized_1000"
+        },
+        "quality_flags": []
+      },
+      "extraction_warnings": []
+    },
+    {
+      "id": "req_002",
+      "project_id": "proj_demo_001",
+      "category": "qualification",
+      "name": "营业执照副本",
+      "description": "投标人须提供有效的营业执照副本扫描件。",
+      "mandatory": true,
+      "condition": {
+        "material_type": "business_license"
+      },
+      "source": {
+        "document_id": "doc_demo_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0003"
+        ],
+        "source_text": "投标人须提供有效的营业执照副本扫描件。",
+        "bbox": {
+          "x0": 100.0,
+          "y0": 280.0,
+          "x1": 900.0,
+          "y1": 330.0,
+          "origin": "top_left",
+          "unit": "normalized_1000"
+        },
+        "quality_flags": []
+      },
+      "extraction_warnings": []
+    },
+    {
+      "id": "req_003",
+      "project_id": "proj_demo_001",
+      "category": "qualification",
+      "name": "ISO45001 职业健康安全管理体系认证",
+      "description": "投标人须具备有效的ISO45001职业健康安全管理体系认证证书。",
+      "mandatory": true,
+      "condition": {
+        "certificate_type": "ISO45001",
+        "validity_required": true
+      },
+      "source": {
+        "document_id": "doc_demo_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0004"
+        ],
+        "source_text": "投标人须具备有效的ISO45001职业健康安全管理体系认证证书。",
+        "bbox": {
+          "x0": 100.0,
+          "y0": 380.0,
+          "x1": 900.0,
+          "y1": 430.0,
+          "origin": "top_left",
+          "unit": "normalized_1000"
+        },
+        "quality_flags": []
+      },
+      "extraction_warnings": []
+    },
+    {
+      "id": "req_004",
+      "project_id": "proj_demo_001",
+      "category": "business",
+      "name": "类似政务云运维项目业绩",
+      "description": "自2022年1月1日起（以合同签订日期为准），具有至少1个类似政务云运维项目业绩。",
+      "mandatory": true,
+      "condition": {
+        "min_contract_date": "2022-01-01",
+        "min_projects": 1,
+        "project_type": "类似政务云运维项目"
+      },
+      "source": {
+        "document_id": "doc_demo_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0005"
+        ],
+        "source_text": "自2022年1月1日起（以合同签订日期为准），投标人须具有至少1个类似政务云运维项目业绩。",
+        "bbox": {
+          "x0": 100.0,
+          "y0": 480.0,
+          "x1": 900.0,
+          "y1": 540.0,
+          "origin": "top_left",
+          "unit": "normalized_1000"
+        },
+        "quality_flags": []
+      },
+      "extraction_warnings": []
+    }
+  ],
+  "matches": [
+    {
+      "id": "match_001",
+      "requirement_id": "req_001",
+      "status": "expired",
+      "reasoning": "合成ISO27001证书有效期至2025-06-30，早于基准日期2025-08-28，确定性规则判定证书已过期。",
+      "evidence": [
+        {
+          "document_id": "doc_demo_iso27001",
+          "page_number": 1,
+          "block_ids": [
+            "block_0001_0002"
+          ],
+          "source_text": "有效期至2025年6月30日",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 200.0,
+            "x1": 900.0,
+            "y1": 280.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "quality_flags": [
+            "synthetic_material"
+          ]
+        }
+      ],
+      "rule_results": [
+        {
+          "rule_type": "certificate_validity",
+          "result": "fail",
+          "reason": "证书有效期至2025-06-30，早于基准日期2025-08-28。",
+          "inputs": {
+            "base_date": "2025-08-28",
+            "expiry_date": "2025-06-30"
+          },
+          "provider": "deterministic_rule"
+        }
+      ],
+      "requires_human_review": true,
+      "review_status": "unreviewed",
+      "review_note": null,
+      "reviewed_at": null,
+      "provider": "contract_example_fixture",
+      "model": "synthetic_fixture",
+      "prompt_version": "contract_example_v1",
+      "provider_run_id": "prun_demo_001"
+    },
+    {
+      "id": "match_002",
+      "requirement_id": "req_002",
+      "status": "matched",
+      "reasoning": "合成营业执照包含企业名称与统一社会信用代码，确定性规则确认企业名称一致。",
+      "evidence": [
+        {
+          "document_id": "doc_demo_license",
+          "page_number": 1,
+          "block_ids": [
+            "block_0001_0002"
+          ],
+          "source_text": "名称：星澜智算科技（演示）有限公司",
+          "bbox": null,
+          "quality_flags": [
+            "synthetic_material"
+          ]
+        }
+      ],
+      "rule_results": [
+        {
+          "rule_type": "company_name_consistency",
+          "result": "pass",
+          "reason": "证据中的企业名称与营业执照登记名称一致。",
+          "inputs": {
+            "registered_name": "星澜智算科技（演示）有限公司",
+            "observed_name": "星澜智算科技（演示）有限公司"
+          },
+          "provider": "deterministic_rule"
+        }
+      ],
+      "requires_human_review": false,
+      "review_status": "confirmed",
+      "review_note": "合成示例：人工复核确认材料形式满足要求。",
+      "reviewed_at": "2025-08-28T10:00:00Z",
+      "provider": "contract_example_fixture",
+      "model": "synthetic_fixture",
+      "prompt_version": "contract_example_v1",
+      "provider_run_id": "prun_demo_001"
+    },
+    {
+      "id": "match_003",
+      "requirement_id": "req_003",
+      "status": "missing",
+      "reasoning": "当前上传的合成材料中未找到ISO45001认证证书；missing仅表示当前材料集中未找到证据，不代表企业实际不具备该资格。",
+      "evidence": [],
+      "rule_results": [],
+      "requires_human_review": false,
+      "review_status": "unreviewed",
+      "review_note": null,
+      "reviewed_at": null,
+      "provider": "contract_example_fixture",
+      "model": "synthetic_fixture",
+      "prompt_version": "contract_example_v1",
+      "provider_run_id": "prun_demo_001"
+    },
+    {
+      "id": "match_004",
+      "requirement_id": "req_004",
+      "status": "mismatch",
+      "reasoning": "合成业绩合同签订日期为2021-11-20，早于要求门槛2022-01-01，确定性日期规则判定不满足。",
+      "evidence": [
+        {
+          "document_id": "doc_demo_performance",
+          "page_number": 1,
+          "block_ids": [
+            "block_0001_0003"
+          ],
+          "source_text": "合同签订日期：2021年11月20日",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 220.0,
+            "x1": 900.0,
+            "y1": 260.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "quality_flags": [
+            "synthetic_material"
+          ]
+        }
+      ],
+      "rule_results": [
+        {
+          "rule_type": "date_threshold",
+          "result": "fail",
+          "reason": "合同签订日期2021-11-20早于门槛日期2022-01-01。",
+          "inputs": {
+            "observed_date": "2021-11-20",
+            "min_date": "2022-01-01"
+          },
+          "provider": "deterministic_rule"
+        }
+      ],
+      "requires_human_review": true,
+      "review_status": "unreviewed",
+      "review_note": null,
+      "reviewed_at": null,
+      "provider": "contract_example_fixture",
+      "model": "synthetic_fixture",
+      "prompt_version": "contract_example_v1",
+      "provider_run_id": "prun_demo_001"
+    }
+  ],
+  "risks": [
+    {
+      "id": "risk_001",
+      "project_id": "proj_demo_001",
+      "requirement_id": "req_001",
+      "match_id": "match_001",
+      "risk_type": "expired_certificate",
+      "severity": "high",
+      "description": "ISO27001认证证书有效期至2025-06-30，早于基准日期2025-08-28，证书已过期。",
+      "evidence": [
+        {
+          "document_id": "doc_demo_iso27001",
+          "page_number": 1,
+          "block_ids": [
+            "block_0001_0002"
+          ],
+          "source_text": "有效期至2025年6月30日",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 200.0,
+            "x1": 900.0,
+            "y1": 280.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "quality_flags": [
+            "synthetic_material"
+          ]
+        }
+      ],
+      "suggestion": "请核验是否持有更新后的ISO27001认证证书；若无法提供，评估该资格要求对投标的影响并转人工复核。",
+      "requires_human_review": true
+    },
+    {
+      "id": "risk_002",
+      "project_id": "proj_demo_001",
+      "requirement_id": "req_003",
+      "match_id": "match_003",
+      "risk_type": "missing_material",
+      "severity": "high",
+      "description": "当前上传材料中未找到ISO45001认证证书；仅表示材料缺失，不代表企业实际不具备该认证。",
+      "evidence": [],
+      "suggestion": "请确认企业是否持有ISO45001证书；如持有请补充上传，否则评估是否影响投标资格。",
+      "requires_human_review": true
+    },
+    {
+      "id": "risk_003",
+      "project_id": "proj_demo_001",
+      "requirement_id": "req_004",
+      "match_id": "match_004",
+      "risk_type": "requirement_mismatch",
+      "severity": "high",
+      "description": "合成业绩合同签订日期2021-11-20早于2022-01-01门槛，不满足类似业绩时间要求。",
+      "evidence": [
+        {
+          "document_id": "doc_demo_performance",
+          "page_number": 1,
+          "block_ids": [
+            "block_0001_0003"
+          ],
+          "source_text": "合同签订日期：2021年11月20日",
+          "bbox": {
+            "x0": 100.0,
+            "y0": 220.0,
+            "x1": 900.0,
+            "y1": 260.0,
+            "origin": "top_left",
+            "unit": "normalized_1000"
+          },
+          "quality_flags": [
+            "synthetic_material"
+          ]
+        }
+      ],
+      "suggestion": "请核验是否存在2022-01-01之后签订的类似项目合同并补充证明。",
+      "requires_human_review": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task_001",
+      "project_id": "proj_demo_001",
+      "requirement_id": "req_001",
+      "risk_id": "risk_001",
+      "title": "核验并补充 ISO27001 认证证书",
+      "description": "确认是否持有更新后的ISO27001认证证书；如无，记录影响并交由人工决策。",
+      "priority": "high",
+      "status": "todo"
+    },
+    {
+      "id": "task_002",
+      "project_id": "proj_demo_001",
+      "requirement_id": "req_003",
+      "risk_id": "risk_002",
+      "title": "补充 ISO45001 认证证书或说明",
+      "description": "核实企业是否持有ISO45001认证证书并补充上传；当前仅标记为材料缺失，不认定企业不合格。",
+      "priority": "high",
+      "status": "todo"
+    },
+    {
+      "id": "task_003",
+      "project_id": "proj_demo_001",
+      "requirement_id": "req_004",
+      "risk_id": "risk_003",
+      "title": "补充符合时间要求的类似项目业绩",
+      "description": "核查2022-01-01之后签订的类似政务云运维项目合同并补充证明。",
+      "priority": "medium",
+      "status": "todo"
+    }
+  ],
+  "provider_runs": [
+    {
+      "id": "prun_demo_001",
+      "provider": "contract_example_fixture",
+      "model": "synthetic_fixture",
+      "prompt_version": "contract_example_v1",
+      "input_hash": "ab2e062be01671102c0048696e73c24a925e73475710c7679bebe3686ca5129c",
+      "output_hash": "3826385e9ee2f3f893cf4110be033111a260b0bbb636701f848c5601779a395e",
+      "call_count": 0,
+      "token_usage": null,
+      "latency_ms": null,
+      "success": true,
+      "error_code": null,
+      "error_message": null,
+      "project_id": "proj_demo_001",
+      "analysis_job_id": "job_demo_001",
+      "created_at": "2025-08-28T09:00:05Z"
+    }
+  ]
+}

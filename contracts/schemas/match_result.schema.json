@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "BBox": {
+      "additionalProperties": false,
+      "description": "Shared bbox coordinate system: top-left origin, normalized to 0..1000.",
+      "properties": {
+        "origin": {
+          "const": "top_left",
+          "default": "top_left",
+          "title": "Origin",
+          "type": "string"
+        },
+        "unit": {
+          "const": "normalized_1000",
+          "default": "normalized_1000",
+          "title": "Unit",
+          "type": "string"
+        },
+        "x0": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "X0",
+          "type": "number"
+        },
+        "x1": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "X1",
+          "type": "number"
+        },
+        "y0": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Y0",
+          "type": "number"
+        },
+        "y1": {
+          "maximum": 1000,
+          "minimum": 0,
+          "title": "Y1",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x0",
+        "y0",
+        "x1",
+        "y1"
+      ],
+      "title": "BBox",
+      "type": "object"
+    },
+    "EvidenceRef": {
+      "additionalProperties": false,
+      "description": "A traceable citation to persisted parsed blocks on a physical page.\n\n`source_text` is checked against persisted parsed blocks by\n`app.schemas.validation.verify_evidence_ref`; it is never trusted just\nbecause a model or fixture supplied it.",
+      "properties": {
+        "bbox": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BBox"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "block_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Block Ids",
+          "type": "array"
+        },
+        "document_id": {
+          "minLength": 1,
+          "title": "Document Id",
+          "type": "string"
+        },
+        "page_number": {
+          "minimum": 1,
+          "title": "Page Number",
+          "type": "integer"
+        },
+        "quality_flags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Quality Flags",
+          "type": "array"
+        },
+        "source_text": {
+          "minLength": 1,
+          "title": "Source Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "page_number",
+        "block_ids",
+        "source_text"
+      ],
+      "title": "EvidenceRef",
+      "type": "object"
+    },
+    "MatchStatus": {
+      "enum": [
+        "matched",
+        "missing",
+        "partially_matched",
+        "mismatch",
+        "expired",
+        "pending_review"
+      ],
+      "title": "MatchStatus",
+      "type": "string"
+    },
+    "ReviewStatus": {
+      "enum": [
+        "unreviewed",
+        "confirmed",
+        "needs_followup"
+      ],
+      "title": "ReviewStatus",
+      "type": "string"
+    },
+    "RuleResult": {
+      "additionalProperties": false,
+      "properties": {
+        "inputs": {
+          "additionalProperties": true,
+          "title": "Inputs",
+          "type": "object"
+        },
+        "provider": {
+          "default": "deterministic_rule",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "result": {
+          "$ref": "#/$defs/RuleResultStatus"
+        },
+        "rule_type": {
+          "minLength": 1,
+          "title": "Rule Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rule_type",
+        "result",
+        "reason"
+      ],
+      "title": "RuleResult",
+      "type": "object"
+    },
+    "RuleResultStatus": {
+      "enum": [
+        "pass",
+        "fail",
+        "not_found",
+        "undetermined"
+      ],
+      "title": "RuleResultStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceRef"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "id": {
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "model": {
+      "minLength": 1,
+      "title": "Model",
+      "type": "string"
+    },
+    "prompt_version": {
+      "minLength": 1,
+      "title": "Prompt Version",
+      "type": "string"
+    },
+    "provider": {
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "provider_run_id": {
+      "minLength": 1,
+      "title": "Provider Run Id",
+      "type": "string"
+    },
+    "reasoning": {
+      "minLength": 1,
+      "title": "Reasoning",
+      "type": "string"
+    },
+    "requirement_id": {
+      "minLength": 1,
+      "title": "Requirement Id",
+      "type": "string"
+    },
+    "requires_human_review": {
+      "title": "Requires Human Review",
+      "type": "boolean"
+    },
+    "review_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Review Note"
+    },
+    "review_status": {
+      "$ref": "#/$defs/ReviewStatus",
+      "default": "unreviewed"
+    },
+    "reviewed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reviewed At"
+    },
+    "rule_results": {
+      "items": {
+        "$ref": "#/$defs/RuleResult"
+      },
+      "title": "Rule Results",
+      "type": "array"
+    },
+    "status": {
+      "$ref": "#/$defs/MatchStatus"
+    }
+  },
+  "required": [
+    "id",
+    "requirement_id",
+    "status",
+    "reasoning",
+    "requires_human_review",
+    "provider",
+    "model",
+    "prompt_version",
+    "provider_run_id"
+  ],
+  "title": "MatchResult",
+  "type": "object"
+}

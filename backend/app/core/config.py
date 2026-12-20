@@ -1,0 +1,104 @@
+"""Application settings loaded from environment variables and root `.env`.
+
+P1-00 owns this baseline. All fields declared in the repository root
+`.env.example` are read here; no connection strings or API keys are hardcoded
+in business code.
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field, SecretStr, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=REPO_ROOT / ".env",
+        env_file_encoding="utf-8",
+        case_sensitive=False,
+        extra="ignore",
+    )
+
+    demo_mode: bool = False
+    log_level: str = "INFO"
+
+    # PostgreSQL / SQLAlchemy
+    database_url: str = (
+        "postgresql+psycopg://tendermind:tendermind_dev_password@localhost:5432/tendermind"
+    )
+    postgres_user: str = "tendermind"
+    postgres_password: SecretStr = SecretStr("tendermind_dev_password")
+    postgres_db: str = "tendermind"
+    postgres_host: str = "localhost"
+    postgres_port: int = Field(default=5432, ge=1, le=65535)
+
+    # Local file storage / uploads / API
+    upload_dir: Path = Path("data/uploads")
+    max_upload_bytes: int = Field(default=50 * 1024 * 1024, gt=0)
+    cors_origins: str = "http://localhost:3000"
+
+    # OpenAI-compatible LLM provider (configured via environment, never hardcoded)
+    llm_base_url: str | None = None
+    llm_api_key: SecretStr | None = None
+    llm_model: str | None = None
+    llm_timeout_seconds: float = Field(default=60.0, gt=0)
+    llm_max_retries: int = Field(default=2, ge=0, le=10)
+
+    # Remote MinerU provider
+    mineru_api_url: str | None = None
+    mineru_api_key: SecretStr | None = None
+    mineru_timeout_seconds: float = Field(default=120.0, gt=0)
+    mineru_max_retries: int = Field(default=2, ge=0, le=10)
+    mineru_poll_interval_seconds: float = Field(default=5.0, gt=0)
+    mineru_poll_max_attempts: int = Field(default=60, ge=1)
+
+    @field_validator(
+        "llm_base_url",
+        "llm_api_key",
+        "llm_model",
+        "mineru_api_url",
+        "mineru_api_key",
+        mode="before",
+    )
+    @classmethod
+    def _blank_optional_to_none(cls, value: object) -> object:
+        if isinstance(value, str) and not value.strip():
+            return None
+        return value
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def resolved_upload_dir(self) -> Path:
+        if self.upload_dir.is_absolute():
+            return self.upload_dir
+        return REPO_ROOT / self.upload_dir
+
+    @property
+    def llm_configured(self) -> bool:
+        return bool(
+            self.llm_base_url
+            and self.llm_model
+            and self.llm_api_key is not None
+            and self.llm_api_key.get_secret_value().strip()
+        )
+
+    @property
+    def mineru_configured(self) -> bool:
+        return bool(
+            self.mineru_api_url
+            and self.mineru_api_key is not None
+            and self.mineru_api_key.get_secret_value().strip()
+        )
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    return Settings()

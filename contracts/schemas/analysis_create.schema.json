@@ -1,0 +1,20 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "base_date": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Base Date"
+    }
+  },
+  "title": "AnalysisCreateRequest",
+  "type": "object"
+}

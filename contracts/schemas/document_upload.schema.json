@@ -1,0 +1,80 @@
+{
+  "$defs": {
+    "DataOrigin": {
+      "enum": [
+        "public_real",
+        "synthetic",
+        "user_upload"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    },
+    "DocumentRole": {
+      "enum": [
+        "tender",
+        "enterprise_material"
+      ],
+      "title": "DocumentRole",
+      "type": "string"
+    },
+    "MaterialType": {
+      "enum": [
+        "business_license",
+        "qualification_certificate",
+        "certification",
+        "project_experience",
+        "personnel_certificate",
+        "financial_document",
+        "technical_document",
+        "credit_record",
+        "tax_social_security",
+        "other"
+      ],
+      "title": "MaterialType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin"
+    },
+    "document_role": {
+      "$ref": "#/$defs/DocumentRole"
+    },
+    "external_processing_allowed": {
+      "default": false,
+      "title": "External Processing Allowed",
+      "type": "boolean"
+    },
+    "external_processing_note": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "External Processing Note"
+    },
+    "material_type": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/MaterialType"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "data_origin",
+    "document_role"
+  ],
+  "title": "DocumentUploadMetadata",
+  "type": "object"
+}

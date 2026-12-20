@@ -1,0 +1,266 @@
+{
+  "$defs": {
+    "DataOrigin": {
+      "enum": [
+        "public_real",
+        "synthetic",
+        "user_upload"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "data_origin": {
+          "$ref": "#/$defs/DataOrigin"
+        },
+        "document_role": {
+          "$ref": "#/$defs/DocumentRole"
+        },
+        "external_processing_allowed": {
+          "default": false,
+          "title": "External Processing Allowed",
+          "type": "boolean"
+        },
+        "external_processing_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "External Processing Note"
+        },
+        "file_name": {
+          "minLength": 1,
+          "title": "File Name",
+          "type": "string"
+        },
+        "file_type": {
+          "const": "pdf",
+          "default": "pdf",
+          "title": "File Type",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "material_type": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MaterialType"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "page_count": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Page Count"
+        },
+        "parse_status": {
+          "$ref": "#/$defs/ParseStatus",
+          "default": "uploaded"
+        },
+        "project_id": {
+          "minLength": 1,
+          "title": "Project Id",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "size_bytes": {
+          "minimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "storage_path": {
+          "minLength": 1,
+          "title": "Storage Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data_origin",
+        "id",
+        "project_id",
+        "file_name",
+        "document_role",
+        "sha256",
+        "size_bytes",
+        "storage_path"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "DocumentRole": {
+      "enum": [
+        "tender",
+        "enterprise_material"
+      ],
+      "title": "DocumentRole",
+      "type": "string"
+    },
+    "MaterialType": {
+      "enum": [
+        "business_license",
+        "qualification_certificate",
+        "certification",
+        "project_experience",
+        "personnel_certificate",
+        "financial_document",
+        "technical_document",
+        "credit_record",
+        "tax_social_security",
+        "other"
+      ],
+      "title": "MaterialType",
+      "type": "string"
+    },
+    "ParseStatus": {
+      "enum": [
+        "uploaded",
+        "parsing",
+        "parsed",
+        "failed",
+        "requires_manual_review"
+      ],
+      "title": "ParseStatus",
+      "type": "string"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "project_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Project Code"
+        },
+        "purchaser": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchaser"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Project",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "documents": {
+      "items": {
+        "$ref": "#/$defs/Document"
+      },
+      "title": "Documents",
+      "type": "array"
+    },
+    "project": {
+      "$ref": "#/$defs/Project"
+    }
+  },
+  "required": [
+    "project"
+  ],
+  "title": "ProjectDetail",
+  "type": "object"
+}

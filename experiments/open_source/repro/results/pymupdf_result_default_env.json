@@ -1,0 +1,90 @@
+{
+  "pymupdf": "2.3",
+  "python": "3.12.16",
+  "pages": 2,
+  "pages_extracted": [
+    {
+      "page_number_1_based": 1,
+      "char_count": 144,
+      "first_blocks": [
+        {
+          "text": "演示招标文件（合成数据，仅用于解析验证）",
+          "bbox": [
+            72.0,
+            74.0,
+            392.0,
+            93.2
+          ]
+        },
+        {
+          "text": "第一章 资格要求",
+          "bbox": [
+            72.0,
+            118.0,
+            168.0,
+            132.4
+          ]
+        },
+        {
+          "text": "1. 投标人须具有独立承担民事责任的能力。",
+          "bbox": [
+            72.0,
+            144.0,
+            324.0,
+            158.4
+          ]
+        }
+      ],
+      "image_count": 0
+    },
+    {
+      "page_number_1_based": 2,
+      "char_count": 0,
+      "first_blocks": [],
+      "image_count": 1
+    }
+  ],
+  "exact_phrase_bbox": [
+    [
+      180.0,
+      144.0,
+      276.0,
+      158.4
+    ]
+  ],
+  "exact_phrase_found": true,
+  "tables": [
+    {
+      "bbox": [
+        72.0,
+        260.0,
+        512.0,
+        356.0
+      ],
+      "row_count": 3,
+      "col_count": 3,
+      "extract": [
+        [
+          "评审因素",
+          "资格条件",
+          "分值"
+        ],
+        [
+          "营业执照",
+          "有效期内",
+          "10"
+        ],
+        [
+          "项目经理证书",
+          "高级职称",
+          "5"
+        ]
+      ]
+    }
+  ],
+  "ocr_scan_page": {
+    "ok": false,
+    "error": "FzErrorLibrary: code=3: Tesseract language initialisation failed"
+  },
+  "elapsed_seconds": 0.735
+}

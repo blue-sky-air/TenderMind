@@ -1,0 +1,14 @@
+# Local virtualenvs, caches, generated outputs and raw third-party artifacts
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+repro/out/
+*.log
+.env
+.secret*
+# Do not vendor third-party source or model weights here
+third_party/
+models/

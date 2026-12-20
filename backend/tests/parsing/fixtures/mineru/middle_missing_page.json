@@ -1,0 +1,33 @@
+{
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.4.6-fixture"
+    }
+  },
+  "pages": [
+    {
+      "page_idx": 0,
+      "blocks": [
+        {
+          "type": "text",
+          "bbox": [100, 100, 900, 150],
+          "content": "第一页存在。"
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "blocks": [
+        {
+          "type": "text",
+          "bbox": [100, 100, 900, 150],
+          "content": "第三页存在，但第二页缺失（fixture）。"
+        }
+      ]
+    }
+  ],
+  "schema": "docvortex.middle",
+  "schema_version": "2.0"
+}

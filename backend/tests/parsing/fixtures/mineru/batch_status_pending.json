@@ -1,0 +1,16 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "fixture-trace-status-pending",
+  "data": {
+    "batch_id": "batch_fixture_001",
+    "extract_result": [
+      {
+        "file_name": "synthetic_scanned_and_empty.pdf",
+        "state": "running",
+        "err_msg": "",
+        "data_id": "doc_mineru_fixture"
+      }
+    ]
+  }
+}

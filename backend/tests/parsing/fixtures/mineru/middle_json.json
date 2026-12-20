@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "file_suffix": "pdf",
+    "producer": {
+      "name": "mineru",
+      "version": "4.4.6-fixture"
+    }
+  },
+  "extensions": {
+    "mineru": {
+      "tier": "fixture",
+      "parse_mode": "ocr"
+    }
+  },
+  "pages": [
+    {
+      "page_idx": 0,
+      "width": 600,
+      "height": 800,
+      "blocks": [
+        {
+          "type": "title",
+          "bbox": [100, 100, 900, 150],
+          "content": [
+            {
+              "type": "text",
+              "content": "合成扫描页标题（MinerU fixture）"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "bbox": [100, 200, 900, 260],
+          "content": [
+            {
+              "type": "text",
+              "content": "本页仅用于验证 MinerU 适配器的页码转换与 bbox 契约。"
+            }
+          ],
+          "lines": [
+            {
+              "type": "text",
+              "bbox": [100, 200, 900, 260],
+              "content": [
+                {
+                  "type": "text",
+                  "content": "本页仅用于验证 MinerU 适配器的页码转换与 bbox 契约。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "page_idx": 1,
+      "width": 600,
+      "height": 800,
+      "blocks": [
+        {
+          "type": "text",
+          "bbox": [100, 100, 900, 160],
+          "content": "第二页正文：表格结构应保留。"
+        },
+        {
+          "type": "table",
+          "bbox": [120.5, 200.25, 880.75, 600.5],
+          "content": "<table><tr><th>评审因素</th><th>分值</th></tr><tr><td>营业执照</td><td>资格性</td></tr><tr><td>同类业绩</td><td>10分</td></tr></table>"
+        }
+      ]
+    },
+    {
+      "page_idx": 2,
+      "width": 600,
+      "height": 800,
+      "bbox_unit": "point",
+      "blocks": [
+        {
+          "type": "text",
+          "bbox": [60, 80, 300, 120],
+          "content": "第三页正文（原始 point bbox 转换测试）。"
+        }
+      ]
+    }
+  ],
+  "schema": "docvortex.middle",
+  "schema_version": "2.0",
+  "is_full_document": true
+}

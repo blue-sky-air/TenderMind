@@ -1,0 +1,6 @@
+{
+  "code": -60001,
+  "msg": "fixture API error: synthetic invalid request",
+  "trace_id": "fixture-trace-error-001",
+  "data": null
+}

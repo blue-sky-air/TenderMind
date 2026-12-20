@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --color-abyss-950: #050b12;
+  --color-abyss-900: #08131f;
+  --color-abyss-850: #0b1928;
+  --color-abyss-800: #0f2134;
+  --color-abyss-700: #16314a;
+  --color-line: #1b344c;
+  --color-mist-100: #eaf4fb;
+  --color-mist-300: #b7cada;
+  --color-mist-500: #8299ad;
+  --color-signal: #55c8f2;
+  --color-ok: #3ed6a0;
+  --color-warn: #f4b95a;
+  --color-risk: #ff7b7b;
+  --color-orange: #ff9f5a;
+  --color-violet: #b39bff;
+  --color-info: #68c8ff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-abyss-950);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  background-color: var(--color-abyss-950);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(64, 178, 232, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(126, 92, 255, 0.1), transparent 55%),
+    linear-gradient(180deg, #050b12 0%, #07111c 45%, #050b12 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(85, 200, 242, 0.28);
+  color: #ffffff;
+}
+
+:where(button, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-abyss-700) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-abyss-700);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

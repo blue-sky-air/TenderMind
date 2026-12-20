@@ -1,0 +1,464 @@
+{
+  "schema_version": "p1-01-evaluation-v1",
+  "generated_at": "2026-12-20T12:21:21+00:00",
+  "pdf": {
+    "path": "/home/blue/code/TenderMind/data/seed/raw/henan_ai_support_platform_tender_2025.pdf",
+    "sha256": "7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7",
+    "size_bytes": 1264772,
+    "external_processing_allowed": false
+  },
+  "ground_truth": {
+    "path": "data/seed/requirements_ground_truth.json",
+    "requirement_count": 25
+  },
+  "parser": {
+    "provider": "pdfplumber",
+    "version": "0.11.11",
+    "mode": "local",
+    "external_processing_used": false,
+    "raw_output_path": null,
+    "duration_ms": 1973,
+    "page_count": 73,
+    "block_count": 1062,
+    "block_types": {
+      "table": 40,
+      "text": 1022
+    },
+    "blocks_with_valid_bbox": 1062,
+    "table_count": 40,
+    "pages_with_tables": [
+      3,
+      6,
+      7,
+      8,
+      9,
+      10,
+      20,
+      21,
+      22,
+      29,
+      38,
+      39,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      59,
+      60,
+      64,
+      65,
+      66,
+      67,
+      71
+    ],
+    "needs_ocr_pages": []
+  },
+  "warnings": {
+    "document_warning_codes": [
+      "table_warnings_present"
+    ],
+    "page_warning_counts_by_code": {
+      "missing_cells": 19
+    },
+    "page_warning_counts_by_severity": {
+      "info": 19
+    },
+    "page_numbers_by_code": {
+      "missing_cells": [
+        8,
+        20,
+        21,
+        22,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        59,
+        60,
+        64,
+        66
+      ]
+    },
+    "table_warning_pages_count": 18,
+    "table_warning_total_count": 19,
+    "table_warning_pages": [
+      8,
+      20,
+      21,
+      22,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      59,
+      60,
+      64,
+      66
+    ],
+    "table_warnings_per_page": {
+      "8": 1,
+      "20": 1,
+      "21": 1,
+      "22": 1,
+      "44": 1,
+      "45": 1,
+      "46": 1,
+      "47": 1,
+      "48": 1,
+      "49": 1,
+      "50": 1,
+      "51": 1,
+      "52": 1,
+      "53": 1,
+      "59": 1,
+      "60": 2,
+      "64": 1,
+      "66": 1
+    },
+    "table_warning_interpretation": "表格 warning 表示结构不确定性/需复核，不是一页一个解析错误；全部保留在页面/块/文档元数据中，不隐藏也不自动解释为失败。"
+  },
+  "ground_truth_trace": {
+    "summary": {
+      "total": 25,
+      "page_text_matched": 25,
+      "block_span_matched": 25,
+      "contract_verified": 25,
+      "unverified_requirement_ids": []
+    },
+    "requirements": [
+      {
+        "requirement_id": "tender_001_r01",
+        "page_number": 3,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0003_0023"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r02",
+        "page_number": 3,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0003_0024",
+          "block_0003_0025",
+          "block_0003_0026"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r03",
+        "page_number": 3,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0003_0027",
+          "block_0003_0028"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r04",
+        "page_number": 3,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0003_0028",
+          "block_0003_0029",
+          "block_0003_0030"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r05",
+        "page_number": 4,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0004_0001"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r06",
+        "page_number": 4,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0004_0003"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r07",
+        "page_number": 43,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0043_0008",
+          "block_0043_0009"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r08",
+        "page_number": 43,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0043_0005",
+          "block_0043_0006"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r09",
+        "page_number": 43,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0043_0013",
+          "block_0043_0014"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r10",
+        "page_number": 8,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0008_0001"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r11",
+        "page_number": 44,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0044_0003"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r12",
+        "page_number": 44,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0044_0003"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r13",
+        "page_number": 44,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0044_0003"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r14",
+        "page_number": 52,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0052_0005"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r15",
+        "page_number": 53,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0053_0003"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r16",
+        "page_number": 54,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0054_0001"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r17",
+        "page_number": 64,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0064_0002"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r18",
+        "page_number": 64,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0064_0002"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r19",
+        "page_number": 64,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0064_0002"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r20",
+        "page_number": 64,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0064_0002"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r21",
+        "page_number": 8,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0008_0001"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r22",
+        "page_number": 60,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0060_0013"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r23",
+        "page_number": 58,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0058_0006"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r24",
+        "page_number": 60,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0060_0013"
+        ],
+        "contract_verified": true,
+        "error": null
+      },
+      {
+        "requirement_id": "tender_001_r25",
+        "page_number": 60,
+        "page_exists": true,
+        "page_text_match": true,
+        "block_span_match": true,
+        "block_ids": [
+          "block_0060_0013"
+        ],
+        "contract_verified": true,
+        "error": null
+      }
+    ]
+  },
+  "stability": {
+    "stable_block_ids": true,
+    "block_id_count": 1062
+  }
+}

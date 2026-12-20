@@ -1,0 +1,11 @@
+{
+  "code": 0,
+  "msg": "ok",
+  "trace_id": "fixture-trace-submit-001",
+  "data": {
+    "batch_id": "batch_fixture_001",
+    "file_urls": [
+      "https://upload.mineru.invalid/fixture-upload-001.pdf"
+    ]
+  }
+}

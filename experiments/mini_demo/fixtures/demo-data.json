@@ -1,0 +1,495 @@
+{
+  "schema_version": "0.1",
+  "dataset": {
+    "id": "mini_demo_synthetic_v1",
+    "label": "合成演示数据",
+    "provider": "fixture",
+    "notice": "合成演示数据，未执行真实 AI 分析",
+    "generated_for": "EXP-05 核心价值链路 Mini Demo",
+    "date": "2026-12-20",
+    "disclaimer": "本项目、采购单位、投标企业、证书编号、合同金额、人员姓名与日期均为明显虚构的合成数据，仅用于验证 TenderMind 界面表达，不对应任何真实采购项目或企业材料。",
+    "analysis_mode": "fixture_static",
+    "analysis_note": "所有要求、状态、风险与待办均来自本静态 fixture，未调用模型、解析器或 OCR，也未在页面中模拟分析进度。",
+    "bbox_note": "本 fixture 为人工整理的文本证据，不包含 bbox 坐标，也不提供假 PDF 页面截图；界面只展示文件名、物理页码与原文。"
+  },
+  "project": {
+    "id": "proj_demo_001",
+    "name": "智慧政务云平台运维服务采购项目（合成演示）",
+    "project_code": "SYN-TENDER-2026-001（虚构）",
+    "purchaser": "某市大数据发展管理局（虚构）",
+    "bidder": "星河智联科技有限公司（虚构）",
+    "bid_deadline": "2027-01-15",
+    "bid_deadline_label": "2027-01-15 09:30（合成）",
+    "price_ceiling": "¥1,200 万元（含税，合成）",
+    "analysis_date": "2026-12-20",
+    "source_note": "所有主体、编号、金额、人员与日期均明显虚构"
+  },
+  "documents": [
+    {
+      "id": "doc_demo_001",
+      "file_name": "doc_demo_001_tender_招标文件_合成演示.pdf",
+      "short_name": "招标文件",
+      "role": "tender",
+      "document_type": "公开招标文件",
+      "pages": 12,
+      "synthetic": true,
+      "description": "合成招标文件关键条款摘录"
+    },
+    {
+      "id": "doc_demo_002",
+      "file_name": "doc_demo_002_itss_运维能力证书_合成演示.pdf",
+      "short_name": "ITSS 证书",
+      "role": "enterprise",
+      "document_type": "资格资质证书",
+      "pages": 1,
+      "synthetic": true,
+      "description": "信息技术服务标准运行维护能力二级证书"
+    },
+    {
+      "id": "doc_demo_003",
+      "file_name": "doc_demo_003_iso27001_信息安全认证_合成演示.pdf",
+      "short_name": "ISO 27001 证书",
+      "role": "enterprise",
+      "document_type": "体系认证证书",
+      "pages": 1,
+      "synthetic": true,
+      "description": "信息安全管理体系认证证书（已过期演示场景）"
+    },
+    {
+      "id": "doc_demo_004",
+      "file_name": "doc_demo_004_contract_运维服务合同_合成演示.pdf",
+      "short_name": "运维服务合同",
+      "role": "enterprise",
+      "document_type": "业绩合同",
+      "pages": 2,
+      "synthetic": true,
+      "description": "政务云运维服务合同关键页"
+    },
+    {
+      "id": "doc_demo_005",
+      "file_name": "doc_demo_005_acceptance_验收结算单_合成演示.pdf",
+      "short_name": "验收结算单",
+      "role": "enterprise",
+      "document_type": "验收材料",
+      "pages": 1,
+      "synthetic": true,
+      "description": "项目验收与结算金额记录"
+    },
+    {
+      "id": "doc_demo_006",
+      "file_name": "doc_demo_006_pmp_项目经理履历_合成演示.pdf",
+      "short_name": "PMP 证书与履历",
+      "role": "enterprise",
+      "document_type": "人员材料",
+      "pages": 2,
+      "synthetic": true,
+      "description": "项目经理证书与履历摘要"
+    },
+    {
+      "id": "doc_demo_007",
+      "file_name": "doc_demo_007_commitment_数据不出境承诺函_合成演示.pdf",
+      "short_name": "数据不出境承诺函",
+      "role": "enterprise",
+      "document_type": "书面承诺函",
+      "pages": 1,
+      "synthetic": true,
+      "description": "数据境内存储与处理承诺"
+    },
+    {
+      "id": "doc_demo_008",
+      "file_name": "doc_demo_008_response_服务响应承诺函_合成演示.pdf",
+      "short_name": "服务响应承诺函",
+      "role": "enterprise",
+      "document_type": "服务承诺函",
+      "pages": 2,
+      "synthetic": true,
+      "description": "7×24 服务与故障响应时限承诺"
+    },
+    {
+      "id": "doc_demo_009",
+      "file_name": "doc_demo_009_price_开标一览表扫描件_合成演示.pdf",
+      "short_name": "开标一览表",
+      "role": "enterprise",
+      "document_type": "报价材料",
+      "pages": 1,
+      "synthetic": true,
+      "description": "金额字迹模糊的开标一览表扫描件（演示场景）"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "category": "资格资质",
+      "title": "ITSS 运行维护能力二级及以上",
+      "summary": "具备 ITSS 运行维护能力二级及以上认证，且投标截止时仍在有效期内。",
+      "matching_status": "matched",
+      "risk_level": "low",
+      "issue_type": "none",
+      "issue_label": "证据齐全",
+      "material_summary": "ITSS 运维能力证书 · 第 1 页",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 3,
+        "printed_page_number": 2,
+        "source_text": "3.1.2 资格要求：投标人须具备信息技术服务标准（ITSS）运行维护能力二级及以上认证，证书须在投标截止时间处于有效期内。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_002",
+          "page_number": 1,
+          "source_text": "兹证明星河智联科技有限公司（合成演示主体）持有信息技术服务标准（ITSS）运行维护能力二级证书，证书编号：SYN-ITSS-2024-0007，有效期至 2027 年 8 月 31 日。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-001-A",
+          "description": "证书等级不低于二级",
+          "result": "pass",
+          "detail": "证书等级为二级，满足“二级及以上”要求。"
+        },
+        {
+          "id": "R-001-B",
+          "description": "证书在投标截止日有效",
+          "result": "pass",
+          "detail": "有效期至 2027-08-31，晚于投标截止日 2027-01-15。"
+        }
+      ],
+      "matching_explanation": "证书等级与有效期均满足要求。证据原文可在 ITSS 证书第 1 页直接定位到等级与有效期字段。",
+      "initial_review_status": "confirmed"
+    },
+    {
+      "id": "REQ-002",
+      "category": "体系认证",
+      "title": "ISO 27001 认证在有效期内",
+      "summary": "提供覆盖运维服务范围的 ISO/IEC 27001 认证，且投标截止时仍在有效期内。",
+      "matching_status": "expired",
+      "risk_level": "high",
+      "issue_type": "expired_certificate",
+      "issue_label": "证书已过期",
+      "material_summary": "ISO 27001 证书 · 第 1 页",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 4,
+        "printed_page_number": 3,
+        "source_text": "3.2.1 投标人须提供在有效期内的 ISO/IEC 27001 信息安全管理体系认证证书，认证范围应覆盖信息系统运行维护服务。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_003",
+          "page_number": 1,
+          "source_text": "信息安全管理体系认证证书（合成演示件）：获证组织星河智联科技有限公司（虚构），证书编号 SYN-ISO27001-0199，认证范围覆盖信息系统运行维护服务，证书有效期至 2026 年 11 月 30 日。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-002-A",
+          "description": "认证范围覆盖信息系统运行维护服务",
+          "result": "pass",
+          "detail": "证书原文载明认证范围覆盖“信息系统运行维护服务”。"
+        },
+        {
+          "id": "R-002-B",
+          "description": "证书有效期晚于投标截止日",
+          "result": "fail",
+          "detail": "证书有效期至 2026-11-30，早于投标截止日 2027-01-15，已过期。"
+        }
+      ],
+      "matching_explanation": "认证范围满足要求，但证书在投标截止日前已过期。需核实是否已换证或取得可被接受的延续证明；当前仅依据已提供材料判断。",
+      "initial_review_status": "unreviewed"
+    },
+    {
+      "id": "REQ-003",
+      "category": "财务能力",
+      "title": "2025 年度财务审计报告",
+      "summary": "提供 2025 年度经会计师事务所审计的财务审计报告（含三张主表）。",
+      "matching_status": "missing",
+      "risk_level": "high",
+      "issue_type": "missing_material",
+      "issue_label": "当前材料集未找到证据",
+      "material_summary": "当前材料集中未找到对应文件",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 5,
+        "printed_page_number": 4,
+        "source_text": "3.3.1 投标人须提供 2025 年度经会计师事务所审计的财务审计报告（含资产负债表、利润表及现金流量表）。"
+      },
+      "evidence": [],
+      "rules": [
+        {
+          "id": "R-003-A",
+          "description": "必需材料存在性",
+          "result": "not_found",
+          "detail": "在已提供的 8 份企业材料中未检出 2025 年度财务审计报告。missing 仅表示当前材料集未找到证据。"
+        }
+      ],
+      "matching_explanation": "当前材料集中未找到 2025 年度审计报告的可引用原文。这里的“材料缺失”只描述当前材料集状态，不能推断企业实际不具备该资格；需先向业务方确认是否漏交。",
+      "initial_review_status": "unreviewed"
+    },
+    {
+      "id": "REQ-004",
+      "category": "类似业绩",
+      "title": "近三年 ≥300 万元政务云运维业绩",
+      "summary": "近三年至少 2 项单项合同金额不低于 300 万元的政务云运维服务业绩。",
+      "matching_status": "mismatch",
+      "risk_level": "high",
+      "issue_type": "information_conflict",
+      "issue_label": "信息冲突",
+      "material_summary": "合同关键页与验收结算单金额冲突",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 6,
+        "printed_page_number": 5,
+        "source_text": "3.4.1 投标人近三年（2023 年 1 月 1 日至投标截止日）须具有至少 2 项单项合同金额不低于人民币 300 万元的政务云运维服务业绩。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_004",
+          "page_number": 1,
+          "source_text": "政务云运维服务合同（合成演示件）：合同编号 SYN-HT-2024-0088，甲方某市大数据发展管理局（虚构），乙方星河智联科技有限公司（虚构），合同金额人民币叁佰贰拾万元整（¥3,200,000.00）。"
+        },
+        {
+          "document_id": "doc_demo_005",
+          "page_number": 1,
+          "source_text": "项目验收与结算单（合成演示件）：对应合同 SYN-HT-2024-0088，验收结论为通过，最终结算金额人民币贰佰玖拾捌万元整（¥2,980,000.00）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-004-A",
+          "description": "合同金额不低于 300 万元",
+          "result": "pass",
+          "detail": "合同载明金额 ¥3,200,000.00，不低于 300 万元。"
+        },
+        {
+          "id": "R-004-B",
+          "description": "合同金额与结算金额一致",
+          "result": "fail",
+          "detail": "合同金额 ¥3,200,000.00 与验收结算金额 ¥2,980,000.00 相差 ¥220,000.00，存在信息冲突。"
+        },
+        {
+          "id": "R-004-C",
+          "description": "近三年类似业绩数量不少于 2 项",
+          "result": "fail",
+          "detail": "当前材料中仅见 1 项业绩合同（SYN-HT-2024-0088），未见第二项业绩材料。"
+        }
+      ],
+      "matching_explanation": "业绩合同金额本身满足门槛，但验收结算金额低于合同金额，两份材料对同一合同金额的表述冲突；同时当前仅见 1 项业绩。需人工核对原件真实结算口径，并补充第二项达标业绩。",
+      "initial_review_status": "unreviewed"
+    },
+    {
+      "id": "REQ-005",
+      "category": "技术响应",
+      "title": "P1 故障 15 分钟内响应",
+      "summary": "提供 7×24 小时故障响应服务，P1 级重大故障 15 分钟内响应。",
+      "matching_status": "mismatch",
+      "risk_level": "high",
+      "issue_type": "negative_deviation",
+      "issue_label": "负偏离",
+      "material_summary": "服务响应承诺函 · 第 2 页",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 7,
+        "printed_page_number": 6,
+        "source_text": "3.5.2 投标人须提供 7×24 小时故障响应服务，P1 级重大故障须在 15 分钟内响应。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_008",
+          "page_number": 2,
+          "source_text": "服务响应承诺函（合成演示件）第 2 页：我司承诺提供 7×24 小时故障响应服务；P1 级重大故障在接到通知后 30 分钟内响应。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-005-A",
+          "description": "提供 7×24 小时故障响应服务",
+          "result": "pass",
+          "detail": "承诺函载明提供 7×24 小时故障响应服务。"
+        },
+        {
+          "id": "R-005-B",
+          "description": "P1 级故障响应时间不超过 15 分钟",
+          "result": "fail",
+          "detail": "承诺函载明 30 分钟内响应，比要求多 15 分钟，构成负偏离。"
+        }
+      ],
+      "matching_explanation": "7×24 覆盖满足要求，但 P1 响应时限为 30 分钟，未达到 15 分钟硬性要求。需评估修改承诺函或重新确认服务方案。",
+      "initial_review_status": "unreviewed"
+    },
+    {
+      "id": "REQ-006",
+      "category": "人员配置",
+      "title": "项目经理 PMP 与 5 年经验",
+      "summary": "拟派项目经理持有有效 PMP 认证，并具备 5 年及以上政务信息化项目管理经验。",
+      "matching_status": "partially_matched",
+      "risk_level": "medium",
+      "issue_type": "partial_evidence",
+      "issue_label": "部分满足",
+      "material_summary": "PMP 证书与履历 · 第 1–2 页",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 8,
+        "printed_page_number": 7,
+        "source_text": "3.6.1 拟派项目经理须持有有效的 PMP 项目管理专业人士认证，并具备 5 年及以上政务信息化项目管理经验。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_006",
+          "page_number": 1,
+          "source_text": "PMP 项目管理专业人士认证（合成演示件）：持证人林知远（虚构人员），证书编号 SYN-PMP-2023-0456，有效期至 2028 年 3 月 31 日。"
+        },
+        {
+          "document_id": "doc_demo_006",
+          "page_number": 2,
+          "source_text": "拟派项目经理履历摘要（合成演示件）：林知远（虚构人员）政务信息化项目管理经历为 2023 年 4 月至 2026 年 11 月，合计 3 年 7 个月；截至 2026 年 12 月未提供此前相关经历证明。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-006-A",
+          "description": "持有有效 PMP 认证",
+          "result": "pass",
+          "detail": "PMP 证书有效期至 2028-03-31，覆盖投标截止日。"
+        },
+        {
+          "id": "R-006-B",
+          "description": "政务信息化项目管理经验不少于 5 年",
+          "result": "fail",
+          "detail": "履历可证明 3 年 7 个月，距 5 年要求尚差 1 年 5 个月。"
+        }
+      ],
+      "matching_explanation": "PMP 证书有效，但当前履历仅能证明 3 年 7 个月相关经验，低于 5 年要求。需补充更早履历证明或更换满足经验要求的项目经理。",
+      "initial_review_status": "unreviewed"
+    },
+    {
+      "id": "REQ-007",
+      "category": "信息安全",
+      "title": "数据不出境书面承诺",
+      "summary": "书面承诺项目数据存储、处理与运维活动均在中国境内完成。",
+      "matching_status": "matched",
+      "risk_level": "low",
+      "issue_type": "none",
+      "issue_label": "证据齐全",
+      "material_summary": "数据不出境承诺函 · 第 1 页",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 9,
+        "printed_page_number": 8,
+        "source_text": "3.7.1 投标人须书面承诺本项目数据存储、处理及运维活动均在中国境内完成，数据不出境。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_007",
+          "page_number": 1,
+          "source_text": "数据不出境承诺函（合成演示件）：致某市大数据发展管理局（虚构），我司郑重承诺本项目所有数据存储、处理及运维活动均在中国境内完成，不向境外传输任何项目数据。承诺单位星河智联科技有限公司（虚构）。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-007-A",
+          "description": "存在书面承诺文件",
+          "result": "pass",
+          "detail": "已提供书面承诺函（合成演示件）。"
+        },
+        {
+          "id": "R-007-B",
+          "description": "承诺覆盖存储、处理、运维与不出境",
+          "result": "pass",
+          "detail": "原文覆盖境内存储、处理、运维活动及不向境外传输。"
+        }
+      ],
+      "matching_explanation": "书面承诺函覆盖要求的全部关键点，无需额外补充。",
+      "initial_review_status": "confirmed"
+    },
+    {
+      "id": "REQ-008",
+      "category": "投标报价",
+      "title": "报价不超过 1200 万元且清晰可辨",
+      "summary": "投标报价不得超过最高限价 1200 万元，开标一览表金额应清晰可辨。",
+      "matching_status": "pending_review",
+      "risk_level": "medium",
+      "issue_type": "ocr_uncertain",
+      "issue_label": "金额无法可靠识别",
+      "material_summary": "开标一览表扫描件 · 第 1 页",
+      "requirement_source": {
+        "document_id": "doc_demo_001",
+        "page_number": 10,
+        "printed_page_number": 9,
+        "source_text": "4.1 投标报价不得超过最高限价人民币 1,200 万元（含税），且开标一览表金额应清晰可辨。"
+      },
+      "evidence": [
+        {
+          "document_id": "doc_demo_009",
+          "page_number": 1,
+          "source_text": "开标一览表（扫描件·合成演示件）：项目名称智慧政务云平台运维服务采购项目，投标总价（含税）¥1,1□8,000.00，大写壹仟壹佰□拾□万元整。备注：金额区域扫描字迹模糊，无法可靠识别，需人工核对原件。"
+        }
+      ],
+      "rules": [
+        {
+          "id": "R-008-A",
+          "description": "报价不超过最高限价 1200 万元",
+          "result": "undetermined",
+          "detail": "金额数字与大写均存在不可辨字符，无法可靠判定是否超过最高限价。"
+        },
+        {
+          "id": "R-008-B",
+          "description": "开标一览表金额清晰可辨",
+          "result": "fail",
+          "detail": "金额区域在演示扫描件中字迹模糊，不满足“清晰可辨”要求。"
+        }
+      ],
+      "matching_explanation": "演示扫描件的金额区域存在不可辨字符，规则无法判定报价是否超限，因此转入人工复核，不自动给出通过或不通过结论。",
+      "initial_review_status": "needs_followup"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-001",
+      "requirement_id": "REQ-002",
+      "priority": "high",
+      "task_type": "换证核验",
+      "title": "核实 ISO 27001 证书换证情况",
+      "description": "确认是否已取得覆盖投标截止日的新证书或可被接受的延续证明；若无法在截止前取得，再评估对资格的影响。"
+    },
+    {
+      "id": "TASK-002",
+      "requirement_id": "REQ-003",
+      "priority": "high",
+      "task_type": "补充材料",
+      "title": "索取 2025 年度财务审计报告",
+      "description": "向业务方确认是否漏交审计报告。在取得材料前只标注“当前材料集未找到证据”，不表述为企业实际不具备资格。"
+    },
+    {
+      "id": "TASK-003",
+      "requirement_id": "REQ-004",
+      "priority": "high",
+      "task_type": "人工核对",
+      "title": "核对合同与结算金额冲突并补充业绩",
+      "description": "核对合同金额 ¥3.20M 与验收结算金额 ¥2.98M 的差异口径，并补充第二项不低于 300 万元的政务云运维业绩证明。"
+    },
+    {
+      "id": "TASK-004",
+      "requirement_id": "REQ-005",
+      "priority": "high",
+      "task_type": "澄清偏离",
+      "title": "确认 P1 响应时限能否缩短至 15 分钟",
+      "description": "与服务方案负责人确认是否可将承诺响应时间由 30 分钟调整为 15 分钟，并更新书面承诺函。"
+    },
+    {
+      "id": "TASK-005",
+      "requirement_id": "REQ-006",
+      "priority": "medium",
+      "task_type": "补充履历",
+      "title": "补充项目经理更早履历或调整人选",
+      "description": "补充项目经理 2023 年 4 月之前的政务项目管理履历证明，或更换满足 5 年经验要求的项目经理。"
+    },
+    {
+      "id": "TASK-006",
+      "requirement_id": "REQ-008",
+      "priority": "medium",
+      "task_type": "人工录入",
+      "title": "人工核对开标一览表报价金额",
+      "description": "查看开标一览表原件，人工确认投标总价大小写及是否超过 1200 万元最高限价后录入结论。"
+    }
+  ]
+}

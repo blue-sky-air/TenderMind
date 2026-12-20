@@ -166,4 +166,4 @@ PYTHONPATH=src .venv/bin/python -m pytest -v tests
 - 基线 commit：`70f26b3`（`docs: add parallel exploration tasks`）。
 - 建议/最终分支：`explore/document-parsing`。
 - 工作区：独立 git worktree `/home/blue/code/TenderMind-document-parsing`；未改动其他分支/任务目录，未 push/merge/创建 PR。
-- 交付 commit hash：`FINAL_COMMIT_PLACEHOLDER`（交付物与 `DELIVERY.md` 所在 commit；提交后若仅回填本行会另记一条元数据提交，最终分支 HEAD 以交付回报为准）。
+- 交付 commit hash：`e1dc802883deb9c70861497d7de9a8de01509257`（包含全部交付物与 `DELIVERY.md` 的 commit；提交后仅回填本行会另记一条文档元数据提交，最终分支 HEAD 以交付回报为准）。

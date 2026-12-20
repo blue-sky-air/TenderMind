@@ -1,0 +1,452 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { ProjectWorkbench } from "@/components/ProjectWorkbench";
+import { contractFixture as demoAnalysisBundle } from "./helpers";
+import type { AnalysisJob, Document, MatchResult } from "@/lib/types";
+
+const demoProjectId = demoAnalysisBundle.project.id;
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+type FixtureBundle = typeof demoAnalysisBundle;
+
+function makeApiBundle(): FixtureBundle {
+  const bundle = JSON.parse(JSON.stringify(demoAnalysisBundle)) as FixtureBundle;
+  bundle.project = {
+    ...bundle.project,
+    id: "proj_1",
+    name: "真实 API 测试项目",
+    description: "来自真实 FastAPI 后端的项目（测试）",
+  };
+  bundle.analysis_job = { ...bundle.analysis_job, project_id: "proj_1" };
+  bundle.documents = bundle.documents.map((document) => ({
+    ...document,
+    project_id: "proj_1",
+    data_origin: "user_upload" as const,
+  }));
+  bundle.requirements = bundle.requirements.map((requirement) => ({
+    ...requirement,
+    project_id: "proj_1",
+  }));
+  bundle.matches = bundle.matches.map((match) => ({
+    ...match,
+    provider: "openai_compatible",
+    model: "test-model",
+    prompt_version: "analysis_v1",
+    provider_run_id: "prun_real_001",
+  }));
+  bundle.risks = bundle.risks.map((risk) => ({ ...risk, project_id: "proj_1" }));
+  bundle.tasks = bundle.tasks.map((task) => ({ ...task, project_id: "proj_1" }));
+  return bundle;
+}
+
+interface RouterState {
+  bundle: FixtureBundle;
+  documents: Document[];
+  job: AnalysisJob;
+  completed: boolean;
+  gate?: Promise<void>;
+  onRequest?: (method: string, path: string, init?: RequestInit) => Response | Promise<Response> | null;
+}
+
+function createRouter(state: RouterState) {
+  return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url = new URL(String(input));
+    const path = url.pathname.replace(/^\/api\/v1/, "");
+    const method = init?.method ?? "GET";
+    const custom = state.onRequest?.(method, path, init);
+    if (custom) return custom;
+    if (method === "GET" && path === "/projects/proj_1") {
+      if (state.gate) await state.gate;
+      return jsonResponse({ project: state.bundle.project, documents: state.documents });
+    }
+    if (method === "GET" && path === "/projects/proj_1/analysis") {
+      return jsonResponse(state.job);
+    }
+    if (method === "GET" && path === "/projects/proj_1/documents") {
+      return jsonResponse(state.documents);
+    }
+    if (method === "GET" && path === "/projects/proj_1/requirements") {
+      return jsonResponse(state.completed ? state.bundle.requirements : []);
+    }
+    if (method === "GET" && path === "/projects/proj_1/matches") {
+      return jsonResponse(state.completed ? state.bundle.matches : []);
+    }
+    if (method === "GET" && path === "/projects/proj_1/risks") {
+      return jsonResponse(state.completed ? state.bundle.risks : []);
+    }
+    if (method === "GET" && path === "/projects/proj_1/tasks") {
+      return jsonResponse(state.completed ? state.bundle.tasks : []);
+    }
+    return jsonResponse({ code: "not_found", message: `未模拟接口 ${method} ${path}` }, 404);
+  };
+}
+
+function makeState(overrides: Partial<RouterState> = {}): RouterState {
+  const bundle = makeApiBundle();
+  return {
+    bundle,
+    documents: bundle.documents,
+    job: bundle.analysis_job,
+    completed: true,
+    ...overrides,
+  };
+}
+
+const fetchMock = vi.fn();
+
+beforeEach(() => {
+  fetchMock.mockReset();
+  vi.stubGlobal("fetch", fetchMock);
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("项目工作台（真实 API 模式）", () => {
+  it("加载真实项目数据后展示工作台、数据来源与 Provider 标识", async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const state = makeState({ gate });
+    fetchMock.mockImplementation(createRouter(state));
+
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} />);
+    expect(screen.getByRole("status")).toHaveTextContent("正在加载项目与真实任务数据…");
+
+    await act(async () => {
+      release();
+    });
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/真实 API 模式/)).toBeInTheDocument();
+    expect(screen.getAllByText("用户上传材料").length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/openai_compatible/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/test-model/).length).toBeGreaterThan(0);
+    expect(screen.getByText("Provider 结果")).toBeInTheDocument();
+    expect(screen.queryByText("Fixture 示例")).not.toBeInTheDocument();
+    expect(screen.queryByRole("note", { name: "Fixture 演示模式边界" })).not.toBeInTheDocument();
+    expect(screen.getByTitle("synthetic_tender_contract_example.pdf")).toBeInTheDocument();
+    expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "MinerU 使用署名" })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(6);
+  });
+
+  it("后端失败展示安全错误与重试入口，绝不自动切换到 Fixture", async () => {
+    let fail = true;
+    const state = makeState();
+    fetchMock.mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input));
+      if (fail && url.pathname.endsWith("/projects/proj_1")) {
+        return jsonResponse({ code: "database_unavailable", message: "数据库暂时不可用" }, 503);
+      }
+      fail = false;
+      return createRouter(state)(input, init);
+    });
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} />);
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("database_unavailable");
+    expect(alert).toHaveTextContent("数据库暂时不可用");
+    expect(screen.queryByText(demoAnalysisBundle.project.name)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Fixture 演示模式/)).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "重试" }));
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" }),
+    ).toBeInTheDocument();
+  });
+
+  it("分区上传招标文件与真实解析状态：校验外发说明、调用 multipart API 并刷新列表", async () => {
+    const state = makeState({ documents: [] });
+    const uploadDoc: Document = {
+      ...makeApiBundle().documents[0],
+      id: "doc_new_tender",
+      file_name: "new_tender.pdf",
+      data_origin: "synthetic",
+      external_processing_allowed: false,
+      external_processing_note: null,
+      parse_status: "uploaded",
+    };
+    let uploadInit: RequestInit | undefined;
+    let resolveUpload!: (response: Response) => void;
+    state.onRequest = (method, path, init) => {
+      if (method === "POST" && path === "/projects/proj_1/documents") {
+        uploadInit = init;
+        state.documents = [uploadDoc];
+        return new Promise<Response>((resolve) => {
+          resolveUpload = resolve;
+        });
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+    await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" });
+
+    const tenderRegion = screen.getByRole("region", { name: "上传招标文件" });
+    const enterpriseRegion = screen.getByRole("region", { name: "上传企业材料" });
+    expect(within(enterpriseRegion).getByLabelText("材料类型")).toBeInTheDocument();
+
+    const file = new File(["%PDF-1.4"], "new_tender.pdf", { type: "application/pdf" });
+    await user.upload(within(tenderRegion).getByLabelText("选择招标 PDF"), file);
+    await user.selectOptions(within(tenderRegion).getByLabelText("数据来源"), "synthetic");
+
+    await user.click(within(tenderRegion).getByLabelText(/允许外部处理/));
+    await user.click(within(tenderRegion).getByRole("button", { name: "上传招标文件" }));
+    expect(
+      await within(tenderRegion).findByText("允许外部处理时必须填写外发许可说明。"),
+    ).toBeInTheDocument();
+    expect(uploadInit).toBeUndefined();
+
+    await user.click(within(tenderRegion).getByLabelText(/允许外部处理/));
+    await user.click(within(tenderRegion).getByRole("button", { name: "上传招标文件" }));
+    expect(
+      await within(tenderRegion).findByRole("button", { name: "正在上传…" }),
+    ).toBeDisabled();
+
+    expect(uploadInit?.method).toBe("POST");
+    expect(uploadInit?.body).toBeInstanceOf(FormData);
+    const form = uploadInit?.body as FormData;
+    expect((form.get("file") as File).name).toBe("new_tender.pdf");
+    expect(form.get("data_origin")).toBe("synthetic");
+    expect(form.get("external_processing_allowed")).toBe("false");
+    expect(form.get("document_role")).toBe("tender");
+    expect(form.get("material_type")).toBeNull();
+
+    resolveUpload(jsonResponse(uploadDoc, 201));
+    expect(await screen.findByTestId("document-doc_new_tender")).toBeInTheDocument();
+    expect(screen.getAllByText("已上传 · 待解析").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("合成演示数据").length).toBeGreaterThan(0);
+  });
+
+  it("轮询真实分析任务状态并在完成后加载要求、匹配、风险与待办", async () => {
+    const bundle = makeApiBundle();
+    const activeJob: AnalysisJob = {
+      ...bundle.analysis_job,
+      status: "parsing",
+      current_step: "parsing",
+      step_completed_at: {},
+      completed_at: null,
+      started_at: "2025-08-28T09:00:01Z",
+      heartbeat_at: "2025-08-28T09:00:02Z",
+    };
+    const state = makeState({
+      bundle,
+      job: activeJob,
+      completed: false,
+    });
+    let analysisCalls = 0;
+    state.onRequest = (method, path) => {
+      if (method === "GET" && path === "/projects/proj_1/analysis") {
+        analysisCalls += 1;
+        if (analysisCalls === 1) return jsonResponse(activeJob);
+        if (analysisCalls === 2) {
+          return jsonResponse({
+            ...activeJob,
+            status: "matching",
+            current_step: "matching",
+            step_completed_at: { parsing: "2025-08-28T09:00:01Z" },
+          });
+        }
+        state.completed = true;
+        return jsonResponse({
+          ...bundle.analysis_job,
+          status: "completed",
+          current_step: null,
+          completed_at: "2025-08-28T09:00:06Z",
+        });
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={10} />);
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("解析文档中")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "分析进行中…" })).toBeDisabled();
+    expect(screen.queryByTestId("req-row-req_001")).not.toBeInTheDocument();
+    expect(screen.queryByText(/\d+%/)).not.toBeInTheDocument();
+
+    await waitFor(
+      () => {
+        expect(screen.getByText("分析完成")).toBeInTheDocument();
+      },
+      { timeout: 3000 },
+    );
+    expect(await screen.findByTestId("req-row-req_001")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "重新启动分析" })).toBeEnabled();
+    expect(analysisCalls).toBeGreaterThanOrEqual(3);
+  });
+
+  it("分析失败展示安全错误与重试入口，重试时重新提交真实分析请求", async () => {
+    const bundle = makeApiBundle();
+    const failedJob: AnalysisJob = {
+      ...bundle.analysis_job,
+      id: "job_failed_1",
+      status: "failed",
+      current_step: null,
+      error_code: "provider_not_configured",
+      error_message: "分析 Provider 未配置",
+      completed_at: "2025-08-28T09:00:06Z",
+      step_completed_at: {},
+    };
+    const state = makeState({ bundle, job: failedJob, completed: false });
+    let startInit: RequestInit | undefined;
+    state.onRequest = (method, path, init) => {
+      if (method === "POST" && path === "/projects/proj_1/analysis") {
+        startInit = init;
+        const queuedJob: AnalysisJob = {
+          ...failedJob,
+          id: "job_retry_2",
+          status: "queued",
+          current_step: null,
+          attempt: 2,
+          error_code: null,
+          error_message: null,
+          started_at: null,
+          heartbeat_at: null,
+          completed_at: null,
+        };
+        state.job = queuedJob;
+        return jsonResponse(queuedJob, 202);
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("provider_not_configured");
+    expect(screen.getByText(/分析 Provider 未配置/)).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_001")).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("基准日期（可选）"), {
+      target: { value: "2025-08-28" },
+    });
+    await user.click(screen.getByRole("button", { name: "重试分析" }));
+
+    expect(await screen.findByText("排队中")).toBeInTheDocument();
+    expect(startInit?.method).toBe("POST");
+    expect(JSON.parse(startInit?.body as string)).toEqual({ base_date: "2025-08-28" });
+    expect(screen.getByRole("button", { name: "分析进行中…" })).toBeDisabled();
+  });
+
+  it("人工复核调用真实 API 并持久化结果到矩阵与抽屉", async () => {
+    const state = makeState();
+    const reviewRequests: Array<{ path: string; body: unknown }> = [];
+    state.onRequest = (method, path, init) => {
+      if (method === "POST" && path === "/matches/match_003/review") {
+        const payload = JSON.parse(String(init?.body)) as {
+          review_status: "confirmed" | "needs_followup" | "unreviewed";
+          review_note: string | null;
+        };
+        reviewRequests.push({ path, body: payload });
+        const updated: MatchResult = {
+          ...state.bundle.matches.find((match) => match.id === "match_003")!,
+          review_status: payload.review_status,
+          review_note: payload.review_note,
+          reviewed_at: "2025-08-28T11:00:00Z",
+        };
+        state.bundle.matches = state.bundle.matches.map((match) =>
+          match.id === updated.id ? updated : match,
+        );
+        return jsonResponse(updated);
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+    await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" });
+
+    expect(screen.getByText("1 / 4 已确认")).toBeInTheDocument();
+    await user.click(screen.getByTestId("req-row-req_003"));
+    const dialog = screen.getByRole("dialog");
+    expect(within(dialog).getByText(/刷新页面后仍保留/)).toBeInTheDocument();
+
+    await user.type(within(dialog).getByLabelText("复核备注"), "已核对材料并确认补交计划");
+    await user.click(within(dialog).getByRole("button", { name: "确认通过" }));
+
+    expect(
+      await within(dialog).findByText("复核状态已提交并保存到后端。"),
+    ).toBeInTheDocument();
+    expect(within(dialog).getAllByText("已确认").length).toBeGreaterThan(0);
+    expect(reviewRequests).toHaveLength(1);
+    expect(reviewRequests[0]).toEqual({
+      path: "/matches/match_003/review",
+      body: { review_status: "confirmed", review_note: "已核对材料并确认补交计划" },
+    });
+
+    await user.keyboard("{Escape}");
+    expect(within(screen.getByTestId("req-row-req_003")).getByText("已确认")).toBeInTheDocument();
+    expect(screen.getByText("2 / 4 已确认")).toBeInTheDocument();
+  });
+
+  it("人工复核失败显示安全错误，不伪造持久化成功", async () => {
+    const state = makeState();
+    state.onRequest = (method, path) => {
+      if (method === "POST" && path === "/matches/match_003/review") {
+        return jsonResponse({ code: "review_failed", message: "数据库写入失败" }, 500);
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+    await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" });
+
+    await user.click(screen.getByTestId("req-row-req_003"));
+    const dialog = screen.getByRole("dialog");
+    await user.click(within(dialog).getByRole("button", { name: "确认通过" }));
+
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent(
+      "复核保存失败：数据库写入失败",
+    );
+    expect(within(dialog).getAllByText("未复核").length).toBeGreaterThan(0);
+    await user.keyboard("{Escape}");
+    expect(within(screen.getByTestId("req-row-req_003")).getByText("未复核")).toBeInTheDocument();
+    expect(screen.getByText("1 / 4 已确认")).toBeInTheDocument();
+  });
+});
+
+describe("项目工作台 Demo Mode 隔离", () => {
+  it("显式 demo 模式使用契约示例且零网络请求、只读且不显示上传/分析操作", async () => {
+    render(<ProjectWorkbench projectId={demoProjectId} demoMode pollIntervalMs={60000} />);
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: demoAnalysisBundle.project.name }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("note", { name: "Fixture 演示模式边界" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("选择招标 PDF")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "启动分析" })).not.toBeInTheDocument();
+    expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("Fixture 模式下未知项目 ID 显示错误而不是猜测或请求后端", async () => {
+    render(<ProjectWorkbench projectId="unknown" demoMode />);
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("fixture_project_unknown");
+    expect(screen.queryByText(demoAnalysisBundle.project.name)).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+});

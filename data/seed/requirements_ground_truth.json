@@ -1,0 +1,424 @@
+{
+  "schema_version": "0.1",
+  "document_id": "tender_001",
+  "document_title": "河南广播电视台大象 AI 技术支撑平台项目招标文件",
+  "anchor_sha256": "7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7",
+  "generated_at": "2026-12-20",
+  "annotation": {
+    "annotator": "EXP-01 执行代理（逐页阅读原文并手工录入；非自动抽取结果）",
+    "method": "通过 pdftotext 提取逐页文本辅助定位，再由执行代理人工阅读、筛选、拆分和自然语言改写描述；source_text逐条保留原文连续片段。",
+    "human_review_status": "尚未经人类领域专家或第二名标注者独立复核（单标注者）；建议协调者抽查，若需要放宽为P1由第二标注者复核。",
+    "source_text_normalization": "validate.py 对 source_text 与对应页面文本统一去除空白字符后做连续子串匹配；CLI检查接受 pdftotext 默认或 -layout 任一模式。",
+    "page_number_basis": "PDF 物理页码（从1开始）；本文档页脚印刷页码与物理页码一致（抽查p1-p10及后续页码）。"
+  },
+  "category_summary": {
+    "qualification": 6,
+    "business": 4,
+    "technical": 6,
+    "scoring": 4,
+    "submission": 5
+  },
+  "requirement_count": 25,
+  "requirements": [
+    {
+      "requirement_id": "tender_001_r01",
+      "category": "qualification",
+      "description": "投标人应提供营业执照副本扫描件，以证明其依法设立并具有独立承担民事责任的能力。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 3,
+      "printed_page_number": 3,
+      "source_text": "1.1 法人或其他组织应提供营业执照副本扫描件。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "原文为单一材料要求，无需拆分。",
+        "mandatory": "位于“投标人资格要求”第1条，未提供或不符合将影响资格审查。",
+        "uncertainty": "无。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r02",
+      "category": "qualification",
+      "description": "财务状况报告：提供合格的2024年度财务审计报告；成立时间不足要求时限的提供银行资信证明；投标人为事业单位的至少提供近一年资产负债表。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 3,
+      "printed_page_number": 3,
+      "source_text": "1.2 财务状况报告：提供合格的 2024 年度财务审计报告，截止到开标时间投标人成立时间不足要求时限的，提供银行资信证明，投标人为事业单位的，至少应提供近一年的资产负债表。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "含按主体类型和成立时间的条件分支，保留为一条便于校验；实现时可拆为主规则与两个例外分支。",
+        "mandatory": "位于“投标人资格要求”，各适用主体必须满足对应分支。",
+        "uncertainty": "“成立时间不足要求时限”未在本句明确年限；“合格”的审计报告缺少形式标准（签章、附注等）。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r03",
+      "category": "qualification",
+      "description": "提供2025年1月1日以来任意一个月的纳税证明；依法免税企业提供相关证明文件。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 3,
+      "printed_page_number": 3,
+      "source_text": "投标人 2025 年 1 月 1 日以来任意一个月的纳税证明（依法免税企业，应提供相关证明文件）",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "从原文1.3复合句拆出的纳税部分；社保部分拆到 tender_001_r04。",
+        "mandatory": "资格要求中的依法纳税材料，必须提供或提供免税替代证明。",
+        "uncertainty": "“相关证明文件”的具体出具机关和形式未列明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r04",
+      "category": "qualification",
+      "description": "提供2025年1月1日以来任意一个月的社保缴纳凭据或社保部门出具的社会保险缴费清单；依法免缴社保企业提供相关证明文件。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 3,
+      "printed_page_number": 3,
+      "source_text": "投标人 2025 年 1 月 1 日以来任意一个月的缴纳社会保险的缴纳凭据或社保部门出具的社会保险缴费清单（依法免缴纳社保的企业，应提供相关证明文件）。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "从原文1.3复合句拆出的社保部分；纳税部分见 tender_001_r03。",
+        "mandatory": "资格要求中的依法缴纳社会保障资金材料。",
+        "uncertainty": "“相关证明文件”的具体形式未列明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r05",
+      "category": "qualification",
+      "description": "提供参加政府采购活动前3年内在经营活动中没有重大违法记录的声明函。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 4,
+      "printed_page_number": 4,
+      "source_text": "1.5 参加政府采购活动前 3 年内在经营活动中没有重大违法记录声明函。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "单一材料要求。",
+        "mandatory": "投标人资格要求第1.5项，必须提供声明函。",
+        "uncertainty": "“重大违法记录”的认定适用政府采购法实施条例，声明函格式见文件附件但本句未列明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r06",
+      "category": "qualification",
+      "description": "投标人递交投标文件时提供“信用中国”网站和中国政府采购网的信用查询截图；被列入失信被执行人、重大税收违法失信主体或政府采购严重违法失信名单的拒绝参与。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 4,
+      "printed_page_number": 4,
+      "source_text": "投标人递交投标文件时提供信用查询截图",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "原句为信用查询截图要求，拒绝参与情形在同段前文；本条目锚定连续可引用的截图要求，说明中补充查询渠道与拒绝情形。",
+        "mandatory": "资格要求；同段明确列入相关名单的投标人拒绝参与。",
+        "uncertainty": "原文允许在截图不清晰/不全时于资格审查现场即时查询，即时查询结果作为最终依据；截图时点与清晰度标准未量化。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r07",
+      "category": "business",
+      "description": "交货、完工时间：包一30日历天，包二60日历天；因场地或其它原因需延期或提前的应在合同中另行约定。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 43,
+      "printed_page_number": 43,
+      "source_text": "7、交货、完工时间：包一 30 日历天；包二 60 日历天（因场地或其它原因需延期或提前的应在合同中另行约定）",
+      "package_scope": "包一、包二分别适用",
+      "annotation_notes": {
+        "atomicity": "按包号区分同一商务条件，拆成两条时需引用相同原文；当前保留一条并标注包号差异。",
+        "mandatory": "商务实质性条件；具体是否废标需结合符合性审查和合同条款。",
+        "uncertainty": "本句未写起算点；p55 第3.1.1条写“合同签订后的30/60日内”，应结合判断是否一致。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r08",
+      "category": "business",
+      "description": "设备应按招标文件要求提供质保并终身维护；设备出现故障2小时内响应、24小时内解决问题。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 43,
+      "printed_page_number": 43,
+      "source_text": "5、投标设备应按照招标文件要求提供质保，终身维护。凡设备出现故障 2 小时内响应，24 小时内解决问题。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "质保与故障响应同属商务服务要求，保留为一条；实现时可拆成质保期和故障时限两项。",
+        "mandatory": "商务要求；是否构成无效投标需结合合同及评标条款。",
+        "uncertainty": "p57 第3.4.3条对严重故障另定2小时响应、4/48小时上门、12/72小时排除或替代设备，两处时限口径存在差异，适用顺序需人工确认。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r09",
+      "category": "business",
+      "description": "设备正常运行验收后，中标人在项目现场提供2周不受人员限制的维护和使用操作培训；主要设备投标人提供不少于4人7天的专业工厂培训。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 43,
+      "printed_page_number": 43,
+      "source_text": "②技术培训：设备正常运行验收后，中标人负责在项目现场为用户提供 2 周不受人员限制的维护和使用操作培训；主要设备投标人提供不少于 4 人 7 天的专业工厂培训。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "含现场培训和工厂培训两个子要求，当前保留连续原文，实现时应拆分校验。",
+        "mandatory": "中标后技术服务义务，投标阶段是否需承诺需结合投标文件格式。",
+        "uncertainty": "“主要设备”未在该句列明清单；培训费用是否含在报价中未说明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r10",
+      "category": "business",
+      "description": "履约保函：包一为合同价的5%，包二为合同价的5%。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 8,
+      "printed_page_number": 8,
+      "source_text": "履约保函：包一为合同价的 5%，包二为合同价的 5%。",
+      "package_scope": "包一、包二分别适用",
+      "annotation_notes": {
+        "atomicity": "单一句子，按包号给出同一比例。",
+        "mandatory": "投标须知前简表列明的履约商务条件。",
+        "uncertainty": "保函形式、有效期与提交时点需结合合同条款；原文未在此句说明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r11",
+      "category": "technical",
+      "description": "包一训推节点★GPU卡须满足显存带宽不低于4800 GB/s、卡间互联带宽不低于900 GB/s，兼容主流模型算法并支持渲染场景业务使用需求。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 44,
+      "printed_page_number": 44,
+      "source_text": "显存带宽不低于 4800 GB/s，卡间互联带宽不低于 900 GB/s，兼容主流模型算法，同时需支持渲染场景业务使用需求",
+      "package_scope": "包一：技术支撑平台建设",
+      "annotation_notes": {
+        "atomicity": "原文位于“★GPU 卡”技术规格行；同一行还包含≥8张GPU卡、TF32算力≥592 TFLOPS、显存≥1100G等指标。因表格提取时行标签插入单元格中途，本条目仅引用连续片段。",
+        "mandatory": "标注★为重要参数：p64评分标准规定每项负偏离扣2分、扣至基本分，未写明直接废标，故按重要评分项标 mandatory=false。",
+        "uncertainty": "表格PDF提取顺序与单元格语义需人工对照；★是否同时触发符合性审查需评审解释。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r12",
+      "category": "technical",
+      "description": "包一训推节点处理器单颗主频不低于2.1GHz、核心数不少于96核，并支持多线程（同表另列处理器配置数目≥2颗）。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 44,
+      "printed_page_number": 44,
+      "source_text": "单颗性能主频≥2.1GHz，核心数≥96 核，支持多线程",
+      "package_scope": "包一：技术支撑平台建设",
+      "annotation_notes": {
+        "atomicity": "本条目覆盖单颗CPU规格；同表“处理器配置数目≥2颗”为另列单元格，未并入本条source_text，需组合校验。",
+        "mandatory": "技术规格响应评分项，未写明单独废标。",
+        "uncertainty": "无实质歧义；需注意“≥2颗”在另列单元格。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r13",
+      "category": "technical",
+      "description": "包一训推节点设备管理须支持批量复制操作系统（含应用、驱动、分区）到多台设备，并要求提供第三方检测报告及证明材料。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 44,
+      "printed_page_number": 44,
+      "source_text": "3、支持批量复制 OS，支持将一个操作系统（含应用、驱动、分区）批量复制到多台设备，以上功能要求提供第三方检测报告及证明材料。",
+      "package_scope": "包一：技术支撑平台建设",
+      "annotation_notes": {
+        "atomicity": "功能要求与证明材料要求在同一句，保留为一条；实现时可将“功能支持”和“证明材料”分开核验。",
+        "mandatory": "原文使用“要求提供第三方检测报告及证明材料”，按必须提交证明处理；但评审办法未明确缺失证明是否废标，留有不确定性。",
+        "uncertainty": "第三方检测报告的出具机构、检测标准和有效期未列明；缺失证明的后果未明确。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r14",
+      "category": "technical",
+      "description": "包二算力调度平台GPU设备支持：★支持包括NVIDIA及不低于3家主流国产GPU厂商（同格续写支持异构GPU统一纳管）。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 52,
+      "printed_page_number": 52,
+      "source_text": "★支持包括 NVIDIA 及不低于 3 家主流国产 GPU 厂商；",
+      "package_scope": "包二：AIGC 工具",
+      "annotation_notes": {
+        "atomicity": "原文该单元格在“支持异构 GPU 的统一纳管”前被行标签打断，这里引用前半句；后半句需在同页表格核对。",
+        "mandatory": "标注★为重要参数，按p64评分规则负偏离扣2分，未明确直接废标。",
+        "uncertainty": "“主流国产 GPU 厂商”范围未列举；“不低于3家”以兼容/适配为准的具体证明方式未说明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r15",
+      "category": "technical",
+      "description": "包二算力调度平台管理运维模块授权不少于70个节点。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 53,
+      "printed_page_number": 53,
+      "source_text": "★管理运维模块授权≥70 节点；",
+      "package_scope": "包二：AIGC 工具",
+      "annotation_notes": {
+        "atomicity": "单一量化指标。",
+        "mandatory": "★重要评分参数，负偏离按p64扣分规则处理。",
+        "uncertainty": "“节点”的计量对象（物理服务器/CPU/GPU节点）与授权期限未明确。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r16",
+      "category": "technical",
+      "description": "包二AIGC工具★3对应的最低生成/调用量：图像生成及处理≥25万张；1080p视频≥74小时；720p视频≥2.5小时；图像、视频数字人1080p生成≥约18.5小时；音乐生成≥10.7万首；48G显存模型工作流调用时长≥1429小时。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 54,
+      "printed_page_number": 54,
+      "source_text": "要求图像生成及处理≥25 万张；1080p 视频生成（视频加音频）≥74 小时；720p 视频生成（视频加音频）≥2.5 小时；图像、视频数字人 1080p 生成≥约 18.5 小时；音乐生成≥10.7 万首；48G 显存模型工作流调用时长≥1429 小时。",
+      "package_scope": "包二：AIGC 工具",
+      "annotation_notes": {
+        "atomicity": "单条包含6项量化子要求，建议实现时拆成6条检查；ground truth保留连续原文便于定位。",
+        "mandatory": "属于★3 AIGC工具要求的一部分，按★重要参数评分处理；这些数量是配额还是能力指标需评审确认。",
+        "uncertainty": "“≥约18.5小时”含“约”字，边界和取整规则不明确；数量统计周期（年/项目期/并发）未在本句说明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r17",
+      "category": "scoring",
+      "description": "包一成功案例评分：自2022年1月1日以来类似业绩案例（以合同签订日为准），每提供1份合同得2分，最多得4分。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 64,
+      "printed_page_number": 64,
+      "source_text": "1 份合同得 2 分，最多得 4 分。",
+      "package_scope": "包一：评分标准（商务部分）",
+      "annotation_notes": {
+        "atomicity": "原文为一条评分规则；表格列中混入“商务/例/部分”等标签，source_text引用末尾连续片段，时间门槛和“每提供”在说明中补全。",
+        "mandatory": "评分项，不是资格门槛；不提供不会导致资格无效但不得分。",
+        "uncertainty": "“类似业绩”的相似度认定标准未量化；需附合同哪些页或验收材料未在本句说明。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r18",
+      "category": "scoring",
+      "description": "包一企业实力评分：具备ISO9001质量管理体系认证（同项还列ISO27001信息安全管理体系、ISO45001职业健康安全管理体系、ISO14001环境管理体系认证），每提供一项得1分，否则0分，满分4分。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 64,
+      "printed_page_number": 64,
+      "source_text": "投标人具 ISO9001 质量管理体系认证；",
+      "package_scope": "包一：评分标准（商务部分）",
+      "annotation_notes": {
+        "atomicity": "同一评分项下列四项证书，表格列提取时行标签插入文本；本条目以ISO9001连续片段为锚点，其余三证写入说明。",
+        "mandatory": "评分项，不是资格门槛。",
+        "uncertainty": "未明确证书须在有效期内、认证范围应覆盖本项目或认证机构须获认可——这些是常见隐含条件，需人工评审确认。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r19",
+      "category": "scoring",
+      "description": "包一技术指标响应评分：标注★的主要参数项每项负偏离扣2分，扣分至基本分。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 64,
+      "printed_page_number": 64,
+      "source_text": "2、标注“★”主要参数项每项负偏离扣 2 分，扣分至基本分。",
+      "package_scope": "包一：评分标准（技术部分）",
+      "annotation_notes": {
+        "atomicity": "从同一技术指标响应评分规则中拆出的★参数部分；一般参数部分见 tender_001_r20。",
+        "mandatory": "评分扣分规则，不是独立废标条款。",
+        "uncertainty": "“扣分至基本分”需结合同表“基本满足得基本分6分”理解；负偏离判定标准未细化。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r20",
+      "category": "scoring",
+      "description": "包一技术指标响应评分：其他一般参数项每项负偏离扣1分，扣分至基本分。",
+      "mandatory": false,
+      "document_id": "tender_001",
+      "page_number": 64,
+      "printed_page_number": 64,
+      "source_text": "3、其他一般项每项负偏离扣 1 分，扣分至基本分。",
+      "package_scope": "包一：评分标准（技术部分）",
+      "annotation_notes": {
+        "atomicity": "从同一技术指标响应评分规则中拆出的“其他一般项”部分；★参数部分见 tender_001_r19。",
+        "mandatory": "评分扣分规则，不是独立废标条款。",
+        "uncertainty": "与★项相同：基本分6分需结合上下文；负偏离认定标准未细化。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r21",
+      "category": "submission",
+      "description": "加密电子投标文件（*.hntf格式）应在投标截止时间前通过“河南省公共资源交易中心”电子交易平台上传。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 8,
+      "printed_page_number": 8,
+      "source_text": "加密的电子投标文件（*.hntf 格式）,应在投标文件截止时间前通过“河南省公共资源交易中心（www.hnggzy.net）”电子交易平台内上传",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "单一上传义务。",
+        "mandatory": "投标文件递交方式要求；未按要求上传将无法进入解密/评审。",
+        "uncertainty": "本页平台域名写 www.hnggzy.net，p10写 www.hnggzy.com，远程开标大厅为 www.hnggzyjy.cn，域名表述不一致，需以官方入口确认。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r22",
+      "category": "submission",
+      "description": "符合性审查：投标文件只能有一个方案投标。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 60,
+      "printed_page_number": 60,
+      "source_text": "投标文件只能有一个方案投标。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "单一符合性审查条款。",
+        "mandatory": "属于有效性/符合性审查标准，未满足可能导致投标无效。",
+        "uncertainty": "无。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r23",
+      "category": "submission",
+      "description": "因加密电子投标文件未能成功上传或误传而导致解密失败的，其投标将被拒绝。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 58,
+      "printed_page_number": 58,
+      "source_text": "因加密电子投标文件未能成功上传或误传而导致的解密失败，其投标将被拒绝。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "单一程序风险条款。",
+        "mandatory": "开标程序规定，未成功上传/解密将被拒绝。",
+        "uncertainty": "“误传”的责任归属和补救时限未说明；属程序性废标风险。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r24",
+      "category": "submission",
+      "description": "符合性审查：投标有效期为90日历日（p7注明从投标截止之日算起）。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 60,
+      "printed_page_number": 60,
+      "source_text": "投标有效期为 90 日历日",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "单一符合性审查指标；起算点见p7前简表。",
+        "mandatory": "属于符合性审查标准。",
+        "uncertainty": "本页表格只写90日历日，起算点需结合p7“从投标截止之日算起”。"
+      }
+    },
+    {
+      "requirement_id": "tender_001_r25",
+      "category": "submission",
+      "description": "符合性审查：投标文件要求盖章处盖章齐全（同项还要求法定代表人或被授权人签字齐全）。",
+      "mandatory": true,
+      "document_id": "tender_001",
+      "page_number": 60,
+      "printed_page_number": 60,
+      "source_text": "投标文件所要求盖章的盖章齐全。",
+      "package_scope": "包一、包二通用",
+      "annotation_notes": {
+        "atomicity": "“投标文件签署及盖章”审查因素含签字和盖章两句，表格列打断文本；本条目以连续的盖章句为锚点，签字部分写入说明。",
+        "mandatory": "属于有效性/符合性审查标准。",
+        "uncertainty": "电子签章、扫描件签章的接受方式未在该句说明，需结合平台操作要求。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# 原始公开招标文件：许可证/再分发许可未明示，本地可保留但不入库
+raw/*
+!raw/.gitkeep
+
+# 本地缓存与环境
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+node_modules/
+.DS_Store

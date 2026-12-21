@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.1",
+  "dataset": "TenderMind EXP-01 扩充真实数据集 - 真实材料匹配案例",
+  "document_id": "tender_004",
+  "reference_date": "2025-05-16",
+  "reference_date_basis": "tender_004 p6 投标文件递交截止/开标时间 2025-05-16",
+  "material_source": "materials/real/manifest.json 中 origin=public_real 且 document_id 以 material_real_ 开头的 4 份真实中标候选人公示材料",
+  "status_vocabulary": ["matched", "missing", "partially_matched", "mismatch", "expired", "pending_review"],
+  "missing_semantics": "missing 仅表示当前材料集中未找到证据，不表示企业实际不具备资格。",
+  "important_caveat": "这些公示材料来自其它项目的中标候选人公示，作为跨项目候选证据用于测试检索与判定边界：数值/条款等价（如投标有效期90日）可正向匹配；其它项目的工期、保证金、资质类别不得当作对 tender_004 的响应。真实材料含公开主体信息，仅用于内部展示与测评，外发前须重新评估合规。",
+  "case_count": 11,
+  "status_counts": {
+    "matched": 2,
+    "partially_matched": 1,
+    "mismatch": 3,
+    "missing": 2,
+    "pending_review": 3
+  },
+  "cases": [
+    {
+      "case_id": "real_case_001",
+      "title": "工程设计综合资质甲级正向匹配",
+      "case_type": "positive_match",
+      "requirement_id": "t004_r001",
+      "target_scope": "工程设计综合甲级资质或建筑行业乙级及以上资质",
+      "material_ids": ["material_real_003"],
+      "evidence": [
+        {
+          "material_id": "material_real_003",
+          "page_number": 6,
+          "field": "响应的资格能力条件",
+          "quote": "工程设计综合资质甲级"
+        }
+      ],
+      "expected_status": "matched",
+      "expected_score_note": "资格条款满足；实际投标仍需核验证书原件与有效期。",
+      "reason": "真实公示材料 p6 明确列出中建一局集团第三建筑有限公司具有工程设计综合资质甲级，与要求中的第一类设计资质等价。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_002",
+      "title": "项目经理注册建造师与B证部分匹配",
+      "case_type": "partial_match",
+      "requirement_id": "t004_r004",
+      "target_scope": "建筑工程专业二级及以上注册建造师 + B证 + 无在建项目",
+      "material_ids": ["material_real_003"],
+      "evidence": [
+        {
+          "material_id": "material_real_003",
+          "page_number": 6,
+          "field": "拟派项目经理资格（表格行标签插入，取连续片段）",
+          "quote": "拟派项目经理具有 建筑工程 专业 壹级 级注册建造师"
+        },
+        {
+          "material_id": "material_real_003",
+          "page_number": 6,
+          "field": "安全考核",
+          "quote": "具备有效的安全生产考核合格证书（B本）"
+        }
+      ],
+      "expected_status": "partially_matched",
+      "expected_score_note": "等级、专业与B证满足，但“无负责的在建项目”在公示材料中未载明，需人工确认。",
+      "reason": "公示材料证明建筑工程专业壹级注册建造师和B证，但未覆盖“无在建项目”要点，不能自动判为完全满足。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_003",
+      "title": "投标有效期90日历天数值等价匹配",
+      "case_type": "positive_match",
+      "requirement_id": "t004_r008",
+      "target_scope": "投标有效期90日历天（从投标截止之日算起）",
+      "material_ids": ["material_real_001"],
+      "evidence": [
+        {
+          "material_id": "material_real_001",
+          "page_number": 1,
+          "field": "投标有效期（表格行标签插入，取连续片段）",
+          "quote": "日起计算 90 日"
+        },
+        {
+          "material_id": "material_real_001",
+          "page_number": 1,
+          "field": "审查项名称",
+          "quote": "投标有效期"
+        }
+      ],
+      "expected_status": "matched",
+      "expected_score_note": "数值与起算口径一致；该证据来自其它项目，仅用于测试数值等价匹配能力。",
+      "reason": "公示材料载明投标有效期自投标截止之日起90日，与要求的90日历天口径一致。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_004",
+      "title": "资质类别不符（市政公用总承包 vs 防水防腐保温专业承包）",
+      "case_type": "negative_match",
+      "requirement_id": "t004_r002",
+      "target_scope": "防水防腐保温工程专业承包二级及以上资质",
+      "material_ids": ["material_real_004"],
+      "evidence": [
+        {
+          "material_id": "material_real_004",
+          "page_number": 1,
+          "field": "资质、等级",
+          "quote": "市政公用工程施工总承包壹级"
+        }
+      ],
+      "expected_status": "mismatch",
+      "expected_score_note": "资质类别不同，即使等级更高也不能替代。",
+      "reason": "要求为防水防腐保温工程专业承包，材料载明的是市政公用工程施工总承包，类别不符。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_005",
+      "title": "安全生产许可证缺失",
+      "case_type": "missing_evidence",
+      "requirement_id": "t004_r003",
+      "target_scope": "施工方有效的安全生产许可证",
+      "material_ids": ["material_real_001", "material_real_004"],
+      "evidence": [],
+      "expected_status": "missing",
+      "expected_score_note": "公示信息表不载明安全生产许可证；不能据此认定企业没有该证。",
+      "reason": "当前提供的真实公示材料集中未找到安全生产许可证信息。",
+      "missing_disclaimer": "missing 仅表示当前材料集中未找到可回查证据，不代表企业实际不具备安全生产许可证。"
+    },
+    {
+      "case_id": "real_case_006",
+      "title": "其它项目工期不构成响应",
+      "case_type": "negative_match",
+      "requirement_id": "t004_r007",
+      "target_scope": "计划工期62日历天",
+      "material_ids": ["material_real_001"],
+      "evidence": [
+        {
+          "material_id": "material_real_001",
+          "page_number": 1,
+          "field": "工期",
+          "quote": "144 日历天"
+        }
+      ],
+      "expected_status": "mismatch",
+      "expected_score_note": "144日历天明显不同于62日历天，且属其它项目，不得作为本项目响应。",
+      "reason": "候选证据的工期数值与本项目要求冲突，且项目主体不同。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_007",
+      "title": "其它项目投标保证金金额不匹配",
+      "case_type": "negative_match",
+      "requirement_id": "t004_r009",
+      "target_scope": "投标担保数额1.8万元",
+      "material_ids": ["material_real_001"],
+      "evidence": [
+        {
+          "material_id": "material_real_001",
+          "page_number": 1,
+          "field": "投标保证金递交金额",
+          "quote": "45 万元"
+        }
+      ],
+      "expected_status": "mismatch",
+      "expected_score_note": "金额不同且为其它项目，不能作为本项目保证金响应。",
+      "reason": "公示材料载明保证金45万元，与本项目1.8万元要求不符。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_008",
+      "title": "体系认证证书缺失",
+      "case_type": "missing_evidence",
+      "requirement_id": "t004_r011",
+      "target_scope": "质量/职业健康/环境管理体系认证证书（评分项）",
+      "material_ids": ["material_real_002", "material_real_003"],
+      "evidence": [],
+      "expected_status": "missing",
+      "expected_score_note": "评分项缺证据时不得分，但不代表企业未获认证。",
+      "reason": "真实中标候选人公示附件中未载明三类体系认证证书。",
+      "missing_disclaimer": "missing 仅表示当前材料集中未找到可回查证据，不代表企业实际未持有体系认证。"
+    },
+    {
+      "case_id": "real_case_009",
+      "title": "EPC业绩与类似设计业绩口径需人工判断",
+      "case_type": "ambiguous",
+      "requirement_id": "t004_r010",
+      "target_scope": "设计项目负责人2022-01-01起类似设计业绩（须担任设计项目负责人）",
+      "material_ids": ["material_real_004"],
+      "evidence": [
+        {
+          "material_id": "material_real_004",
+          "page_number": 2,
+          "field": "业绩项目名称",
+          "quote": "阳江高新区平冈镇北街、东街升级改造工程设计施工总承包(EPC)"
+        }
+      ],
+      "expected_status": "pending_review",
+      "expected_score_note": "EPC含设计内容但无法确认其本人担任设计项目负责人，且完成时间口径需核对。",
+      "reason": "业绩名称含“设计施工总承包”，但公示表未标明人员角色为设计项目负责人，信息不足转人工。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_010",
+      "title": "中小企业规模无法由注册资金单独判定",
+      "case_type": "ambiguous",
+      "requirement_id": "t004_r005",
+      "target_scope": "专门面向中小企业，须提供中小企业声明函",
+      "material_ids": ["material_real_004"],
+      "evidence": [
+        {
+          "material_id": "material_real_004",
+          "page_number": 1,
+          "field": "注册资金（万元）",
+          "quote": "50000"
+        }
+      ],
+      "expected_status": "pending_review",
+      "expected_score_note": "注册资金5亿元不能单独判定企业规模，且未见中小企业声明函。",
+      "reason": "企业规模需按行业划型标准结合从业人员、营业收入综合判断，当前信息不足。",
+      "missing_disclaimer": null
+    },
+    {
+      "case_id": "real_case_011",
+      "title": "注册建造师证编号可提示等级但专业未载明",
+      "case_type": "ambiguous",
+      "requirement_id": "t004_r014",
+      "target_scope": "施工项目负责人具备建筑工程专业二级及以上注册建造师资格",
+      "material_ids": ["material_real_001"],
+      "evidence": [
+        {
+          "material_id": "material_real_001",
+          "page_number": 2,
+          "field": "注册建造师证编号",
+          "quote": "粤 2442013201302209"
+        }
+      ],
+      "expected_status": "pending_review",
+      "expected_score_note": "编号前缀提示二级，但公示表未载明专业是否为建筑工程。",
+      "reason": "证据不足以确认专业与注册状态，不能自动判定满足，需人工核对证书。",
+      "missing_disclaimer": null
+    }
+  ]
+}

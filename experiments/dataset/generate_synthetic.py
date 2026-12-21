@@ -2,7 +2,7 @@
 """Generate clearly-marked synthetic enterprise materials for TenderMind EXP-01.
 
 Dependencies: Python 3 standard library + reportlab (only used by this generator;
-the generated PDFs and materials.json are committed so consumers do not need
+the generated PDFs and manifest.json are committed so consumers do not need
 reportlab unless they want to regenerate the materials).
 
 All company names, credit codes, certificate numbers, people, addresses,
@@ -22,7 +22,7 @@ from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = ROOT / "data" / "seed" / "synthetic"
+OUT_DIR = ROOT / "data" / "seed" / "materials" / "synthetic"
 FONT = "STSong-Light"
 
 COMPANY = "星澜智算科技（演示）有限公司"
@@ -677,19 +677,31 @@ def build_materials() -> list[dict]:
         pages = 1
         materials.append(
             {
+                "document_id": spec["material_id"],
                 "material_id": spec["material_id"],
                 "synthetic": True,
-                "file_name": spec["filename"],
-                "local_path": f"synthetic/{spec['filename']}",
-                "document_type": spec["document_type"],
+                "origin": "synthetic",
                 "title": spec["title"],
+                "file_name": spec["filename"],
+                "local_path": f"materials/synthetic/{spec['filename']}",
+                "announcement_url": None,
+                "download_url": None,
+                "retrieved_at": GENERATED_AT,
+                "document_type": spec["document_type"],
                 "language": "zh-CN",
                 "page_count": pages,
                 "size_bytes": path.stat().st_size,
                 "sha256": sha256_of(path),
+                "content_features": ["text_layer", "single_page", "synthetic"],
+                "scanned": False,
+                "has_text_layer": True,
+                "ocr_needed": False,
+                "redistribution_note": "合成演示材料，无真实证照效力；可随仓库提交（synthetic: true）",
+                "committed_to_git": True,
                 "valid_from": spec["valid_from"],
                 "valid_until": spec["valid_until"],
                 "purpose": spec["purpose"],
+                "test_purpose": spec["purpose"],
                 "facts": spec["facts"],
                 "generated_at": GENERATED_AT,
                 "generation_method": "由 experiments/dataset/generate_synthetic.py 使用 reportlab 合成生成（单页 PDF，可提取文本）",
@@ -704,6 +716,7 @@ def main() -> None:
     materials = build_materials()
     payload = {
         "schema_version": "0.1",
+        "dataset": "TenderMind EXP-01 合成企业材料清单",
         "synthetic": True,
         "notice": (
             "本目录全部文件均为合成演示材料（synthetic: true），企业名称、统一社会信用代码、"
@@ -713,9 +726,12 @@ def main() -> None:
         "company_credit_code": COMPANY_CODE,
         "generated_at": GENERATED_AT,
         "generator": "experiments/dataset/generate_synthetic.py",
-        "materials": materials,
+        "description": "9 份明确标记 synthetic=true 的合成企业演示材料；企业名称、证件编号、人员与金额均为虚构，可随仓库提交。",
+        "paths_are_relative_to": "data/seed/",
+        "files": materials,
+        "counts": {"synthetic": len(materials), "total": len(materials)},
     }
-    manifest_path = OUT_DIR / "materials.json"
+    manifest_path = OUT_DIR / "manifest.json"
     manifest_path.write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )

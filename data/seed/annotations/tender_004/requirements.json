@@ -1,0 +1,255 @@
+{
+  "schema_version": "0.1",
+  "dataset": "TenderMind EXP-01 扩充真实数据集 - tender_004 人工整理要求",
+  "document_id": "tender_004",
+  "document_title": "大连海事大学屋面防水维修工程设计施工总承包项目招标文件（JHCG2025-0426）",
+  "annotated_at": "2026-12-21",
+  "annotator": "AI 执行代理逐页阅读整理（非人类领域专家、非第二标注者独立复核）",
+  "reference_date": "2025-05-16",
+  "reference_date_basis": "招标文件 p6 投标文件递交截止时间/开标时间 2025-05-16；用于有效期与业绩时间门槛判断",
+  "page_number_basis": "从 1 开始的 PDF 物理页码，与 pdftotext 分页一致",
+  "matching_method": "校验时对 source_text 与页面文本统一去除空白后做连续子串匹配，接受 pdftotext 默认与 -layout 任一输出",
+  "count": 15,
+  "requirements": [
+    {
+      "requirement_id": "t004_r001",
+      "category": "qualification",
+      "description": "投标人须具有建设行政主管部门颁发的工程设计综合甲级资质，或建筑行业乙级及以上资质，或建筑行业（建筑工程）乙级及以上资质。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "具有建设行政主管部门颁发的工程设计综合甲级资质或建筑行业乙级及以上资质或建筑行业（建筑工程）乙级及以上资质",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "复合资质择一条款，保留为一个原子要求；三类资质互斥满足",
+        "mandatory": "资格条款明确要求，失败即不通过资格审查",
+        "uncertainty": "p9 前附表第13项重复同一要求，文本一致"
+      }
+    },
+    {
+      "requirement_id": "t004_r002",
+      "category": "qualification",
+      "description": "投标人须具有建设行政主管部门颁发的防水防腐保温工程专业承包二级及以上资质。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "具有建设行政主管部门颁发的防水防腐保温工程专业承包二级及以上资质",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "从复合条款拆出独立资质项",
+        "mandatory": "明确要求同时具备",
+        "uncertainty": "资质类别为防水防腐保温专业承包，不能用市政公用总承包替代"
+      }
+    },
+    {
+      "requirement_id": "t004_r003",
+      "category": "qualification",
+      "description": "施工方须具备有效的安全生产许可证。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "具备有效的安全生产许可证",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "独立有效性与主体要求（施工方）",
+        "mandatory": "p32 初步评审第4项、p128 资格证明文件、p142 表注均重复强调",
+        "uncertainty": "有效期需以基准日 2025-05-16 判断，公示信息表通常不载明该证"
+      }
+    },
+    {
+      "requirement_id": "t004_r004",
+      "category": "qualification",
+      "description": "工程总承包项目经理须具有建筑工程专业二级（含）以上注册建造师资格，具有有效的安全生产考核合格证书（B证），且无负责的在建项目。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "工程总承包项目经理应具有建筑工程专业二级（含）以上注册建造师资格，具有有效的安全生产考核合格证书（B 证），无负责的在建项目",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "含证书等级、B证、无在建三项，人工复核时可再拆",
+        "mandatory": "资格条款，p32 初步评审第6项对应",
+        "uncertainty": "需同时核对专业（建筑工程）与证书有效期"
+      }
+    },
+    {
+      "requirement_id": "t004_r005",
+      "category": "qualification",
+      "description": "本项目专门面向中小企业采购，投标单位必须为中小企业，并须提供中小企业声明函。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "本项目招标专门面向中小企业采购（本项目施工所属行业“建筑业”；设计所属行业“其他未列明行业”，监狱企业、残疾人企业等同于中小企业）",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "主体资格+声明函，p32 初步评审第5项单独审查",
+        "mandatory": "专门面向中小企业，不满足即无效投标",
+        "uncertainty": "企业规模需结合注册资金、从业人员等判断，公示信息表仅给注册资金"
+      }
+    },
+    {
+      "requirement_id": "t004_r006",
+      "category": "qualification",
+      "description": "截至投标截止时间，经信用中国等网站查询，未被列入失信被执行人、重大税收违法案件当事人名单或政府采购严重违法失信行为记录名单。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "被列入失信被执行人、重大税收违法案件当事人名单、政府采购严重违法失信行为记录名单的按无效投标处理",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "现场查询类要求，无法由静态材料证明",
+        "mandatory": "p32 初步评审第14项明确按无效投标处理",
+        "uncertainty": "应转人工复核或 pending_review，不应自动判定为 matched"
+      }
+    },
+    {
+      "requirement_id": "t004_r007",
+      "category": "business",
+      "description": "计划工期为 2025-05-20 至 2025-07-20 共 62 日历天（含设计 7 天、施工 54 天、验收备案 1 天）。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 9,
+      "printed_page_number": 9,
+      "source_text": "2025 年 5 月 20 日开工至 2025 年 7 月 20 日 竣工，共 62 日历天",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "商务响应要求，p32 初步评审第2项要求工期满足招标文件",
+        "mandatory": "实质性要求，不满足可能影响符合性审查",
+        "uncertainty": "材料中出现的其它项目工期（如144日历天）不得视为对本项目的响应"
+      }
+    },
+    {
+      "requirement_id": "t004_r008",
+      "category": "submission",
+      "description": "投标有效期为 90 日历天，从投标截止之日算起。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 11,
+      "printed_page_number": 11,
+      "source_text": "投标有效期 90 日历天（从投标截止之日算起）",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "可数值化校验的提交类要求",
+        "mandatory": "p22 3.7.2 要求投标文件对投标有效期作出响应",
+        "uncertainty": "真实公示信息表中常见“自提交投标文件截止之日起计算90日”，可作为正向匹配证据"
+      }
+    },
+    {
+      "requirement_id": "t004_r009",
+      "category": "business",
+      "description": "投标担保数额为 1.8 万元人民币，须于投标截止时间前从基本开户行汇入指定账户。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 11,
+      "printed_page_number": 11,
+      "source_text": "投标担保数额为 1.8 万元人民币",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "金额+缴纳方式，p32 初步评审第12项重复",
+        "mandatory": "未按要求缴纳视为自动放弃或废标",
+        "uncertainty": "公示信息表一般记载投标保证金 45 万元/22 万元等，属于其它项目，不能作为本项目响应证据"
+      }
+    },
+    {
+      "requirement_id": "t004_r010",
+      "category": "scoring",
+      "description": "设计项目负责人自 2022-01-01（含）至今具有类似设计业绩（须担任设计项目负责人），每项 1 分，满分 2 分；须提供中标通知书或设计合同。",
+      "mandatory": false,
+      "document_id": "tender_004",
+      "page_number": 36,
+      "printed_page_number": 36,
+      "source_text": "设计项目负责人 2022 年 1 月 1 日（含）至今具有",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "评分项，含时间门槛、角色、证明材料三项要点",
+        "mandatory": "评分项而非废标项",
+        "uncertainty": "PDF 表格行标签“管理机构/设计项目负 责人业绩（2分）”插入单元格文本中间，source_text 只取连续可验证片段；完整条款还包括“类似设计业绩（须担任设计项目负责人），一项得1分，满分2分”与“须提供中标通知书或设计合同”"
+      }
+    },
+    {
+      "requirement_id": "t004_r011",
+      "category": "scoring",
+      "description": "具有有效期内的质量管理体系、职业健康安全管理体系、环境管理体系认证证书，每提供 1 项得 1 分，满分 3 分。",
+      "mandatory": false,
+      "document_id": "tender_004",
+      "page_number": 36,
+      "printed_page_number": 36,
+      "source_text": "环境管理体系的认证证书，每提供 1 项得 1",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "三项认证可分别计分，保留为一条评分要求",
+        "mandatory": "加分项",
+        "uncertainty": "PDF 表格行标签“审（6分）/企业认证（3分）”插入单元格文本中间，source_text 只取连续可验证片段；完整条款为三项体系认证各1分、满分3分；真实中标候选人公示信息表通常不载明体系认证证书，易形成 missing"
+      }
+    },
+    {
+      "requirement_id": "t004_r012",
+      "category": "submission",
+      "description": "投标文件须按招标文件要求经法定代表人或其委托代理人签字或盖章，并加盖投标人法人公章齐全。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 32,
+      "printed_page_number": 32,
+      "source_text": "投标文件按招标文件的要求经法定代表人或其委 托的代理人签字或盖章及投标人法人公章齐全",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "形式审查要求",
+        "mandatory": "p32 初步评审第1项，缺失即不通过",
+        "uncertainty": "需看签章页，公示信息表无法证明"
+      }
+    },
+    {
+      "requirement_id": "t004_r013",
+      "category": "submission",
+      "description": "对“★”条款作出实质性响应，未发生重大偏离。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 32,
+      "printed_page_number": 32,
+      "source_text": "对“★”条款做出实质性响应，未发生重大偏离",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "符合性审查兜底条款",
+        "mandatory": "实质性响应要求",
+        "uncertainty": "需结合具体★条款逐项判断，本条适合 pending_review"
+      }
+    },
+    {
+      "requirement_id": "t004_r014",
+      "category": "qualification",
+      "description": "施工项目负责人可以是总承包项目经理，也可以单独设立，但须具备建筑工程专业二级（含）以上注册建造师资格。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 5,
+      "printed_page_number": 5,
+      "source_text": "施工项目负责人可以是总承包项目经理，也可以单独设立施工项目负责人，但须具备建筑工程专业二级（含）以上注册建造师资格",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "从复合项目经理条款拆出施工项目负责人子项",
+        "mandatory": "资格/人员条款，p116 表格重复",
+        "uncertainty": "需核验专业是否为建筑工程；公示信息表中的证书编号只能提示等级（如粤244 为二级）"
+      }
+    },
+    {
+      "requirement_id": "t004_r015",
+      "category": "technical",
+      "description": "施工现场生产操作人员应持有国家劳动部或相关部门颁发的《职业资格证书》或上岗操作证书。",
+      "mandatory": true,
+      "document_id": "tender_004",
+      "page_number": 116,
+      "printed_page_number": 116,
+      "source_text": "施工现场生产操作人员应持有国家劳动部或相关部门颁发的《职业资格证书》或上岗操作证书",
+      "package_scope": "single",
+      "annotation_notes": {
+        "atomicity": "人员持证类技术要求，可逐人核验",
+        "mandatory": "第七章技术标准与要求中的明确条款",
+        "uncertainty": "公示信息表仅列项目经理/技术负责人证书，无法覆盖全体生产操作人员，易形成 missing"
+      }
+    }
+  ]
+}

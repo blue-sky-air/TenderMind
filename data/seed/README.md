@@ -1,62 +1,94 @@
 # TenderMind 种子数据集（EXP-01）
 
-日期：2026-12-20
+日期：2026-12-20（初始）/ 2026-12-21（扩充与结构整理）
 任务：EXP-01 公开数据集搜集与种子评测集
-独占目录：`data/seed/`、`experiments/dataset/`
+目录：`data/seed/`、`experiments/dataset/`
 
 ## 1. 目录结构
 
 ```text
 data/seed/
-├── .gitignore                      # 排除 raw/* 原始 PDF（许可待确认）
+├── .gitignore                      # 排除真实 PDF 原始文件（许可/合规待确认）
 ├── README.md                       # 本文件
-├── manifest.json                   # 12 个文件的元数据、URL、SHA-256、特征与 policy
-├── requirements_ground_truth.json  # 主样本 tender_001 的 25 条人工标注要求
-├── matching_cases.json             # 10 个匹配/风险案例与预期状态
-├── raw/                            # 3 份真实公开招标 PDF（本地存在，默认不入库）
-│   └── .gitkeep
-├── synthetic/                      # 9 份明确标记的合成企业演示材料（已入库）
-│   ├── materials.json              # 合成材料清单、synthetic=true、哈希与测试目的
-│   └── synthetic_*.pdf
-└── excerpts/                       # 本轮无独立摘录文件（见其 README）
+├── tenders/                        # 真实公开招标文件
+│   ├── manifest.json               # 8 份真实招标文件的元数据、URL、SHA-256、policy
+│   └── raw/                        # 8 份真实招标 PDF（本地存在，默认不入库）
+│       └── .gitkeep
+├── materials/                      # 企业材料
+│   ├── real/                       # 5 份真实企业材料
+│   │   ├── manifest.json           # 元数据、URL、合规说明
+│   │   ├── .gitkeep
+│   │   └── *.pdf                   # 本地存在，默认不入库
+│   └── synthetic/                  # 9 份明确标记的合成企业演示材料（已入库）
+│       ├── manifest.json           # synthetic=true、虚构事实、哈希与测试目的
+│       └── synthetic_*.pdf
+└── annotations/                    # 评测标注
+    ├── tender_001/
+    │   ├── requirements.json       # tender_001 的 25 条人工标注要求
+    │   └── matching_cases.json     # 10 个匹配/风险案例（合成材料）
+    └── tender_004/
+        ├── requirements.json       # tender_004 的 15 条整理要求
+        └── matching_cases.json     # 11 个匹配/风险案例（真实材料）
 ```
 
-## 2. 真实公开招标文件（3 份）
+约定：
 
-三份均为中文、带文本层、可实际打开的公开政府采购招标文件，原始 PDF 于 2026-12-20 下载并保存在本地 `data/seed/raw/`。因发布页面未明示再分发许可，当前按“仅内部研究，入库/再分发待确认”处理：`committed_to_git=false`，`raw/*` 被局部 `.gitignore` 排除。**其他任务/新工作区需按第 6 节重新下载并用哈希校验。**
+- 三个 `manifest.json` 的 `local_path` 均相对 `data/seed/`。
+- 真实原始 PDF（`tenders/raw/*.pdf`、`materials/real/*.pdf`）因为再分发许可未明示或含公开主体信息，**只保存在本地并由 `data/seed/.gitignore` 排除，不提交 Git**；其他工作区可按 manifest 的 URL 重新下载并校验 SHA-256。
+- 合成 PDF、三个 manifest 和 `annotations/` 下的标注文件提交入库。
+- 原 `excerpts/` 只有说明性占位文件、没有实际摘录，已移除；标注原文片段统一保存在 `annotations/*/requirements.json` 的 `source_text` 中。
 
-| document_id | 场景 | 标题 | 页数 | 大小(bytes) | SHA-256 | 公告/附件来源 |
-|---|---|---|---|---:|---|---|
-| `tender_001` | IT/软件（AIGC 与算力平台） | 河南广播电视台大象 AI 技术支撑平台项目招标文件 | 73 | 1,264,772 | `7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7` | 采购公告 `infoId=1824442`；附件位于同项目结果公告页 `infoId=1839291` |
-| `tender_002` | 货物/系统集成（无人机海上察打一体系统） | 防城港市商务局集成式无人机海上察打一体系统项目招标文件（定稿）(11.10) | 82 | 665,229 | `1e587f70a4e847f2a069dab3a1fc5a3b919e64aa9e2d1a428fd0a3811ecc708d` | 中国政府采购网公开招标公告直接附 PDF 链接 |
-| `tender_003` | 服务（产业园物业采购） | 克拉玛依人力资源服务产业园物业采购公开招标采购文件 | 57 | 507,807 | `1996934cc0c75c3dfac201efbd71a0dbe9c4505cf5388b2fa4582bc758c7b322` | 中国政府采购网公开招标公告直接附 PDF 链接 |
+## 2. 真实公开招标文件（8 份）
 
-精确 URL、公告日期、文件特征见 `manifest.json`：
+全部位于 `data/seed/tenders/raw/`（本地忽略）。其中 `tender_001`~`tender_003` 为初始 3 份，`tender_004`/`006`/`007`/`008`/`010` 为 2026-12-21 扩充的 5 份。精确 URL、公告日期、文件特征与再分发说明见 `tenders/manifest.json`。
 
-- `tender_001`
-  - 采购公告：`https://zfcg.henan.gov.cn/henan/content?infoId=1824442&channelCode=H600101`
-  - 附件来源页（结果公告）：`https://zfcg.henan.gov.cn/henan/content?infoId=1839291&channelCode=H600102&bz=1`
-  - 文件直链：`https://zfcg.henan.gov.cn/cmsweb81e27e/henan/rootfiles/2025/08/29/12e6777fac844d5095afae7b52b32de2.pdf`
-- `tender_002`
-  - 公告/附件页：`http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261110_27656373.htm`
-  - 文件直链：`https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-xc-gov-open-doc/1024FPA/450302/10014175141/202611/3b74b893-1608-4231-bd9c-0b123217debf.pdf`
-- `tender_003`
-  - 公告/附件页：`http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261219_27913765.htm`
-  - 文件直链：`https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1023FP/650299/10012238490/202612/615b06d8-ff3a-4174-806f-669e96ee86e7.pdf`
+| document_id | 场景 | 标题 | 页数 | 大小(bytes) | SHA-256 |
+|---|---|---|---:|---:|---|
+| `tender_001` | IT/软件（AIGC 与算力平台） | 河南广播电视台大象 AI 技术支撑平台项目招标文件 | 73 | 1,264,772 | `7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7` |
+| `tender_002` | 货物/系统集成（无人机海上察打一体系统） | 防城港市商务局集成式无人机海上察打一体系统项目招标文件（定稿）(11.10) | 82 | 665,229 | `1e587f70a4e847f2a069dab3a1fc5a3b919e64aa9e2d1a428fd0a3811ecc708d` |
+| `tender_003` | 服务（产业园物业采购） | 克拉玛依人力资源服务产业园物业采购公开招标采购文件 | 57 | 507,807 | `1996934cc0c75c3dfac201efbd71a0dbe9c4505cf5388b2fa4582bc758c7b322` |
+| `tender_004` | 工程 / 设计施工总承包（EPC） | 大连海事大学屋面防水维修工程设计施工总承包项目招标文件（JHCG2025-0426） | 152 | 1,727,062 | `07e00ca629f8fe8c4db243068d7e06e7b27826913ceb24c972bb9019f7b7a6fc` |
+| `tender_006` | 货物+装修 / 指挥中心建设 | 三门峡检察院指挥中心建设项目招标文件 | 141 | 2,517,315 | `ad7c15e4d36acd35bb98c2c67634149cb39d156206680dcb14eb6fb9d3f9129e` |
+| `tender_007` | 货物 / AIGC 教学平台 | 中南大学 AIGC 教学平台项目招标文件 | 104 | 986,331 | `ee013b0d186b7db87c568da66f229c96578ba12682682bbe98ae8698d8fc3abb` |
+| `tender_008` | 货物 / 医疗设备（示范文本） | 安徽医科大超声仪采购项目招标文件 | 68 | 581,009 | `75081836854463cbec1297628d48e03f8ff31bbf939fc44de9a9ce01a248eb11` |
+| `tender_010` | 货物 / 评分细则密集 | 上海市评分细则密集样本招标文件 | 31 | 1,072,365 | `ae9b200554c2a9788f87ef1effca5a4f12b4cbf90a169abdc55a3dd816e75afb` |
+
+主要来源与获取说明：
+
+- `tender_001`：采购公告 `infoId=1824442`；附件位于同项目结果公告页 `infoId=1839291`（URL 见 `tenders/manifest.json`）。
+- `tender_002`：中国政府采购网公开招标公告直接链接广西政府采购云平台对象存储 PDF。
+- `tender_003`：中国政府采购网公开招标公告直接链接新疆政府采购云平台对象存储 PDF。
+- `tender_004`/`006`/`007`/`008`/`010`：公开招标公告/政府采购平台附件；来源站点、下载 URL、日期与哈希见 `tenders/manifest.json` 和 `experiments/dataset/SOURCE_RESEARCH_EXPANDED.md`。
 
 难点覆盖情况：
 
-- 含资格/评分表格：三份均有，其中 `tender_001` 有资格审查、符合性审查、包一/包二评分标准表；`tender_003` 有资格要求、评分标准、无效投标条款及 `★` 实质性要求。
-- 要求分散多个章节：三份均为完整招标文件（公告/须知/采购需求/评审或评分/合同/格式等），同一要求常跨章节呼应（例如 `tender_001` p43 与 p55 的交货期、p43 与 p57 的故障响应时限）。
-- 扫描件或复杂版面：**未取得/未选用纯扫描招标文件**，三份均为数字生成、带文本层的 PDF；`tender_001`/`tender_003` 的表格提取存在单元格标签插入文本行的问题，属于复杂表格版面，但不等同于扫描件。扫描/OCR 对照样本留待 P1 或后续协调者决定。
+- 三份初始样本均有资格/评分表格，其中 `tender_001` 有资格审查、符合性审查、包一/包二评分标准表；`tender_003` 有资格要求、评分标准、无效投标条款及 `★` 实质性要求。
+- 要求分散多个章节：完整招标文件覆盖公告/须知/采购需求/评审或评分/合同/格式等，同一要求常跨章节呼应。
+- 扩充样本覆盖工程 EPC、指挥中心建设、教学平台、医疗设备、评分细则密集等更多版面与条款形态；**未取得/未选用纯扫描招标文件**，均为带文本层的 PDF。扫描/OCR 对照样本留待后续追加。
 
-## 3. 合成企业材料（9 份，`synthetic: true`）
+## 3. 企业材料
 
-全部位于 `data/seed/synthetic/`，已提交入库。每份 PDF 同时具有：
+### 3.1 真实企业材料（5 份，`committed_to_git=false`）
+
+全部位于 `data/seed/materials/real/`（本地忽略），精确 URL、哈希、合规说明见 `materials/real/manifest.json`：
+
+| document_id | 类型 | 说明 | 页数 | 大小(bytes) |
+|---|---|---|---:|---:|
+| `material_real_001` | 中标候选人公示信息表 | 东莞公共资源交易中心附件 | 2 | 78,607 |
+| `material_real_002` | 中标候选人公示附件 | 北京市大兴区政府网站附件 | 7 | 150,571 |
+| `material_real_003` | 中标候选人公示附件 | 北京市公共资源交易平台附件 | 7 | 159,200 |
+| `material_real_004` | 中标候选人公示信息表 | 公共资源交易公示附件（百度智能云 CDN） | 3 | 107,753 |
+| `material_real_005` | 上市公司年度报告（含审计报告） | 上海证券交易所浦发银行 2024 年报 | 444 | 39,565,794 |
+
+> 合规提示：真实企业公示信息/上市公司年报含公开主体信息；仅用于内部研究与展示评测，外发或再分发前须重新评估合规要求；真实分析仍需逐份勾选“允许外部处理”。其中 `material_real_005` 约 38MB，仍只保存在本地，不入 Git。
+
+### 3.2 合成企业材料（9 份，`synthetic: true`）
+
+全部位于 `data/seed/materials/synthetic/`，已提交入库。每份 PDF 同时具有：
 
 - 文件名以 `synthetic_` 开头；
 - PDF 内可见水印 `合成演示材料 | SYNTHETIC`、顶部红字 `SYNTHETIC | 合成演示材料 | 非真实文件`、页脚 `synthetic: true`；
-- `synthetic/materials.json` 与根 `manifest.json` 中 `synthetic: true`、`origin: "synthetic"`；
+- `materials/synthetic/manifest.json` 中 `synthetic: true`、`origin: "synthetic"`；
 - 虚构公司 `星澜智算科技（演示）有限公司`、虚构信用代码 `SYNTHETIC-DEMO-910001`、虚构人物 `演示人员甲/乙`、虚构证书编号与虚构金额；不含真实个人、企业或敏感信息。
 
 | material_id | 文件 | 类型 | 关键设定 | 对应测试目的 |
@@ -75,121 +107,104 @@ data/seed/
 
 合成材料由 `experiments/dataset/generate_synthetic.py` 使用 reportlab 生成，生成过程确定性（固定元数据与 invariant 参数），重复运行得到相同 SHA-256。生成脚本不采集任何真实数据。
 
-## 4. JSON 数据结构
+## 4. 标注与评测样本（`annotations/`）
 
-### 4.1 `manifest.json`
+### 4.1 `annotations/tender_001/`
 
-顶层含 `schema_version`、`files`（12 项：3 份真实 + 9 份合成）、`counts`、`data_policy`。`files` 每项最低包含：
+- `requirements.json`：主样本 `tender_001` 的 **25 条**人工标注要求，类别分布 `qualification` 6、`business` 4、`technical` 6、`scoring` 4、`submission` 5。
+  - 标注者：EXP-01 执行代理逐页阅读并手工录入（非自动批量抽取）；**未经人类领域专家或第二标注者独立复核**。
+  - 每条字段：`requirement_id`、`category`、`description`、`mandatory`、`document_id`、`page_number`、`printed_page_number`、`source_text`、`package_scope`、`annotation_notes.{atomicity,mandatory,uncertainty}`。
+  - `source_text` 为对应页面的连续原文片段，**不含省略号或模型补写**；`validate.py` 对 `source_text` 和页面文本统一去除空白后做连续子串匹配（接受 `pdftotext` 默认与 `-layout` 任一输出模式）。
+- `matching_cases.json`：**10 个案例**，参考日期 `2025-08-28`，覆盖六类状态：`matched` 3、`missing` 2、`mismatch` 2、`expired` 1、`pending_review` 1、`partially_matched` 1；材料来源为 `materials/synthetic/manifest.json` 的 9 份合成材料。
 
-```json
-{
-  "document_id": "tender_001",
-  "file_name": "...pdf",
-  "local_path": "raw/...pdf",
-  "origin": "public_real",
-  "announcement_url": "实际公告页",
-  "download_url": "实际文件地址",
-  "retrieved_at": "2026-12-20",
-  "sha256": "实际哈希",
-  "size_bytes": 1264772,
-  "page_count": 73,
-  "language": "zh-CN",
-  "content_features": ["text_layer", "tables", "..."],
-  "redistribution_note": "公开可下载；平台页面未明示再分发许可，标注为仅内部研究，入库/再分发待确认（committed_to_git=false）",
-  "committed_to_git": false
-}
-```
+### 4.2 `annotations/tender_004/`
 
-- `local_path` 均相对 `data/seed/`。
-- 合成材料 `origin` 为 `synthetic`，URL 为 `null`，额外包含 `synthetic: true`、`generation_method`、`test_purpose`、`valid_from`、`valid_until`、`facts`。
-- 真实材料的 `download_page_url` 记录实际发现附件链接的页面（`tender_001` 与公告页不同）。
+- `requirements.json`：扩充样本 `tender_004` 的 **15 条**人工整理要求，覆盖 `qualification` 7、`submission` 3、`business` 2、`scoring` 2、`technical` 1；参考日期 `2025-05-16`。
+- `matching_cases.json`：**11 个案例**，参考日期 `2025-05-16`，状态分布 `matched` 2、`partially_matched` 1、`mismatch` 3、`missing` 2、`pending_review` 3；材料来源为 `materials/real/manifest.json` 中 4 份真实中标候选人公示材料（`material_real_001`~`004`）。
+- 跨项目材料仅作为候选证据用于测试检索与判定边界：数值/条款等价（如投标有效期 90 日）可正向匹配；其它项目的工期、保证金、资质类别不得当作对 `tender_004` 的响应。
 
-### 4.2 `requirements_ground_truth.json`
+### 4.3 匹配状态口径
 
-主样本：`tender_001`（河南广播电视台大象 AI 技术支撑平台项目招标文件）。
-
-- 标注者：EXP-01 执行代理逐页阅读并手工录入（AI 执行代理，非自动批量抽取）；**未经人类领域专家或第二标注者独立复核**，验收要求人工抽查时应以此为前提。方法是用 `pdftotext` 辅助定位页面文本，再由执行代理阅读、拆分、撰写描述与说明；不是自动标注后冒充人工 Ground Truth。
-- 共 **25 条**（P0 要求 ≥15，未扩展到 P1 的 30–50），类别分布：
-  - `qualification` 6 条（营业执照、财务报告、纳税、社保、无重大违法声明、信用截图）
-  - `business` 4 条（交货完工期、质保/故障响应、培训、履约保函）
-  - `technical` 6 条（★GPU 带宽/互联、CPU 主频核数、批量复制 OS 及检测报告、★国产 GPU 厂商支持、★管理授权 70 节点、★AIGC 用量配额）
-  - `scoring` 4 条（类似业绩计分、ISO 认证计分、★负偏离扣分、一般项负偏离扣分）
-  - `submission` 5 条（加密上传、单一方案、上传/解密失败拒收、90 日历日有效期、盖章齐全）
-- 每条字段：`requirement_id`、`category`、`description`、`mandatory`、`document_id`、`page_number`、`printed_page_number`、`source_text`、`package_scope`、`annotation_notes.{atomicity,mandatory,uncertainty}`。
-- `page_number` 为从 1 开始的 PDF 物理页码；该文件页脚印刷页码与物理页码一致，`printed_page_number` 同值保存。
-- `source_text` 为对应页面的连续原文片段，**不含省略号或模型补写**。PDF 表格提取可能把行标签插进单元格中间，遇到这种情况只引用该单元格中连续可验证的片段，并在 `annotation_notes.atomicity/uncertainty` 说明上下文。`validate.py` 对 `source_text` 和页面文本统一去除空白后做连续子串匹配（接受 `pdftotext` 默认与 `-layout` 任一输出模式）。
-- `mandatory` 解释：`true` 表示明确要求必须满足/提供（资格审查、符合性审查、必须提交的证明等）；`false` 表示评分项、可扣分项或评分型技术参数。每条均有简短 `mandatory` 说明与不确定项说明（如“★负偏离按评分扣分而非明确废标”“p43 与 p57 响应时限口径差异”“≥约 18.5 小时”边界模糊等）。
-
-### 4.3 `matching_cases.json`
-
-- 参考日期：`2025-08-28`（`tender_001` p4 投标截止/开标时间，p7 投标有效期起算依据）。
-- 共 **10 个案例**，覆盖六类状态：`matched` 3、`missing` 2、`mismatch` 2、`expired` 1、`pending_review` 1（跨文档冲突）、`partially_matched` 1。
-- 每条含 `case_id`、`title`、`case_type`、`requirement_id`、`target_scope`、`material_ids`、`evidence`、`expected_status`、`expected_score_note`、`reason`；缺失案例另含 `missing_disclaimer`。
-- 所有 `requirement_id` 均链接到 `requirements_ground_truth.json`，所有 `material_id` 均链接到合成材料；缺失案例不附任何材料证据，并明确写明 missing 的语义边界。
-
-### 4.4 匹配状态口径
-
-沿用探索 README 的六类：`matched`、`missing`、`partially_matched`、`mismatch`、`expired`、`pending_review`。
+六类状态：`matched`、`missing`、`partially_matched`、`mismatch`、`expired`、`pending_review`。
 
 - `missing`：当前材料集中未找到证据；不得表述为企业实际不具备资格。
 - `expired`：证据存在但有效期截至参考日期已过期。
 - `pending_review`：存在跨文档冲突/信息不足，不能自动下结论，需人工复核。
 - `partially_matched`：部分要素匹配但完整性/形式仍不足。
+- `missing` 案例的 `evidence` 必须为空；`material_ids` 可列出检索过的候选材料（也可为空），仅表示检索范围而非证据。
 
-## 5. 真实与合成边界
+## 5. JSON 数据结构
 
-- `public_real` 的 3 份文件是真实政府采购公开文件，仅作为解析/匹配/演示样本；未宣称其允许再分发。
+三个 manifest 顶层均含 `schema_version`、`dataset`、`generated_at`、`paths_are_relative_to: "data/seed/"`、`files`、`counts`，并附各自的数据政策/合规说明：
+
+- `tenders/manifest.json`：8 份真实招标文件。每项含 `document_id`、`title`、`file_name`、`local_path`、`origin: "public_real"`、`synthetic: false`、`download_url`、来源页面/公告 URL、`retrieved_at`、`sha256`、`size_bytes`、`page_count`、`language`、`redistribution_note`、`committed_to_git: false` 等。
+- `materials/real/manifest.json`：5 份真实企业材料，字段同上，并含 `compliance_note`。
+- `materials/synthetic/manifest.json`：9 份合成材料。顶层额外含 `synthetic: true`、`notice`、`company_name`、`company_credit_code`、`generator`；每项含 `document_id`/`material_id`、`origin: "synthetic"`、`synthetic: true`、`committed_to_git: true`、`generation_method`、`test_purpose`/`purpose`、`document_type`、`valid_from`、`valid_until`、`facts` 等。
+
+标注文件通过 `document_id` 关联招标文件、通过 `material_id(s)` 关联材料清单；`validate.py` 会检查清单、哈希、PDF 页数、原文引文与案例元数据一致性。
+
+## 6. 真实与合成边界
+
+- `public_real` 的真实招标文件/企业材料仅作为解析/匹配/演示样本；未宣称其允许再分发，真实 PDF 均不入库。
 - `synthetic` 的 9 份文件全部为虚构演示材料，不能作为真实证照、资质或业绩证明，不得用于真实投标或商业活动。
-- 合成材料文件名、PDF 页面水印/页脚、`materials.json`、根 `manifest.json` 均有明确标记。
+- 合成材料文件名、PDF 页面水印/页脚、`materials/synthetic/manifest.json` 均有明确标记。
 - 未收集真实员工身份证、联系方式、银行信息、私有投标文件或企业敏感材料；合成证件中的身份证标识、联系人、金额等均为虚构占位。
-- 本任务没有 Mock 模型输出；`requirements_ground_truth.json` 与 `matching_cases.json` 是人工/规则整理结果，未调用模型生成。
+- 本任务没有 Mock 模型输出；`annotations/` 下文件是人工/规则整理结果，未调用模型生成。
 
-## 6. 重新获取真实原始文件（新工作区/CI）
+## 7. 重新获取真实原始文件（新工作区/CI）
 
-在仓库根目录执行（建议逐条执行；目标目录 `data/seed/raw/`）：
-
-```bash
-mkdir -p data/seed/raw
-curl -L --fail -o data/seed/raw/henan_ai_support_platform_tender_2025.pdf \
-  'https://zfcg.henan.gov.cn/cmsweb81e27e/henan/rootfiles/2025/08/29/12e6777fac844d5095afae7b52b32de2.pdf'
-curl -L --fail -o data/seed/raw/guangxi_drone_system_tender_2026.pdf \
-  'https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-xc-gov-open-doc/1024FPA/450302/10014175141/202611/3b74b893-1608-4231-bd9c-0b123217debf.pdf'
-curl -L --fail -o data/seed/raw/karamay_property_service_tender_2026.pdf \
-  'https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1023FP/650299/10012238490/202612/615b06d8-ff3a-4174-806f-669e96ee86e7.pdf'
-sha256sum data/seed/raw/*.pdf
-```
-
-期望 SHA-256：
-
-```text
-7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7  data/seed/raw/henan_ai_support_platform_tender_2025.pdf
-1e587f70a4e847f2a069dab3a1fc5a3b919e64aa9e2d1a428fd0a3811ecc708d  data/seed/raw/guangxi_drone_system_tender_2026.pdf
-1996934cc0c75c3dfac201efbd71a0dbe9c4505cf5388b2fa4582bc758c7b322  data/seed/raw/karamay_property_service_tender_2026.pdf
-```
-
-若某 URL 返回 403/过期，以 `manifest.json` 中的 `announcement_url`/`download_page_url` 为准重新定位附件；若站点更新导致哈希变化，不要静默替换，需记录到 `experiments/dataset/SOURCE_RESEARCH.md` 和 `manifest.json`。
-
-## 7. 校验方法
+真实 PDF 的路径、URL、SHA-256 均保存在 `tenders/manifest.json` 与 `materials/real/manifest.json`。在仓库根目录可按 manifest 批量下载并校验：
 
 ```bash
-# 完整校验（需本地 raw/*.pdf 已存在；安装 poppler-utils 时还会校验页数与 source_text 原文）
+python3 - <<'PY'
+import hashlib, json, shutil, urllib.request
+from pathlib import Path
+
+seed = Path("data/seed")
+for rel in ("tenders/manifest.json", "materials/real/manifest.json"):
+    data = json.loads((seed / rel).read_text(encoding="utf-8"))
+    for entry in data["files"]:
+        path = seed / entry["local_path"]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            print("downloading", entry["document_id"], "->", path)
+            req = urllib.request.Request(
+                entry["download_url"], headers={"User-Agent": "Mozilla/5.0"}
+            )
+            with urllib.request.urlopen(req, timeout=60) as resp, path.open("wb") as fh:
+                shutil.copyfileobj(resp, fh)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        assert digest == entry["sha256"], f"sha256 mismatch: {entry['document_id']}"
+        print("OK", entry["document_id"])
+PY
+```
+
+若某 URL 返回 403/过期，以清单中的 `announcement_url` / `source_page_or_site` 为准重新定位附件；若站点更新导致哈希变化，不要静默替换，需记录到 `experiments/dataset/SOURCE_RESEARCH*.md` 和对应 manifest。
+
+## 8. 校验方法
+
+```bash
+# 完整校验（本地真实 PDF 已存在；安装 poppler-utils 时还会校验页数、哈希与原文引文）
 python3 experiments/dataset/validate.py
 
 # 仅校验 JSON/合成材料（未下载真实 PDF 时使用）
 python3 experiments/dataset/validate.py --allow-missing-raw
 ```
 
-`validate.py` 主要使用 Python 标准库；`pdftotext`/`pdfinfo` 存在时自动加强校验，不存在时给出 warning 而不崩溃。校验内容包括：JSON 可解析、manifest 必填字段与路径有效、文件大小/SHA-256、PDF 页数、合成材料标记（文件名/元数据/PDF 文本）、Ground Truth 至少 15 条且覆盖五类且 `source_text` 在对应页连续匹配、案例至少 6 个且包含 2 missing/2 mismatch/1 expired/1 跨文档冲突、案例引用与证据引文存在。
+`validate.py` 主要使用 Python 标准库；`pdftotext`/`pdfinfo` 存在时自动加强校验，不存在时给出 warning 而不崩溃。校验内容包括：
 
-## 8. 已知限制与集成提示
+- 三个 manifest 的路径、必填字段、origin/synthetic/committed_to_git 约束、文件大小/SHA-256、PDF 页数、合成材料 PDF 文本标记；
+- `tender_001` 25 条与 `tender_004` 15 条要求标注的字段、类别覆盖、页码与 `source_text` 原文连续匹配；
+- 两个 `matching_cases.json` 的案例数量/状态汇总一致性、`requirement_id`/`material_id` 引用、`missing` 语义声明，以及所有 evidence quote 在对应 PDF 页/全文中的连续匹配。
 
-- 真实 PDF 未入库，依赖网络重新获取；当前本地工作区已有 `raw/*.pdf` 被忽略但仍可用于运行解析实验。
-- 只有单标注者（AI 执行代理）完成 Ground Truth；建议协调者抽查，第二标注者复核属于 P1。
+## 9. 已知限制与集成提示
+
+- 真实 PDF 不入库，依赖网络重新获取；当前本地工作区已有真实 PDF（被忽略）可用于运行解析/评测实验。
+- Ground Truth 为单标注者（AI 执行代理）整理，建议协调者抽查，第二标注者复核属于后续工作。
 - 没有纯扫描样本；扫描/OCR 评估需另找样本或后续追加。
 - 合成材料为小型单页 PDF，不是复杂扫描件；覆盖了资质/认证/业绩/人员/财务/技术响应及过期、日期不符、名称冲突变体。
-- 其他任务（EXP-03/04/05）可读取：
-  - `data/seed/synthetic/*.pdf` + `synthetic/materials.json`（已入库、可直接用于匹配实验）；
-  - `data/seed/requirements_ground_truth.json`（25 条要求及原文证据）；
-  - `data/seed/matching_cases.json`（期望状态与理由）；
-  - `data/seed/raw/*.pdf`（本地真实文件；跨工作区需先重新下载）。
-- 本目录只由 EXP-01 维护；其他任务可读取但不要修改。根级 README、依赖、CI、`.gitignore` 均未改动。
+- 集成方可读取：
+  - 招标文件/真实材料：`tenders/manifest.json`、`materials/real/manifest.json`（本地 PDF 需自行重新下载）；
+  - 合成材料：`materials/synthetic/*.pdf` + `materials/synthetic/manifest.json`（已入库）；
+  - 标注：`annotations/tender_001/` 与 `annotations/tender_004/`。
+- 本目录由 EXP-01 维护；其他任务可读取但不要修改。

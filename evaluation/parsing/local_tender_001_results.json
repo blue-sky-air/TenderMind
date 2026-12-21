@@ -2,13 +2,13 @@
   "schema_version": "p1-01-evaluation-v1",
   "generated_at": "2026-12-20T12:21:21+00:00",
   "pdf": {
-    "path": "/home/blue/code/TenderMind/data/seed/raw/henan_ai_support_platform_tender_2025.pdf",
+    "path": "data/seed/tenders/raw/henan_ai_support_platform_tender_2025.pdf",
     "sha256": "7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7",
     "size_bytes": 1264772,
     "external_processing_allowed": false
   },
   "ground_truth": {
-    "path": "data/seed/requirements_ground_truth.json",
+    "path": "data/seed/annotations/tender_001/requirements.json",
     "requirement_count": 25
   },
   "parser": {

@@ -54,8 +54,11 @@ contracts/
 frontend/                    # P1-04
 evaluation/parsing/          # P1-01
 evaluation/ai_matching/      # P1-02
-docs/architecture/           # P1-00
-docs/delivery/phase1/        # 各任务只新增自己的文件
+docs/README.md               # 文档索引（当前文档与历史归档）
+docs/architecture/           # 架构与共享契约、流程图
+docs/delivery/phase1/        # 最终验收报告
+docs/archive/                # 历史探索、开发计划与任务级交付记录
+data/seed/                   # 种子数据（当前结构见 data/seed/README.md）
 data/uploads/                # 运行数据，已被 .gitignore 忽略
 experiments/                 # 已验收探索，只读，不在本阶段重写
 ```
@@ -65,7 +68,7 @@ experiments/                 # 已验收探索，只读，不在本阶段重写
 - 其他任务不修改 `backend/pyproject.toml`、`backend/uv.lock`、根 `.gitignore`、根 `.env.example`、`backend/tests/conftest.py`。
 - 其他任务不修改 `backend/app/schemas/`、`backend/app/core/config.py`、`backend/app/core/policy.py`、`backend/app/ports.py`；缺少接口或依赖时在各自交付文档提出，由协调者统一调整。
 - `data/seed/` 和 `experiments/` 只读；新结果写入 `evaluation/` 或本地忽略目录。
-- `data/seed/raw/*`、`data/uploads/`、本地原始解析输出不得入库。
+- `data/seed/tenders/raw/*`、`data/seed/materials/real/*`、`data/uploads/`、本地原始解析输出不得入库。
 
 ## 3. 外部数据许可与演示模式
 

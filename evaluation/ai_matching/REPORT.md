@@ -5,8 +5,8 @@
 - 离线就绪记录：`evaluation/ai_matching/readiness.json`
 - 真实评测脱敏汇总：`evaluation/ai_matching/real_eval_summary.json`
 - 参考日期：`2025-08-28`
-- 同题输入：`tender_001`（本地公开真实 PDF，经评测适配器转为 `ParsedDocument`）+ 9 份 `data/seed/synthetic/` 合成企业材料
-- Golden：`requirements_ground_truth.json` 25 条抽样要求；`matching_cases.json` 10 个匹配案例
+- 同题输入：`tender_001`（本地公开真实 PDF，经评测适配器转为 `ParsedDocument`）+ 9 份 `data/seed/materials/synthetic/` 合成企业材料
+- Golden：`data/seed/annotations/tender_001/requirements.json` 25 条抽样要求；`data/seed/annotations/tender_001/matching_cases.json` 10 个匹配案例
 - Prompt 版本：`select_requirement_candidates_v1`、`extract_requirements_v1`、`extract_material_facts_v2`、`match_evidence_v1`
 - 模型配置：OpenCode Go 订阅 OpenAI 兼容端点 `https://opencode.ai/inference/go/openai/v1`，主模型 `deepseek-v4.1-flash`（显示名 DeepSeek V4.1 Flash 1214），备用模型预留 `hy4-flash`（未评测/不自动切换）；请求携带 `User-Agent: TenderMind/0.1`、稳定 `x-opencode-session`，`LLM_REASONING_EFFORT=none`，验收运行 `LLM_TIMEOUT_SECONDS=180`、`LLM_MAX_RETRIES=1`
 

@@ -31,8 +31,12 @@ from app.schemas.validation import (
 from app.services.parsing import DocumentParsingService
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_PDF = REPO_ROOT / "data" / "seed" / "raw" / "henan_ai_support_platform_tender_2025.pdf"
-DEFAULT_GT = REPO_ROOT / "data" / "seed" / "requirements_ground_truth.json"
+DEFAULT_PDF = (
+    REPO_ROOT / "data" / "seed" / "tenders" / "raw" / "henan_ai_support_platform_tender_2025.pdf"
+)
+DEFAULT_GT = (
+    REPO_ROOT / "data" / "seed" / "annotations" / "tender_001" / "requirements.json"
+)
 DEFAULT_OUTPUT = REPO_ROOT / "evaluation" / "parsing" / "local_tender_001_results.json"
 DEFAULT_RAW_OUTPUT = REPO_ROOT / "data" / "tmp" / "evaluation" / "tender_001.parsed.json"
 

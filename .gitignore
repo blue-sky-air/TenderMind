@@ -28,6 +28,9 @@ backend/.local/
 backend/raw_outputs/
 *.log
 
+# Generated diagram tool working artifacts (final HTML lives in docs/)
+.archify/
+
 # OS / editor
 .DS_Store
 .idea/

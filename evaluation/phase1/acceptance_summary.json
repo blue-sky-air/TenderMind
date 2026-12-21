@@ -16,7 +16,7 @@
       "version": "mineru-pipeline-3.4.4",
       "mode": "remote",
       "external_processing_used": true,
-      "raw_output_path": "/home/blue/code/TenderMind/data/tmp/mineru/tender_001/middle.json",
+      "raw_output_path": "data/tmp/mineru/tender_001/middle.json",
       "duration_ms": 63760,
       "page_count": 73,
       "block_count": 616,
@@ -66,7 +66,7 @@
     },
     "remote_summary": {
       "elapsed_ms_including_remote_calls": 63792,
-      "raw_output_path": "/home/blue/code/TenderMind/data/tmp/mineru/tender_001/middle.json",
+      "raw_output_path": "data/tmp/mineru/tender_001/middle.json",
       "table_count": 42,
       "tables_with_row_shape_issues": 12,
       "warning_codes": [

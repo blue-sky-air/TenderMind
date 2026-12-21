@@ -3,7 +3,7 @@
   "document_id": "tender_001",
   "reference_date": "2025-08-28",
   "reference_date_basis": "tender_001 p4 投标截止/开标日期 2025年8月28日 9:00；p7 投标有效期自投标截止之日起算",
-  "material_source": "synthetic/materials.json",
+  "material_source": "materials/synthetic/manifest.json",
   "status_vocabulary": [
     "matched",
     "missing",

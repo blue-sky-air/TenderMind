@@ -9,7 +9,7 @@
 
 已完成 P0 范围内的种子数据集与最小 Ground Truth：
 
-- 搜集并下载了 **3 份真实、公开可访问的中文招标文件 PDF**，覆盖 IT/软件、货物/系统集成、物业服务三个场景，来源、公告页、附件页、日期、大小、页数和 SHA-256 均已记录在 `data/seed/manifest.json`。
+- 搜集并下载了 **3 份真实、公开可访问的中文招标文件 PDF**，覆盖 IT/软件、货物/系统集成、物业服务三个场景，来源、公告页、附件页、日期、大小、页数和 SHA-256 均已记录在 `data/seed/tenders/manifest.json`。
 - 生成并提交了 **9 份明确标记 `synthetic: true` 的小型合成企业材料 PDF**（营业执照、ISO9001 有效证书、ISO27001 过期变体、3 份不同用途的业绩证明、人员资质、2024 财务审计报告摘要、含负偏离的技术参数响应表），支持正向、缺失、不匹配、过期、冲突、部分匹配测试。
 - 以 `tender_001`（河南广播电视台大象 AI 技术支撑平台项目招标文件）为主样本，完成 **25 条**人工阅读式原子要求标注，覆盖 `qualification`(6)、`business`(4)、`technical`(6)、`scoring`(4)、`submission`(5)，每条含物理页码、连续原文、`mandatory` 及拆分/强制性/不确定项说明。
 - 设计并写入 **10 个**匹配/风险案例，覆盖六类状态：`matched` 3、`missing` 2、`mismatch` 2、`expired` 1、`pending_review` 1（跨文档名称/信用代码冲突）、`partially_matched` 1，所有缺失案例均明确“missing 仅表示当前材料集中未找到证据，不代表企业实际不具备资格”。
@@ -24,18 +24,18 @@
 
 ### 数据（`data/seed/`，由 EXP-01 独占）
 
-- `data/seed/manifest.json`：12 个文件元数据、URL、SHA-256、大小、页数、特征、来源说明、再分发说明与 `data_policy`。
-- `data/seed/requirements_ground_truth.json`：主样本 `tender_001` 25 条人工标注要求（含 `requirement_id`、类别、描述、`mandatory`、`document_id`、`page_number`、`printed_page_number`、`source_text`、`package_scope`、`annotation_notes`）。
-- `data/seed/matching_cases.json`：10 个匹配/风险案例，参考日期 `2025-08-28`，覆盖六类状态。
+- `data/seed/tenders/manifest.json`：8 份真实招标文件元数据（原始 3 份 + 扩充 5 份），含 URL、SHA-256、大小、页数、特征、来源说明、再分发说明与数据政策；真实企业材料与合成材料分别见 `data/seed/materials/real/manifest.json` 与 `data/seed/materials/synthetic/manifest.json`。
+- `data/seed/annotations/tender_001/requirements.json`：主样本 `tender_001` 25 条人工标注要求（含 `requirement_id`、类别、描述、`mandatory`、`document_id`、`page_number`、`printed_page_number`、`source_text`、`package_scope`、`annotation_notes`）。
+- `data/seed/annotations/tender_001/matching_cases.json`：10 个匹配/风险案例，参考日期 `2025-08-28`，覆盖六类状态。
 - `data/seed/README.md`：目录结构、真实/合成边界、Schema、重新获取命令、校验方法、已知限制与集成提示。
-- `data/seed/.gitignore`：排除 `raw/*` 原始公开 PDF（保留 `raw/.gitkeep`）。
-- `data/seed/raw/`：3 份真实公开 PDF 的本地副本（**被 `.gitignore` 排除，不提交进 Git**；可用 README 第 6 节命令重新下载）。
-- `data/seed/synthetic/`：9 份合成 PDF + `materials.json`（含 `synthetic: true`、虚构事实字段、哈希、测试目的）。
-- `data/seed/excerpts/README.md`：说明本轮不单独提交摘录文件。
+- `data/seed/.gitignore`：排除 `tenders/raw/*.pdf` 与 `materials/real/*.pdf` 真实 PDF（保留各自 `.gitkeep`）。
+- `data/seed/tenders/raw/`：3 份真实公开 PDF 的本地副本（**被 `.gitignore` 排除，不提交进 Git**；可用 README 第 6 节命令重新下载）。
+- `data/seed/materials/synthetic/`：9 份合成 PDF + `materials/synthetic/manifest.json`（含 `synthetic: true`、虚构事实字段、哈希、测试目的）。
+- 原 `data/seed/excerpts/` 仅为说明性占位，已在 2026-12-21 结构整理时移除。
 
 ### 代码与文档（`experiments/dataset/`，由 EXP-01 独占）
 
-- `experiments/dataset/generate_synthetic.py`：可复现生成 9 份合成 PDF 与 `materials.json`（使用 reportlab，固定元数据/invariant，重复生成哈希一致）。
+- `experiments/dataset/generate_synthetic.py`：可复现生成 9 份合成 PDF 与 `materials/synthetic/manifest.json`（使用 reportlab，固定元数据/invariant，重复生成哈希一致）。
 - `experiments/dataset/validate.py`：标准库优先的校验脚本，校验 JSON/路径/哈希/大小/页数/source_text 连续匹配/合成标记/案例语义。
 - `experiments/dataset/SOURCE_RESEARCH.md`：平台调研记录、候选与淘汰原因、扫描件调研结论、许可记录。
 - `experiments/dataset/DELIVERY.md`：本文件。
@@ -44,7 +44,7 @@
 ### 未修改 / 未提交
 
 - 未修改根目录 `README.md`、`docs/exploration/*`、其他任务目录、根级 `.gitignore`、依赖、Docker、CI。
-- 未将 3 份原始公开招标 PDF 提交进 Git（仅存于当前工作区 `data/seed/raw/`，由局部 `.gitignore` 排除）。
+- 未将 3 份原始公开招标 PDF 提交进 Git（仅存于当前工作区 `data/seed/tenders/raw/`，由局部 `.gitignore` 排除）。
 - 未创建任何 PR、未 push、未 merge/rebase。
 
 ## 3. 运行/复现方法
@@ -61,10 +61,10 @@
 运行/校验命令：
 
 ```bash
-# 1) 重新生成合成材料（可选；会写出 9 个 PDF 和 synthetic/materials.json）
+# 1) 重新生成合成材料（可选；会写出 9 个 PDF 和 materials/synthetic/manifest.json）
 python3 experiments/dataset/generate_synthetic.py
 
-# 2) 完整校验（需先按 data/seed/README.md 第6节下载真实 raw/*.pdf）
+# 2) 完整校验（需先按 data/seed/README.md 下载真实 PDF 到 tenders/raw/ 与 materials/real/）
 python3 experiments/dataset/validate.py
 
 # 3) 未下载真实 PDF 时仅校验 JSON/合成材料
@@ -74,8 +74,8 @@ python3 experiments/dataset/validate.py --allow-missing-raw
 git diff --check
 ```
 
-输入：`data/seed/manifest.json`、`requirements_ground_truth.json`、`matching_cases.json`、`synthetic/materials.json` 及本地 raw/synthetic PDF。
-预期输出：`validate.py` 打印实际检查数并输出 `ALL CHECKS PASSED`，退出码 0；重新生成合成材料后 9 个 PDF 的 SHA-256 与 `materials.json`/`manifest.json` 保持一致。
+输入：`data/seed/tenders/manifest.json`、`data/seed/materials/real/manifest.json`、`data/seed/materials/synthetic/manifest.json`、`data/seed/annotations/` 及本地真实 PDF / 合成 PDF。
+预期输出：`validate.py` 打印实际检查数并输出 `ALL CHECKS PASSED`，退出码 0；重新生成合成材料后 9 个 PDF 的 SHA-256 与 `materials/synthetic/manifest.json` 保持一致。
 
 ## 4. 实际验证记录
 
@@ -94,7 +94,7 @@ git diff --check
    - 首次运行 `python3 experiments/dataset/validate.py`：`checks passed: 1087/1090`，发现 2 条案例证据引文与 PDF 文本不一致（`case_002` 有效期格式、`case_009` 完整性说明文本）以及缺少 `DELIVERY.md`；已修正引文并补齐文档。
    - 最终运行 `python3 experiments/dataset/validate.py`：**`checks passed: 1090/1090` → `ALL CHECKS PASSED`，退出码 0**。其中包含：
      - manifest 12 项（真实 3、合成 9）必填字段、路径、大小、SHA-256、PDF 页数；
-     - 合成材料 9 份的 `synthetic=true`、文件名/元数据/PDF 文本标记及与 `materials.json` 哈希一致；
+     - 合成材料 9 份的 `synthetic=true`、文件名/元数据/PDF 文本标记及与 `materials/synthetic/manifest.json` 哈希一致；
      - Ground Truth 25 条：类别齐全、字段完整、`source_text` 在对应物理页连续匹配（空白不敏感，默认与 `-layout` 任一提取结果）；
      - 匹配案例 10 个：状态合法、引用存在、2 missing/2 mismatch/1 expired/1 跨文档冲突、缺失声明齐全、证据引文在合成 PDF 中匹配。
    - 另实际运行 `python3 experiments/dataset/validate.py --allow-missing-raw`：**`checks passed: 1090/1090` → `ALL CHECKS PASSED`，退出码 0**（本地 raw 文件仍存在，因此同样完成文件校验）。
@@ -121,8 +121,8 @@ git diff --check
 
 ## 6. Mock 与真实边界
 
-- **真实处理/真实数据**：`tender_001/002/003` 是实际下载的公开政府采购招标文件 PDF；`requirements_ground_truth.json` 的 `source_text` 是逐条在对应 PDF 页面上匹配校验过的连续原文片段；`matching_cases.json` 的预期状态是基于 `tender_001` 明示规则与参考日期整理，不是模型预测输出。
-- **合成/演示数据**：`data/seed/synthetic/` 下 9 份 PDF 全部是虚构合成材料；文件名 `synthetic_*`、PDF 可见水印与页脚、`materials.json`、根 `manifest.json` 均明确 `synthetic: true`。虚构公司为“星澜智算科技（演示）有限公司”，信用代码 `SYNTHETIC-DEMO-910001`，人物 `演示人员甲/乙`，所有编号、金额、项目、地址均为虚构。
+- **真实处理/真实数据**：`tender_001/002/003` 是实际下载的公开政府采购招标文件 PDF；`annotations/tender_001/requirements.json` 的 `source_text` 是逐条在对应 PDF 页面上匹配校验过的连续原文片段；`annotations/tender_001/matching_cases.json` 的预期状态是基于 `tender_001` 明示规则与参考日期整理，不是模型预测输出。
+- **合成/演示数据**：`data/seed/materials/synthetic/` 下 9 份 PDF 全部是虚构合成材料；文件名 `synthetic_*`、PDF 可见水印与页脚、`materials/synthetic/manifest.json` 均明确 `synthetic: true`。虚构公司为“星澜智算科技（演示）有限公司”，信用代码 `SYNTHETIC-DEMO-910001`，人物 `演示人员甲/乙`，所有编号、金额、项目、地址均为虚构。
 - **没有 Mock 模型输出**：本任务未调用 LLM/Mock provider 生成标注或匹配结果；25 条要求和 10 个案例由执行代理阅读原文后手工整理（非自动批量抽取，亦未调用真实模型分析接口）。
 - **未伪造证据**：未生成伪造扫描件；未在 JSON 中保存伪造的 `bbox`（poppler 文本提取未提供可靠坐标，故未提供该字段）。
 - 合成材料不可用于真实投标、资质申报或商业证明；`missing` 状态不表示企业实际不具备资格。
@@ -132,16 +132,16 @@ git diff --check
 - **真实文件许可风险**：三份公开招标 PDF 未明示再分发许可，当前未提交进 Git；其他工作区/CI 需要联网重新下载（提供 URL + SHA-256）。若 URL 失效或站点更新导致哈希变化，需要重新定位并记录。
 - **标注者单一**：Ground Truth 由 AI 执行代理逐页阅读手工整理，未经人类领域专家或第二标注者复核，可能遗漏隐含要求或判断偏差；P0 未做一致性检查（属 P1）。
 - **无纯扫描样本**：三份 PDF 均有文本层；`tender_001`/`tender_003` 表格复杂、列布局导致 `pdftotext` 将行标签插入文本行，故个别 `source_text` 只取单元格中连续可引用片段，上下文写入 `annotation_notes`。OCR/扫描对照尚未验证。
-- **合成材料规模与形式**：9 份均为单页、文本型 PDF，不是复杂扫描件；`syn_003`/`syn_006` 是故意设置的过期/冲突变体，需按 `materials.json` 的测试目的使用，不能脱离场景当成一致性材料集。
+- **合成材料规模与形式**：9 份均为单页、文本型 PDF，不是复杂扫描件；`syn_003`/`syn_006` 是故意设置的过期/冲突变体，需按 `materials/synthetic/manifest.json` 的测试目的使用，不能脱离场景当成一致性材料集。
 - **规则不确定项**：`tender_001` 中“★”参数是评分扣分项还是废标项、故障响应 24 小时 vs 12/72 小时、`≥约 18.5 小时` 边界、平台域名不一致等已标注在 `annotation_notes.uncertainty`，自动规则实现前需协调者/评审口径。
 - **性能/环境**：数据很小（真实 PDF 共约 2.4 MB），无性能压力；校验脚本依赖 `pdftotext` 时需安装 poppler-utils；无 poppler 时会跳过原文匹配并 warning，不会崩溃。
 
 ## 8. 集成建议
 
 - **优先复用文件**：
-  - 主样本：`tender_001`（PDF 本地 `data/seed/raw/henan_ai_support_platform_tender_2025.pdf`，元数据 `manifest.json`，标注 `requirements_ground_truth.json`）。
-  - 合成材料：`data/seed/synthetic/*.pdf` + `synthetic/materials.json`，可直接给 EXP-04/EXP-05 做匹配正反例与演示数据。
-  - 匹配验证：`data/seed/matching_cases.json`（含期望状态与理由），建议作为 EXP-04 回归测试基线。
+  - 主样本：`tender_001`（PDF 本地 `data/seed/tenders/raw/henan_ai_support_platform_tender_2025.pdf`，元数据 `tenders/manifest.json`，标注 `annotations/tender_001/requirements.json`）。
+  - 合成材料：`data/seed/materials/synthetic/*.pdf` + `materials/synthetic/manifest.json`，可直接给 EXP-04/EXP-05 做匹配正反例与演示数据。
+  - 匹配验证：`data/seed/annotations/tender_001/matching_cases.json`（含期望状态与理由），建议作为 EXP-04 回归测试基线。
 - **建议共享的最小 Schema**：
   - 要求证据字段沿用 README 5.1：`document_id`、`page_number`、`source_text`（另存 `printed_page_number`）。解析器输出应保留物理页码和连续原文；如无可靠 bbox 不要填伪造坐标。
   - 匹配结果枚举统一六类；`missing` 必须带语义说明“当前材料集中未找到证据，不代表企业实际不具备资格”。
@@ -151,7 +151,7 @@ git diff --check
   - 案例参考日期固定为 `2025-08-28`；过期判定需以该参考日（或实际评审基准日）计算，不要用当前系统日期替代历史招标项目的投标截止日。
   - 评分项 `mandatory=false`，勿把★参数负偏离自动等同于资格废标（`tender_001` p64 明确为扣分）。
 - **不兼容/注意事项**：
-  - 原始真实 PDF 未提交到 Git，其他工作区直接运行解析前需按 `data/seed/README.md` 下载；不要在未授权情况下把 `raw/*.pdf` 加入提交。
+  - 原始真实 PDF 未提交到 Git，其他工作区直接运行解析前需按 `data/seed/README.md` 下载；不要在未授权情况下把 `tenders/raw/*.pdf`、`materials/real/*.pdf` 加入提交。
   - 当前 Ground Truth 仅覆盖 `tender_001`，且 25 条是 P0 小样本，不是全量招标文件要求抽取；不要把它当作 `tender_002/003` 的标注。
   - `tender_001` 的结构化表格字段划分（包一/包二）需注意 `package_scope`；合成 `syn_009` 是故意负偏离的响应表，不是有效投标模板。
   - 若后续采用全量/OCR 扫描样本，需新增文本层/OCR 对照与页码证据验证，本轮 `validate.py` 不支持 OCR。

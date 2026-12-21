@@ -2,14 +2,14 @@
   "schema_version": "p1-01-real-mineru-eval-v1",
   "generated_at": "2026-12-21T04:54:31.466171+00:00",
   "pdf": {
-    "path": "data/seed/raw/henan_ai_support_platform_tender_2025.pdf",
+    "path": "data/seed/tenders/raw/henan_ai_support_platform_tender_2025.pdf",
     "sha256": "7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7",
     "size_bytes": 1264772,
     "external_processing_allowed": true,
     "external_processing_note": "协调者于 2026-12-21 在 Phase 1 验收会话中显式授权对公开招标文件 tender_001 进行真实 MinerU 远程对照评测；仅用于解析评测。"
   },
   "ground_truth": {
-    "path": "data/seed/requirements_ground_truth.json",
+    "path": "data/seed/annotations/tender_001/requirements.json",
     "requirement_count": 25
   },
   "parser": {
@@ -17,7 +17,7 @@
     "version": "mineru-pipeline-3.4.4",
     "mode": "remote",
     "external_processing_used": true,
-    "raw_output_path": "/home/blue/code/TenderMind/data/tmp/mineru/tender_001/middle.json",
+    "raw_output_path": "data/tmp/mineru/tender_001/middle.json",
     "duration_ms": 63760,
     "page_count": 73,
     "block_count": 616,
@@ -67,7 +67,7 @@
   },
   "remote_summary": {
     "elapsed_ms_including_remote_calls": 63792,
-    "raw_output_path": "/home/blue/code/TenderMind/data/tmp/mineru/tender_001/middle.json",
+    "raw_output_path": "data/tmp/mineru/tender_001/middle.json",
     "table_count": 42,
     "tables_with_row_shape_issues": 12,
     "warning_codes": [

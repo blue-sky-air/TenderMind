@@ -1,6 +1,10 @@
-# 原始公开招标文件：许可证/再分发许可未明示，本地可保留但不入库
-raw/*
-!raw/.gitkeep
+# 真实公开招标文件：再分发许可未明示，本地可保留但不入库
+tenders/raw/*.pdf
+!tenders/raw/.gitkeep
+
+# 真实企业材料（公开中标候选人公示/年报）：含公开主体信息，仅本地保留不入库
+materials/real/*.pdf
+!materials/real/.gitkeep
 
 # 本地缓存与环境
 __pycache__/

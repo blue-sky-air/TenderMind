@@ -2,7 +2,7 @@
 
 - 日期：2026-12-20
 - 分支：`phase1/parsing`（基线 `a5a2a03`，含 P1-00 共享契约）
-- 数据集：`tender_001`（`data/seed/raw/henan_ai_support_platform_tender_2025.pdf`，73 页，SHA-256 `7e16b513...f43b7`）与 `data/seed/requirements_ground_truth.json`（25 条人工标注要求）
+- 数据集：`tender_001`（`data/seed/tenders/raw/henan_ai_support_platform_tender_2025.pdf`，73 页，SHA-256 `7e16b513...f43b7`）与 `data/seed/annotations/tender_001/requirements.json`（25 条人工标注要求）
 - 正式解析实现：`backend/app/services/parsing/`、`backend/app/providers/mineru/`
 - 机器可读结果：`evaluation/parsing/local_tender_001_results.json`
 
@@ -42,13 +42,12 @@ cd backend
 
 ## 3. `tender_001` 本地通道实际结果
 
-运行命令（本 worktree 中原始 PDF 被 `data/seed/.gitignore` 排除，因此显式指向主工作区本地原始文件；在存在该 PDF 的环境中可省略 `--pdf` 使用默认路径）：
+运行命令（原始 PDF 默认路径为 `data/seed/tenders/raw/henan_ai_support_platform_tender_2025.pdf`；若本地 PDF 被清理，可按 `data/seed/README.md` 重新下载后使用 `--pdf` 指定路径）：
 
 ```bash
-cd /home/blue/code/TenderMind-document-parsing
+cd /home/blue/code/TenderMind
 PYTHONPATH=backend /home/blue/anaconda3/envs/tendermind/bin/python \
-  evaluation/parsing/evaluate_local_tender_001.py \
-  --pdf /home/blue/code/TenderMind/data/seed/raw/henan_ai_support_platform_tender_2025.pdf
+  evaluation/parsing/evaluate_local_tender_001.py
 ```
 
 实际结果（详见 `local_tender_001_results.json`）：

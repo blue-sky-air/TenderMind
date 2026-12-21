@@ -41,8 +41,12 @@ from evaluate_local_tender_001 import (  # noqa: E402
     _warning_summary,
 )
 
-DEFAULT_PDF = REPO_ROOT / "data" / "seed" / "raw" / "henan_ai_support_platform_tender_2025.pdf"
-DEFAULT_GT = REPO_ROOT / "data" / "seed" / "requirements_ground_truth.json"
+DEFAULT_PDF = (
+    REPO_ROOT / "data" / "seed" / "tenders" / "raw" / "henan_ai_support_platform_tender_2025.pdf"
+)
+DEFAULT_GT = (
+    REPO_ROOT / "data" / "seed" / "annotations" / "tender_001" / "requirements.json"
+)
 DEFAULT_OUTPUT = REPO_ROOT / "evaluation" / "parsing" / "real_tender_001_results.json"
 DEFAULT_RAW_OUTPUT = REPO_ROOT / "data" / "tmp" / "evaluation" / "tender_001.mineru.parsed.json"
 

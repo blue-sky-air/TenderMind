@@ -1,7 +1,7 @@
 # EXP-01 来源调研记录（SOURCE_RESEARCH）
 
 调研与下载日期：2026-12-20
-范围：按 `docs/exploration/README.md` 与 `01_DATASET.md` 的 P0 要求，小规模搜集可公开访问、可复现获取的中文招标文件候选；不编写全站爬虫，不绕过验证码、登录、访问控制或反爬机制。
+范围：按 `docs/archive/exploration/README.md` 与 `01_DATASET.md` 的 P0 要求，小规模搜集可公开访问、可复现获取的中文招标文件候选；不编写全站爬虫，不绕过验证码、登录、访问控制或反爬机制。
 
 ## 1. 计划书列出的平台与可访问性实测
 
@@ -39,7 +39,7 @@
 - 采购公告页：`https://zfcg.henan.gov.cn/henan/content?infoId=1824442&channelCode=H600101`（镜像：`https://zhumadian.zfcg.henan.gov.cn/henan/content?infoId=1824442&channelCode=H600101`）
 - 实际发现附件的页面：`https://zfcg.henan.gov.cn/henan/content?infoId=1839291&channelCode=H600102&bz=1`
 - 附件直链：`https://zfcg.henan.gov.cn/cmsweb81e27e/henan/rootfiles/2025/08/29/12e6777fac844d5095afae7b52b32de2.pdf`
-- 本地文件：`data/seed/raw/henan_ai_support_platform_tender_2025.pdf`
+- 本地文件：`data/seed/tenders/raw/henan_ai_support_platform_tender_2025.pdf`
 - 大小/页数：1,264,772 bytes / 73 页
 - SHA-256：`7e16b5137715f100a8bdc6affdf4ba0cb2ce4296dd566c0976e4e30d867f43b7`
 - 文本层/特征：数字生成 PDF，文本可提取（约 44,939 字符），5 个图像对象（非整页扫描）；含多章节、资格审查表、符合性审查表、包一/包二评分表、★参数、两包配置。
@@ -54,7 +54,7 @@
 - 公告日期：2026-11-10
 - 公告/附件页：`http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261110_27656373.htm`
 - 附件直链：`https://obs.gcy.zfcg.gxzf.gov.cn/guangxi-xc-gov-open-doc/1024FPA/450302/10014175141/202611/3b74b893-1608-4231-bd9c-0b123217debf.pdf`
-- 本地文件：`data/seed/raw/guangxi_drone_system_tender_2026.pdf`
+- 本地文件：`data/seed/tenders/raw/guangxi_drone_system_tender_2026.pdf`
 - 大小/页数：665,229 bytes / 82 页
 - SHA-256：`1e587f70a4e847f2a069dab3a1fc5a3b919e64aa9e2d1a428fd0a3811ecc708d`
 - 文本层/特征：数字生成 PDF，文本可提取（约 60,798 字符），6 个图像对象；含公开招标公告、采购需求、投标人须知、评标方法及标准表、合同文本、投标文件格式；专门面向中小企业采购、远程异地评标。
@@ -69,7 +69,7 @@
 - 公告日期：2026-12-19
 - 公告/附件页：`http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202612/t20261219_27913765.htm`
 - 附件直链：`https://zcy-gov-open-doc.oss-cn-north-2-gov-1.aliyuncs.com/1023FP/650299/10012238490/202612/615b06d8-ff3a-4174-806f-669e96ee86e7.pdf`
-- 本地文件：`data/seed/raw/karamay_property_service_tender_2026.pdf`
+- 本地文件：`data/seed/tenders/raw/karamay_property_service_tender_2026.pdf`
 - 大小/页数：507,807 bytes / 57 页
 - SHA-256：`1996934cc0c75c3dfac201efbd71a0dbe9c4505cf5388b2fa4582bc758c7b322`
 - 文本层/特征：数字生成 PDF，文本可提取（约 34,585 字符），0 个图像对象；含服务内容及要求、项目商务要求、评标方法/标准/无效投标条款、投标人须知、合同条款、投标文件格式；服务需求中带 `★` 实质性要求。
@@ -98,7 +98,7 @@
 ## 6. 许可与再分发记录
 
 - 三份真实文件均来自公开的政府采购公告/平台附件，公开可下载；但所访问页面与 PDF 内未发现类似 CC BY/开放数据许可的明示授权，也未逐份确认平台版权声明是否允许转载。
-- 按 `docs/exploration/README.md` 5.3 与 `01_DATASET.md` 2.1：`redistribution_note` 统一标记为“公开可下载；平台页面未明示再分发许可，标注为仅内部研究，入库/再分发待确认”，`committed_to_git: false`；原始 PDF 仅保存在本地 `data/seed/raw/` 并被 `.gitignore` 排除。
+- 按 `docs/archive/exploration/README.md` 5.3 与 `01_DATASET.md` 2.1：`redistribution_note` 统一标记为“公开可下载；平台页面未明示再分发许可，标注为仅内部研究，入库/再分发待确认”，`committed_to_git: false`；原始 PDF 仅保存在本地 `data/seed/tenders/raw/` 并被 `data/seed/.gitignore` 排除。
 - 合成材料由 `experiments/dataset/generate_synthetic.py` 生成，所有企业名、编号、人物、金额、项目均为虚构，可随仓库提交；不含任何真实个人信息或第三方素材（仅使用系统安装的 reportlab 与字体资源生成 PDF，未嵌入第三方图片/Logo）。
 - 当前没有第三方代码/模型依赖进入交付；生成脚本依赖 reportlab（本机已安装），但合成 PDF 已提交，消费方无需安装 reportlab。
 

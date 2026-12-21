@@ -93,7 +93,7 @@ TenderMind/
 │   ├── seed/                    # 种子标注、合成材料与来源说明
 │   ├── uploads/                 # 本地上传文件，忽略入库
 │   └── tmp/                     # 原始解析与运行输出，忽略入库
-├── docs/                        # 架构、开发计划、交付验收与本文档
+├── docs/                        # 文档索引、架构、验收报告与历史归档
 ├── docker-compose.yml
 └── README.md
 ```
@@ -569,7 +569,7 @@ python backend/scripts/export_contract_schemas.py
 ### 7.4 数据集校验
 
 ```bash
-# 完整校验；需要本地真实 raw PDF
+# 完整校验；需要本地真实 PDF（data/seed/tenders/raw、data/seed/materials/real）
 python3 experiments/dataset/validate.py
 
 # 未下载真实 PDF 时，仅校验 JSON 和合成材料
@@ -653,11 +653,11 @@ Phase 2 候选方向：
 |---|---|
 | [README](../README.md) | 项目介绍、部署运行、使用指南、常见问题 |
 | [架构与共享契约](architecture/ARCHITECTURE.md) | 技术决策、数据策略、Schema、状态机、API 和端口 |
-| [Phase 1 开发计划](development/PHASE_1_PLAN.md) | 目标、任务拆分、验收标准与完成定义 |
+| [Phase 1 开发计划（历史归档）](archive/development/PHASE_1_PLAN.md) | 计划目标、任务拆分、验收标准与完成定义 |
 | [Phase 1 最终验收](delivery/phase1/PHASE_1_ACCEPTANCE.md) | 真实模型、MinerU、数据库、Worker 和容器实测结果 |
 | [前端说明](../frontend/README.md) | 前端运行、真实 API/Fixture 边界与测试 |
 | [种子数据集说明](../data/seed/README.md) | 数据来源、合成材料、标注口径、下载与哈希 |
 | [模型评测报告](../evaluation/ai_matching/REPORT.md) | 真实模型指标、方法、限制和主备模型说明 |
 | [解析评估报告](../evaluation/parsing/REPORT.md) | pdfplumber 与真实 MinerU 对照 |
 | [项目计划书](PROJECT_PLAN.md) | 产品目标与整体规划 |
-| [探索任务入口](exploration/README.md) | 早期数据、开源、解析、AI 和 Mini Demo 探索 |
+| [探索任务入口（历史归档）](archive/exploration/README.md) | 早期数据、开源、解析、AI 和 Mini Demo 探索 |

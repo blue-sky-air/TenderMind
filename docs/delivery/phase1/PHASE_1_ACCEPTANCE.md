@@ -2,7 +2,7 @@
 
 - 验收日期：2026-12-21
 - 代码分支：`main`（本地提交，未 push）
-- 适用计划：`docs/development/PHASE_1_PLAN.md`
+- 适用计划：`docs/archive/development/PHASE_1_PLAN.md`
 - 主模型：OpenCode Go 订阅 `deepseek-v4.1-flash`（显示名 DeepSeek V4.1 Flash 1214）
 - 备用模型：已预留 `LLM_BACKUP_MODEL=hy4-flash`（显式手动切换，不自动 fallback；本阶段未评测）
 - 远程解析：真实 MinerU 托管 API v4（`https://mineru.net/api/v4`，实际返回 MinerU `pipeline 3.4.4` 输出）
@@ -110,7 +110,7 @@ Phase 1 的真实垂直闭环已实际跑通：
 - 代码修复：`backend/app/providers/llm/provider.py`、`backend/app/core/config.py`、`backend/app/services/analysis/engine.py`、`backend/app/services/analysis/prompts.py`、`backend/prompts/extract_material_facts_v2.txt`、`backend/app/providers/mineru/{client,adapter,provider}.py`
 - 真实评测：`evaluation/ai_matching/{REPORT.md,real_eval_summary.json,readiness.json,run_evaluation.py}`；`evaluation/parsing/{REPORT.md,real_tender_001_results.json,evaluate_real_mineru.py}`
 - 配置：`.env.example`、`docker-compose.yml`（新增 `LLM_BACKUP_MODEL`、`LLM_ENABLE_THINKING`、`LLM_REASONING_EFFORT` 透传）
-- 交付补记：`docs/delivery/phase1/P1-01.md`、`P1-02.md`、`P1-03.md`、`P1-04.md` 与本文档
+- 交付补记：`docs/archive/delivery/phase1/P1-01.md`、`P1-02.md`、`P1-03.md`、`P1-04.md` 与本文档
 - 机器可读验收汇总：`evaluation/phase1/acceptance_summary.json`
 
 ## 6. 未验证项、已知限制与后续事项

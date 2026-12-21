@@ -5,7 +5,7 @@
 这是一个可运行、可点击的交互原型，用来验证 TenderMind 的核心表达是否清楚：**用户能看到招标要求、匹配材料、风险以及对应的原始证据。**
 
 - 默认分支：`explore/mini-demo`
-- 任务文档：[../../docs/exploration/05_MINI_DEMO.md](../../docs/exploration/05_MINI_DEMO.md)
+- 任务文档：[../../docs/archive/exploration/05_MINI_DEMO.md](../../docs/archive/exploration/05_MINI_DEMO.md)
 - 演示脚本：[DEMO_SCRIPT.md](DEMO_SCRIPT.md)
 - 交付说明：[DELIVERY.md](DELIVERY.md)
 - 合成数据说明：[fixtures/README.md](fixtures/README.md)

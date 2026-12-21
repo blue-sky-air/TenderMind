@@ -305,6 +305,8 @@ Phase 1 仅支持 PDF，每个项目只支持一份招标文件、多份企业�
 - [Phase 1 最终验收报告](docs/delivery/phase1/PHASE_1_ACCEPTANCE.md)：真实模型、MinerU、数据库、Worker 和容器的验收结果。
 - [模型评测报告](evaluation/ai_matching/REPORT.md) 与 [解析评测报告](evaluation/parsing/REPORT.md)：真实模型和解析器的指标、方法与限制。
 - [前端说明](frontend/README.md) 与 [种子数据集说明](data/seed/README.md)：前端开发、API/Fixture 边界、样本来源和哈希。
+- [扩充真实数据集来源调研](experiments/dataset/SOURCE_RESEARCH_EXPANDED.md)：新增 5 份真实招标文件、5 份真实企业材料的来源、哈希、合规说明与测评用法；配套 `data/seed/tenders/manifest.json`、`data/seed/materials/real/manifest.json` 与 `data/seed/annotations/tender_004/`。
 - [项目计划书](docs/PROJECT_PLAN.md)：产品目标、阶段规划和整体背景。
+- [文档索引](docs/README.md)：当前有效文档、历史归档与流程图说明。
 
 > 使用 MinerU 时，界面保留 MinerU / OpenDataLab 署名与许可说明。真实公开招标原始 PDF 的再分发许可未明示，因此只保存在本地忽略目录，不提交到 Git。

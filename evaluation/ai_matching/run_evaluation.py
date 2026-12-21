@@ -191,15 +191,22 @@ def _document_from_manifest(
 
 
 def load_seed_bundle(*, allow_external: bool) -> SeedBundle:
-    manifest = json.loads((SEED_DIR / "manifest.json").read_text(encoding="utf-8"))
-    by_id = {item["document_id"]: item for item in manifest["files"]}
+    tender_manifest = json.loads(
+        (SEED_DIR / "tenders" / "manifest.json").read_text(encoding="utf-8")
+    )
     materials_meta = json.loads(
-        (SEED_DIR / "synthetic" / "materials.json").read_text(encoding="utf-8")
+        (SEED_DIR / "materials" / "synthetic" / "manifest.json").read_text(encoding="utf-8")
     )
+    by_id = {
+        item["document_id"]: item
+        for item in [*tender_manifest["files"], *materials_meta["files"]]
+    }
     ground_truth = json.loads(
-        (SEED_DIR / "requirements_ground_truth.json").read_text(encoding="utf-8")
+        (SEED_DIR / "annotations" / "tender_001" / "requirements.json").read_text(encoding="utf-8")
     )
-    matching_cases = json.loads((SEED_DIR / "matching_cases.json").read_text(encoding="utf-8"))
+    matching_cases = json.loads(
+        (SEED_DIR / "annotations" / "tender_001" / "matching_cases.json").read_text(encoding="utf-8")
+    )
     project = Project(id="eval_proj_tender_001", name="P1-02 种子样本评测项目")
 
     tender_entry = by_id["tender_001"]
@@ -225,7 +232,7 @@ def load_seed_bundle(*, allow_external: bool) -> SeedBundle:
     }
     material_parsed: dict[str, ParsedDocument] = {}
     material_ids: list[str] = []
-    for material in materials_meta["materials"]:
+    for material in materials_meta["files"]:
         material_id = material["material_id"]
         entry = by_id[material_id]
         path = SEED_DIR / entry["local_path"]
@@ -335,7 +342,7 @@ def check_readiness(profiles: list[dict[str, Any]]) -> dict[str, Any]:
     checks["matching_case_errors"] = case_errors
     checks["synthetic_material_count"] = len(bundle.material_ids)
     checks["synthetic_all_marked"] = all(
-        bool(item.get("synthetic")) for item in bundle.materials_meta["materials"]
+        bool(item.get("synthetic")) for item in bundle.materials_meta["files"]
     )
     checks["seed_reference_date"] = bundle.matching_cases.get("reference_date")
     checks["profiles"] = profiles

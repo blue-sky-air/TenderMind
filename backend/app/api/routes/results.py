@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from app.api.deps import DbSession
-from app.schemas.api import MatchReviewRequest
+from app.schemas.api import MatchReviewRequest, TaskStatusUpdate
 from app.schemas.enums import MatchStatus, RiskSeverity, TaskStatus
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
@@ -55,6 +55,21 @@ def list_tasks(
     status: TaskStatus | None = None,
 ) -> list[Task]:
     return analysis_service.list_tasks(session, project_id, status=status)
+
+
+@router.patch("/projects/{project_id}/tasks/{task_id}", response_model=Task)
+def update_task_status(
+    project_id: str,
+    task_id: str,
+    payload: TaskStatusUpdate,
+    session: DbSession,
+) -> Task:
+    return analysis_service.update_task_status(
+        session,
+        project_id=project_id,
+        task_id=task_id,
+        request=payload,
+    )
 
 
 @router.post("/matches/{match_id}/review", response_model=MatchResult)

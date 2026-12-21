@@ -12,7 +12,7 @@ from app.core.time import utcnow
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.schemas.analysis_job import AnalysisJob
-from app.schemas.api import AnalysisCreateRequest
+from app.schemas.api import AnalysisCreateRequest, TaskStatusUpdate
 from app.schemas.enums import DocumentRole, MatchStatus, RiskSeverity, TaskStatus
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
@@ -117,6 +117,22 @@ def list_tasks(
 ) -> list[Task]:
     require_project(session, project_id)
     return analysis_repo.list_task_schemas(session, project_id, status=status)
+
+
+def update_task_status(
+    session: Session,
+    *,
+    project_id: str,
+    task_id: str,
+    request: TaskStatusUpdate,
+) -> Task:
+    require_project(session, project_id)
+    row = analysis_repo.get_task_row(session, task_id, project_id=project_id)
+    if row is None:
+        raise NotFoundError("task_not_found", "未找到指定待办任务")
+    row.status = request.status.value
+    session.commit()
+    return analysis_repo.task_to_schema(row)
 
 
 def resolve_severity_filter(

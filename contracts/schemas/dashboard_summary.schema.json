@@ -1,0 +1,33 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "analyzed_project_count": {
+      "minimum": 0,
+      "title": "Analyzed Project Count",
+      "type": "integer"
+    },
+    "high_risk_count": {
+      "minimum": 0,
+      "title": "High Risk Count",
+      "type": "integer"
+    },
+    "pending_review_count": {
+      "minimum": 0,
+      "title": "Pending Review Count",
+      "type": "integer"
+    },
+    "project_count": {
+      "minimum": 0,
+      "title": "Project Count",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "project_count",
+    "analyzed_project_count",
+    "pending_review_count",
+    "high_risk_count"
+  ],
+  "title": "DashboardSummary",
+  "type": "object"
+}

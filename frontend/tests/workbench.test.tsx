@@ -2,12 +2,13 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Workbench } from "@/components/Workbench";
+import type { BundleData } from "@/lib/types";
 import { contractFixture as demoAnalysisBundle, fixtureBundle } from "./helpers";
 
-function renderWorkbench() {
+function renderWorkbench(bundle: BundleData = fixtureBundle, mode: "api" | "demo" = "demo") {
   return {
     user: userEvent.setup(),
-    ...render(<Workbench bundle={fixtureBundle} mode="demo" />),
+    ...render(<Workbench bundle={bundle} mode={mode} />),
   };
 }
 
@@ -16,15 +17,16 @@ const fetchSpy = vi.fn();
 beforeEach(() => {
   fetchSpy.mockReset();
   vi.stubGlobal("fetch", fetchSpy);
+  window.history.replaceState(null, "", "/");
 });
 
 afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
-  it("展示项目摘要、Fixture 边界、文件、数据来源与 Provider 标识、4 条要求与 MinerU 署名", () => {
-    renderWorkbench();
+describe("TenderMind 证据工作台（Fixture 演示模式）", () => {
+  it("展示项目头部、演示边界、统计、矩阵与 MinerU 署名；文档与分析位于侧滑面板", async () => {
+    const { user } = renderWorkbench();
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "某市政务云安全运维服务采购项目（合成演示）",
@@ -33,21 +35,13 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     expect(banner).toHaveTextContent(/Fixture 演示模式，未执行真实 AI 分析/);
     expect(banner).toHaveTextContent(/NEXT_PUBLIC_DEMO_MODE=true/);
 
-    expect(screen.getByTitle("synthetic_tender_contract_example.pdf")).toBeInTheDocument();
-    expect(screen.getByTitle("synthetic_business_license_example.pdf")).toBeInTheDocument();
-    expect(screen.getByTitle("synthetic_iso27001_expired_example.pdf")).toBeInTheDocument();
-    expect(screen.getByTitle("synthetic_project_performance_example.pdf")).toBeInTheDocument();
-
     expect(screen.getAllByText("合成演示数据").length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/contract_example_fixture/).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/synthetic_fixture/).length).toBeGreaterThan(0);
-    expect(screen.getByText("Fixture 示例")).toBeInTheDocument();
-    expect(screen.getAllByText("禁止外发").length).toBeGreaterThan(0);
-    expect(screen.getByText(/数据来自 P1-00 共享契约示例/)).toBeInTheDocument();
 
     for (const requirement of demoAnalysisBundle.requirements) {
       expect(screen.getByTestId(`req-row-${requirement.id}`)).toBeInTheDocument();
     }
+    expect(screen.getByText("4 / 4")).toBeInTheDocument();
+    expect(screen.getByText("1 / 4 已确认")).toBeInTheDocument();
 
     const mineru = screen.getByRole("region", { name: "MinerU 使用署名" });
     expect(within(mineru).getByText(/LicenseRef-MinerU-Open-Source-License/)).toBeInTheDocument();
@@ -55,6 +49,23 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
       "href",
       "https://github.com/opendatalab/MinerU",
     );
+
+    // 文档、上传与分析操作收进“文档与分析”侧滑面板，默认不渲染。
+    expect(screen.queryByTitle("synthetic_tender_contract_example.pdf")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /文档与分析/ }));
+    const sheet = screen.getByRole("dialog");
+    expect(within(sheet).getByText("项目信息")).toBeInTheDocument();
+    expect(within(sheet).getByTitle("synthetic_tender_contract_example.pdf")).toBeInTheDocument();
+    expect(within(sheet).getByTitle("synthetic_business_license_example.pdf")).toBeInTheDocument();
+    expect(within(sheet).getByTitle("synthetic_iso27001_expired_example.pdf")).toBeInTheDocument();
+    expect(
+      within(sheet).getByTitle("synthetic_project_performance_example.pdf"),
+    ).toBeInTheDocument();
+    expect(within(sheet).getAllByText("禁止外发").length).toBeGreaterThan(0);
+    expect(within(sheet).queryByLabelText("选择招标 PDF")).not.toBeInTheDocument();
+    expect(within(sheet).getByText("示例数据")).toBeInTheDocument();
+    expect(within(sheet).getAllByTitle(/contract_example_fixture/).length).toBeGreaterThan(0);
+    expect(within(sheet).getAllByText(/synthetic_fixture/).length).toBeGreaterThan(0);
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
@@ -65,23 +76,23 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     const statusGroup = screen.getByRole("group", { name: "按匹配状态筛选" });
     const riskGroup = screen.getByRole("group", { name: "按风险等级筛选" });
 
-    await user.click(within(categoryGroup).getByRole("button", { name: "资格要求3" }));
+    await user.click(within(categoryGroup).getByRole("button", { name: /资格要求/ }));
     expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
     expect(screen.getByTestId("req-row-req_003")).toBeInTheDocument();
     expect(screen.queryByTestId("req-row-req_004")).not.toBeInTheDocument();
     expect(screen.getByText("3 / 4")).toBeInTheDocument();
 
-    await user.click(within(categoryGroup).getByRole("button", { name: "全部4" }));
-    await user.click(within(statusGroup).getByRole("button", { name: "材料缺失1" }));
+    await user.click(within(categoryGroup).getByRole("button", { name: /^全部/ }));
+    await user.click(within(statusGroup).getByRole("button", { name: /材料缺失/ }));
     expect(screen.getByTestId("req-row-req_003")).toBeInTheDocument();
     expect(screen.queryByTestId("req-row-req_001")).not.toBeInTheDocument();
     expect(screen.getByText("1 / 4")).toBeInTheDocument();
 
-    await user.click(within(riskGroup).getByRole("button", { name: "高风险3" }));
+    await user.click(within(riskGroup).getByRole("button", { name: /高风险/ }));
     expect(screen.getByTestId("req-row-req_003")).toBeInTheDocument();
     expect(screen.queryByTestId("req-row-req_002")).not.toBeInTheDocument();
 
-    await user.click(within(statusGroup).getByRole("button", { name: "已匹配1" }));
+    await user.click(within(statusGroup).getByRole("button", { name: /已匹配/ }));
     expect(screen.queryByTestId("req-row-req_002")).not.toBeInTheDocument();
     expect(screen.getByText("没有同时符合当前筛选条件的要求")).toBeInTheDocument();
 
@@ -91,7 +102,102 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     expect(screen.getByTestId("req-row-req_004")).toBeInTheDocument();
   });
 
-  it("点击不同矩阵行打开各自独立的证据详情，展示原文、文件名、物理页码、block 与规则", async () => {
+  it("矩阵支持关键词搜索、快捷视图、排序并将状态同步到 URL", async () => {
+    const { user } = renderWorkbench();
+    const search = screen.getByLabelText("搜索要求或证据");
+
+    await user.type(search, "ISO45001");
+    expect(screen.getByTestId("req-row-req_003")).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_001")).not.toBeInTheDocument();
+    expect(screen.getByText("1 / 4")).toBeInTheDocument();
+    expect(window.location.search).toContain("q=ISO45001");
+
+    await user.clear(search);
+    await user.type(search, "有效期至2025年6月30日");
+    expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_002")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "清除筛选" }));
+    expect(screen.getByText("4 / 4")).toBeInTheDocument();
+    expect(window.location.search).toBe("");
+
+    const quickGroup = screen.getByRole("group", { name: "快捷视图" });
+    await user.click(within(quickGroup).getByRole("button", { name: /待人工复核/ }));
+    expect(screen.queryByTestId("req-row-req_002")).not.toBeInTheDocument();
+    expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
+    expect(screen.getByTestId("req-row-req_003")).toBeInTheDocument();
+    expect(screen.getByTestId("req-row-req_004")).toBeInTheDocument();
+    expect(window.location.search).toContain("review=unreviewed");
+
+    await user.click(within(quickGroup).getByRole("button", { name: /高 \/ 严重风险/ }));
+    expect(window.location.search).toContain("focus=high_risk");
+    expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
+    await user.click(within(quickGroup).getByRole("button", { name: /高 \/ 严重风险/ }));
+
+    await user.click(screen.getByRole("combobox", { name: "排序方式" }));
+    await user.click(await screen.findByRole("option", { name: "按匹配状态" }));
+    const orderedRows = screen.getAllByTestId(/^req-row-/);
+    expect(orderedRows.map((row) => row.getAttribute("data-testid"))).toEqual([
+      "req-row-req_002",
+      "req-row-req_003",
+      "req-row-req_004",
+      "req-row-req_001",
+    ]);
+    expect(window.location.search).toContain("sort=status");
+  });
+
+  it("矩阵支持分页与每页条数切换，并可从 URL 恢复筛选和选中的要求", async () => {
+    const requirements = Array.from({ length: 25 }, (_, index) => ({
+      ...fixtureBundle.requirements[1],
+      id: `req_bulk_${index + 1}`,
+      name: `批量要求 ${index + 1}`,
+    }));
+    const matches = requirements.map((requirement, index) => ({
+      ...fixtureBundle.matches[1],
+      id: `match_bulk_${index + 1}`,
+      requirement_id: requirement.id,
+    }));
+    const bulkBundle: BundleData = {
+      ...fixtureBundle,
+      requirements,
+      matches,
+      risks: [],
+      tasks: [],
+    };
+    const bulkRender = renderWorkbench(bulkBundle);
+    const { user } = bulkRender;
+    expect(screen.getByTestId("req-row-req_bulk_1")).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_bulk_21")).not.toBeInTheDocument();
+    expect(screen.getByText("第 1 / 2 页")).toBeInTheDocument();
+    expect(screen.getByText(/显示 1–20 条 · 共 25 条/)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "下一页" }));
+    expect(await screen.findByTestId("req-row-req_bulk_21")).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_bulk_1")).not.toBeInTheDocument();
+    expect(screen.getByText("第 2 / 2 页")).toBeInTheDocument();
+    expect(window.location.search).toContain("page=2");
+
+    await user.click(screen.getByRole("combobox", { name: "每页条数" }));
+    await user.click(await screen.findByRole("option", { name: "50 条/页" }));
+    expect(screen.getByTestId("req-row-req_bulk_1")).toBeInTheDocument();
+    expect(screen.getByText("第 1 / 1 页")).toBeInTheDocument();
+    expect(window.location.search).not.toContain("page=");
+
+    // 复位后从 URL 直接恢复筛选与选中要求。
+    bulkRender.unmount();
+    window.history.replaceState(null, "", "/projects/p1?q=ISO27001&req=req_001");
+    const { user: user2 } = renderWorkbench();
+    expect(screen.getAllByTestId(/^req-row-/)).toHaveLength(1);
+    expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
+    const dialog = screen.getByRole("dialog");
+    expect(
+      within(dialog).getByRole("heading", { name: "ISO27001 信息安全管理体系认证" }),
+    ).toBeInTheDocument();
+    await user2.keyboard("{Escape}");
+    expect(window.location.search).toBe("?q=ISO27001");
+  });
+
+  it("点击不同矩阵行打开各自独立的证据详情，展示原文、文件名、物理页码、技术详情与规则", async () => {
     const { user } = renderWorkbench();
 
     await user.click(screen.getByTestId("req-row-req_001"));
@@ -108,9 +214,11 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     expect(
       within(dialog).getByText("证书有效期至2025-06-30，早于基准日期2025-08-28。"),
     ).toBeInTheDocument();
-    expect(within(dialog).getByText(/contract_example_v1/)).toBeInTheDocument();
+    expect(within(dialog).getAllByText(/contract_example_v1/).length).toBeGreaterThan(0);
+    expect(within(dialog).getByText("证书有效期校验")).toBeInTheDocument();
     expect(within(dialog).getAllByText("已过期").length).toBeGreaterThan(0);
     expect(within(dialog).queryByText("已匹配")).not.toBeInTheDocument();
+    expect(within(dialog).getByRole("navigation", { name: "证据详情导航" })).toBeInTheDocument();
 
     await user.click(within(dialog).getByRole("button", { name: "关闭证据详情" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -164,7 +272,7 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     expect(within(dialog).queryByText("已匹配")).not.toBeInTheDocument();
   });
 
-  it("从风险与待办条目点击可追溯到对应要求与证据", async () => {
+  it("侧栏风险与待办分 Tab 展示，点击条目可追溯到对应要求与证据", async () => {
     const { user } = renderWorkbench();
 
     await user.click(screen.getByTestId("risk-risk_001"));
@@ -173,7 +281,9 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
       within(dialog).getByRole("heading", { name: "ISO27001 信息安全管理体系认证" }),
     ).toBeInTheDocument();
     await user.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
+    await user.click(screen.getByRole("tab", { name: /待办/ }));
     await user.click(screen.getByTestId("task-task_001"));
     dialog = screen.getByRole("dialog");
     expect(
@@ -185,6 +295,18 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     dialog = screen.getByRole("dialog");
     expect(within(dialog).getByRole("heading", { name: "类似政务云运维项目业绩" })).toBeInTheDocument();
     expect(within(dialog).getByText("补充符合时间要求的类似项目业绩")).toBeInTheDocument();
+  });
+
+  it("演示模式下可直接切换待办状态并更新统计与完成度（仅本地状态）", async () => {
+    const { user } = renderWorkbench();
+    await user.click(screen.getByRole("tab", { name: /待办/ }));
+    const card = screen.getByTestId("task-card-task_001");
+    const select = within(card).getByRole("combobox", { name: /任务状态：/ });
+    expect(select).toHaveTextContent("待处理");
+    await user.click(select);
+    await user.click(await screen.findByRole("option", { name: "已完成" }));
+    expect(select).toHaveTextContent("已完成");
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   it("支持键盘 Enter 打开矩阵行、Esc 关闭并恢复焦点", async () => {
@@ -203,7 +325,7 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     await waitFor(() => expect(row).toHaveFocus());
   });
 
-  it("Contract Stub / Mock 与真实 Provider 元数据不会混淆，并明确标注数据来源", () => {
+  it("演示引擎 / 模拟数据与模型分析元数据不会混淆，并明确标注数据来源", async () => {
     const bundle = fixtureBundle;
     const stubBundle = {
       ...bundle,
@@ -213,15 +335,19 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
         model: "stub_model",
       })),
     };
-    render(<Workbench bundle={stubBundle} mode="api" />);
+    const { user } = renderWorkbench(stubBundle, "api");
 
-    expect(screen.getAllByText("Contract Stub").length).toBeGreaterThan(0);
-    expect(screen.queryByText("Provider 结果")).not.toBeInTheDocument();
     expect(screen.getAllByText("合成演示数据").length).toBeGreaterThan(0);
-    expect(screen.queryByText(/Fixture 演示模式/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("note", { name: "Fixture 演示模式边界" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /文档与分析/ }));
+    const sheet = screen.getByRole("dialog");
+    expect(within(sheet).getAllByText("演示引擎").length).toBeGreaterThan(0);
+    expect(within(sheet).getAllByText("stub_model").length).toBeGreaterThan(0);
+    expect(within(sheet).queryByText("模型分析")).not.toBeInTheDocument();
+    expect(within(sheet).queryByText("示例数据")).not.toBeInTheDocument();
   });
 
-  it("Fixture 演示模式人工复核仅改本地状态，明确标注不持久化，并可恢复未复核", async () => {
+  it("演示模式人工复核仅改本地状态，明确标注不持久化，并可恢复未复核", async () => {
     const { user } = renderWorkbench();
 
     expect(screen.getByText("1 / 4 已确认")).toBeInTheDocument();
@@ -234,7 +360,7 @@ describe("TenderMind Phase 1 证据工作台（Fixture 演示模式）", () => {
     await user.type(within(dialog).getByLabelText("复核备注"), "已核实，需补交 ISO45001 证书");
     await user.click(within(dialog).getByRole("button", { name: "确认通过" }));
     expect(
-      within(dialog).getByText(/Fixture 演示模式：复核状态仅更新本地状态，不持久化/),
+      await within(dialog).findByText(/演示模式：复核状态仅更新本地状态，不持久化/),
     ).toBeInTheDocument();
     expect(within(dialog).getAllByText("已确认").length).toBeGreaterThan(0);
 

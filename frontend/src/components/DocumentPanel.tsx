@@ -1,21 +1,30 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { FormEvent } from "react";
+import type { DragEvent, FormEvent } from "react";
+import {
+  CheckCircle2,
+  FileText,
+  Loader2,
+  RefreshCw,
+  UploadCloud,
+  X,
+  XCircle,
+} from "lucide-react";
 import type { Document, DocumentUploadMetadata, DataOrigin, MaterialType } from "@/lib/types";
 import { errorCode, errorMessage } from "@/lib/api";
-import {
-  DATA_ORIGIN_META,
-  MATERIAL_TYPE_LABELS,
-  PARSE_STATUS_META,
-} from "@/lib/labels";
+import { DATA_ORIGIN_META, MATERIAL_TYPE_LABELS, PARSE_STATUS_META } from "@/lib/labels";
 import { formatBytes, formatTimestamp } from "@/lib/viewModel";
+import { cn } from "@/lib/cn";
 import { DataOriginBadge, ParseStatusBadge } from "./badges";
+import { Button } from "./ui/Button";
+import { Checkbox } from "./ui/Checkbox";
+import { Input, Label } from "./ui/Field";
+import { Select } from "./ui/Select";
 
 interface UploadCardProps {
   role: "tender" | "enterprise_material";
   title: string;
-  fileLabel: string;
   submitLabel: string;
   onUpload: (file: File, metadata: DocumentUploadMetadata) => Promise<void>;
 }
@@ -23,39 +32,82 @@ interface UploadCardProps {
 const DATA_ORIGIN_OPTIONS: DataOrigin[] = ["user_upload", "synthetic", "public_real"];
 const MATERIAL_TYPE_OPTIONS = Object.keys(MATERIAL_TYPE_LABELS) as MaterialType[];
 
-function UploadCard({
-  role,
-  title,
-  fileLabel,
-  submitLabel,
-  onUpload,
-}: UploadCardProps) {
+interface QueueEntry {
+  key: string;
+  name: string;
+  status: "pending" | "uploading" | "success" | "error";
+  message?: string;
+}
+
+function fileKey(file: File): string {
+  return `${file.name}-${file.size}-${file.lastModified}`;
+}
+
+function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
   const inputId = `upload-file-${role}`;
   const originId = `upload-origin-${role}`;
   const allowedId = `upload-allowed-${role}`;
   const noteId = `upload-note-${role}`;
   const materialId = `upload-material-${role}`;
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  const [dragging, setDragging] = useState(false);
   const [dataOrigin, setDataOrigin] = useState<DataOrigin>("user_upload");
   const [externalAllowed, setExternalAllowed] = useState(false);
   const [externalNote, setExternalNote] = useState("");
   const [materialType, setMaterialType] = useState<MaterialType>("business_license");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [queue, setQueue] = useState<QueueEntry[]>([]);
+
+  const addFiles = (incoming: File[]) => {
+    if (incoming.length === 0) return;
+    setError(null);
+    const pdfFiles = incoming.filter((item) => item.name.toLowerCase().endsWith(".pdf"));
+    const rejectedCount = incoming.length - pdfFiles.length;
+    if (pdfFiles.length === 0) {
+      setError("仅支持 PDF 文件；DOCX/XLSX 解析暂不支持。");
+      return;
+    }
+    if (rejectedCount > 0) {
+      setError(`已忽略 ${rejectedCount} 个非 PDF 文件；仅支持 PDF 文件。`);
+    }
+    setFiles((current) => {
+      const seen = new Set(current.map(fileKey));
+      const next = [...current];
+      for (const item of pdfFiles) {
+        const key = fileKey(item);
+        if (!seen.has(key)) {
+          seen.add(key);
+          next.push(item);
+        }
+      }
+      return next;
+    });
+  };
+
+  const removeFile = (target: File) => {
+    const key = fileKey(target);
+    setFiles((current) => current.filter((item) => fileKey(item) !== key));
+  };
+
+  const handleDrop = (event: DragEvent<HTMLLabelElement>) => {
+    event.preventDefault();
+    setDragging(false);
+    if (submitting) return;
+    addFiles(Array.from(event.dataTransfer.files ?? []));
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
-    setSuccess(null);
 
-    if (!file) {
+    if (files.length === 0) {
       setError("请先选择 PDF 文件。");
       return;
     }
-    if (!file.name.toLowerCase().endsWith(".pdf")) {
-      setError("仅支持 PDF 文件；DOCX/XLSX 解析不在 Phase 1 范围。");
+    if (files.some((item) => !item.name.toLowerCase().endsWith(".pdf"))) {
+      setError("仅支持 PDF 文件；DOCX/XLSX 解析暂不支持。");
       return;
     }
     if (externalAllowed && externalNote.trim().length === 0) {
@@ -71,141 +123,245 @@ function UploadCard({
       material_type: role === "enterprise_material" ? materialType : null,
     };
 
+    const entries: QueueEntry[] = files.map((item) => ({
+      key: fileKey(item),
+      name: item.name,
+      status: "pending",
+    }));
+    setQueue(entries);
     setSubmitting(true);
-    try {
-      await onUpload(file, metadata);
-      setSuccess(`已上传：${file.name}`);
-      setFile(null);
+    const succeeded: string[] = [];
+    for (const item of files) {
+      const key = fileKey(item);
+      setQueue((current) =>
+        current.map((entry) =>
+          entry.key === key ? { ...entry, status: "uploading", message: undefined } : entry,
+        ),
+      );
+      try {
+        await onUpload(item, metadata);
+        succeeded.push(key);
+        setQueue((current) =>
+          current.map((entry) =>
+            entry.key === key
+              ? { ...entry, status: "success", message: `已上传：${item.name}` }
+              : entry,
+          ),
+        );
+      } catch (uploadError) {
+        setQueue((current) =>
+          current.map((entry) =>
+            entry.key === key
+              ? {
+                  ...entry,
+                  status: "error",
+                  message: `${errorCode(uploadError)}: ${errorMessage(uploadError)}`,
+                }
+              : entry,
+          ),
+        );
+      }
+    }
+    setFiles((current) => current.filter((item) => !succeeded.includes(fileKey(item))));
+    if (succeeded.length > 0) {
       setExternalAllowed(false);
       setExternalNote("");
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    } catch (uploadError) {
-      setError(`${errorCode(uploadError)}: ${errorMessage(uploadError)}`);
-    } finally {
-      setSubmitting(false);
+      if (fileInputRef.current && succeeded.length === entries.length) {
+        fileInputRef.current.value = "";
+      }
     }
+    setSubmitting(false);
   };
 
   return (
     <section
       aria-labelledby={`${role}-upload-heading`}
-      className="rounded-xl border border-line bg-abyss-950/35 px-4 py-4"
+      className="rounded-2xl border border-line bg-canvas/45 p-4"
     >
-      <h3 id={`${role}-upload-heading`} className="text-sm font-semibold text-mist-100">
+      <h3 id={`${role}-upload-heading`} className="flex items-center gap-2 text-sm font-semibold text-ink">
+        <UploadCloud className="size-4 text-accent-strong" aria-hidden="true" />
         {title}
       </h3>
       <form onSubmit={handleSubmit} className="mt-3 space-y-3">
-        <div>
-          <label htmlFor={inputId} className="block text-[11px] text-mist-300">
-            {fileLabel}
-          </label>
+        <label
+          htmlFor={inputId}
+          onDragOver={(event) => {
+            event.preventDefault();
+            if (!submitting) setDragging(true);
+          }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={handleDrop}
+          className={cn(
+            "flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-5 text-center transition-colors",
+            dragging
+              ? "border-accent bg-accent/10"
+              : "border-line-strong bg-surface/50 hover:border-accent/50 hover:bg-accent/[0.04]",
+            submitting && "pointer-events-none opacity-60",
+          )}
+        >
+          <span className="grid size-9 place-items-center rounded-full border border-line-strong bg-elevated text-ink-muted">
+            <UploadCloud className="size-4" aria-hidden="true" />
+          </span>
+          <span className="mt-2 text-sm font-medium text-ink">
+            选择 {role === "tender" ? "招标 PDF" : "企业材料 PDF"} 或拖拽到此处
+          </span>
+          <span className="mt-1 text-xs text-ink-faint">支持批量选择，仅限 PDF 文件</span>
           <input
             ref={fileInputRef}
             id={inputId}
             type="file"
             accept="application/pdf,.pdf"
+            multiple
+            aria-label={role === "tender" ? "选择招标 PDF" : "选择企业材料 PDF"}
             onChange={(event) => {
-              setFile(event.target.files?.[0] ?? null);
-              setError(null);
-              setSuccess(null);
+              addFiles(Array.from(event.target.files ?? []));
+              if (fileInputRef.current) fileInputRef.current.value = "";
             }}
-            className="mt-1 block w-full text-xs text-mist-300 file:mr-3 file:rounded-lg file:border file:border-line file:bg-abyss-850 file:px-3 file:py-1.5 file:text-xs file:text-mist-100 hover:file:border-signal/40"
+            className="sr-only"
           />
-        </div>
+        </label>
+
+        {files.length > 0 ? (
+          <ul className="space-y-1.5" aria-label="待上传文件">
+            {files.map((item) => (
+              <li
+                key={fileKey(item)}
+                className="flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-2 text-xs text-ink"
+              >
+                <FileText className="size-3.5 shrink-0 text-accent-strong" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate" title={item.name}>
+                  {item.name}
+                </span>
+                <span className="shrink-0 text-ink-faint">{formatBytes(item.size)}</span>
+                <button
+                  type="button"
+                  onClick={() => removeFile(item)}
+                  disabled={submitting}
+                  aria-label={`移除 ${item.name}`}
+                  className="rounded p-0.5 text-ink-faint transition-colors hover:bg-elevated hover:text-ink disabled:opacity-50"
+                >
+                  <X className="size-3.5" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
 
         {role === "enterprise_material" ? (
           <div>
-            <label htmlFor={materialId} className="block text-[11px] text-mist-300">
-              材料类型
-            </label>
-            <select
+            <Label htmlFor={materialId}>材料类型</Label>
+            <Select
               id={materialId}
               value={materialType}
-              onChange={(event) => setMaterialType(event.target.value as MaterialType)}
-              className="mt-1 w-full rounded-lg border border-line bg-abyss-900 px-2.5 py-1.5 text-xs text-mist-100"
-            >
-              {MATERIAL_TYPE_OPTIONS.map((type) => (
-                <option key={type} value={type}>
-                  {MATERIAL_TYPE_LABELS[type]}（{type}）
-                </option>
-              ))}
-            </select>
+              onValueChange={(value) => setMaterialType(value as MaterialType)}
+              options={MATERIAL_TYPE_OPTIONS.map((type) => ({
+                value: type,
+                label: MATERIAL_TYPE_LABELS[type],
+              }))}
+              className="mt-1.5"
+            />
           </div>
         ) : null}
 
         <div>
-          <label htmlFor={originId} className="block text-[11px] text-mist-300">
-            数据来源
-          </label>
-          <select
+          <Label htmlFor={originId}>数据来源</Label>
+          <Select
             id={originId}
             value={dataOrigin}
-            onChange={(event) => setDataOrigin(event.target.value as DataOrigin)}
-            className="mt-1 w-full rounded-lg border border-line bg-abyss-900 px-2.5 py-1.5 text-xs text-mist-100"
-            title={DATA_ORIGIN_META[dataOrigin].hint}
-          >
-            {DATA_ORIGIN_OPTIONS.map((origin) => (
-              <option key={origin} value={origin}>
-                {DATA_ORIGIN_META[origin].label}（{origin}）
-              </option>
-            ))}
-          </select>
-          <p className="mt-1 text-[10px] leading-relaxed text-mist-500">
+            onValueChange={(value) => setDataOrigin(value as DataOrigin)}
+            options={DATA_ORIGIN_OPTIONS.map((origin) => ({
+              value: origin,
+              label: DATA_ORIGIN_META[origin].label,
+            }))}
+            className="mt-1.5"
+          />
+          <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
             {DATA_ORIGIN_META[dataOrigin].hint}
           </p>
         </div>
 
-        <div className="rounded-lg border border-line/80 bg-abyss-900/50 px-3 py-2.5">
-          <label htmlFor={allowedId} className="flex items-start gap-2 text-xs text-mist-300">
-            <input
-              id={allowedId}
-              type="checkbox"
-              checked={externalAllowed}
-              onChange={(event) => setExternalAllowed(event.target.checked)}
-              className="mt-0.5 accent-signal"
-            />
-            <span>
-              允许外部处理（远程 MinerU / LLM）
-              <span className="mt-0.5 block text-[10px] leading-relaxed text-mist-500">
-                默认禁止外发；即使配置了 API Key，未显式授权也不会进入远程处理。
-              </span>
-            </span>
-          </label>
+        <div className="rounded-xl border border-line bg-surface/60 px-3 py-3">
+          <Checkbox
+            id={allowedId}
+            checked={externalAllowed}
+            onCheckedChange={setExternalAllowed}
+            disabled={submitting}
+            label="允许外部处理（远程 MinerU / LLM）"
+            description="默认禁止外发；即使配置了 API Key，未显式授权也不会进入远程处理。"
+          />
           {externalAllowed ? (
-            <div className="mt-2">
-              <label htmlFor={noteId} className="block text-[10px] text-warn">
+            <div className="mt-3">
+              <Label htmlFor={noteId} className="text-warn">
                 外发许可说明（必填）
-              </label>
-              <input
+              </Label>
+              <Input
                 id={noteId}
                 type="text"
                 value={externalNote}
                 onChange={(event) => setExternalNote(event.target.value)}
                 placeholder="填写授权依据或限制说明"
-                className="mt-1 w-full rounded-lg border border-warn/35 bg-abyss-950/60 px-2.5 py-1.5 text-xs text-mist-100 placeholder:text-mist-500/70"
+                className="mt-1.5 border-warn/35"
               />
             </div>
           ) : null}
         </div>
 
         {error ? (
-          <p role="alert" className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-[11px] text-risk">
+          <p
+            role="alert"
+            className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs text-risk"
+          >
             {error}
           </p>
         ) : null}
-        {success ? (
-          <p role="status" className="rounded-lg border border-ok/30 bg-ok/10 px-3 py-2 text-[11px] text-ok">
-            {success}
-          </p>
+
+        {queue.length > 0 ? (
+          <ul className="space-y-1.5" aria-live="polite">
+            {queue.map((entry) => (
+              <li
+                key={entry.key}
+                className={cn(
+                  "flex items-center gap-2 rounded-lg border px-2.5 py-2 text-xs",
+                  entry.status === "success"
+                    ? "border-ok/30 bg-ok/10 text-ok"
+                    : entry.status === "error"
+                      ? "border-risk/35 bg-risk/10 text-risk"
+                      : "border-line bg-surface text-ink-muted",
+                )}
+              >
+                {entry.status === "success" ? (
+                  <CheckCircle2 className="size-3.5 shrink-0" aria-hidden="true" />
+                ) : entry.status === "error" ? (
+                  <XCircle className="size-3.5 shrink-0" aria-hidden="true" />
+                ) : entry.status === "uploading" ? (
+                  <Loader2 className="size-3.5 shrink-0 animate-spin" aria-hidden="true" />
+                ) : (
+                  <FileText className="size-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <span className="min-w-0 flex-1 truncate">
+                  {entry.status === "success"
+                    ? entry.message
+                    : entry.status === "error"
+                      ? `${entry.name}：${entry.message}`
+                      : entry.status === "uploading"
+                        ? `正在上传 ${entry.name}…`
+                        : `${entry.name} 等待上传`}
+                </span>
+              </li>
+            ))}
+          </ul>
         ) : null}
 
-        <button
+        <Button
           type="submit"
+          variant="primary"
+          size="sm"
+          loading={submitting}
           disabled={submitting}
-          className="rounded-lg border border-signal/40 bg-signal/10 px-3 py-1.5 text-xs font-medium text-signal transition hover:bg-signal/15 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full sm:w-auto"
         >
-          {submitting ? "正在上传…" : submitLabel}
-        </button>
+          {submitting ? "正在上传…" : files.length > 1 ? `${submitLabel}（${files.length}）` : submitLabel}
+        </Button>
       </form>
     </section>
   );
@@ -216,36 +372,45 @@ function DocumentCard({ document }: { document: Document }) {
   return (
     <article
       data-testid={`document-${document.id}`}
-      className="rounded-lg border border-line/80 bg-abyss-950/40 px-3 py-2.5"
+      className="rounded-xl border border-line bg-canvas/45 px-3.5 py-3"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
-          <div className="break-all text-xs font-medium text-mist-100" title={document.file_name}>
-            {document.file_name}
-          </div>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] text-mist-500">
-            <span className="font-mono">{document.id}</span>
-            <span aria-hidden="true">·</span>
-            <span>{document.page_count ? `${document.page_count} 页` : "页数未知"}</span>
-            <span aria-hidden="true">·</span>
-            <span>{formatBytes(document.size_bytes)}</span>
-            {document.material_type ? (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{MATERIAL_TYPE_LABELS[document.material_type]}</span>
-              </>
-            ) : null}
+        <div className="flex min-w-0 items-start gap-2.5">
+          <span
+            className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-line-strong bg-elevated text-ink-muted"
+            aria-hidden="true"
+          >
+            <FileText className="size-4" />
+          </span>
+          <div className="min-w-0">
+            <div
+              className="break-all text-sm font-medium text-ink"
+              title={document.file_name}
+            >
+              {document.file_name}
+            </div>
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-faint">
+              <span>{document.page_count ? `${document.page_count} 页` : "页数未知"}</span>
+              <span aria-hidden="true">·</span>
+              <span>{formatBytes(document.size_bytes)}</span>
+              {document.material_type ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{MATERIAL_TYPE_LABELS[document.material_type]}</span>
+                </>
+              ) : null}
+            </div>
           </div>
         </div>
         <ParseStatusBadge status={document.parse_status} />
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
         <DataOriginBadge origin={document.data_origin} />
         <span
-          className={`rounded border px-1.5 py-0.5 text-[10px] ${
+          className={`rounded-md border px-1.5 py-0.5 text-xs ${
             document.external_processing_allowed
               ? "border-warn/30 bg-warn/5 text-warn"
-              : "border-line bg-abyss-900 text-mist-500"
+              : "border-line bg-surface text-ink-faint"
           }`}
           title={
             document.external_processing_allowed
@@ -255,15 +420,15 @@ function DocumentCard({ document }: { document: Document }) {
         >
           {document.external_processing_allowed ? "允许外发" : "禁止外发"}
         </span>
-        <span className="text-[10px] text-mist-500">{parseMeta.hint}</span>
+        <span className="text-xs text-ink-faint">{parseMeta.hint}</span>
       </div>
       {document.external_processing_allowed && document.external_processing_note ? (
-        <p className="mt-1 text-[10px] text-warn/90">
+        <p className="mt-1.5 text-xs text-warn/90">
           外发说明：{document.external_processing_note}
         </p>
       ) : null}
-      <p className="mt-1 font-mono text-[10px] text-mist-500">
-        created_at: {formatTimestamp(document.created_at)}
+      <p className="mt-2 text-xs text-ink-faint">
+        上传于 {formatTimestamp(document.created_at)}
       </p>
     </article>
   );
@@ -304,27 +469,28 @@ export function DocumentPanel({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-mist-100">文件与解析状态</h2>
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-mist-500">
-          <span>
-            共 {documents.length} 份 · {tenderDocuments.length} 份招标文件 /{" "}
-            {enterpriseDocuments.length} 份企业材料
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-ink">文件与解析状态</h2>
+          <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+            共 {documents.length} 份
           </span>
-          {mode === "api" && onRefresh ? (
-            <button
-              type="button"
-              onClick={handleRefresh}
-              disabled={refreshing}
-              className="rounded-lg border border-line bg-abyss-850 px-2.5 py-1 text-[11px] text-mist-300 transition hover:border-signal/40 hover:text-signal disabled:opacity-50"
-            >
-              {refreshing ? "刷新中…" : "刷新文档状态"}
-            </button>
-          ) : null}
         </div>
+        {mode === "api" && onRefresh ? (
+          <Button variant="secondary" size="sm" onClick={handleRefresh} disabled={refreshing}>
+            <RefreshCw
+              className={cn("size-3.5", refreshing && "animate-spin")}
+              aria-hidden="true"
+            />
+            {refreshing ? "刷新中…" : "刷新文档状态"}
+          </Button>
+        ) : null}
       </div>
 
       {refreshError ? (
-        <p role="alert" className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-[11px] text-risk">
+        <p
+          role="alert"
+          className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs text-risk"
+        >
           刷新文档失败：{refreshError}
         </p>
       ) : null}
@@ -332,37 +498,36 @@ export function DocumentPanel({
       {mode === "demo" ? (
         <p
           role="note"
-          className="rounded-lg border border-warn/25 bg-warn/5 px-3 py-2 text-[11px] leading-relaxed text-mist-300"
+          className="rounded-xl border border-warn/25 bg-warn/[0.05] px-3.5 py-2.5 text-xs leading-relaxed text-ink-muted"
         >
-          Fixture 演示模式为只读：文件、解析状态与数据来源来自 P1-00 契约示例，不提供上传或解析操作。
+          演示模式为只读：文件、解析状态与数据来源来自共享契约示例，不提供上传或解析操作。
         </p>
       ) : (
-        <div className="grid gap-4 lg:grid-cols-2">
+        <div className="grid gap-4">
           <UploadCard
             role="tender"
             title="上传招标文件"
-            fileLabel="选择招标 PDF"
             submitLabel="上传招标文件"
             onUpload={onUpload ?? (async () => undefined)}
           />
           <UploadCard
             role="enterprise_material"
             title="上传企业材料"
-            fileLabel="选择企业材料 PDF"
             submitLabel="上传企业材料"
             onUpload={onUpload ?? (async () => undefined)}
           />
         </div>
       )}
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)]">
+      <div className="space-y-4">
         <div>
-          <div className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
+          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-ink-muted">
             招标文件
+            <span className="text-ink-faint">{tenderDocuments.length} 份</span>
           </div>
           <div className="grid gap-2">
             {tenderDocuments.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-line bg-abyss-950/30 px-3 py-3 text-[11px] text-mist-500">
+              <p className="rounded-xl border border-dashed border-line-strong bg-canvas/35 px-3 py-3 text-xs text-ink-faint">
                 尚未上传招标文件。
               </p>
             ) : (
@@ -373,12 +538,13 @@ export function DocumentPanel({
           </div>
         </div>
         <div>
-          <div className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
+          <div className="mb-2 flex items-center gap-2 text-xs font-medium text-ink-muted">
             企业材料
+            <span className="text-ink-faint">{enterpriseDocuments.length} 份</span>
           </div>
-          <div className="grid gap-2 md:grid-cols-2 2xl:grid-cols-3">
+          <div className="grid gap-2">
             {enterpriseDocuments.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-line bg-abyss-950/30 px-3 py-3 text-[11px] text-mist-500 md:col-span-2 2xl:col-span-3">
+              <p className="rounded-xl border border-dashed border-line-strong bg-canvas/35 px-3 py-3 text-xs text-ink-faint">
                 尚未上传企业材料。
               </p>
             ) : (

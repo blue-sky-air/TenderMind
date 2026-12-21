@@ -1,0 +1,24 @@
+{
+  "$defs": {
+    "TaskStatus": {
+      "enum": [
+        "todo",
+        "in_progress",
+        "completed"
+      ],
+      "title": "TaskStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "$ref": "#/$defs/TaskStatus"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "TaskStatusUpdate",
+  "type": "object"
+}

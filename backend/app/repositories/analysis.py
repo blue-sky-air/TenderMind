@@ -554,6 +554,14 @@ def get_match_row(session: Session, match_id: str) -> MatchRow | None:
     return session.get(MatchRow, match_id)
 
 
+def get_task_row(session: Session, task_id: str, *, project_id: str) -> TaskRow | None:
+    stmt = select(TaskRow).where(
+        TaskRow.id == task_id,
+        TaskRow.project_id == project_id,
+    )
+    return session.scalar(stmt)
+
+
 def list_provider_run_rows(session: Session, job_id: str) -> list[ProviderRunRow]:
     stmt = (
         select(ProviderRunRow)

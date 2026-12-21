@@ -1,7 +1,30 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
+import {
+  AlertTriangle,
+  ArrowUpDown,
+  Building2,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardList,
+  Clock,
+  FileSearch,
+  Files,
+  Filter,
+  Hash,
+  Info,
+  LayoutGrid,
+  ListTodo,
+  Loader2,
+  Search,
+  ShieldAlert,
+  UploadCloud,
+  X,
+} from "lucide-react";
 import type {
   BundleData,
   Document,
@@ -10,8 +33,13 @@ import type {
   MatchStatus,
   RequirementCategory,
   RiskSeverity,
+  Task,
+  TaskStatus,
 } from "@/lib/types";
 import {
+  ANALYSIS_STATUS_META,
+  ANALYSIS_STEP_LABELS,
+  ANALYSIS_STEP_ORDER,
   CATEGORY_META,
   CATEGORY_ORDER,
   DATA_ORIGIN_META,
@@ -20,15 +48,24 @@ import {
   STATUS_META,
   STATUS_ORDER,
   TASK_STATUS_LABELS,
+  riskTypeLabel,
 } from "@/lib/labels";
 import {
   buildRequirementRows,
   formatTimestamp,
   getPrintedPageNumber,
+  isActiveAnalysisStatus,
+  severityRank,
   sortRisks,
   statusCountsForRows,
   summarizeProviders,
+  type RequirementRow,
 } from "@/lib/viewModel";
+import { PAGE_SIZES, useWorkbenchFilterState, type PageSize, type SortKey } from "@/lib/useWorkbenchFilters";
+import { demoProjectDescription } from "@/lib/demo";
+import { errorMessage } from "@/lib/api";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { cn } from "@/lib/cn";
 import { EvidenceDrawer } from "./EvidenceDrawer";
 import {
   DataOriginBadge,
@@ -40,114 +77,154 @@ import {
 } from "./badges";
 import { ProviderBadge } from "./EvidenceSourceCard";
 import { AppHeader, DemoModeBanner, SiteFooter } from "./Shell";
-
-type StatusFilter = MatchStatus | "all";
-type RiskFilter = RiskSeverity | "all";
-type CategoryFilter = RequirementCategory | "all";
+import { Button } from "./ui/Button";
+import { Input } from "./ui/Field";
+import { Select } from "./ui/Select";
+import { Sheet } from "./ui/Dialog";
+import { StatCard } from "./ui/StatCard";
+import { EmptyState } from "./ui/EmptyState";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/Tabs";
+import { useToast } from "./ui/Toast";
 
 const baseFilterButton =
-  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal";
-const activeFilterButton = "border-signal/50 bg-signal/10 text-signal";
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-5 transition-colors";
+const activeFilterButton = "border-accent/50 bg-accent/12 text-accent-strong";
 const inactiveFilterButton =
-  "border-line bg-abyss-850 text-mist-300 hover:border-mist-500/50 hover:text-mist-100";
+  "border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink";
 
-function StatCard({
-  label,
-  value,
-  hint,
-  accent,
-}: {
-  label: string;
-  value: number | string;
-  hint: string;
-  accent: "neutral" | "ok" | "risk" | "signal";
-}) {
-  const textClass = {
-    neutral: "text-mist-100",
-    ok: "text-ok",
-    risk: "text-risk",
-    signal: "text-signal",
-  }[accent];
-  const barClass = {
-    neutral: "bg-mist-500/60",
-    ok: "bg-ok",
-    risk: "bg-risk",
-    signal: "bg-signal",
-  }[accent];
-
-  return (
-    <div className="relative overflow-hidden rounded-xl border border-line bg-abyss-900/80 px-4 py-4">
-      <span className={`absolute inset-y-0 left-0 w-0.5 ${barClass}`} aria-hidden="true" />
-      <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-mist-500">{label}</div>
-      <div className={`mt-1.5 font-mono text-2xl font-semibold leading-none ${textClass}`}>
-        {value}
-      </div>
-      <p className="mt-2 text-[11px] leading-relaxed text-mist-500">{hint}</p>
-    </div>
-  );
-}
+const SORT_OPTIONS: Array<{ value: SortKey; label: string }> = [
+  { value: "original", label: "原始顺序" },
+  { value: "risk", label: "风险从高到低" },
+  { value: "status", label: "按匹配状态" },
+  { value: "category", label: "按要求类别" },
+];
 
 function DefaultDocumentList({ documents }: { documents: Document[] }) {
-  const tender = documents.filter((document) => document.document_role === "tender");
-  const enterprise = documents.filter(
-    (document) => document.document_role === "enterprise_material",
-  );
-  const renderGroup = (title: string, items: Document[]) => (
-    <div>
-      <div className="mb-2 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-        {title}
+  return (
+    <section aria-labelledby="default-docs-heading" className="rounded-2xl border border-line bg-canvas/45 p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="default-docs-heading" className="text-sm font-semibold text-ink">
+          文件与解析状态
+        </h2>
+        <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+          共 {documents.length} 份
+        </span>
       </div>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {items.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-line bg-abyss-950/30 px-3 py-2 text-[11px] text-mist-500">
-            无文件
+      <div className="mt-3 grid gap-2">
+        {documents.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-line-strong bg-canvas/35 px-3 py-3 text-xs text-ink-faint">
+            暂无文档。
           </p>
         ) : (
-          items.map((document) => (
+          documents.map((document) => (
             <div
               key={document.id}
               title={document.file_name}
-              className="flex min-w-0 items-center gap-2 rounded-lg border border-line/80 bg-abyss-950/40 px-2.5 py-2"
+              className="flex items-start justify-between gap-3 rounded-xl border border-line bg-surface/60 px-3 py-2.5"
             >
-              <span
-                className="grid h-6 w-6 shrink-0 place-items-center rounded border border-line bg-abyss-800 font-mono text-[8px] text-mist-500"
-                aria-hidden="true"
-              >
-                PDF
-              </span>
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-xs text-mist-100">{document.file_name}</div>
-                <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[10px] text-mist-500">
-                  <span className="font-mono">{document.id}</span>
+              <div className="min-w-0">
+                <div className="break-all text-sm text-ink">{document.file_name}</div>
+                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-ink-faint">
                   <span>{document.page_count ? `${document.page_count} 页` : "页数未知"}</span>
                   <DataOriginBadge origin={document.data_origin} />
-                  <ParseStatusBadge status={document.parse_status} />
-                  <span
-                    className={
-                      document.external_processing_allowed ? "text-warn" : "text-mist-500"
-                    }
-                  >
-                    {document.external_processing_allowed ? "允许外发" : "禁止外发"}
-                  </span>
+                  <span>{document.external_processing_allowed ? "允许外发" : "禁止外发"}</span>
                 </div>
               </div>
+              <ParseStatusBadge status={document.parse_status} />
             </div>
           ))
         )}
       </div>
-    </div>
+    </section>
   );
+}
+
+function TaskCard({
+  task,
+  linkedRequirementName,
+  targetRequirementId,
+  onOpen,
+  onStatusChange,
+}: {
+  task: Task;
+  linkedRequirementName: string | null;
+  targetRequirementId: string | null;
+  onOpen: (requirementId: string) => void;
+  onStatusChange: (taskId: string, status: TaskStatus) => Promise<void>;
+}) {
+  const [updating, setUpdating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleStatusChange = async (value: string) => {
+    if (updating || value === task.status) return;
+    setUpdating(true);
+    setError(null);
+    try {
+      await onStatusChange(task.id, value as TaskStatus);
+    } catch (updateError) {
+      setError(errorMessage(updateError));
+    } finally {
+      setUpdating(false);
+    }
+  };
 
   return (
-    <div className="space-y-3">
+    <div
+      data-testid={`task-card-${task.id}`}
+      className="rounded-xl border border-line bg-canvas/45 p-3"
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-sm font-semibold text-mist-100">文件与解析状态</h2>
-        <span className="text-[11px] text-mist-500">
-          共 {documents.length} 份 · {tender.length} 份招标文件 / {enterprise.length} 份企业材料
-        </span>
+        <TaskPriorityBadge priority={task.priority} />
+        <div className="flex items-center gap-1.5">
+          {updating ? (
+            <Loader2 className="size-3.5 animate-spin text-ink-faint" aria-hidden="true" />
+          ) : null}
+          <Select
+            size="sm"
+            ariaLabel={`任务状态：${task.title}`}
+            value={task.status}
+            onValueChange={handleStatusChange}
+            disabled={updating}
+            options={(Object.keys(TASK_STATUS_LABELS) as TaskStatus[]).map((status) => ({
+              value: status,
+              label: TASK_STATUS_LABELS[status],
+            }))}
+            className="h-7 w-[92px] px-2 text-xs"
+          />
+        </div>
       </div>
-      {renderGroup("招标文件", tender)}
-      {renderGroup("企业材料", enterprise)}
+      <button
+        type="button"
+        data-testid={`task-${task.id}`}
+        disabled={!targetRequirementId}
+        onClick={() => {
+          if (targetRequirementId) onOpen(targetRequirementId);
+        }}
+        className="mt-2 block w-full rounded-lg text-left transition-colors hover:text-accent-strong disabled:cursor-default disabled:hover:text-ink"
+      >
+        <div
+          className={cn(
+            "text-sm font-medium leading-snug",
+            task.status === "completed" ? "text-ink-faint line-through" : "text-ink",
+          )}
+        >
+          {task.title}
+        </div>
+        <p className="mt-1 text-xs leading-relaxed text-ink-faint">{task.description}</p>
+        <div className="mt-2 flex items-center justify-between gap-2 text-xs">
+          <span className="truncate text-ink-faint">
+            {linkedRequirementName ?? "查看关联风险"}
+          </span>
+          {targetRequirementId ? (
+            <span className="shrink-0 text-accent-strong">查看证据 →</span>
+          ) : null}
+        </div>
+      </button>
+      {error ? (
+        <p role="alert" className="mt-2 text-xs text-risk">
+          更新失败：{error}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -156,25 +233,33 @@ export function Workbench({
   bundle,
   mode,
   onReview,
+  onUpdateTask,
   analysisSlot,
   documentsSlot,
 }: {
   bundle: BundleData;
   mode: "api" | "demo";
   onReview?: (matchId: string, request: MatchReviewRequest) => Promise<MatchResult>;
+  onUpdateTask?: (taskId: string, status: TaskStatus) => Promise<Task>;
   analysisSlot?: ReactNode;
   documentsSlot?: ReactNode;
 }) {
-  const { project, documents, risks, tasks, provider_runs } = bundle;
+  const { project, documents, risks, provider_runs } = bundle;
+  const { toast } = useToast();
+  const { state, update, resetFilters } = useWorkbenchFilterState();
+  const isDesktop = useMediaQuery("(min-width: 768px)", true);
   const [matches, setMatches] = useState<MatchResult[]>(bundle.matches);
-  const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>("all");
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [riskFilter, setRiskFilter] = useState<RiskFilter>("all");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [tasks, setTasks] = useState<Task[]>(bundle.tasks);
+  const [rightTab, setRightTab] = useState<"risks" | "tasks">("risks");
+  const [docsOpen, setDocsOpen] = useState(false);
 
   useEffect(() => {
     setMatches(bundle.matches);
   }, [bundle.matches]);
+
+  useEffect(() => {
+    setTasks(bundle.tasks);
+  }, [bundle.tasks]);
 
   const rows = useMemo(
     () =>
@@ -224,22 +309,85 @@ export function Workbench({
     return counts;
   }, [rows]);
 
-  const filteredRows = useMemo(
+  const pendingReviewCount = useMemo(
+    () => rows.filter((row) => row.match?.review_status === "unreviewed").length,
+    [rows],
+  );
+  const highRiskRowCount = useMemo(
     () =>
-      rows.filter((row) => {
-        const categoryOk =
-          categoryFilter === "all" || row.requirement.category === categoryFilter;
-        const statusOk =
-          statusFilter === "all" || row.match?.status === statusFilter;
-        const riskOk =
-          riskFilter === "all" || row.severities.includes(riskFilter);
-        return categoryOk && statusOk && riskOk;
-      }),
-    [rows, categoryFilter, statusFilter, riskFilter],
+      rows.filter((row) => row.highestSeverity === "critical" || row.highestSeverity === "high")
+        .length,
+    [rows],
   );
 
-  const selectedRow = selectedId
-    ? rows.find((row) => row.requirement.id === selectedId)
+  const filteredRows = useMemo(() => {
+    const needle = state.query.trim().toLowerCase();
+    const filtered = rows.filter((row) => {
+      if (state.category !== "all" && row.requirement.category !== state.category) return false;
+      if (state.status !== "all" && row.match?.status !== state.status) return false;
+      if (state.risk !== "all" && !row.severities.includes(state.risk)) return false;
+      if (state.review === "unreviewed" && row.match?.review_status !== "unreviewed") {
+        return false;
+      }
+      if (state.focus === "high_risk") {
+        if (row.highestSeverity !== "critical" && row.highestSeverity !== "high") return false;
+      }
+      if (needle) {
+        const haystack = [
+          row.requirement.name,
+          row.requirement.description,
+          row.match?.reasoning ?? "",
+          ...(row.match?.evidence.map((evidence) => {
+            const doc = documentMap.get(evidence.document_id);
+            return `${doc?.file_name ?? ""} ${evidence.source_text}`;
+          }) ?? []),
+        ]
+          .join("\n")
+          .toLowerCase();
+        if (!haystack.includes(needle)) return false;
+      }
+      return true;
+    });
+    const sorted = [...filtered];
+    if (state.sort === "risk") {
+      sorted.sort((a, b) => {
+        const rankA = a.highestSeverity
+          ? severityRank(a.highestSeverity)
+          : Number.MAX_SAFE_INTEGER;
+        const rankB = b.highestSeverity
+          ? severityRank(b.highestSeverity)
+          : Number.MAX_SAFE_INTEGER;
+        if (rankA !== rankB) return rankA - rankB;
+        return a.requirement.name.localeCompare(b.requirement.name, "zh-Hans-CN");
+      });
+    } else if (state.sort === "status") {
+      sorted.sort((a, b) => {
+        const indexA = a.match ? STATUS_ORDER.indexOf(a.match.status) : STATUS_ORDER.length;
+        const indexB = b.match ? STATUS_ORDER.indexOf(b.match.status) : STATUS_ORDER.length;
+        if (indexA !== indexB) return indexA - indexB;
+        return a.requirement.name.localeCompare(b.requirement.name, "zh-Hans-CN");
+      });
+    } else if (state.sort === "category") {
+      sorted.sort(
+        (a, b) =>
+          CATEGORY_ORDER.indexOf(a.requirement.category) -
+          CATEGORY_ORDER.indexOf(b.requirement.category),
+      );
+    }
+    return sorted;
+  }, [rows, documentMap, state.category, state.status, state.risk, state.review, state.focus, state.query, state.sort]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredRows.length / state.pageSize));
+  const currentPage = Math.min(Math.max(state.page, 1), totalPages);
+  const paginatedRows = filteredRows.slice(
+    (currentPage - 1) * state.pageSize,
+    currentPage * state.pageSize,
+  );
+  const rangeStart = filteredRows.length === 0 ? 0 : (currentPage - 1) * state.pageSize + 1;
+  const rangeEnd = Math.min(currentPage * state.pageSize, filteredRows.length);
+
+  const selectedRow = state.selectedId
+    ? rows.find((row) => row.requirement.id === state.selectedId)
     : undefined;
 
   const providerSummaries = useMemo(() => summarizeProviders(matches), [matches]);
@@ -253,10 +401,15 @@ export function Workbench({
     [risks],
   );
 
-  const openRequirement = useCallback((requirementId: string) => {
-    setSelectedId(requirementId);
-  }, []);
-  const closeDrawer = useCallback(() => setSelectedId(null), []);
+  const openRequirement = useCallback(
+    (requirementId: string) => {
+      update({ selectedId: requirementId });
+    },
+    [update],
+  );
+  const closeDrawer = useCallback(() => {
+    update({ selectedId: null });
+  }, [update]);
 
   const handleSubmitReview = useCallback(
     async (request: MatchReviewRequest) => {
@@ -285,21 +438,47 @@ export function Workbench({
     [mode, onReview, selectedRow],
   );
 
-  const filtersActive =
-    categoryFilter !== "all" || statusFilter !== "all" || riskFilter !== "all";
-  const clearFilters = () => {
-    setCategoryFilter("all");
-    setStatusFilter("all");
-    setRiskFilter("all");
-  };
+  const handleUpdateTask = useCallback(
+    async (taskId: string, status: TaskStatus) => {
+      const task = tasks.find((item) => item.id === taskId);
+      if (!task) {
+        throw new Error("未找到指定待办任务。");
+      }
+      let updated: Task;
+      if (mode === "api") {
+        if (!onUpdateTask) {
+          throw new Error("待办状态更新接口未接入。");
+        }
+        updated = await onUpdateTask(taskId, status);
+      } else {
+        updated = { ...task, status };
+      }
+      setTasks((current) =>
+        current.map((item) => (item.id === updated.id ? updated : item)),
+      );
+      toast({
+        title: "待办状态已更新",
+        description: `“${updated.title}”已标记为${TASK_STATUS_LABELS[status]}。`,
+        tone: "ok",
+      });
+    },
+    [mode, onUpdateTask, tasks, toast],
+  );
 
-  const highPriorityTasks = tasks.filter((task) => task.priority === "high").length;
-  const mediumPriorityTasks = tasks.filter((task) => task.priority === "medium").length;
+  const filtersActive =
+    state.category !== "all" ||
+    state.status !== "all" ||
+    state.risk !== "all" ||
+    state.review !== "all" ||
+    state.focus !== "all" ||
+    state.query.trim().length > 0;
+
   const confirmedCount = rows.filter((row) => row.match?.review_status === "confirmed").length;
   const matchedCount = statusCounts.matched;
-  const highRiskRowCount = rows.filter(
-    (row) => row.highestSeverity === "critical" || row.highestSeverity === "high",
-  ).length;
+  const highPriorityTasks = tasks.filter((task) => task.priority === "high").length;
+  const mediumPriorityTasks = tasks.filter((task) => task.priority === "medium").length;
+  const progressPct = rows.length > 0 ? Math.round((confirmedCount / rows.length) * 100) : 0;
+
   const allowedExternalCount = documents.filter(
     (document) => document.external_processing_allowed,
   ).length;
@@ -308,154 +487,149 @@ export function Workbench({
     return acc;
   }, {});
 
-  const toggleStatusFilter = (status: StatusFilter) => {
-    setStatusFilter((current) => (current === status ? "all" : status));
-  };
-  const toggleRiskFilter = (risk: RiskFilter) => {
-    setRiskFilter((current) => (current === risk ? "all" : risk));
-  };
-  const toggleCategoryFilter = (category: CategoryFilter) => {
-    setCategoryFilter((current) => (current === category ? "all" : category));
-  };
-
   const resolveTaskRequirement = (requirementId: string | null, riskId: string | null) =>
     requirementId ?? (riskId ? riskRequirementId.get(riskId) ?? null : null);
 
+  const toggleCategoryFilter = (category: RequirementCategory) => {
+    update({ category: state.category === category ? "all" : category });
+  };
+  const toggleStatusFilter = (status: MatchStatus) => {
+    update({ status: state.status === status ? "all" : status });
+  };
+  const toggleRiskFilter = (risk: RiskSeverity) => {
+    update({ risk: state.risk === risk ? "all" : risk });
+  };
+
+  const job = bundle.analysis_job;
+  const analysisActive = isActiveAnalysisStatus(job?.status);
+  const analysisStatusMeta = job ? ANALYSIS_STATUS_META[job.status] : null;
+
+  const evidenceFilesFor = (row: RequirementRow): string[] =>
+    row.match
+      ? Array.from(
+          new Set(
+            row.match.evidence.map(
+              (evidence) =>
+                documentMap.get(evidence.document_id)?.file_name ?? evidence.document_id,
+            ),
+          ),
+        )
+      : [];
+
+  const renderRowLabels = (row: RequirementRow) => (
+    <>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+          {CATEGORY_META[row.requirement.category].label}
+        </span>
+        <span className="rounded-full border border-line px-2 py-0.5 text-xs text-ink-faint">
+          {row.requirement.mandatory ? "强制" : "非强制 / 条件项"}
+        </span>
+      </div>
+    </>
+  );
+
   return (
     <div className="min-h-screen">
-      <AppHeader
-        mode={mode}
-        right={
-          providerSummaries.length > 0 ? (
-            <span className="hidden rounded-full border border-line bg-abyss-900 px-2.5 py-1 font-mono text-[10px] text-mist-500 xl:inline-flex">
-              provider: {providerSummaries[0].provider} / {providerSummaries[0].model}
-            </span>
-          ) : null
-        }
-      />
+      <AppHeader mode={mode} right={null} />
 
       <main className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
-        {mode === "demo" ? <DemoModeBanner /> : null}
+        {mode === "demo" ? (
+          <div className="mb-4">
+            <DemoModeBanner />
+          </div>
+        ) : null}
 
         <section
           aria-labelledby="project-summary-heading"
-          className={`relative overflow-hidden rounded-2xl border border-line bg-abyss-900/80 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.8)] ${
-            mode === "demo" ? "mt-5" : ""
-          }`}
+          className="rounded-2xl border border-line bg-surface p-5 sm:p-6"
         >
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-signal/60 to-transparent"
-            aria-hidden="true"
-          />
-          <div className="border-b border-line/80 px-5 py-5 sm:px-6">
-            <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-signal">
-                  <span id="project-summary-heading">项目摘要</span>
-                  <span className="text-line" aria-hidden="true">
-                    /
-                  </span>
-                  <span className="font-mono normal-case tracking-normal text-mist-500">
-                    {project.project_code ?? "未填写项目编号"}
-                  </span>
-                </div>
-                <h1 className="mt-2 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-white sm:text-[28px]">
-                  {project.name}
-                </h1>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-mist-500">
-                  {project.description ?? "暂无项目描述。"}
-                </p>
-                <dl className="mt-4 grid gap-2 text-xs sm:grid-cols-2 xl:grid-cols-4">
-                  <div className="rounded-lg border border-line/80 bg-abyss-950/35 px-3 py-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-mist-500">采购单位</dt>
-                    <dd className="mt-1 text-mist-100">{project.purchaser ?? "未填写"}</dd>
-                  </div>
-                  <div className="rounded-lg border border-line/80 bg-abyss-950/35 px-3 py-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-mist-500">项目编号</dt>
-                    <dd className="mt-1 break-all font-mono text-mist-100">
-                      {project.project_code ?? "未填写"}
-                    </dd>
-                  </div>
-                  <div className="rounded-lg border border-line/80 bg-abyss-950/35 px-3 py-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-mist-500">创建时间</dt>
-                    <dd className="mt-1 font-mono text-mist-100">
-                      {formatTimestamp(project.created_at)}
-                    </dd>
-                  </div>
-                  <div className="rounded-lg border border-line/80 bg-abyss-950/35 px-3 py-2">
-                    <dt className="text-[10px] uppercase tracking-[0.12em] text-mist-500">更新时间</dt>
-                    <dd className="mt-1 font-mono text-mist-100">
-                      {formatTimestamp(project.updated_at)}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-              <div className="flex shrink-0 flex-col items-start gap-2 xl:items-end">
-                <span className="rounded-lg border border-line bg-abyss-950/50 px-2.5 py-1.5 font-mono text-[10px] text-mist-500">
-                  project_id: {project.id}
-                </span>
-                <span className="text-[11px] text-mist-500">
-                  外发许可：{allowedExternalCount} 份允许 / {documents.length - allowedExternalCount} 份禁止
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-5 space-y-2 rounded-xl border border-line/80 bg-abyss-950/30 px-4 py-3">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  数据来源
-                </span>
-                {documents.length === 0 ? (
-                  <span className="text-[11px] text-mist-500">暂无文档</span>
-                ) : (
-                  (Object.keys(DATA_ORIGIN_META) as Array<keyof typeof DATA_ORIGIN_META>).map(
-                    (origin) =>
-                      originCounts[origin] ? (
-                        <span key={origin} className="inline-flex items-center gap-1.5">
-                          <DataOriginBadge origin={origin} />
-                          <span className="font-mono text-[10px] text-mist-500">
-                            × {originCounts[origin]}
-                          </span>
-                        </span>
-                      ) : null,
-                  )
-                )}
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  Provider 标识
-                </span>
-                {providerSummaries.length === 0 ? (
-                  <span className="text-[11px] text-mist-500">尚无匹配结果，因此没有 Provider 元数据。</span>
-                ) : (
-                  providerSummaries.map((summary) => (
-                    <span key={`${summary.provider}-${summary.model}-${summary.promptVersion}`} className="inline-flex items-center gap-1.5">
-                      <ProviderBadge
-                        provider={summary.provider}
-                        model={summary.model}
-                        promptVersion={summary.promptVersion}
-                      />
-                      <span className="font-mono text-[10px] text-mist-500">× {summary.count}</span>
-                    </span>
-                  ))
-                )}
-                {provider_runs.length > 0 ? (
-                  <span className="text-[10px] text-mist-500">
-                    ProviderRun 记录 {provider_runs.length} 条（call_count 合计{" "}
-                    {provider_runs.reduce((sum, run) => sum + run.call_count, 0)}）
-                  </span>
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
+            <div className="min-w-0">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 text-xs text-ink-faint transition-colors hover:text-ink"
+              >
+                <ChevronLeft className="size-3.5" aria-hidden="true" />
+                全部项目
+              </Link>
+              <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-faint">
+                <span>项目工作台</span>
+                {project.project_code ? (
+                  <>
+                    <span aria-hidden="true">/</span>
+                    <span className="font-mono text-ink-muted">{project.project_code}</span>
+                  </>
                 ) : null}
               </div>
+              <h1
+                id="project-summary-heading"
+                className="mt-1.5 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[28px]"
+              >
+                {project.name}
+              </h1>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-muted">
+                {(mode === "demo"
+                  ? demoProjectDescription(project.description)
+                  : project.description) ?? "暂无项目描述。"}
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-faint">
+                <span className="inline-flex items-center gap-1.5">
+                  <Building2 className="size-3.5 shrink-0" aria-hidden="true" />
+                  {project.purchaser ?? "未填写采购单位"}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Hash className="size-3.5 shrink-0" aria-hidden="true" />
+                  {project.project_code ?? "未填写项目编号"}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="size-3.5 shrink-0" aria-hidden="true" />
+                  更新于 {formatTimestamp(project.updated_at)}
+                </span>
+              </div>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {analysisStatusMeta ? (
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-5 ${analysisStatusMeta.badgeClass}`}
+                    title={analysisStatusMeta.hint}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`size-1.5 rounded-full ${analysisStatusMeta.dotClass ?? "bg-ink-faint"}`}
+                    />
+                    {analysisStatusMeta.label}
+                  </span>
+                ) : (
+                  <span className="rounded-full border border-line-strong bg-elevated px-2.5 py-1 text-xs text-ink-muted">
+                    尚未开始分析
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated px-2.5 py-1 text-xs text-ink-muted">
+                  <Files className="size-3.5" aria-hidden="true" />
+                  文档 {documents.length} 份
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-elevated px-2.5 py-1 text-xs text-ink-muted">
+                  <ClipboardList className="size-3.5" aria-hidden="true" />
+                  待复核 {pendingReviewCount}
+                </span>
+                {(Object.keys(DATA_ORIGIN_META) as Array<keyof typeof DATA_ORIGIN_META>).map(
+                  (origin) =>
+                    originCounts[origin] ? (
+                      <span key={origin} className="inline-flex items-center gap-1">
+                        <DataOriginBadge origin={origin} />
+                        <span className="text-xs text-ink-faint">× {originCounts[origin]}</span>
+                      </span>
+                    ) : null,
+                )}
+              </div>
             </div>
-          </div>
 
-          {analysisSlot ? <div className="border-b border-line/80 px-5 py-5 sm:px-6">{analysisSlot}</div> : null}
-
-          <div className="px-5 py-5 sm:px-6">
-            {documentsSlot ?? <DefaultDocumentList documents={documents} />}
-            <p className="mt-3 text-[11px] leading-relaxed text-mist-500">
-              证据引用统一使用 PDF 物理页码（从 1 开始）与已持久化 block_ids；Phase 1 仅展示原文、页码与 block，不制作 PDF 页面截图或 bbox 高亮。
-            </p>
+            <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <Button variant="secondary" onClick={() => setDocsOpen(true)}>
+                <Files className="size-4" aria-hidden="true" />
+                文档与分析
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -464,506 +638,892 @@ export function Workbench({
             label="要求总数"
             value={rows.length}
             hint={`资格 ${categoryCounts.qualification} · 商务 ${categoryCounts.business} · 技术 ${categoryCounts.technical} · 评分 ${categoryCounts.scoring} · 提交 ${categoryCounts.submission}`}
-            accent="neutral"
+            icon={LayoutGrid}
+            tone="neutral"
+            active={!filtersActive}
+            onClick={resetFilters}
           />
           <StatCard
             label="已匹配"
             value={matchedCount}
             hint={`材料缺失 ${statusCounts.missing} · 已过期 ${statusCounts.expired} · 不一致 ${statusCounts.mismatch} · 待复核 ${statusCounts.pending_review}`}
-            accent="ok"
+            icon={CheckCircle2}
+            tone="ok"
+            active={state.status === "matched"}
+            onClick={() => update({ status: state.status === "matched" ? "all" : "matched" })}
           />
           <StatCard
             label="高风险要求"
             value={highRiskRowCount}
-            hint={`共 ${risks.length} 条风险记录；critical/high 要求优先人工复核`}
-            accent="risk"
+            hint={`共 ${risks.length} 条风险记录，严重与高风险优先处理`}
+            icon={ShieldAlert}
+            tone="risk"
+            active={state.focus === "high_risk"}
+            onClick={() => update({ focus: state.focus === "high_risk" ? "all" : "high_risk" })}
           />
           <StatCard
             label="后续待办"
             value={tasks.length}
-            hint={`${highPriorityTasks} 项高优先 · ${mediumPriorityTasks} 项中优先 · 来自真实任务结果`}
-            accent="signal"
+            hint={`${highPriorityTasks} 项高优先 · ${mediumPriorityTasks} 项中优先`}
+            icon={ListTodo}
+            tone="accent"
+            active={rightTab === "tasks"}
+            onClick={() => setRightTab("tasks")}
           />
         </section>
 
-        <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-          <section
-            aria-labelledby="matrix-heading"
-            className="overflow-hidden rounded-2xl border border-line bg-abyss-900/80"
-          >
-            <header className="flex flex-col gap-3 border-b border-line/80 px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 id="matrix-heading" className="text-base font-semibold text-white">
-                    符合性矩阵
-                  </h2>
-                  <span className="rounded-full border border-line bg-abyss-800 px-2 py-0.5 font-mono text-[11px] text-mist-300">
-                    {filteredRows.length} / {rows.length}
-                  </span>
+        {rows.length === 0 ? (
+          <section className="mt-5 rounded-2xl border border-line bg-surface px-5 py-10 sm:px-8">
+            {analysisActive && job ? (
+              <div className="mx-auto max-w-2xl text-center">
+                <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-info/35 bg-info/10 text-info">
+                  <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+                </span>
+                <h2 className="mt-4 text-lg font-semibold text-ink">正在分析项目…</h2>
+                <p className="mt-1.5 text-sm text-ink-muted">
+                  当前状态：{ANALYSIS_STATUS_META[job.status].label}
+                  {job.current_step ? ` · ${ANALYSIS_STEP_LABELS[job.current_step]}` : ""}
+                </p>
+                <ol
+                  className="mx-auto mt-5 grid max-w-xl gap-2 text-left sm:grid-cols-2"
+                  aria-label="分析步骤"
+                >
+                  {ANALYSIS_STEP_ORDER.map((step, index) => {
+                    const done =
+                      Boolean(job.step_completed_at?.[step]) || job.status === "completed";
+                    const current = job.status === step;
+                    return (
+                      <li
+                        key={step}
+                        className={cn(
+                          "flex items-center gap-2 rounded-xl border px-3 py-2 text-xs",
+                          current
+                            ? "border-info/40 bg-info/10 text-info"
+                            : done
+                              ? "border-ok/25 bg-ok/[0.06] text-ok"
+                              : "border-line bg-canvas/45 text-ink-faint",
+                        )}
+                      >
+                        <span className="font-mono">{String(index + 1).padStart(2, "0")}</span>
+                        <span className="flex-1">{ANALYSIS_STEP_LABELS[step]}</span>
+                        {current ? (
+                          <Loader2 className="size-3 animate-spin" aria-hidden="true" />
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ol>
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  <Button variant="primary" disabled>
+                    <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                    分析进行中…
+                  </Button>
+                  <Button variant="secondary" onClick={() => setDocsOpen(true)}>
+                    查看分析详情
+                  </Button>
                 </div>
-                <p className="mt-1 text-xs text-mist-500">
-                  点击任意行查看该要求独立的原文、材料证据、block、规则结果与人工复核。
+                <p className="mt-3 text-xs text-ink-faint">
+                  状态来自后端真实任务进度，不展示虚假百分比。
                 </p>
               </div>
-              {filtersActive ? (
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="self-start rounded-lg border border-line bg-abyss-850 px-3 py-1.5 text-xs text-mist-300 transition hover:border-signal/40 hover:text-signal sm:self-auto"
-                >
-                  清除筛选
-                </button>
-              ) : null}
-            </header>
-
-            <div className="space-y-3 border-b border-line/70 px-5 py-4">
-              <div role="group" aria-label="按要求类别筛选" className="flex flex-wrap items-center gap-2">
-                <span className="w-14 shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  要求类别
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={categoryFilter === "all"}
-                  onClick={() => setCategoryFilter("all")}
-                  className={`${baseFilterButton} ${
-                    categoryFilter === "all" ? activeFilterButton : inactiveFilterButton
-                  }`}
-                >
-                  全部
-                  <span className="font-mono text-[10px] opacity-70">{rows.length}</span>
-                </button>
-                {CATEGORY_ORDER.map((category) => {
-                  const active = categoryFilter === category;
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleCategoryFilter(category)}
-                      className={`${baseFilterButton} ${active ? activeFilterButton : inactiveFilterButton}`}
-                    >
-                      {CATEGORY_META[category].label}
-                      <span className="font-mono text-[10px] opacity-70">
-                        {categoryCounts[category]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div role="group" aria-label="按匹配状态筛选" className="flex flex-wrap items-center gap-2">
-                <span className="w-14 shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  匹配状态
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={statusFilter === "all"}
-                  onClick={() => setStatusFilter("all")}
-                  className={`${baseFilterButton} ${
-                    statusFilter === "all" ? activeFilterButton : inactiveFilterButton
-                  }`}
-                >
-                  全部
-                  <span className="font-mono text-[10px] opacity-70">{rows.length}</span>
-                </button>
-                {STATUS_ORDER.map((status) => {
-                  const meta = STATUS_META[status];
-                  const active = statusFilter === status;
-                  return (
-                    <button
-                      key={status}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleStatusFilter(status)}
-                      className={`${baseFilterButton} ${active ? activeFilterButton : inactiveFilterButton}`}
-                      title={meta.hint}
-                    >
-                      <span aria-hidden="true" className="font-mono">
-                        {meta.icon}
-                      </span>
-                      {meta.label}
-                      <span className="font-mono text-[10px] opacity-70">
-                        {statusCounts[status]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div role="group" aria-label="按风险等级筛选" className="flex flex-wrap items-center gap-2">
-                <span className="w-14 shrink-0 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  风险等级
-                </span>
-                <button
-                  type="button"
-                  aria-pressed={riskFilter === "all"}
-                  onClick={() => setRiskFilter("all")}
-                  className={`${baseFilterButton} ${
-                    riskFilter === "all" ? activeFilterButton : inactiveFilterButton
-                  }`}
-                >
-                  全部风险
-                  <span className="font-mono text-[10px] opacity-70">{rows.length}</span>
-                </button>
-                {SEVERITY_ORDER.map((severity) => {
-                  const meta = SEVERITY_META[severity];
-                  const active = riskFilter === severity;
-                  return (
-                    <button
-                      key={severity}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => toggleRiskFilter(severity)}
-                      className={`${baseFilterButton} ${active ? activeFilterButton : inactiveFilterButton}`}
-                      title={meta.hint}
-                    >
-                      <span aria-hidden="true" className="font-mono">
-                        {meta.icon}
-                      </span>
-                      {meta.label}
-                      <span className="font-mono text-[10px] opacity-70">
-                        {riskCounts[severity]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {filteredRows.length === 0 ? (
-              <div className="px-5 py-14 text-center">
-                <div className="mx-auto grid size-10 place-items-center rounded-full border border-line bg-abyss-850 font-mono text-lg text-mist-500">
-                  ∅
-                </div>
-                <p className="mt-3 text-sm font-medium text-mist-100">
-                  没有同时符合当前筛选条件的要求
-                </p>
-                <p className="mt-1 text-xs text-mist-500">可调整类别、匹配状态或风险等级筛选。</p>
-                <button
-                  type="button"
-                  onClick={clearFilters}
-                  className="mt-4 rounded-lg border border-signal/40 bg-signal/10 px-3 py-1.5 text-xs text-signal transition hover:bg-signal/15"
-                >
-                  清除筛选
-                </button>
-              </div>
+            ) : job?.status === "failed" ? (
+              <EmptyState
+                icon={AlertTriangle}
+                title="上次分析失败"
+                description={`${job.error_code ?? "unknown_error"}：${job.error_message ?? "后端未提供安全错误信息"}`}
+                action={
+                  <Button variant="primary" size="sm" onClick={() => setDocsOpen(true)}>
+                    查看并重试分析
+                  </Button>
+                }
+              />
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full min-w-[900px] border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-line/80 bg-abyss-950/40 text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                      <th scope="col" className="px-5 py-3 font-medium">
-                        要求
-                      </th>
-                      <th scope="col" className="px-3 py-3 font-medium">
-                        材料证据
-                      </th>
-                      <th scope="col" className="px-3 py-3 font-medium">
-                        匹配状态
-                      </th>
-                      <th scope="col" className="px-3 py-3 font-medium">
-                        风险
-                      </th>
-                      <th scope="col" className="px-5 py-3 font-medium">
-                        人工复核
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredRows.map((row) => {
-                      const requirement = row.requirement;
-                      const match = row.match;
-                      const active = selectedId === requirement.id;
-                      const evidenceFiles = match
-                        ? Array.from(
-                            new Set(
-                              match.evidence.map(
-                                (evidence) =>
-                                  documentMap.get(evidence.document_id)?.file_name ??
-                                  evidence.document_id,
-                              ),
-                            ),
-                          )
-                        : [];
-                      return (
-                        <tr
-                          key={requirement.id}
-                          data-testid={`req-row-${requirement.id}`}
-                          tabIndex={0}
-                          aria-label={`${requirement.id} ${requirement.name}`}
-                          onClick={() => openRequirement(requirement.id)}
-                          onKeyDown={(event) => {
-                            if (event.key === "Enter" || event.key === " ") {
-                              event.preventDefault();
-                              openRequirement(requirement.id);
-                            }
-                          }}
-                          className={`group cursor-pointer border-b border-line/50 align-top transition last:border-b-0 ${
-                            active ? "bg-signal/[0.07]" : "hover:bg-abyss-800/55"
-                          }`}
+              <div className="mx-auto max-w-3xl">
+                <div className="text-center">
+                  <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-accent/30 bg-accent/10 text-accent-strong">
+                    <FileSearch className="size-5" aria-hidden="true" />
+                  </span>
+                  <h2 className="mt-4 text-lg font-semibold text-ink">
+                    从上传文档开始，生成可追溯的符合性分析
+                  </h2>
+                  <p className="mx-auto mt-1.5 max-w-xl text-sm leading-relaxed text-ink-muted">
+                    {mode === "demo"
+                      ? "演示模式为只读示例；在实时模式下可上传招标文件与企业材料并启动分析。"
+                      : "上传一份招标文件和若干企业材料，启动分析后即可在这里逐条核对要求、证据、规则与风险。"}
+                  </p>
+                </div>
+                <ol className="mt-6 grid gap-3 sm:grid-cols-3">
+                  {[
+                    {
+                      index: "1",
+                      icon: UploadCloud,
+                      title: "准备文档",
+                      desc:
+                        documents.length > 0
+                          ? `已有 ${documents.length} 份文档就绪`
+                          : "上传招标文件与企业材料 PDF",
+                      done: documents.length > 0,
+                    },
+                    {
+                      index: "2",
+                      icon: Loader2,
+                      title: "启动分析",
+                      desc: job
+                        ? `当前状态：${ANALYSIS_STATUS_META[job.status].label}`
+                        : "提取要求、匹配证据并校验规则",
+                      done: job?.status === "completed",
+                    },
+                    {
+                      index: "3",
+                      icon: LayoutGrid,
+                      title: "核对矩阵",
+                      desc: "逐条查看证据原文与人工复核",
+                      done: false,
+                    },
+                  ].map((step) => (
+                    <li
+                      key={step.index}
+                      className="rounded-2xl border border-line bg-canvas/45 px-4 py-4"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={cn(
+                            "grid size-8 place-items-center rounded-lg border",
+                            step.done
+                              ? "border-ok/30 bg-ok/10 text-ok"
+                              : "border-line-strong bg-elevated text-ink-muted",
+                          )}
                         >
-                          <td className="relative px-5 py-4">
-                            {active ? (
-                              <span
-                                className="absolute inset-y-2 left-0 w-0.5 rounded-r bg-signal"
-                                aria-hidden="true"
-                              />
-                            ) : null}
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="rounded border border-line bg-abyss-800 px-1.5 py-0.5 font-mono text-[10px] text-mist-500">
-                                {requirement.id}
-                              </span>
-                              <span className="rounded-full bg-abyss-700/60 px-2 py-0.5 text-[10px] text-mist-300">
-                                {CATEGORY_META[requirement.category].label}
-                              </span>
-                              <span className="rounded-full border border-line px-2 py-0.5 text-[10px] text-mist-500">
-                                {requirement.mandatory ? "强制" : "非强制 / 条件项"}
-                              </span>
-                            </div>
-                            <div className="mt-1.5 font-medium text-mist-100 group-hover:text-white">
-                              {requirement.name}
-                            </div>
-                            <div className="mt-1 max-w-md text-xs leading-relaxed text-mist-500">
-                              {requirement.description}
-                            </div>
-                          </td>
-                          <td className="px-3 py-4 text-xs text-mist-300">
-                            <div className="flex items-start gap-2">
-                              <span className="mt-0.5 shrink-0 text-mist-500" aria-hidden="true">
-                                ▤
-                              </span>
-                              <div>
-                                {match && match.evidence.length > 0 ? (
-                                  <>
-                                    <div className="leading-relaxed">
-                                      {evidenceFiles.length > 0
-                                        ? evidenceFiles.join("、")
-                                        : "存在可引用证据"}
-                                    </div>
-                                    <div className="mt-1 font-mono text-[10px] text-mist-500">
-                                      {match.evidence.length} 处证据 · 物理页码可追溯
-                                    </div>
-                                  </>
-                                ) : match?.status === "missing" ? (
-                                  <>
-                                    <div className="leading-relaxed">
-                                      当前上传材料中未找到证据
-                                    </div>
-                                    <div className="mt-1 text-[10px] text-warn">
-                                      仅表示材料缺失，不代表企业实际不合格
-                                    </div>
-                                  </>
-                                ) : (
-                                  <>
-                                    <div className="leading-relaxed">0 处可引用证据</div>
-                                    <div className="mt-1 text-[10px] text-warn">
-                                      需人工复核，不会伪造证据
-                                    </div>
-                                  </>
-                                )}
-                              </div>
-                            </div>
-                          </td>
-                          <td className="px-3 py-4">
-                            {match ? (
-                              <StatusBadge status={match.status} />
-                            ) : (
-                              <span className="rounded-full border border-line bg-abyss-800 px-2 py-0.5 text-[11px] text-mist-500">
-                                待分析
-                              </span>
-                            )}
-                          </td>
-                          <td className="px-3 py-4">
-                            {row.highestSeverity ? (
-                              <span className="inline-flex flex-wrap items-center gap-1.5">
-                                <RiskBadge severity={row.highestSeverity} />
-                                {row.severities.length > 1 ? (
-                                  <span className="font-mono text-[10px] text-mist-500">
-                                    +{row.severities.length - 1}
-                                  </span>
-                                ) : null}
-                              </span>
-                            ) : (
-                              <span className="text-[11px] text-mist-500">无风险</span>
-                            )}
-                          </td>
-                          <td className="px-5 py-4">
-                            {match ? (
-                              <ReviewBadge status={match.review_status} />
-                            ) : (
-                              <span className="text-[11px] text-mist-500">—</span>
-                            )}
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
+                          <step.icon className="size-4" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-xs text-ink-faint">
+                          0{step.index}
+                        </span>
+                      </div>
+                      <div className="mt-3 text-sm font-medium text-ink">{step.title}</div>
+                      <p className="mt-1 text-xs leading-relaxed text-ink-faint">
+                        {step.desc}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-6 flex justify-center">
+                  <Button variant="primary" onClick={() => setDocsOpen(true)}>
+                    <Files className="size-4" aria-hidden="true" />
+                    {documents.length === 0 ? "上传文档并开始" : "打开文档与分析"}
+                  </Button>
+                </div>
               </div>
             )}
-
-            <footer className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 px-5 py-3 text-[11px] text-mist-500">
-              <span>
-                {mode === "demo"
-                  ? "状态、风险与证据来自 P1-00 共享契约示例，未执行真实分析。"
-                  : "状态、风险与证据来自后端 API 的持久化分析结果。"}
-              </span>
-              <span>点击行或使用 Enter / 空格打开证据详情</span>
-            </footer>
           </section>
-
-          <aside aria-labelledby="risk-heading" className="space-y-4 lg:sticky lg:top-20 lg:self-start">
-            <section className="overflow-hidden rounded-2xl border border-line bg-abyss-900/80">
-              <header className="border-b border-line/80 px-5 py-4">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 id="risk-heading" className="text-base font-semibold text-white">
-                    风险与待办
-                  </h2>
-                  <span className="rounded-full border border-line bg-abyss-800 px-2 py-0.5 font-mono text-[11px] text-mist-300">
-                    {sortedRisks.length} 风险 · {tasks.length} 待办
-                  </span>
+        ) : (
+          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <section
+              aria-labelledby="matrix-heading"
+              className="overflow-hidden rounded-2xl border border-line bg-surface"
+            >
+              <header className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 id="matrix-heading" className="text-base font-semibold text-ink">
+                      符合性矩阵
+                    </h2>
+                    <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+                      {filteredRows.length} / {rows.length}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-faint">
+                    点击任意行查看原文、材料证据、规则校验与人工复核；支持搜索、排序与分页。
+                    {mode === "demo"
+                      ? " 演示数据来自共享示例，未执行真实分析。"
+                      : " 状态与证据来自后端持久化分析结果。"}
+                  </p>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-mist-500">
-                  将缺失、过期、不一致与待复核转换为可追踪动作；点击条目查看对应要求与证据。
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <TaskPriorityBadge priority="high" />
-                  <span className="font-mono text-[11px] text-mist-300">{highPriorityTasks} 项</span>
-                  <span className="text-line" aria-hidden="true">
-                    /
-                  </span>
-                  <TaskPriorityBadge priority="medium" />
-                  <span className="font-mono text-[11px] text-mist-300">{mediumPriorityTasks} 项</span>
-                </div>
+                {filtersActive ? (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={resetFilters}
+                    className="self-start sm:self-auto"
+                  >
+                    <X className="size-3.5" aria-hidden="true" />
+                    清除筛选
+                  </Button>
+                ) : null}
               </header>
 
-              <div className="border-b border-line/70 bg-abyss-950/25 px-5 py-3">
-                <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  风险列表
+              <div className="space-y-3 border-b border-line px-5 py-4">
+                <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+                  <div className="relative min-w-0 flex-1 lg:max-w-sm">
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-ink-faint"
+                      aria-hidden="true"
+                    />
+                    <Input
+                      type="search"
+                      aria-label="搜索要求或证据"
+                      value={state.query}
+                      onChange={(event) => update({ query: event.target.value })}
+                      placeholder="搜索要求或证据原文…"
+                      className="pl-9"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <ArrowUpDown className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
+                    <Select
+                      ariaLabel="排序方式"
+                      value={state.sort}
+                      onValueChange={(value) => update({ sort: value as SortKey })}
+                      options={SORT_OPTIONS}
+                      className="w-[152px]"
+                    />
+                  </div>
+                  <div
+                    role="group"
+                    aria-label="快捷视图"
+                    className="flex flex-wrap items-center gap-2 lg:ml-auto"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={state.review === "unreviewed"}
+                      onClick={() =>
+                        update({
+                          review: state.review === "unreviewed" ? "all" : "unreviewed",
+                          focus: "all",
+                        })
+                      }
+                      className={`${baseFilterButton} ${
+                        state.review === "unreviewed" ? activeFilterButton : inactiveFilterButton
+                      }`}
+                    >
+                      待人工复核
+                      <span className="text-xs opacity-70">{pendingReviewCount}</span>
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={state.focus === "high_risk"}
+                      onClick={() =>
+                        update({
+                          focus: state.focus === "high_risk" ? "all" : "high_risk",
+                          review: "all",
+                        })
+                      }
+                      className={`${baseFilterButton} ${
+                        state.focus === "high_risk" ? activeFilterButton : inactiveFilterButton
+                      }`}
+                    >
+                      高 / 严重风险
+                      <span className="text-xs opacity-70">{highRiskRowCount}</span>
+                    </button>
+                  </div>
                 </div>
-                <div className="mt-2 space-y-2">
-                  {sortedRisks.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-line/80 px-3 py-2 text-[11px] text-mist-500">
-                      当前没有风险记录。
-                    </p>
-                  ) : (
-                    sortedRisks.map((risk) => {
-                      const linked = requirementById.get(risk.requirement_id);
-                      return (
-                        <button
-                          key={risk.id}
-                          type="button"
-                          data-testid={`risk-${risk.id}`}
-                          onClick={() => openRequirement(risk.requirement_id)}
-                          className="block w-full rounded-lg border border-line/70 bg-abyss-900/60 px-3 py-2.5 text-left transition hover:border-signal/30 hover:bg-abyss-800/55"
-                        >
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <RiskBadge severity={risk.severity} />
-                            <span className="rounded-full border border-line bg-abyss-800 px-2 py-0.5 font-mono text-[10px] text-mist-300">
-                              {risk.risk_type}
+
+                <div className="flex items-start gap-2">
+                  <Filter className="mt-1.5 size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div
+                      role="group"
+                      aria-label="按要求类别筛选"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <span className="w-14 shrink-0 text-xs text-ink-faint">要求类别</span>
+                      <button
+                        type="button"
+                        aria-pressed={state.category === "all"}
+                        onClick={() => update({ category: "all" })}
+                        className={`${baseFilterButton} ${
+                          state.category === "all" ? activeFilterButton : inactiveFilterButton
+                        }`}
+                      >
+                        全部
+                        <span className="text-xs opacity-70">{rows.length}</span>
+                      </button>
+                      {CATEGORY_ORDER.map((category) => {
+                        const active = state.category === category;
+                        return (
+                          <button
+                            key={category}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleCategoryFilter(category)}
+                            className={`${baseFilterButton} ${
+                              active ? activeFilterButton : inactiveFilterButton
+                            }`}
+                          >
+                            {CATEGORY_META[category].label}
+                            <span className="text-xs opacity-70">
+                              {categoryCounts[category]}
                             </span>
-                            <span className="font-mono text-[10px] text-mist-500">
-                              {risk.requirement_id}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label="按匹配状态筛选"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <span className="w-14 shrink-0 text-xs text-ink-faint">匹配状态</span>
+                      <button
+                        type="button"
+                        aria-pressed={state.status === "all"}
+                        onClick={() => update({ status: "all" })}
+                        className={`${baseFilterButton} ${
+                          state.status === "all" ? activeFilterButton : inactiveFilterButton
+                        }`}
+                      >
+                        全部
+                        <span className="text-xs opacity-70">{rows.length}</span>
+                      </button>
+                      {STATUS_ORDER.map((status) => {
+                        const meta = STATUS_META[status];
+                        const active = state.status === status;
+                        return (
+                          <button
+                            key={status}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleStatusFilter(status)}
+                            className={`${baseFilterButton} ${
+                              active ? activeFilterButton : inactiveFilterButton
+                            }`}
+                            title={meta.hint}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`size-1.5 rounded-full ${meta.dotClass ?? "bg-ink-faint"}`}
+                            />
+                            {meta.label}
+                            <span className="text-xs opacity-70">
+                              {statusCounts[status]}
                             </span>
-                          </div>
-                          <p className="mt-2 text-xs leading-relaxed text-mist-200">
-                            {risk.description}
-                          </p>
-                          <p className="mt-1 text-[11px] leading-relaxed text-mist-500">
-                            建议：{risk.suggestion}
-                          </p>
-                          {linked ? (
-                            <p className="mt-1 text-[10px] text-signal">关联要求：{linked.name} →</p>
-                          ) : null}
-                        </button>
-                      );
-                    })
-                  )}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label="按风险等级筛选"
+                      className="flex flex-wrap items-center gap-2"
+                    >
+                      <span className="w-14 shrink-0 text-xs text-ink-faint">风险等级</span>
+                      <button
+                        type="button"
+                        aria-pressed={state.risk === "all"}
+                        onClick={() => update({ risk: "all" })}
+                        className={`${baseFilterButton} ${
+                          state.risk === "all" ? activeFilterButton : inactiveFilterButton
+                        }`}
+                      >
+                        全部风险
+                        <span className="text-xs opacity-70">{rows.length}</span>
+                      </button>
+                      {SEVERITY_ORDER.map((severity) => {
+                        const meta = SEVERITY_META[severity];
+                        const active = state.risk === severity;
+                        return (
+                          <button
+                            key={severity}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => toggleRiskFilter(severity)}
+                            className={`${baseFilterButton} ${
+                              active ? activeFilterButton : inactiveFilterButton
+                            }`}
+                            title={meta.hint}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className={`size-1.5 rounded-full ${meta.dotClass ?? "bg-ink-faint"}`}
+                            />
+                            {meta.label}
+                            <span className="text-xs opacity-70">
+                              {riskCounts[severity]}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div className="border-b border-line/70 px-5 py-3">
-                <div className="text-[10px] font-medium uppercase tracking-[0.14em] text-mist-500">
-                  待办列表
+              {filteredRows.length === 0 ? (
+                <EmptyState
+                  icon={Search}
+                  title="没有同时符合当前筛选条件的要求"
+                  description="可调整关键词、类别、匹配状态、风险等级或快捷视图筛选。"
+                  className="m-5 border-0 bg-transparent py-12"
+                  action={
+                    <Button variant="outline" size="sm" onClick={resetFilters}>
+                      清除筛选
+                    </Button>
+                  }
+                />
+              ) : isDesktop ? (
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-line bg-canvas/40 text-xs font-medium text-ink-faint">
+                        <th scope="col" className="px-5 py-3 font-medium">
+                          要求
+                        </th>
+                        <th scope="col" className="px-3 py-3 font-medium">
+                          材料证据
+                        </th>
+                        <th scope="col" className="px-3 py-3 font-medium">
+                          匹配状态
+                        </th>
+                        <th scope="col" className="px-3 py-3 font-medium">
+                          风险
+                        </th>
+                        <th scope="col" className="px-5 py-3 font-medium">
+                          人工复核
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {paginatedRows.map((row) => {
+                        const requirement = row.requirement;
+                        const match = row.match;
+                        const active = state.selectedId === requirement.id;
+                        const evidenceFiles = evidenceFilesFor(row);
+                        return (
+                          <tr
+                            key={requirement.id}
+                            data-testid={`req-row-${requirement.id}`}
+                            tabIndex={0}
+                            aria-label={`${requirement.id} ${requirement.name}`}
+                            onClick={() => openRequirement(requirement.id)}
+                            onKeyDown={(event) => {
+                              if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                openRequirement(requirement.id);
+                              }
+                            }}
+                            className={`group cursor-pointer border-b border-line/60 align-top transition-colors last:border-b-0 ${
+                              active ? "bg-accent/[0.06]" : "hover:bg-elevated/40"
+                            }`}
+                          >
+                            <td className="relative px-5 py-4">
+                              {active ? (
+                                <span
+                                  className="absolute inset-y-2 left-0 w-0.5 rounded-r bg-accent"
+                                  aria-hidden="true"
+                                />
+                              ) : null}
+                              {renderRowLabels(row)}
+                              <div className="mt-2 font-medium text-ink transition-colors group-hover:text-accent-strong">
+                                {requirement.name}
+                              </div>
+                              <div className="mt-1 max-w-md text-xs leading-relaxed text-ink-faint">
+                                {requirement.description}
+                              </div>
+                            </td>
+                            <td className="px-3 py-4 text-xs text-ink-muted">
+                              <div className="flex items-start gap-2">
+                                <Files
+                                  className="mt-0.5 size-3.5 shrink-0 text-ink-faint"
+                                  aria-hidden="true"
+                                />
+                                <div>
+                                  {match && match.evidence.length > 0 ? (
+                                    <>
+                                      <div className="leading-relaxed">
+                                        {evidenceFiles.length > 0
+                                          ? evidenceFiles.join("、")
+                                          : "存在可引用证据"}
+                                      </div>
+                                      <div className="mt-1 text-xs text-ink-faint">
+                                        {match.evidence.length} 处证据 · 可追溯到原文
+                                      </div>
+                                    </>
+                                  ) : match?.status === "missing" ? (
+                                    <>
+                                      <div className="leading-relaxed">
+                                        当前上传材料中未找到证据
+                                      </div>
+                                      <div className="mt-1 text-xs text-warn/90">
+                                        仅表示材料缺失，不代表企业实际不合格
+                                      </div>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <div className="leading-relaxed">0 处可引用证据</div>
+                                      <div className="mt-1 text-xs text-warn/90">
+                                        需人工复核，不会伪造证据
+                                      </div>
+                                    </>
+                                  )}
+                                </div>
+                              </div>
+                            </td>
+                            <td className="px-3 py-4">
+                              {match ? (
+                                <StatusBadge status={match.status} />
+                              ) : (
+                                <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-faint">
+                                  待分析
+                                </span>
+                              )}
+                            </td>
+                            <td className="px-3 py-4">
+                              {row.highestSeverity ? (
+                                <span className="inline-flex flex-wrap items-center gap-1.5">
+                                  <RiskBadge severity={row.highestSeverity} />
+                                  {row.severities.length > 1 ? (
+                                    <span className="text-xs text-ink-faint">
+                                      +{row.severities.length - 1}
+                                    </span>
+                                  ) : null}
+                                </span>
+                              ) : (
+                                <span className="text-xs text-ink-faint">无风险</span>
+                              )}
+                            </td>
+                            <td className="px-5 py-4">
+                              {match ? (
+                                <ReviewBadge status={match.review_status} />
+                              ) : (
+                                <span className="text-xs text-ink-faint">—</span>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="mt-2 space-y-2">
-                  {tasks.length === 0 ? (
-                    <p className="rounded-lg border border-dashed border-line/80 px-3 py-2 text-[11px] text-mist-500">
-                      当前没有待办记录。
-                    </p>
-                  ) : (
-                    tasks.map((task) => {
-                      const targetRequirementId = resolveTaskRequirement(
-                        task.requirement_id,
-                        task.risk_id,
-                      );
-                      const linkedRequirement = targetRequirementId
-                        ? requirementById.get(targetRequirementId)
-                        : undefined;
-                      return (
-                        <button
-                          key={task.id}
-                          type="button"
-                          data-testid={`task-${task.id}`}
-                          disabled={!targetRequirementId}
-                          onClick={() => {
-                            if (targetRequirementId) openRequirement(targetRequirementId);
-                          }}
-                          className="block w-full rounded-lg border border-line/70 bg-abyss-900/60 px-3 py-2.5 text-left transition hover:border-signal/30 hover:bg-abyss-800/55 disabled:cursor-default disabled:opacity-70"
-                        >
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <TaskPriorityBadge priority={task.priority} />
-                            <span className="rounded-full border border-line bg-abyss-800 px-2 py-0.5 text-[10px] text-mist-300">
-                              {TASK_STATUS_LABELS[task.status]}
-                            </span>
-                            {targetRequirementId ? (
-                              <span className="font-mono text-[10px] text-mist-500">
-                                {targetRequirementId}
-                              </span>
-                            ) : null}
-                          </div>
-                          <div className="mt-2 text-sm font-medium leading-snug text-mist-100">
-                            {task.title}
-                          </div>
-                          <p className="mt-1 text-xs leading-relaxed text-mist-500">
-                            {task.description}
+              ) : (
+                <div className="divide-y divide-line/60">
+                  {paginatedRows.map((row) => {
+                    const requirement = row.requirement;
+                    const match = row.match;
+                    const evidenceFiles = evidenceFilesFor(row);
+                    return (
+                      <button
+                        key={requirement.id}
+                        type="button"
+                        data-testid={`req-card-${requirement.id}`}
+                        onClick={() => openRequirement(requirement.id)}
+                        className="block w-full px-4 py-4 text-left transition-colors hover:bg-elevated/40"
+                      >
+                        {renderRowLabels(row)}
+                        <div className="mt-2 text-sm font-medium text-ink">
+                          {requirement.name}
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-faint">
+                          {requirement.description}
+                        </p>
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {match ? <StatusBadge status={match.status} /> : null}
+                          {row.highestSeverity ? <RiskBadge severity={row.highestSeverity} /> : null}
+                          {match ? <ReviewBadge status={match.review_status} /> : null}
+                        </div>
+                        {match && match.evidence.length > 0 ? (
+                          <p className="mt-2 text-xs text-ink-faint">
+                            证据：{evidenceFiles.join("、") || "存在可引用证据"}（
+                            {match.evidence.length} 处）
                           </p>
-                          <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
-                            <span className="text-mist-500">
-                              {linkedRequirement ? linkedRequirement.name : "查看关联风险"}
-                            </span>
-                            {targetRequirementId ? (
-                              <span className="shrink-0 text-signal">查看证据 →</span>
-                            ) : null}
-                          </div>
-                        </button>
-                      );
-                    })
-                  )}
+                        ) : null}
+                      </button>
+                    );
+                  })}
                 </div>
-              </div>
+              )}
 
-              <div className="space-y-3 bg-abyss-950/35 px-5 py-4">
-                <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="text-mist-500">人工复核进度</span>
-                  <span className="font-mono text-mist-300">
-                    {confirmedCount} / {rows.length} 已确认
+              <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3.5 text-xs text-ink-faint">
+                <span>
+                  {filteredRows.length === 0
+                    ? "共 0 条"
+                    : `显示 ${rangeStart}–${rangeEnd} 条 · 共 ${filteredRows.length} 条`}
+                  {filtersActive && filteredRows.length !== rows.length
+                    ? `（全部 ${rows.length} 条）`
+                    : ""}
+                </span>
+                <div className="flex shrink-0 items-center gap-2">
+                  <Select
+                    size="sm"
+                    ariaLabel="每页条数"
+                    value={String(state.pageSize)}
+                    onValueChange={(value) =>
+                      update({ pageSize: Number(value) as PageSize })
+                    }
+                    options={PAGE_SIZES.map((size) => ({
+                      value: String(size),
+                      label: `${size} 条/页`,
+                    }))}
+                    className="h-8 w-[108px]"
+                  />
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label="上一页"
+                    className="size-8"
+                    disabled={currentPage <= 1}
+                    onClick={() => update({ page: currentPage - 1 })}
+                  >
+                    <ChevronLeft className="size-4" aria-hidden="true" />
+                  </Button>
+                  <span className="min-w-[84px] text-center text-ink-muted">
+                    第 {currentPage} / {totalPages} 页
                   </span>
+                  <Button
+                    variant="secondary"
+                    size="icon"
+                    aria-label="下一页"
+                    className="size-8"
+                    disabled={currentPage >= totalPages}
+                    onClick={() => update({ page: currentPage + 1 })}
+                  >
+                    <ChevronRight className="size-4" aria-hidden="true" />
+                  </Button>
                 </div>
-                <p className="text-[11px] leading-relaxed text-mist-500">
-                  {mode === "api"
-                    ? "复核操作会提交到后端并持久化，刷新页面后恢复已保存结果。"
-                    : "Fixture 演示模式：复核仅改变本地状态，刷新后恢复契约示例初始值。"}
-                </p>
-                <div className="rounded-lg border border-line/80 bg-abyss-900/70 px-3 py-2.5 text-[11px] leading-relaxed text-mist-500">
-                  <span className="font-medium text-mist-300">边界提醒：</span>
-                  “材料缺失”只表示当前上传材料中未找到证据，不能表述为企业实际不具备资格或不合格。
-                </div>
-              </div>
+              </footer>
             </section>
-          </aside>
-        </div>
+
+            <aside className="lg:sticky lg:top-[76px] lg:self-start">
+              <section className="overflow-hidden rounded-2xl border border-line bg-surface">
+                <Tabs
+                  value={rightTab}
+                  onValueChange={(value) => setRightTab(value as "risks" | "tasks")}
+                >
+                  <div className="border-b border-line px-4 pb-4 pt-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 id="action-heading" className="text-base font-semibold text-ink">
+                        风险与待办
+                      </h2>
+                      <span className="text-xs text-ink-faint">
+                        {sortedRisks.length} 风险 · {tasks.length} 待办
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-ink-faint">
+                      将缺失、过期、不一致与待复核转换为可追踪动作。
+                    </p>
+                    <TabsList className="mt-3" aria-label="风险与待办切换">
+                      <TabsTrigger value="risks">
+                        <ShieldAlert className="size-3.5" aria-hidden="true" />
+                        风险
+                        <span className="rounded-full bg-canvas px-1.5 text-xs text-ink-faint">
+                          {sortedRisks.length}
+                        </span>
+                      </TabsTrigger>
+                      <TabsTrigger value="tasks">
+                        <ListTodo className="size-3.5" aria-hidden="true" />
+                        待办
+                        <span className="rounded-full bg-canvas px-1.5 text-xs text-ink-faint">
+                          {tasks.length}
+                        </span>
+                      </TabsTrigger>
+                    </TabsList>
+                  </div>
+
+                  <TabsContent
+                    value="risks"
+                    className="max-h-[520px] space-y-2 overflow-y-auto p-3"
+                  >
+                    {sortedRisks.length === 0 ? (
+                      <p className="rounded-xl border border-dashed border-line-strong bg-canvas/40 px-3 py-3 text-xs text-ink-faint">
+                        当前没有风险记录。
+                      </p>
+                    ) : (
+                      sortedRisks.map((risk) => {
+                        const linked = requirementById.get(risk.requirement_id);
+                        return (
+                          <button
+                            key={risk.id}
+                            type="button"
+                            data-testid={`risk-${risk.id}`}
+                            onClick={() => openRequirement(risk.requirement_id)}
+                            className="block w-full rounded-xl border border-line bg-canvas/45 px-3 py-3 text-left transition-colors hover:border-accent/35 hover:bg-elevated/50"
+                          >
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <RiskBadge severity={risk.severity} />
+                              <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+                                {riskTypeLabel(risk.risk_type)}
+                              </span>
+                            </div>
+                            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                              {risk.description}
+                            </p>
+                            <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
+                              建议：{risk.suggestion}
+                            </p>
+                            {linked ? (
+                              <p className="mt-2 text-xs text-accent-strong">
+                                关联要求：{linked.name} →
+                              </p>
+                            ) : null}
+                          </button>
+                        );
+                      })
+                    )}
+                  </TabsContent>
+
+                  <TabsContent
+                    value="tasks"
+                    className="max-h-[520px] space-y-2 overflow-y-auto p-3"
+                  >
+                    {tasks.length === 0 ? (
+                      <p className="rounded-xl border border-dashed border-line-strong bg-canvas/40 px-3 py-3 text-xs text-ink-faint">
+                        当前没有待办记录。
+                      </p>
+                    ) : (
+                      tasks.map((task) => {
+                        const targetRequirementId = resolveTaskRequirement(
+                          task.requirement_id,
+                          task.risk_id,
+                        );
+                        const linkedRequirement = targetRequirementId
+                          ? requirementById.get(targetRequirementId)
+                          : undefined;
+                        return (
+                          <TaskCard
+                            key={task.id}
+                            task={task}
+                            linkedRequirementName={linkedRequirement?.name ?? null}
+                            targetRequirementId={targetRequirementId}
+                            onOpen={openRequirement}
+                            onStatusChange={handleUpdateTask}
+                          />
+                        );
+                      })
+                    )}
+                  </TabsContent>
+                </Tabs>
+
+                <div className="space-y-3 border-t border-line bg-canvas/40 px-4 py-4">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="text-ink-faint">人工复核进度</span>
+                    <span className="font-medium text-ink-muted">
+                      {confirmedCount} / {rows.length} 已确认
+                    </span>
+                  </div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-elevated">
+                    <div
+                      className="h-full rounded-full bg-accent transition-all"
+                      style={{ width: `${progressPct}%` }}
+                    />
+                  </div>
+                  <p className="text-xs leading-relaxed text-ink-faint">
+                    {mode === "api"
+                      ? "复核操作会提交到后端并持久化，刷新页面后恢复已保存结果。"
+                      : "演示模式：复核仅更新本地状态，刷新后恢复示例初始值。"}
+                  </p>
+                  <div className="rounded-xl border border-line bg-surface px-3 py-2.5 text-xs leading-relaxed text-ink-faint">
+                    <span className="inline-flex items-center gap-1 font-medium text-ink-muted">
+                      <Info className="size-3.5" aria-hidden="true" />
+                      边界提醒
+                    </span>
+                    <p className="mt-1">
+                      “材料缺失”只表示当前上传材料中未找到证据，不能表述为企业实际不具备资格或不合格。
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </div>
+        )}
 
         <SiteFooter />
       </main>
+
+      <Sheet
+        open={docsOpen}
+        onOpenChange={setDocsOpen}
+        title="文档与分析"
+        description="上传并管理文档、查看解析状态，启动或重新运行分析任务。"
+        testId="docs-sheet"
+        widthClassName="max-w-[720px]"
+      >
+        <div className="space-y-5 p-5 sm:p-6">
+          <section
+            aria-labelledby="project-info-heading"
+            className="rounded-2xl border border-line bg-canvas/45 p-4"
+          >
+            <h2 id="project-info-heading" className="text-sm font-semibold text-ink">
+              项目信息
+            </h2>
+            <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-2">
+              {[
+                { label: "采购单位", value: project.purchaser ?? "未填写" },
+                { label: "项目编号", value: project.project_code ?? "未填写" },
+                { label: "创建时间", value: formatTimestamp(project.created_at) },
+                { label: "更新时间", value: formatTimestamp(project.updated_at) },
+                {
+                  label: "外发许可",
+                  value: `${allowedExternalCount} 份允许 / ${documents.length - allowedExternalCount} 份禁止`,
+                },
+                { label: "项目 ID", value: project.id, mono: true },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-xl border border-line bg-surface/60 px-3 py-2.5"
+                >
+                  <dt className="text-ink-faint">{item.label}</dt>
+                  <dd className={`mt-1 break-all text-ink ${item.mono ? "font-mono" : ""}`}>
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-3 space-y-2 rounded-xl border border-line bg-surface/60 px-3 py-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-ink-faint">数据来源</span>
+                {documents.length === 0 ? (
+                  <span className="text-ink-faint">暂无文档</span>
+                ) : (
+                  (Object.keys(DATA_ORIGIN_META) as Array<keyof typeof DATA_ORIGIN_META>).map(
+                    (origin) =>
+                      originCounts[origin] ? (
+                        <span key={origin} className="inline-flex items-center gap-1.5">
+                          <DataOriginBadge origin={origin} />
+                          <span className="text-ink-faint">× {originCounts[origin]}</span>
+                        </span>
+                      ) : null,
+                  )
+                )}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-ink-faint">分析引擎</span>
+                {providerSummaries.length === 0 ? (
+                  <span className="text-ink-faint">尚无匹配结果</span>
+                ) : (
+                  providerSummaries.map((summary) => (
+                    <span
+                      key={`${summary.provider}-${summary.model}-${summary.promptVersion}`}
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <ProviderBadge
+                        provider={summary.provider}
+                        model={summary.model}
+                        promptVersion={summary.promptVersion}
+                      />
+                      <span className="text-ink-faint">× {summary.count}</span>
+                    </span>
+                  ))
+                )}
+                {provider_runs.length > 0 ? (
+                  <span className="text-ink-faint">
+                    运行记录 {provider_runs.length} 条（调用合计{" "}
+                    {provider_runs.reduce((sum, run) => sum + run.call_count, 0)} 次）
+                  </span>
+                ) : null}
+              </div>
+            </div>
+          </section>
+
+          {analysisSlot}
+          {documentsSlot ?? <DefaultDocumentList documents={documents} />}
+
+          <p className="text-xs leading-relaxed text-ink-faint">
+            证据引用统一使用 PDF 物理页码（从 1 开始）与已持久化的 block
+            标识；当前仅展示原文、页码与定位标识，不提供页面高亮。
+          </p>
+        </div>
+      </Sheet>
 
       {selectedRow ? (
         <EvidenceDrawer

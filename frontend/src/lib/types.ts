@@ -267,6 +267,13 @@ export interface BundleData {
   parsed_documents: ParsedDocumentLite[];
 }
 
+export interface DashboardSummary {
+  project_count: number;
+  analyzed_project_count: number;
+  pending_review_count: number;
+  high_risk_count: number;
+}
+
 export interface ProjectCreateRequest {
   name: string;
   project_code?: string | null;
@@ -286,6 +293,10 @@ export interface DocumentUploadMetadata extends DataPolicy {
 export interface MatchReviewRequest {
   review_status: ReviewStatus;
   review_note?: string | null;
+}
+
+export interface TaskStatusUpdateRequest {
+  status: TaskStatus;
 }
 
 export interface HealthResponse {

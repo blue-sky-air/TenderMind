@@ -7,12 +7,14 @@ from pydantic import BaseModel
 from app.schemas.analysis_job import AnalysisJob
 from app.schemas.api import (
     AnalysisCreateRequest,
+    DashboardSummary,
     DocumentUploadMetadata,
     ErrorResponse,
     HealthResponse,
     MatchReviewRequest,
     ProjectCreate,
     ProjectDetail,
+    TaskStatusUpdate,
 )
 from app.schemas.bundle import ProjectAnalysisBundle
 from app.schemas.document import Document
@@ -28,6 +30,7 @@ from app.schemas.task import Task
 SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "analysis_create": AnalysisCreateRequest,
     "analysis_job": AnalysisJob,
+    "dashboard_summary": DashboardSummary,
     "document": Document,
     "document_upload": DocumentUploadMetadata,
     "error_response": ErrorResponse,
@@ -44,4 +47,5 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "requirement": Requirement,
     "risk": Risk,
     "task": Task,
+    "task_status_update": TaskStatusUpdate,
 }

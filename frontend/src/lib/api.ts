@@ -2,6 +2,7 @@ import type {
   AnalysisCreateRequest,
   AnalysisJob,
   BundleData,
+  DashboardSummary,
   Document,
   DocumentUploadMetadata,
   HealthResponse,
@@ -13,6 +14,8 @@ import type {
   Requirement,
   Risk,
   Task,
+  TaskStatus,
+  TaskStatusUpdateRequest,
 } from "./types";
 
 const DEFAULT_API_BASE_URL = "http://localhost:8000/api/v1";
@@ -83,7 +86,7 @@ async function toApiError(response: Response): Promise<ApiError> {
 }
 
 interface RequestOptions {
-  method?: "GET" | "POST";
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
   json?: unknown;
   formData?: FormData;
   signal?: AbortSignal;
@@ -146,6 +149,10 @@ export async function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
 
 export async function listProjects(signal?: AbortSignal): Promise<Project[]> {
   return request<Project[]>("/projects", { signal });
+}
+
+export async function getDashboardSummary(signal?: AbortSignal): Promise<DashboardSummary> {
+  return request<DashboardSummary>("/dashboard/summary", { signal });
 }
 
 export async function createProject(payload: ProjectCreateRequest): Promise<Project> {
@@ -252,6 +259,21 @@ export async function listRisks(projectId: string, signal?: AbortSignal): Promis
 
 export async function listTasks(projectId: string, signal?: AbortSignal): Promise<Task[]> {
   return listOptional<Task>(projectPath(projectId, "/tasks"), signal);
+}
+
+export async function updateTaskStatus(
+  projectId: string,
+  taskId: string,
+  status: TaskStatus,
+): Promise<Task> {
+  const payload: TaskStatusUpdateRequest = { status };
+  return request<Task>(
+    projectPath(projectId, `/tasks/${encodeURIComponent(taskId)}`),
+    {
+      method: "PATCH",
+      json: payload,
+    },
+  );
 }
 
 export async function submitMatchReview(

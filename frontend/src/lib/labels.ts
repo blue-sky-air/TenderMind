@@ -16,7 +16,6 @@ import type {
 
 export interface BadgeMeta {
   label: string;
-  icon: string;
   hint: string;
   badgeClass: string;
   dotClass?: string;
@@ -50,45 +49,39 @@ export const STATUS_ORDER: MatchStatus[] = [
 export const STATUS_META: Record<MatchStatus, BadgeMeta> = {
   matched: {
     label: "已匹配",
-    icon: "✓",
     hint: "找到有效证据且确定性规则通过",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
     dotClass: "bg-ok",
   },
   missing: {
     label: "材料缺失",
-    icon: "∅",
     hint: "当前上传材料中未找到证据，不等于企业实际不合格",
-    badgeClass: "border-slate-400/35 bg-slate-400/10 text-slate-200",
-    dotClass: "bg-slate-400",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
   },
   partially_matched: {
     label: "部分匹配",
-    icon: "◐",
     hint: "部分条件满足，仍需人工复核",
-    badgeClass: "border-violet/40 bg-violet/10 text-violet",
-    dotClass: "bg-violet",
+    badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   mismatch: {
     label: "不一致",
-    icon: "✕",
     hint: "材料与要求不一致或确定性规则失败，需要人工复核",
-    badgeClass: "border-risk/40 bg-risk/10 text-risk",
+    badgeClass: "border-risk/35 bg-risk/10 text-risk",
     dotClass: "bg-risk",
   },
   expired: {
     label: "已过期",
-    icon: "◷",
     hint: "存在证据但有效期规则失败，需要人工复核",
-    badgeClass: "border-orange/40 bg-orange/10 text-orange",
-    dotClass: "bg-orange",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
   },
   pending_review: {
     label: "待人工复核",
-    icon: "?",
     hint: "证据不足、冲突或规则无法判定，需要人工核对",
-    badgeClass: "border-warn/40 bg-warn/10 text-warn",
-    dotClass: "bg-warn",
+    badgeClass: "border-accent/40 bg-accent/10 text-accent-strong",
+    dotClass: "bg-accent",
   },
 };
 
@@ -97,35 +90,30 @@ export const SEVERITY_ORDER: RiskSeverity[] = ["critical", "high", "medium", "lo
 export const SEVERITY_META: Record<RiskSeverity, BadgeMeta> = {
   critical: {
     label: "严重风险",
-    icon: "✖",
     hint: "严重风险，需优先人工处理",
-    badgeClass: "border-risk/60 bg-risk/20 text-risk",
+    badgeClass: "border-risk/55 bg-risk/15 text-risk",
     dotClass: "bg-risk",
   },
   high: {
     label: "高风险",
-    icon: "▲",
     hint: "高风险，需人工处理",
-    badgeClass: "border-risk/45 bg-risk/10 text-risk",
+    badgeClass: "border-risk/35 bg-risk/10 text-risk",
     dotClass: "bg-risk",
   },
   medium: {
     label: "中风险",
-    icon: "◆",
     hint: "中风险，需要跟进",
-    badgeClass: "border-warn/45 bg-warn/10 text-warn",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
     dotClass: "bg-warn",
   },
   low: {
     label: "低风险",
-    icon: "●",
     hint: "低风险",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
     dotClass: "bg-ok",
   },
   info: {
     label: "提示",
-    icon: "i",
     hint: "仅提示，不构成风险结论",
     badgeClass: "border-info/35 bg-info/10 text-info",
     dotClass: "bg-info",
@@ -135,48 +123,48 @@ export const SEVERITY_META: Record<RiskSeverity, BadgeMeta> = {
 export const REVIEW_META: Record<ReviewStatus, BadgeMeta> = {
   unreviewed: {
     label: "未复核",
-    icon: "○",
     hint: "尚未进行人工复核",
-    badgeClass: "border-line bg-abyss-800/70 text-mist-300",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
   },
   confirmed: {
     label: "已确认",
-    icon: "✓",
     hint: "人工复核已确认",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    dotClass: "bg-ok",
   },
   needs_followup: {
     label: "需跟进",
-    icon: "↗",
     hint: "人工复核标记为需跟进",
-    badgeClass: "border-warn/40 bg-warn/10 text-warn",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
   },
 };
 
 export const RULE_RESULT_META: Record<RuleResultStatus, BadgeMeta> = {
   pass: {
     label: "通过",
-    icon: "✓",
     hint: "确定性规则通过",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    dotClass: "bg-ok",
   },
   fail: {
     label: "不通过",
-    icon: "✕",
     hint: "确定性规则不通过，匹配状态不得展示为已匹配",
-    badgeClass: "border-risk/40 bg-risk/10 text-risk",
+    badgeClass: "border-risk/35 bg-risk/10 text-risk",
+    dotClass: "bg-risk",
   },
   not_found: {
     label: "未检出",
-    icon: "∅",
     hint: "未检出规则所需字段",
-    badgeClass: "border-slate-400/35 bg-slate-400/10 text-slate-200",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
   },
   undetermined: {
     label: "无法判定",
-    icon: "?",
     hint: "规则无法判定，需人工复核",
-    badgeClass: "border-warn/40 bg-warn/10 text-warn",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
   },
 };
 
@@ -197,40 +185,40 @@ export const DATA_ORIGIN_META: Record<
   user_upload: {
     label: "用户上传材料",
     hint: "用户上传的本地材料，外发许可默认禁止",
-    badgeClass: "border-line bg-abyss-800 text-mist-300",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
   },
 };
 
 export const PARSE_STATUS_META: Record<ParseStatus, BadgeMeta> = {
   uploaded: {
     label: "已上传 · 待解析",
-    icon: "↑",
     hint: "文件已保存，尚未完成解析",
-    badgeClass: "border-line bg-abyss-800 text-mist-300",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
   },
   parsing: {
     label: "解析中",
-    icon: "…",
     hint: "真实解析任务进行中",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   parsed: {
     label: "解析完成",
-    icon: "✓",
     hint: "解析结果已持久化",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    dotClass: "bg-ok",
   },
   failed: {
     label: "解析失败",
-    icon: "✕",
-    hint: "解析失败，请查看后端安全错误信息或重试分析",
-    badgeClass: "border-risk/40 bg-risk/10 text-risk",
+    hint: "解析失败，请查看错误信息或重试分析",
+    badgeClass: "border-risk/35 bg-risk/10 text-risk",
+    dotClass: "bg-risk",
   },
   requires_manual_review: {
     label: "需人工核对",
-    icon: "?",
-    hint: "解析存在 warning 或需要人工核对",
-    badgeClass: "border-warn/40 bg-warn/10 text-warn",
+    hint: "解析存在提示或需要人工核对",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
   },
 };
 
@@ -255,57 +243,57 @@ export const DOCUMENT_ROLE_LABELS: Record<DocumentRole, string> = {
 export const ANALYSIS_STATUS_META: Record<AnalysisJobStatus, BadgeMeta> = {
   queued: {
     label: "排队中",
-    icon: "…",
-    hint: "任务已入队，等待 Worker 认领",
-    badgeClass: "border-line bg-abyss-800 text-mist-300",
+    hint: "任务已入队，等待处理",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
   },
   parsing: {
     label: "解析文档中",
-    icon: "◌",
     hint: "正在解析招标文件和企业材料",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   extracting_requirements: {
     label: "提取要求中",
-    icon: "◌",
     hint: "正在提取结构化招标要求",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   extracting_materials: {
     label: "提取企业材料中",
-    icon: "◌",
     hint: "正在提取企业材料事实",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   retrieving_evidence: {
     label: "检索证据中",
-    icon: "◌",
     hint: "正在项目内召回候选证据",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   matching: {
     label: "匹配中",
-    icon: "◌",
     hint: "正在执行要求匹配",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   checking_rules: {
     label: "规则检查中",
-    icon: "◌",
     hint: "正在执行确定性规则检查",
     badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
   },
   completed: {
     label: "分析完成",
-    icon: "✓",
     hint: "分析任务已完成，结果来自已持久化的真实任务数据",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    dotClass: "bg-ok",
   },
   failed: {
     label: "分析失败",
-    icon: "✕",
-    hint: "分析任务失败，不自动回退到 Mock",
-    badgeClass: "border-risk/40 bg-risk/10 text-risk",
+    hint: "分析任务失败，不会自动回退为演示结果",
+    badgeClass: "border-risk/35 bg-risk/10 text-risk",
+    dotClass: "bg-risk",
   },
 };
 
@@ -330,21 +318,21 @@ export const ANALYSIS_STEP_LABELS: Record<AnalysisStep, string> = {
 export const TASK_PRIORITY_META: Record<TaskPriority, BadgeMeta> = {
   high: {
     label: "高优先",
-    icon: "▲",
     hint: "高优先待办",
-    badgeClass: "border-risk/45 bg-risk/10 text-risk",
+    badgeClass: "border-risk/35 bg-risk/10 text-risk",
+    dotClass: "bg-risk",
   },
   medium: {
     label: "中优先",
-    icon: "◆",
     hint: "中优先待办",
-    badgeClass: "border-warn/45 bg-warn/10 text-warn",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
   },
   low: {
     label: "低优先",
-    icon: "●",
     hint: "低优先待办",
-    badgeClass: "border-ok/35 bg-ok/10 text-ok",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    dotClass: "bg-ok",
   },
 };
 
@@ -354,6 +342,49 @@ export const TASK_STATUS_LABELS: Record<TaskStatus, string> = {
   completed: "已完成",
 };
 
+export const TASK_STATUS_META: Record<TaskStatus, BadgeMeta> = {
+  todo: {
+    label: "待处理",
+    hint: "尚未开始",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
+  },
+  in_progress: {
+    label: "进行中",
+    hint: "正在处理中",
+    badgeClass: "border-info/35 bg-info/10 text-info",
+    dotClass: "bg-info",
+  },
+  completed: {
+    label: "已完成",
+    hint: "已标记完成",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    dotClass: "bg-ok",
+  },
+};
+
+export const RISK_TYPE_LABELS: Record<string, string> = {
+  expired_certificate: "证书已过期",
+  missing_material: "材料缺失",
+  requirement_mismatch: "要求不一致",
+};
+
+export function riskTypeLabel(value: string): string {
+  return RISK_TYPE_LABELS[value] ?? value;
+}
+
+export const RULE_TYPE_LABELS: Record<string, string> = {
+  certificate_validity: "证书有效期校验",
+  company_name_consistency: "企业名称一致性校验",
+  date_threshold: "日期门槛校验",
+  amount_threshold: "金额门槛校验",
+  credit_code_consistency: "统一社会信用代码一致性校验",
+};
+
+export function ruleTypeLabel(value: string): string {
+  return RULE_TYPE_LABELS[value] ?? value;
+}
+
 export type ProviderKind = "fixture" | "stub" | "mock" | "real";
 
 export const PROVIDER_KIND_META: Record<
@@ -361,24 +392,24 @@ export const PROVIDER_KIND_META: Record<
   { label: string; hint: string; badgeClass: string }
 > = {
   fixture: {
-    label: "Fixture 示例",
+    label: "示例数据",
     hint: "来自共享契约合成示例，未执行真实模型调用",
     badgeClass: "border-warn/35 bg-warn/10 text-warn",
   },
   stub: {
-    label: "Contract Stub",
-    hint: "后端演示 Stub，不是真实 AI 分析结果",
+    label: "演示引擎",
+    hint: "后端演示用 Stub 输出，不是真实 AI 分析结果",
     badgeClass: "border-warn/35 bg-warn/10 text-warn",
   },
   mock: {
-    label: "Mock",
+    label: "模拟数据",
     hint: "Mock 输出，不代表真实模型结果",
     badgeClass: "border-warn/35 bg-warn/10 text-warn",
   },
   real: {
-    label: "Provider 结果",
-    hint: "由配置的 Provider 产生，请结合 prompt_version 与 ProviderRun 核对",
-    badgeClass: "border-signal/35 bg-signal/10 text-signal",
+    label: "模型分析",
+    hint: "由配置的模型服务生成，可在技术详情中核对模型与版本",
+    badgeClass: "border-accent/40 bg-accent/10 text-accent-strong",
   },
 };
 

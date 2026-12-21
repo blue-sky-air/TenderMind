@@ -1,8 +1,15 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectHome } from "@/components/ProjectHome";
+import type { DashboardSummary } from "@/lib/types";
 import { contractFixture as demoAnalysisBundle } from "./helpers";
+
+const routerPush = vi.hoisted(() => vi.fn());
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: routerPush }),
+}));
 
 const demoProjectId = demoAnalysisBundle.project.id;
 
@@ -17,7 +24,9 @@ const fetchMock = vi.fn();
 
 beforeEach(() => {
   fetchMock.mockReset();
+  routerPush.mockReset();
   vi.stubGlobal("fetch", fetchMock);
+  window.history.replaceState(null, "", "/");
 });
 
 afterEach(() => {
@@ -35,36 +44,94 @@ const project = {
   updated_at: "2025-08-28T09:00:06Z",
 };
 
-describe("项目列表与创建（真实 API 模式）", () => {
-  it("展示加载状态并从真实 API 渲染项目列表", async () => {
-    let resolveFetch!: (response: Response) => void;
-    fetchMock.mockReturnValueOnce(
-      new Promise<Response>((resolve) => {
-        resolveFetch = resolve;
-      }),
-    );
+const otherProject = {
+  id: "proj_2",
+  name: "某区数据治理平台项目",
+  project_code: "T-2025-002",
+  purchaser: "某区政数局",
+  description: "另一个真实 API 项目",
+  created_at: "2025-08-20T08:40:00Z",
+  updated_at: "2025-08-21T09:00:06Z",
+};
+
+const summary: DashboardSummary = {
+  project_count: 1,
+  analyzed_project_count: 1,
+  pending_review_count: 2,
+  high_risk_count: 3,
+};
+
+function createRouter(handlers: {
+  projects?: () => Response | Promise<Response>;
+  summary?: () => Response | Promise<Response>;
+  create?: (init?: RequestInit) => Response | Promise<Response>;
+}) {
+  return async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const url = String(input);
+    const method = init?.method ?? "GET";
+    if (method === "GET" && url.endsWith("/dashboard/summary")) {
+      return handlers.summary ? handlers.summary() : jsonResponse(summary);
+    }
+    if (method === "GET" && url.endsWith("/projects")) {
+      return handlers.projects ? handlers.projects() : jsonResponse([project]);
+    }
+    if (method === "POST" && url.endsWith("/projects")) {
+      return handlers.create
+        ? handlers.create(init)
+        : jsonResponse({ code: "not_found", message: "未模拟创建接口" }, 404);
+    }
+    return jsonResponse({ code: "not_found", message: `未模拟接口 ${method} ${url}` }, 404);
+  };
+}
+
+describe("项目总览与创建（真实 API 模式）", () => {
+  it("展示加载状态，并行请求项目列表与聚合统计并渲染 Dashboard", async () => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      await gate;
+      if (url.endsWith("/dashboard/summary")) return jsonResponse(summary);
+      return jsonResponse([project]);
+    });
 
     render(<ProjectHome demoMode={false} />);
     expect(screen.getByRole("status")).toHaveTextContent("正在加载项目列表…");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock.mock.calls[0][0]).toBe("http://localhost:8000/api/v1/projects");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const urls = fetchMock.mock.calls.map(([url]) => String(url));
+    expect(urls).toContain("http://localhost:8000/api/v1/projects");
+    expect(urls).toContain("http://localhost:8000/api/v1/dashboard/summary");
 
     await act(async () => {
-      resolveFetch(jsonResponse([project]));
+      release();
     });
 
-    expect(await screen.findByRole("heading", { name: project.name })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: project.name }),
+    ).toBeInTheDocument();
     expect(screen.getByText("T-2025-001")).toBeInTheDocument();
     expect(screen.getByText("真实 API 项目")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-projects")).getByText("1")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-analyzed")).getByText("1")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-pending")).getByText("2")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-risk")).getByText("3")).toBeInTheDocument();
     const links = screen.getAllByRole("link", { name: /进入工作台/ });
     expect(links[0]).toHaveAttribute("href", "/projects/proj_1");
     expect(screen.queryByRole("note", { name: "Fixture 演示模式边界" })).not.toBeInTheDocument();
   });
 
-  it("后端失败时展示安全错误与重试入口，不自动切换 Fixture", async () => {
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse({ code: "service_unavailable", message: "后端暂不可用，请稍后重试" }, 503),
-    );
+  it("后端失败时展示安全错误与重试入口，不自动切换演示数据", async () => {
+    let fail = true;
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith("/projects") && fail) {
+        return jsonResponse({ code: "service_unavailable", message: "后端暂不可用，请稍后重试" }, 503);
+      }
+      if (url.endsWith("/dashboard/summary")) return jsonResponse(summary);
+      return jsonResponse([project]);
+    });
     const user = userEvent.setup();
     render(<ProjectHome demoMode={false} />);
 
@@ -76,75 +143,125 @@ describe("项目列表与创建（真实 API 模式）", () => {
       screen.queryByRole("note", { name: "Fixture 演示模式边界" }),
     ).not.toBeInTheDocument();
 
-    fetchMock.mockResolvedValueOnce(jsonResponse([project]));
+    fail = false;
     await user.click(screen.getByRole("button", { name: "重试" }));
     expect(await screen.findByRole("heading", { name: project.name })).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it("创建项目提交 POST /projects 并展示进入工作台入口", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse([]));
+  it("支持搜索项目与按名称排序，空结果可清空搜索", async () => {
+    fetchMock.mockImplementation(
+      createRouter({ projects: () => jsonResponse([project, otherProject]) }),
+    );
     const user = userEvent.setup();
     render(<ProjectHome demoMode={false} />);
-    expect(await screen.findByText("还没有项目。请使用下方表单创建第一个项目。")).toBeInTheDocument();
+    await screen.findByRole("heading", { name: project.name });
+    expect(screen.getByRole("heading", { name: otherProject.name })).toBeInTheDocument();
+    expect(screen.getByText("2 / 2")).toBeInTheDocument();
 
-    await user.type(screen.getByLabelText("项目名称"), project.name);
-    await user.type(screen.getByLabelText("项目编号（可选）"), project.project_code);
-    await user.type(screen.getByLabelText("采购单位（可选）"), project.purchaser);
-    await user.type(screen.getByLabelText("项目描述（可选）"), project.description);
+    const search = screen.getByLabelText("搜索项目");
+    await user.type(search, "数据治理");
+    expect(screen.getByRole("heading", { name: otherProject.name })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: project.name })).not.toBeInTheDocument();
+    expect(screen.getByText("1 / 2")).toBeInTheDocument();
 
-    fetchMock.mockResolvedValueOnce(jsonResponse(project, 201));
-    await user.click(screen.getByRole("button", { name: "创建项目" }));
+    await user.clear(search);
+    await user.type(search, "不存在的项目");
+    expect(screen.getByText("没有匹配的项目")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "清空搜索" }));
+    expect(screen.getByRole("heading", { name: project.name })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: otherProject.name })).toBeInTheDocument();
 
-    expect(await screen.findByText(new RegExp(`已创建项目：${project.name}`))).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-    const [url, init] = fetchMock.mock.calls[1];
-    expect(url).toBe("http://localhost:8000/api/v1/projects");
-    expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body as string)).toEqual({
+    await user.click(screen.getByRole("combobox", { name: "排序方式" }));
+    await user.click(await screen.findByRole("option", { name: "按名称排序" }));
+    const headings = screen.getAllByRole("heading", { level: 3 });
+    expect(headings.map((heading) => heading.textContent)).toEqual([
+      otherProject.name,
+      project.name,
+    ]);
+  });
+
+  it("创建项目使用弹层表单，提交 POST /projects 成功后直接进入工作台", async () => {
+    fetchMock.mockImplementation(
+      createRouter({
+        projects: () => jsonResponse([]),
+        summary: () =>
+          jsonResponse({
+            project_count: 0,
+            analyzed_project_count: 0,
+            pending_review_count: 0,
+            high_risk_count: 0,
+          }),
+        create: () => jsonResponse(project, 201),
+      }),
+    );
+    const user = userEvent.setup();
+    render(<ProjectHome demoMode={false} />);
+    expect(await screen.findByText("还没有项目")).toBeInTheDocument();
+
+    await user.click(screen.getAllByRole("button", { name: "新建项目" })[0]);
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByText("新建项目")).toBeInTheDocument();
+
+    await user.type(within(dialog).getByLabelText("项目名称"), project.name);
+    await user.type(within(dialog).getByLabelText("项目编号（可选）"), project.project_code);
+    await user.type(within(dialog).getByLabelText("采购单位（可选）"), project.purchaser);
+    await user.type(within(dialog).getByLabelText("项目描述（可选）"), project.description);
+    await user.click(within(dialog).getByRole("button", { name: "创建项目" }));
+
+    expect(routerPush).toHaveBeenCalledWith("/projects/proj_1");
+    const postCall = fetchMock.mock.calls.find(([, init]) => init?.method === "POST");
+    expect(postCall).toBeDefined();
+    const [postUrl, postInit] = postCall!;
+    expect(postUrl).toBe("http://localhost:8000/api/v1/projects");
+    expect(JSON.parse(postInit.body as string)).toEqual({
       name: project.name,
       project_code: project.project_code,
       purchaser: project.purchaser,
       description: project.description,
     });
-    const createdLink = screen.getByRole("link", { name: /进入项目工作台/ });
-    expect(createdLink).toHaveAttribute("href", "/projects/proj_1");
   });
 
-  it("创建失败显示安全错误，不伪造成功项目", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse([]));
-    const user = userEvent.setup();
-    render(<ProjectHome demoMode={false} />);
-    await screen.findByText("还没有项目。请使用下方表单创建第一个项目。");
-
-    await user.type(screen.getByLabelText("项目名称"), project.name);
-    fetchMock.mockResolvedValueOnce(
-      jsonResponse({ code: "duplicate_project", message: "项目名称已存在" }, 409),
+  it("创建失败显示安全错误且不跳转，空项目名称在前端校验失败", async () => {
+    const create = vi.fn((init?: RequestInit) => {
+      const payload = JSON.parse(String(init?.body)) as { name: string };
+      if (payload.name === "") return jsonResponse({ code: "unexpected", message: "x" }, 400);
+      return jsonResponse({ code: "duplicate_project", message: "项目名称已存在" }, 409);
+    });
+    fetchMock.mockImplementation(
+      createRouter({
+        projects: () => jsonResponse([]),
+        summary: () =>
+          jsonResponse({
+            project_count: 0,
+            analyzed_project_count: 0,
+            pending_review_count: 0,
+            high_risk_count: 0,
+          }),
+        create,
+      }),
     );
-    await user.click(screen.getByRole("button", { name: "创建项目" }));
-
-    const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("duplicate_project");
-    expect(alert).toHaveTextContent("项目名称已存在");
-    expect(screen.queryByText(/已创建项目/)).not.toBeInTheDocument();
-  });
-
-  it("空项目名称在前端校验失败，不发送创建请求", async () => {
-    fetchMock.mockResolvedValueOnce(jsonResponse([]));
     const user = userEvent.setup();
     render(<ProjectHome demoMode={false} />);
-    await screen.findByText("还没有项目。请使用下方表单创建第一个项目。");
+    await screen.findByText("还没有项目");
+    await user.click(screen.getAllByRole("button", { name: "新建项目" })[0]);
+    const dialog = await screen.findByRole("dialog");
 
-    await user.click(screen.getByRole("button", { name: "创建项目" }));
-    const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("validation_error");
-    expect(alert).toHaveTextContent("请填写项目名称");
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await user.click(within(dialog).getByRole("button", { name: "创建项目" }));
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("validation_error");
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("请填写项目名称");
+    expect(create).not.toHaveBeenCalled();
+
+    await user.type(within(dialog).getByLabelText("项目名称"), project.name);
+    await user.click(within(dialog).getByRole("button", { name: "创建项目" }));
+    expect(await within(dialog).findByRole("alert")).toHaveTextContent("duplicate_project");
+    expect(within(dialog).getByRole("alert")).toHaveTextContent("项目名称已存在");
+    expect(routerPush).not.toHaveBeenCalled();
+    expect(create).toHaveBeenCalledTimes(1);
   });
 });
 
 describe("Demo Mode 隔离", () => {
-  it("只有显式 NEXT_PUBLIC_DEMO_MODE=true 才显示契约示例且零网络请求", async () => {
+  it("只有显式 NEXT_PUBLIC_DEMO_MODE=true 才展示演示项目与本地统计且零网络请求", async () => {
     vi.stubEnv("NEXT_PUBLIC_DEMO_MODE", "true");
     render(<ProjectHome />);
 
@@ -153,21 +270,34 @@ describe("Demo Mode 隔离", () => {
     expect(
       await screen.findByRole("heading", { name: demoAnalysisBundle.project.name }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /进入工作台/ })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "进入工作台" })).toHaveAttribute(
       "href",
       `/projects/${demoProjectId}`,
     );
+    expect(screen.queryByRole("button", { name: "新建项目" })).not.toBeInTheDocument();
     expect(screen.queryByLabelText("项目名称")).not.toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-projects")).getByText("1")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("未设置或为 false 时默认请求后端，不读取 fixture", async () => {
+  it("未设置或为 false 时默认请求后端，不读取演示数据", async () => {
     vi.stubEnv("NEXT_PUBLIC_DEMO_MODE", "false");
-    fetchMock.mockResolvedValueOnce(jsonResponse([]));
+    fetchMock.mockImplementation(
+      createRouter({
+        projects: () => jsonResponse([]),
+        summary: () =>
+          jsonResponse({
+            project_count: 0,
+            analyzed_project_count: 0,
+            pending_review_count: 0,
+            high_risk_count: 0,
+          }),
+      }),
+    );
     render(<ProjectHome />);
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(await screen.findByText("还没有项目。请使用下方表单创建第一个项目。")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(await screen.findByText("还没有项目")).toBeInTheDocument();
     expect(screen.queryByText(demoAnalysisBundle.project.name)).not.toBeInTheDocument();
     expect(
       screen.queryByRole("note", { name: "Fixture 演示模式边界" }),

@@ -5,9 +5,11 @@ import {
   createProject,
   getAnalysis,
   getApiBaseUrl,
+  getDashboardSummary,
   listProjects,
   loadProjectBundle,
   submitMatchReview,
+  updateTaskStatus,
   uploadDocument,
 } from "@/lib/api";
 
@@ -171,6 +173,30 @@ describe("API 客户端", () => {
     expect((error as ApiError).status).toBe(0);
     expect((error as ApiError).message).not.toContain("secret-token-xyz");
     expect((error as ApiError).message).toContain("无法连接后端服务");
+  });
+
+  it("获取首页聚合统计并更新待办状态使用对应 REST 请求", async () => {
+    const summary = {
+      project_count: 3,
+      analyzed_project_count: 1,
+      pending_review_count: 2,
+      high_risk_count: 4,
+    };
+    fetchMock.mockResolvedValueOnce(jsonResponse(summary));
+    await expect(getDashboardSummary()).resolves.toEqual(summary);
+    const [summaryUrl, summaryInit] = fetchMock.mock.calls[0];
+    expect(summaryUrl).toBe("http://localhost:8000/api/v1/dashboard/summary");
+    expect(summaryInit.method).toBe("GET");
+
+    const updated = { id: "task_1", status: "completed" };
+    fetchMock.mockResolvedValueOnce(jsonResponse(updated));
+    const result = await updateTaskStatus("p 1", "task 1", "completed");
+    expect(result).toEqual(updated);
+    const [taskUrl, taskInit] = fetchMock.mock.calls[1];
+    expect(taskUrl).toBe("http://localhost:8000/api/v1/projects/p%201/tasks/task%201");
+    expect(taskInit.method).toBe("PATCH");
+    expect(taskInit.headers["Content-Type"]).toBe("application/json");
+    expect(JSON.parse(taskInit.body as string)).toEqual({ status: "completed" });
   });
 
   it("loadProjectBundle 并行加载项目、任务、要求、匹配、风险与待办", async () => {

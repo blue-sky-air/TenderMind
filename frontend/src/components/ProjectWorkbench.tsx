@@ -7,6 +7,8 @@ import type {
   DocumentUploadMetadata,
   MatchResult,
   MatchReviewRequest,
+  Task,
+  TaskStatus,
 } from "@/lib/types";
 import {
   ApiError,
@@ -18,6 +20,7 @@ import {
   loadProjectBundle,
   loadProjectResults,
   submitMatchReview,
+  updateTaskStatus,
   uploadDocument,
   type ProjectResults,
 } from "@/lib/api";
@@ -27,6 +30,7 @@ import { AnalysisPanel } from "./AnalysisPanel";
 import { DocumentPanel } from "./DocumentPanel";
 import { AppHeader, ErrorPanel, LoadingPanel, SiteFooter } from "./Shell";
 import { Workbench } from "./Workbench";
+import { buttonVariants } from "./ui/Button";
 
 interface LoadError {
   code: string;
@@ -78,7 +82,7 @@ export function ProjectWorkbench({
           if (cancelled) return;
           setLoadError({
             code: "fixture_load_failed",
-            message: "无法加载内置的 P1-00 契约示例。",
+            message: "无法加载内置的演示示例数据。",
           });
           setLoading(false);
         });
@@ -247,7 +251,7 @@ export function ProjectWorkbench({
   const handleReview = useCallback(
     async (matchId: string, request: MatchReviewRequest): Promise<MatchResult> => {
       if (mode !== "api") {
-        throw new Error("Fixture 演示模式使用本地复核状态。");
+        throw new Error("演示模式使用本地复核状态。");
       }
       const updated = await submitMatchReview(matchId, request);
       setBundle((current) =>
@@ -265,6 +269,25 @@ export function ProjectWorkbench({
     [mode],
   );
 
+  const handleUpdateTask = useCallback(
+    async (taskId: string, status: TaskStatus): Promise<Task> => {
+      if (mode !== "api") {
+        throw new Error("演示模式使用本地待办状态。");
+      }
+      const updated = await updateTaskStatus(projectId, taskId, status);
+      setBundle((current) =>
+        current
+          ? {
+              ...current,
+              tasks: current.tasks.map((task) => (task.id === updated.id ? updated : task)),
+            }
+          : current,
+      );
+      return updated;
+    },
+    [mode, projectId],
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen">
@@ -272,7 +295,7 @@ export function ProjectWorkbench({
         <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
           <LoadingPanel
             message={
-              mode === "demo" ? "正在加载 Fixture 演示项目…" : "正在加载项目与真实任务数据…"
+              mode === "demo" ? "正在加载演示示例…" : "正在加载项目与任务数据…"
             }
           />
         </main>
@@ -300,10 +323,7 @@ export function ProjectWorkbench({
                 : undefined
             }
           >
-            <Link
-              href="/"
-              className="rounded-lg border border-line bg-abyss-850 px-3 py-1.5 text-xs text-mist-300 transition hover:border-signal/40 hover:text-signal"
-            >
+            <Link href="/" className={buttonVariants({ variant: "secondary", size: "sm" })}>
               返回项目列表
             </Link>
           </ErrorPanel>
@@ -318,6 +338,7 @@ export function ProjectWorkbench({
       bundle={bundle}
       mode={mode}
       onReview={mode === "api" ? handleReview : undefined}
+      onUpdateTask={mode === "api" ? handleUpdateTask : undefined}
       analysisSlot={
         <AnalysisPanel
           mode={mode}

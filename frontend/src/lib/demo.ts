@@ -1,4 +1,4 @@
-import type { BundleData, ProjectAnalysisBundle } from "./types";
+import type { BundleData, DashboardSummary, ProjectAnalysisBundle } from "./types";
 
 /**
  * Only explicit `NEXT_PUBLIC_DEMO_MODE=true` enables the fixture. The fixture
@@ -31,4 +31,27 @@ export async function loadDemoAnalysisBundle(): Promise<ProjectAnalysisBundle> {
 
 export async function loadDemoBundle(): Promise<BundleData> {
   return bundleFromAnalysis(await loadDemoAnalysisBundle());
+}
+
+/** Demo-mode dashboard metrics are computed locally; no network calls are made. */
+export function demoProjectDescription(description: string | null): string | null {
+  if (!description) return description;
+  return description.replace(
+    /^P1-00\s*共享契约完整示例[；;]?\s*/,
+    "合成演示项目：",
+  );
+}
+
+export function demoDashboardSummary(bundle: BundleData): DashboardSummary {
+  const latestJob = bundle.analysis_job;
+  return {
+    project_count: 1,
+    analyzed_project_count: latestJob?.status === "completed" ? 1 : 0,
+    pending_review_count: bundle.matches.filter(
+      (match) => match.review_status === "unreviewed",
+    ).length,
+    high_risk_count: bundle.risks.filter(
+      (risk) => risk.severity === "critical" || risk.severity === "high",
+    ).length,
+  };
 }

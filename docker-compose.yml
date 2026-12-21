@@ -87,12 +87,26 @@ services:
     environment: *backend-env
     volumes:
       - ./data/uploads:/app/data/uploads
+      - ./data/tmp:/app/data/tmp
     depends_on:
       postgres:
         condition: service_healthy
       backend:
         condition: service_healthy
     command: ["python", "-m", "app.worker"]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000/api/v1}
+        NEXT_PUBLIC_DEMO_MODE: ${NEXT_PUBLIC_DEMO_MODE:-false}
+    image: tendermind-frontend:phase1
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
 
 volumes:
   postgres_data:

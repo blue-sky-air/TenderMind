@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import logging
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
@@ -12,12 +13,22 @@ from app.core.config import Settings
 from app.core.policy import ExternalProcessingDenied
 from app.db.session import Database
 from app.models.tables import AnalysisJobRow, DocumentBlockRow
+from app.ports import AnalysisResult
+from app.providers.llm.provider import OpenAICompatibleProvider
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
+from app.schemas.document import DataPolicy
 from app.worker import Worker
 from app.worker.config import WorkerSettings
 from app.worker.contract_stub import StubDocumentParser
-from tests.api.helpers import create_project_with_documents, make_settings
+from app.worker.providers import resolve_analysis_provider
+from tests.analysis.helpers import TransportScript
+from tests.api.helpers import (
+    create_project,
+    create_project_with_documents,
+    make_settings,
+    upload_document,
+)
 
 
 class FailingParser:
@@ -343,3 +354,173 @@ def test_worker_persists_failed_provider_run_metadata_safely(
         assert runs[0].error_code == "provider_timeout"
         assert runs[0].error_message == "Provider 请求超时"
         assert runs[0].token_usage is None
+
+
+def test_worker_passes_saved_document_policies_to_default_analyzer(
+    client: TestClient,
+    settings: Settings,
+    database: Database,
+    monkeypatch,
+) -> None:
+    project_id, job_id = _create_job(client)
+    captured = {}
+
+    class EmptyAnalyzer:
+        def analyze(self, request):
+            return AnalysisResult()
+
+    def resolver(_settings, *, document_policies=None):
+        captured.update(document_policies or {})
+        return EmptyAnalyzer()
+
+    monkeypatch.setattr("app.worker.worker.resolve_analysis_provider", resolver)
+    worker = Worker(
+        settings=settings,
+        database=database,
+        parser_resolver=lambda _settings: StubDocumentParser(),
+    )
+    assert worker.run_once() == job_id
+
+    documents = client.get(f"/api/v1/projects/{project_id}/documents").json()
+    assert set(captured) == {document["id"] for document in documents}
+    for document in documents:
+        policy = captured[document["id"]]
+        assert policy.data_origin.value == document["data_origin"]
+        assert policy.external_processing_allowed == document["external_processing_allowed"]
+        assert policy.external_processing_note == document["external_processing_note"]
+    assert client.get(f"/api/v1/projects/{project_id}/analysis").json()["status"] == "completed"
+
+
+def test_real_analysis_factory_receives_saved_policy_map(
+    monkeypatch,
+    test_database_url: str,
+    upload_dir,
+) -> None:
+    captured = {}
+
+    class EngineSpy:
+        def __init__(self, provider, *, document_policies):
+            captured["provider"] = provider
+            captured["document_policies"] = document_policies
+
+    monkeypatch.setattr("app.worker.providers.AnalysisEngine", EngineSpy)
+    policy = DataPolicy(
+        data_origin="synthetic",
+        external_processing_allowed=True,
+        external_processing_note="合成契约测试允许使用假 Provider 配置。",
+    )
+    settings = make_settings(
+        test_database_url,
+        upload_dir,
+        demo_mode=False,
+        llm_base_url="https://example.invalid/v1",
+        llm_api_key="test-only-key",
+        llm_model="test-model",
+    )
+    resolved = resolve_analysis_provider(settings, document_policies={"doc_test": policy})
+
+    assert isinstance(resolved, EngineSpy)
+    assert captured["document_policies"] == {"doc_test": policy}
+    assert captured["provider"].provider_name == "openai_compatible"
+
+
+def test_real_parser_and_analysis_engine_complete_through_worker(
+    client: TestClient,
+    database: Database,
+    monkeypatch,
+    test_database_url: str,
+    upload_dir,
+) -> None:
+    """Real parser/engine wiring with an explicitly offline LLM transport."""
+
+    project = create_project(client)
+    fixture_path = (
+        Path(__file__).resolve().parents[1] / "parsing" / "fixtures" / "synthetic_tender_clean.pdf"
+    )
+    uploaded = upload_document(
+        client,
+        project["id"],
+        file_name="synthetic_tender_clean.pdf",
+        content=fixture_path.read_bytes(),
+        document_role="tender",
+        external_processing_allowed=True,
+        external_processing_note="合成 PDF，仅注入本地假 HTTP transport。",
+    )
+    assert uploaded.status_code == 201, uploaded.text
+    response = client.post(
+        f"/api/v1/projects/{project['id']}/analysis",
+        json={"base_date": "2025-08-28"},
+    )
+    assert response.status_code == 201, response.text
+    job_id = response.json()["id"]
+
+    def select_requirements(payload: dict) -> dict:
+        return {"block_ids": [block["block_id"] for block in payload["candidate_blocks"]]}
+
+    def extract_requirements(payload: dict) -> dict:
+        block = next(
+            item for item in payload["selected_blocks"] if "独立承担民事责任" in item["text"]
+        )
+        return {
+            "requirements": [
+                {
+                    "name": "独立承担民事责任",
+                    "description": "投标人应具有独立承担民事责任的能力",
+                    "category": "qualification",
+                    "mandatory": True,
+                    "document_id": uploaded.json()["id"],
+                    "page_number": block["page_number"],
+                    "block_ids": [block["block_id"]],
+                    "source_text": block["text"],
+                }
+            ]
+        }
+
+    transport = TransportScript(
+        {
+            "select_requirement_candidates_v1": select_requirements,
+            "extract_requirements_v1": extract_requirements,
+        }
+    )
+    real_provider_class = OpenAICompatibleProvider
+
+    def provider_with_offline_transport(provider_settings):
+        return real_provider_class(
+            provider_settings,
+            transport=transport,
+            sleep=lambda _seconds: None,
+        )
+
+    monkeypatch.setattr(
+        "app.worker.providers.OpenAICompatibleProvider",
+        provider_with_offline_transport,
+    )
+    settings = make_settings(
+        test_database_url,
+        upload_dir,
+        demo_mode=False,
+        llm_base_url="https://llm.test.invalid/v1",
+        llm_api_key="test-only-key",
+        llm_model="test-model",
+    )
+    worker = Worker(settings=settings, database=database)
+    assert worker.run_once() == job_id
+
+    job = client.get(f"/api/v1/projects/{project['id']}/analysis").json()
+    assert job["status"] == "completed", job
+    requirements = client.get(f"/api/v1/projects/{project['id']}/requirements").json()
+    matches = client.get(f"/api/v1/projects/{project['id']}/matches").json()
+    assert len(requirements) == 2  # 复合资格要求按既有契约拆成两个原子要求。
+    assert all(
+        requirement["source"]["document_id"] == uploaded.json()["id"]
+        and requirement["source"]["page_number"] == 1
+        for requirement in requirements
+    )
+    assert len(matches) == 2
+    assert {match["status"] for match in matches} == {"missing"}
+    assert transport.call_count == 2
+    with database.session() as session:
+        runs = analysis_repo.list_provider_run_rows(session, job_id)
+        assert len(runs) == 4
+        assert sum(row.call_count for row in runs) == 2
+        assert all("test-only-key" not in str(row) for row in runs)

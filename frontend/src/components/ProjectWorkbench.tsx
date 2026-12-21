@@ -187,7 +187,15 @@ export function ProjectWorkbench({
       }
       setBundle((current) => {
         if (!current) return current;
-        const next = { ...current, analysis_job: job };
+        const next = {
+          ...current,
+          analysis_job: job,
+          requirements: [],
+          matches: [],
+          risks: [],
+          tasks: [],
+          provider_runs: [],
+        };
         return results ? { ...next, ...results } : next;
       });
     } catch (error: unknown) {

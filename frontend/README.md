@@ -104,7 +104,7 @@ frontend/
 2. 后端 `CORS_ORIGINS` 需包含前端来源（根 `.env.example` 默认 `http://localhost:3000`）。
 3. 前端假定 `POST /projects` 返回 `Project`，`POST /projects/{id}/documents` 返回 `Document`，`POST /projects/{id}/analysis` 返回 `AnalysisJob`，`POST /matches/{id}/review` 返回更新后的 `MatchResult`，错误响应符合 `ErrorResponse`。
 4. 若后端将“尚无分析任务”实现为 200 + `null` 而非 404，`getAnalysis` 也能接受 `null`；若 `requirements` 等在分析前返回其他错误码，需要后端对齐或在集成时调整。
-5. `docker-compose.yml` 的 frontend 服务由协调者在集成阶段按 P1-03 边界补入，本任务未修改根公共文件。
+5. 根 `docker-compose.yml` 已提供 `frontend` 服务；`NEXT_PUBLIC_API_BASE_URL` 与 `NEXT_PUBLIC_DEMO_MODE` 作为构建参数传入，修改后需重新执行 `docker compose build frontend`。
 
 ## MinerU 署名
 

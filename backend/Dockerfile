@@ -13,6 +13,7 @@ RUN uv sync --frozen --no-dev --no-install-project
 
 COPY alembic.ini ./
 COPY migrations ./migrations
+COPY prompts ./prompts
 COPY app ./app
 
 ENV PATH="/app/backend/.venv/bin:${PATH}" \

@@ -293,6 +293,35 @@ describe("项目工作台（真实 API 模式）", () => {
     expect(analysisCalls).toBeGreaterThanOrEqual(3);
   });
 
+  it("重新启动分析后立即清空上一轮结果", async () => {
+    const state = makeState();
+    state.onRequest = (method, path) => {
+      if (method === "POST" && path === "/projects/proj_1/analysis") {
+        const queuedJob: AnalysisJob = {
+          ...state.bundle.analysis_job,
+          id: "job_new_2",
+          status: "queued",
+          current_step: null,
+          completed_at: null,
+          step_completed_at: {},
+        };
+        state.job = queuedJob;
+        state.completed = false;
+        return jsonResponse(queuedJob, 201);
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+
+    expect(await screen.findByTestId("req-row-req_001")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "重新启动分析" }));
+
+    expect(await screen.findByText("排队中")).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_001")).not.toBeInTheDocument();
+  });
+
   it("分析失败展示安全错误与重试入口，重试时重新提交真实分析请求", async () => {
     const bundle = makeApiBundle();
     const failedJob: AnalysisJob = {

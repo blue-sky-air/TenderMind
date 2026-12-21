@@ -69,7 +69,9 @@ class Worker:
         self.db = database
         self.worker_settings = worker_settings or WorkerSettings()
         self.parser_resolver = parser_resolver or resolve_document_parser
-        self.analyzer_resolver = analyzer_resolver or resolve_analysis_provider
+        # Custom resolvers keep their original Settings-only signature. The
+        # default real resolver additionally receives persisted data policies.
+        self.analyzer_resolver = analyzer_resolver
         self._now = now or utcnow
         self.logger = logger or logging.getLogger("tendermind.worker")
 
@@ -294,7 +296,7 @@ class Worker:
             self._touch_heartbeat_session(session, job_id, now)
             session.commit()
 
-    def _load_analysis_input(self, job_id: str) -> tuple[str, AnalysisInput]:
+    def _load_analysis_input(self, job_id: str) -> tuple[str, AnalysisInput, dict[str, Document]]:
         with self.db.session() as session:
             job_row = analysis_repo.get_job_row(session, job_id)
             if job_row is None:
@@ -305,6 +307,9 @@ class Worker:
                 raise WorkerStageError("project_not_found", "分析任务所属项目不存在")
             project = project_repo.project_to_schema(project_row)
             document_rows = document_repo.list_document_rows(session, project_id)
+            document_policies = {
+                row.id: document_repo.document_to_schema(row) for row in document_rows
+            }
             parsed_documents: list[ParsedDocument] = []
             for doc_row in document_rows:
                 if (
@@ -336,7 +341,7 @@ class Worker:
                 base_date=base_date,
                 demo_mode=self.settings.demo_mode,
             )
-            return project_id, analysis_input
+            return project_id, analysis_input, document_policies
 
     def _validate_analysis_result(
         self,
@@ -391,8 +396,14 @@ class Worker:
         return result
 
     def _run_analysis_stages(self, job_id: str) -> None:
-        project_id, analysis_input = self._load_analysis_input(job_id)
-        analyzer = self.analyzer_resolver(self.settings)
+        project_id, analysis_input, document_policies = self._load_analysis_input(job_id)
+        if self.analyzer_resolver is None:
+            analyzer = resolve_analysis_provider(
+                self.settings,
+                document_policies=document_policies,
+            )
+        else:
+            analyzer = self.analyzer_resolver(self.settings)
         self._heartbeat(job_id)
         raw_result = analyzer.analyze(analysis_input)
         self._heartbeat(job_id)

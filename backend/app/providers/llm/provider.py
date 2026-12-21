@@ -94,6 +94,15 @@ def _sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def _safe_validation_summary(exc: ValidationError) -> str:
+    parts: list[str] = []
+    for error in exc.errors(include_url=False, include_input=False)[:5]:
+        location = ".".join(str(part) for part in error.get("loc", ()))
+        error_type = str(error.get("type", "validation_error"))
+        parts.append(f"{location}:{error_type}" if location else error_type)
+    return "; ".join(parts)
+
+
 class OpenAICompatibleProvider:
     def __init__(
         self,
@@ -109,6 +118,9 @@ class OpenAICompatibleProvider:
         self._sleep = sleep
         self._clock = clock
         self.stats = stats or ProviderStats()
+        # Stable per-provider conversation id (required by OpenCode Go routing;
+        # harmless for other OpenAI-compatible providers).
+        self._session_id = str(uuid.uuid4())
 
     @property
     def provider_name(self) -> str:
@@ -184,6 +196,13 @@ class OpenAICompatibleProvider:
             "temperature": 0,
             "stream": False,
         }
+        if self._settings.llm_enable_thinking is not None:
+            # Optional compatible extension (supported by SiliconFlow and
+            # similar gateways). Unset by default so generic providers that
+            # reject unknown fields are unaffected.
+            request_body["enable_thinking"] = self._settings.llm_enable_thinking
+        if self._settings.llm_reasoning_effort is not None:
+            request_body["reasoning_effort"] = self._settings.llm_reasoning_effort
         input_hash = _sha256(
             _canonical_json(
                 {
@@ -216,6 +235,8 @@ class OpenAICompatibleProvider:
                         headers={
                             "Authorization": f"Bearer {api_key}",
                             "Content-Type": "application/json",
+                            "User-Agent": "TenderMind/0.1",
+                            "x-opencode-session": self._session_id,
                         },
                     )
             except httpx.TimeoutException:
@@ -274,10 +295,13 @@ class OpenAICompatibleProvider:
                         else:
                             try:
                                 parsed = response_model.model_validate(parsed_json)
-                            except ValidationError:
+                            except ValidationError as exc:
                                 self.stats.schema_failures += 1
                                 last_error_code = "llm_schema_invalid"
                                 last_error_message = "LLM response failed strict schema validation"
+                                summary = _safe_validation_summary(exc)
+                                if summary:
+                                    last_error_message += f" ({summary})"
                             else:
                                 last_output_hash = _sha256(
                                     _canonical_json(parsed.model_dump(mode="json"))

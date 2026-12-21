@@ -235,6 +235,9 @@ def test_aggregate_runs_reports_mean_and_variance(repo_root: Path) -> None:
     assert recall["stdev"] == 0.1
     assert recall["values"] == [0.8, 0.6]
     assert aggregate["metrics"]["token_usage.total_tokens"]["mean"] == 110.0
+    assert aggregate["metrics"]["schema_pass_rate"]["mean"] == 1.0
+    assert aggregate["metrics"]["llm_http_calls"]["mean"] == 19.5
+    assert "s.c.h.e.m.a._.p.a.s.s._.r.a.t.e" not in aggregate["metrics"]
 
 
 def test_manifest_document_policy_defaults_false_until_explicit_flag(

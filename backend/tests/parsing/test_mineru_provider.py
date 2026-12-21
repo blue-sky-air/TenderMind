@@ -106,6 +106,7 @@ def test_mineru_fixture_flow_converts_pages_bboxes_tables_and_saves_raw(
     assert upload_request.method == "PUT"
     assert upload_request.url.host == "upload.mineru.invalid"
     assert "authorization" not in upload_request.headers
+    assert "content-type" not in upload_request.headers
     assert upload_request.content == anomaly_pdf.read_bytes()
     assert poll1.method == poll2.method == "GET"
     assert poll1.headers["authorization"] == "Bearer test-secret-mineru-key"

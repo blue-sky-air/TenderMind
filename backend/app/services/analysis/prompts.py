@@ -19,7 +19,7 @@ _VERSION_RE = re.compile(r"^#\s*prompt_version:\s*(\S+)\s*$", re.MULTILINE)
 PROMPT_FILES = {
     "select_requirements": "select_requirement_candidates_v1.txt",
     "extract_requirements": "extract_requirements_v1.txt",
-    "extract_materials": "extract_material_facts_v1.txt",
+    "extract_materials": "extract_material_facts_v2.txt",
     "match_evidence": "match_evidence_v1.txt",
 }
 

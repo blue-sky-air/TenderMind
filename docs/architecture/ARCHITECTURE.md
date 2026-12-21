@@ -216,6 +216,6 @@ Phase 1 只创建：`projects`、`documents`、`document_blocks`、`requirements
 - conda 环境：`tendermind`（Python 3.12.16，位于仓库外，不提交）。
 - 依赖安装：`backend/pyproject.toml` + `backend/uv.lock`；使用 `uv pip install --python <conda-python> -e ".[dev]"` 安装到 conda 环境，不在仓库内创建 `.venv`。
 - 根 `.env.example` 中全部字段由 `backend/app/core/config.py::Settings` 读取；`SecretStr` 用于密码/API Key，默认 `DEMO_MODE=false`。
-- 关键配置：`DATABASE_URL`（`postgresql+psycopg://...`）、`UPLOAD_DIR`、`MAX_UPLOAD_BYTES`、`CORS_ORIGINS`、`LLM_BASE_URL`/`LLM_API_KEY`/`LLM_MODEL`/超时/重试、`MINERU_API_URL`/`MINERU_API_KEY`/超时/重试/轮询参数。
+- 关键配置：`DATABASE_URL`（`postgresql+psycopg://...`）、`UPLOAD_DIR`、`MAX_UPLOAD_BYTES`、`CORS_ORIGINS`、`LLM_BASE_URL`/`LLM_API_KEY`/主模型 `LLM_MODEL`/预留备用模型 `LLM_BACKUP_MODEL`（不自动 fallback）/超时/重试、可选 `LLM_ENABLE_THINKING` 或 `LLM_REASONING_EFFORT`（结构化抽取可关闭/降低思考，如 OpenCode Go 的 `deepseek-v4.1-flash` 可用 `reasoning_effort=none`；留空不下发）、`MINERU_API_URL`/`MINERU_API_KEY`/超时/重试/轮询参数。
 - Schema 生成：`python backend/scripts/export_contract_schemas.py`（在仓库根目录执行，输出 `contracts/schemas/*.schema.json`）。
 - 验证：`cd backend && ruff check . && ruff format --check . && pytest tests/contracts`。

@@ -11,9 +11,9 @@
       "chars": 1236
     },
     "extract_materials": {
-      "file": "extract_material_facts_v1.txt",
-      "version": "extract_material_facts_v1",
-      "chars": 1519
+      "file": "extract_material_facts_v2.txt",
+      "version": "extract_material_facts_v2",
+      "chars": 2500
     },
     "match_evidence": {
       "file": "match_evidence_v1.txt",
@@ -51,17 +51,13 @@
       "base_url_env": "LLM_BASE_URL",
       "api_key_env": "LLM_API_KEY",
       "model_env": "LLM_MODEL",
-      "model": null,
-      "available": false,
-      "missing_env": [
-        "LLM_BASE_URL",
-        "LLM_API_KEY",
-        "LLM_MODEL"
-      ]
+      "model": "deepseek-v4.1-flash",
+      "available": true,
+      "missing_env": []
     }
   ],
-  "real_model_configured": false,
-  "real_model_status": "not_configured",
+  "real_model_configured": true,
+  "real_model_status": "configured",
   "network_calls_made": 0,
-  "ready_for_real_eval": false
+  "ready_for_real_eval": true
 }

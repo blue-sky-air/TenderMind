@@ -884,9 +884,9 @@ def aggregate_runs(runs: list[dict[str, Any]]) -> dict[str, Any]:
         ("matching", "status_accuracy"),
         ("matching", "rule_consistency_rate"),
         ("matching", "no_evidence_conclusions"),
-        ("schema_pass_rate"),
-        ("llm_http_calls"),
-        ("latency_ms_total"),
+        ("schema_pass_rate",),
+        ("llm_http_calls",),
+        ("latency_ms_total",),
         ("token_usage", "total_tokens"),
     ]
     aggregate: dict[str, Any] = {"run_count": len(runs), "metrics": {}}

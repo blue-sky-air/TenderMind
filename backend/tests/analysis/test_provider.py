@@ -59,7 +59,56 @@ def test_authorized_call_records_safe_provider_run_metadata() -> None:
     request = transport.requests[0]
     assert request["url"].endswith("/chat/completions")
     assert request["headers"]["authorization"] == "Bearer sk-test-secret-value"
+    assert request["headers"]["user-agent"] == "TenderMind/0.1"
+    assert request["headers"]["x-opencode-session"]
     assert request["body"]["model"] == "test-model"
+    assert "enable_thinking" not in request["body"]
+
+
+def test_session_header_is_stable_across_calls_on_same_provider() -> None:
+    transport = TransportScript(
+        {
+            "test_prompt_v1": lambda payload: {"answer": "ok"},
+            "test_prompt_v2": lambda payload: {"answer": "ok"},
+        }
+    )
+    provider = OpenAICompatibleProvider(make_settings(), transport=transport)
+    _call(provider)
+    provider.complete_json(
+        system_prompt="# prompt_version: test_prompt_v2",
+        user_payload={"question": "hello"},
+        prompt_version="test_prompt_v2",
+        response_model=Echo,
+        source_documents=[make_document("doc_ok")],
+    )
+    sessions = [request["headers"]["x-opencode-session"] for request in transport.requests]
+    assert len(sessions) == 2
+    assert sessions[0] == sessions[1]
+
+
+def test_optional_enable_thinking_flag_is_forwarded_only_when_configured() -> None:
+    transport = TransportScript({"test_prompt_v1": lambda payload: {"answer": "ok"}})
+    provider = OpenAICompatibleProvider(make_settings(enable_thinking=False), transport=transport)
+    _call(provider)
+    assert transport.requests[0]["body"]["enable_thinking"] is False
+
+
+def test_optional_reasoning_effort_is_forwarded_only_when_configured() -> None:
+    from pydantic import SecretStr
+
+    from app.core.config import Settings
+
+    transport = TransportScript({"test_prompt_v1": lambda payload: {"answer": "ok"}})
+    settings = Settings(
+        _env_file=None,
+        llm_base_url="https://llm.test.invalid/v1",
+        llm_api_key=SecretStr("sk-test-secret-value"),
+        llm_model="test-model",
+        llm_reasoning_effort="none",
+    )
+    provider = OpenAICompatibleProvider(settings, transport=transport)
+    _call(provider)
+    assert transport.requests[0]["body"]["reasoning_effort"] == "none"
 
 
 def test_times_out_after_bounded_retries_without_leaking_key_or_body() -> None:

@@ -361,6 +361,26 @@ def convert_mineru_payload(
                 table_text = _block_text(raw_block)
                 if rows:
                     block_text = "\n".join(" | ".join(row) for row in rows)
+                    column_count = max(len(row) for row in rows)
+                    if any(len(row) != column_count for row in rows):
+                        warning_specs.append(
+                            (
+                                "irregular_table_rows",
+                                f"MinerU table block on page {page_number} has rows with "
+                                "different cell counts; merged or irregular cells may be present.",
+                                "warning",
+                            )
+                        )
+                    missing_cells = sum(1 for row in rows for cell in row if not cell.strip())
+                    if missing_cells:
+                        warning_specs.append(
+                            (
+                                "missing_cells",
+                                f"MinerU table block on page {page_number} had {missing_cells} "
+                                "empty cell(s); verify table structure (not necessarily an error).",
+                                "info",
+                            )
+                        )
                 else:
                     block_text = table_text
                     warning_specs.append(
@@ -467,7 +487,7 @@ def convert_mineru_payload(
         1
         for page in parsed_pages
         for warning in page.warnings
-        if warning.code in {"remote_table_unstructured", "irregular_table_rows"}
+        if warning.code in {"remote_table_unstructured", "irregular_table_rows", "missing_cells"}
     )
     if table_warning_count:
         document_warnings.append(

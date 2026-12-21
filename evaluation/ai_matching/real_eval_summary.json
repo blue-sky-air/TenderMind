@@ -1,0 +1,301 @@
+{
+  "schema_version": "p1-02-real-eval-summary-v1",
+  "base_date": "2025-08-28",
+  "generated_at": "2026-12-21T06:10:58.225651+00:00",
+  "source": "Runtime outputs under evaluation/ai_matching/outputs/real/*/run_*/metrics.json (ignored); sanitized aggregate only, no raw document text or API keys.",
+  "models": [
+    {
+      "model": "deepseek-v4.1-flash",
+      "model_slug": "deepseek-v4.1-flash",
+      "run_count": 1,
+      "aggregate": {
+        "run_count": 1,
+        "metrics": {
+          "requirement_extraction.recall": {
+            "mean": 0.92,
+            "min": 0.92,
+            "max": 0.92,
+            "stdev": 0.0,
+            "values": [
+              0.92
+            ]
+          },
+          "requirement_extraction.field_accuracy": {
+            "mean": 0.913,
+            "min": 0.913,
+            "max": 0.913,
+            "stdev": 0.0,
+            "values": [
+              0.913
+            ]
+          },
+          "requirement_extraction.citation_grounding_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "values": [
+              1.0
+            ]
+          },
+          "requirement_extraction.extra_requirements_count": {
+            "mean": 632.0,
+            "min": 632.0,
+            "max": 632.0,
+            "stdev": 0.0,
+            "values": [
+              632.0
+            ]
+          },
+          "matching.status_accuracy": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "values": [
+              1.0
+            ]
+          },
+          "matching.rule_consistency_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "values": [
+              1.0
+            ]
+          },
+          "matching.no_evidence_conclusions": {
+            "mean": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "stdev": 0.0,
+            "values": [
+              0.0
+            ]
+          },
+          "schema_pass_rate": {
+            "mean": 1.0,
+            "min": 1.0,
+            "max": 1.0,
+            "stdev": 0.0,
+            "values": [
+              1.0
+            ]
+          },
+          "llm_http_calls": {
+            "mean": 51.0,
+            "min": 51.0,
+            "max": 51.0,
+            "stdev": 0.0,
+            "values": [
+              51.0
+            ]
+          },
+          "latency_ms_total": {
+            "mean": 523005.0,
+            "min": 523005.0,
+            "max": 523005.0,
+            "stdev": 0.0,
+            "values": [
+              523005.0
+            ]
+          },
+          "token_usage.total_tokens": {
+            "mean": 356578.0,
+            "min": 356578.0,
+            "max": 356578.0,
+            "stdev": 0.0,
+            "values": [
+              356578.0
+            ]
+          }
+        }
+      },
+      "runs": [
+        {
+          "run_index": 1,
+          "model_profile": {
+            "name": "default",
+            "base_url_env": "LLM_BASE_URL",
+            "api_key_env": "LLM_API_KEY",
+            "model_env": "LLM_MODEL",
+            "model": "deepseek-v4.1-flash",
+            "available": true,
+            "missing_env": []
+          },
+          "requirement_extraction": {
+            "gt_total": 25,
+            "gt_matched": 23,
+            "recall": 0.92,
+            "field_checks_total": 92,
+            "field_checks_passed": 84,
+            "field_accuracy": 0.913,
+            "field_breakdown": {
+              "category": 21,
+              "mandatory": 17,
+              "page_number": 23,
+              "source_text": 23
+            },
+            "extracted_count": 655,
+            "citation_grounded_count": 655,
+            "citation_invalid_count": 0,
+            "citation_grounding_rate": 1.0,
+            "extra_requirements_count": 632,
+            "extra_requirements_note": "Ground Truth 为 25 条抽样；额外提取项不直接计为 hallucination，列为待人工复核样本。"
+          },
+          "matching": {
+            "case_total": 10,
+            "status_correct": 10,
+            "status_accuracy": 1.0,
+            "expected_status_counts": {
+              "matched": 3,
+              "missing": 2,
+              "mismatch": 2,
+              "expired": 1,
+              "pending_review": 1,
+              "partially_matched": 1
+            },
+            "actual_status_counts": {
+              "matched": 3,
+              "missing": 2,
+              "mismatch": 2,
+              "expired": 1,
+              "pending_review": 1,
+              "partially_matched": 1
+            },
+            "rule_consistency_rate": 1.0,
+            "no_evidence_conclusions": 0,
+            "evidence_reference_count": 20,
+            "evidence_grounded_count": 20,
+            "cases": [
+              {
+                "case_id": "case_001",
+                "requirement_id": "tender_001_r01",
+                "expected_status": "matched",
+                "actual_status": "matched",
+                "correct": true,
+                "requires_human_review": false,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_002",
+                "requirement_id": "tender_001_r18",
+                "expected_status": "matched",
+                "actual_status": "matched",
+                "correct": true,
+                "requires_human_review": false,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_003",
+                "requirement_id": "tender_001_r18",
+                "expected_status": "missing",
+                "actual_status": "missing",
+                "correct": true,
+                "requires_human_review": false,
+                "provider": "deterministic_retrieval",
+                "model": "bm25_no_candidates"
+              },
+              {
+                "case_id": "case_004",
+                "requirement_id": "tender_001_r06",
+                "expected_status": "missing",
+                "actual_status": "missing",
+                "correct": true,
+                "requires_human_review": false,
+                "provider": "deterministic_retrieval",
+                "model": "bm25_no_candidates"
+              },
+              {
+                "case_id": "case_005",
+                "requirement_id": "tender_001_r17",
+                "expected_status": "mismatch",
+                "actual_status": "mismatch",
+                "correct": true,
+                "requires_human_review": true,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_006",
+                "requirement_id": "tender_001_r11",
+                "expected_status": "mismatch",
+                "actual_status": "mismatch",
+                "correct": true,
+                "requires_human_review": true,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_007",
+                "requirement_id": "tender_001_r18",
+                "expected_status": "expired",
+                "actual_status": "expired",
+                "correct": true,
+                "requires_human_review": true,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_008",
+                "requirement_id": "tender_001_r01",
+                "expected_status": "pending_review",
+                "actual_status": "pending_review",
+                "correct": true,
+                "requires_human_review": true,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_009",
+                "requirement_id": "tender_001_r02",
+                "expected_status": "partially_matched",
+                "actual_status": "partially_matched",
+                "correct": true,
+                "requires_human_review": true,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              },
+              {
+                "case_id": "case_010",
+                "requirement_id": "tender_001_r17",
+                "expected_status": "matched",
+                "actual_status": "matched",
+                "correct": true,
+                "requires_human_review": false,
+                "provider": "openai_compatible",
+                "model": "deepseek-v4.1-flash"
+              }
+            ]
+          },
+          "provider_stats": {
+            "attempts": 51,
+            "transport_calls": 51,
+            "json_failures": 0,
+            "schema_failures": 0,
+            "http_failures": 0,
+            "transport_failures": 0,
+            "schema_pass_rate": 1.0
+          },
+          "schema_pass_rate": 1.0,
+          "llm_provider_runs": 51,
+          "llm_http_calls": 51,
+          "failed_provider_runs": 0,
+          "latency_ms_total": 523005,
+          "latency_ms_avg_per_run": 10255.0,
+          "token_usage": {
+            "prompt_tokens": 228612,
+            "completion_tokens": 127966,
+            "total_tokens": 356578
+          },
+          "cost_usd": "unknown",
+          "cost_note": "未配置价格表；仅记录真实 token usage，不编造成本。",
+          "error": null
+        }
+      ]
+    }
+  ]
+}

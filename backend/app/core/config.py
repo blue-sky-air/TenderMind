@@ -46,8 +46,15 @@ class Settings(BaseSettings):
     llm_base_url: str | None = None
     llm_api_key: SecretStr | None = None
     llm_model: str | None = None
+    # Reserved backup model id for manual switch/future A/B; never auto-fallback.
+    llm_backup_model: str | None = None
     llm_timeout_seconds: float = Field(default=60.0, gt=0)
     llm_max_retries: int = Field(default=2, ge=0, le=10)
+    # Optional OpenAI-compatible extension (e.g. SiliconFlow): unset keeps the
+    # provider default; false disables chain-of-thought for structured output.
+    llm_enable_thinking: bool | None = None
+    # Optional standard reasoning effort (e.g. "none"/"low"/"high"/"max").
+    llm_reasoning_effort: str | None = None
 
     # Remote MinerU provider
     mineru_api_url: str | None = None
@@ -61,6 +68,9 @@ class Settings(BaseSettings):
         "llm_base_url",
         "llm_api_key",
         "llm_model",
+        "llm_backup_model",
+        "llm_enable_thinking",
+        "llm_reasoning_effort",
         "mineru_api_url",
         "mineru_api_key",
         mode="before",

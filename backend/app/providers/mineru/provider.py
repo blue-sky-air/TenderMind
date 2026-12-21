@@ -125,7 +125,6 @@ class MinerUProvider:
                     code="mineru_missing_result_url",
                 )
             zip_bytes = client.download_result(status.full_zip_url)
-            raw_payload = client.extract_middle_json(zip_bytes)
 
         raw_dir = (
             self._raw_output_dir if self._raw_output_dir is not None else DEFAULT_MINERU_RAW_DIR
@@ -134,6 +133,7 @@ class MinerUProvider:
         middle_path = raw_dir / "middle.json"
         meta_path = raw_dir / "task.json"
         _write_bytes_atomic(zip_path, zip_bytes)
+        raw_payload = client.extract_middle_json(zip_bytes)
         _write_json_atomic(middle_path, raw_payload)
         _write_json_atomic(
             meta_path,

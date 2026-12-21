@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import io
+import json
+import zipfile
 from pathlib import Path
 
 import httpx
@@ -272,3 +275,111 @@ def test_provider_zip_without_middle_json_fails_closed(
     with pytest.raises(MinerUResponseError) as exc_info:
         provider.parse(request)
     assert exc_info.value.code == "mineru_middle_json_missing"
+
+
+def test_provider_adapts_real_mineru_layout_zip_format(
+    tmp_path: Path,
+    anomaly_pdf: Path,
+    mineru_fixture_payloads: dict[str, dict],
+) -> None:
+    layout = {
+        "pdf_info": [
+            {
+                "page_idx": 0,
+                "page_size": [500, 1000],
+                "para_blocks": [
+                    {
+                        "type": "text",
+                        "bbox": [50, 100, 250, 200],
+                        "lines": [
+                            {
+                                "bbox": [50, 100, 250, 200],
+                                "spans": [{"type": "text", "content": "第一条 要求"}],
+                            }
+                        ],
+                    },
+                    {
+                        "type": "table",
+                        "bbox": [40, 300, 400, 500],
+                        "blocks": [
+                            {
+                                "type": "table_body",
+                                "lines": [
+                                    {
+                                        "spans": [
+                                            {
+                                                "type": "table",
+                                                "html": (
+                                                    "<table><tr><td>A</td><td>B</td></tr></table>"
+                                                ),
+                                            }
+                                        ]
+                                    }
+                                ],
+                            }
+                        ],
+                    },
+                ],
+            },
+            {
+                "page_idx": 1,
+                "page_size": [500, 1000],
+                "para_blocks": [
+                    {
+                        "type": "table",
+                        "bbox": [40, 100, 400, 200],
+                    }
+                ],
+            },
+        ],
+        "_backend": "pipeline",
+        "_version_name": "3.4.4",
+    }
+    content_list = [
+        {"type": "text", "text": "第一条 要求", "bbox": [100, 100, 500, 200], "page_idx": 0},
+        {
+            "type": "table",
+            "table_body": "<table><tr><td>C</td><td>D</td></tr></table>",
+            "bbox": [80, 100, 800, 200],
+            "page_idx": 1,
+        },
+    ]
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("abc_layout.json", json.dumps(layout, ensure_ascii=False))
+        archive.writestr("abc_content_list.json", json.dumps(content_list, ensure_ascii=False))
+        archive.writestr("abc_content_list_v2.json", "[]")
+        archive.writestr("full.md", "# remote\n")
+    real_zip = buffer.getvalue()
+
+    base_handler = make_mineru_handler(mineru_fixture_payloads)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET" and request.url.host == "cdn.mineru.invalid":
+            return httpx.Response(200, content=real_zip, request=request)
+        return base_handler(request)
+
+    spy = TransportSpy(handler)
+    provider = MinerUProvider(
+        make_mineru_config(),
+        transport=spy,
+        raw_output_dir=tmp_path,
+        sleep=lambda _seconds: None,
+    )
+    request = make_request(anomaly_pdf, document_id="doc_real_layout", allowed=True)
+    parsed = provider.parse(request)
+
+    assert parsed.page_count == 2
+    assert parsed.parser.provider == "mineru"
+    assert parsed.parser.version == "mineru-pipeline-3.4.4"
+    first_text = parsed.pages[0].blocks[0]
+    assert first_text.text == "第一条 要求"
+    assert first_text.bbox is not None
+    assert (first_text.bbox.x0, first_text.bbox.x1) == (100.0, 500.0)
+    first_table = parsed.pages[0].blocks[1]
+    assert first_table.block_type == "table"
+    assert first_table.table is not None
+    assert first_table.table.rows == [["A", "B"]]
+    second_table = parsed.pages[1].blocks[0]
+    assert second_table.table is not None
+    assert second_table.table.rows == [["C", "D"]]

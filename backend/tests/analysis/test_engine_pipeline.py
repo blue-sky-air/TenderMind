@@ -367,7 +367,7 @@ def _handlers(calls: dict[str, int]):
     return {
         "select_requirement_candidates_v1": select,
         "extract_requirements_v1": extract,
-        "extract_material_facts_v1": material,
+        "extract_material_facts_v2": material,
         "match_evidence_v1": match,
     }
 

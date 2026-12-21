@@ -28,6 +28,7 @@ def make_settings(
     configured: bool = True,
     max_retries: int = 2,
     timeout: float = 1.5,
+    enable_thinking: bool | None = None,
 ) -> Any:
     from app.core.config import Settings
 
@@ -38,6 +39,7 @@ def make_settings(
         llm_model="test-model" if configured else None,
         llm_timeout_seconds=timeout,
         llm_max_retries=max_retries,
+        llm_enable_thinking=enable_thinking,
     )
 
 

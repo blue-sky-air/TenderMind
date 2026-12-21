@@ -1,0 +1,447 @@
+{
+  "schema_version": "phase1-acceptance-summary-v1",
+  "generated_at": "2026-12-21T06:29:15.259605+00:00",
+  "model_config": {
+    "provider": "opencode_go",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "primary_model": "deepseek-v4.1-flash",
+    "backup_model_reserved": "hy4-flash",
+    "backup_evaluated": false,
+    "reasoning_effort": "none",
+    "api_key_committed": false
+  },
+  "mineru_eval": {
+    "parser": {
+      "provider": "mineru",
+      "version": "mineru-pipeline-3.4.4",
+      "mode": "remote",
+      "external_processing_used": true,
+      "raw_output_path": "/home/blue/code/TenderMind/data/tmp/mineru/tender_001/middle.json",
+      "duration_ms": 63760,
+      "page_count": 73,
+      "block_count": 616,
+      "block_types": {
+        "heading": 113,
+        "other": 3,
+        "table": 42,
+        "text": 458
+      },
+      "blocks_with_valid_bbox": 616,
+      "table_count": 42,
+      "pages_with_tables": [
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        20,
+        21,
+        22,
+        29,
+        38,
+        39,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        59,
+        60,
+        64,
+        65,
+        66,
+        67,
+        71
+      ],
+      "needs_ocr_pages": []
+    },
+    "remote_summary": {
+      "elapsed_ms_including_remote_calls": 63792,
+      "raw_output_path": "/home/blue/code/TenderMind/data/tmp/mineru/tender_001/middle.json",
+      "table_count": 42,
+      "tables_with_row_shape_issues": 12,
+      "warning_codes": [
+        "irregular_table_rows",
+        "missing_cells"
+      ],
+      "warning_policy": "保留 MinerU 输出与适配器检测到的表格结构 warning；warning 表示需要复核，不等同于解析失败。"
+    },
+    "warnings": {
+      "document_warning_codes": [
+        "table_warnings_present"
+      ],
+      "page_warning_counts_by_code": {
+        "irregular_table_rows": 12,
+        "missing_cells": 16
+      },
+      "page_warning_counts_by_severity": {
+        "info": 16,
+        "warning": 12
+      },
+      "page_numbers_by_code": {
+        "irregular_table_rows": [
+          8,
+          20,
+          21,
+          22,
+          47,
+          51,
+          59,
+          60,
+          64,
+          66
+        ],
+        "missing_cells": [
+          7,
+          8,
+          9,
+          10,
+          20,
+          21,
+          22,
+          29,
+          38,
+          47,
+          50,
+          51,
+          54,
+          55,
+          60,
+          71
+        ]
+      },
+      "table_warning_pages_count": 19,
+      "table_warning_total_count": 28,
+      "table_warning_pages": [
+        7,
+        8,
+        9,
+        10,
+        20,
+        21,
+        22,
+        29,
+        38,
+        47,
+        50,
+        51,
+        54,
+        55,
+        59,
+        60,
+        64,
+        66,
+        71
+      ],
+      "table_warnings_per_page": {
+        "7": 1,
+        "8": 2,
+        "9": 1,
+        "10": 1,
+        "20": 2,
+        "21": 2,
+        "22": 2,
+        "29": 1,
+        "38": 1,
+        "47": 2,
+        "50": 1,
+        "51": 3,
+        "54": 1,
+        "55": 1,
+        "59": 1,
+        "60": 3,
+        "64": 1,
+        "66": 1,
+        "71": 1
+      },
+      "table_warning_interpretation": "表格 warning 表示结构不确定性/需复核，不是一页一个解析错误；全部保留在页面/块/文档元数据中，不隐藏也不自动解释为失败。"
+    },
+    "ground_truth_trace_summary": {
+      "total": 25,
+      "page_text_matched": 23,
+      "block_span_matched": 23,
+      "contract_verified": 23,
+      "unverified_requirement_ids": [
+        "tender_001_r18",
+        "tender_001_r21"
+      ]
+    },
+    "results_file": "evaluation/parsing/real_tender_001_results.json"
+  },
+  "llm_eval": {
+    "models": [
+      {
+        "model": "deepseek-v4.1-flash",
+        "run_count": 1,
+        "aggregate": {
+          "run_count": 1,
+          "metrics": {
+            "requirement_extraction.recall": {
+              "mean": 0.92,
+              "min": 0.92,
+              "max": 0.92,
+              "stdev": 0.0,
+              "values": [
+                0.92
+              ]
+            },
+            "requirement_extraction.field_accuracy": {
+              "mean": 0.913,
+              "min": 0.913,
+              "max": 0.913,
+              "stdev": 0.0,
+              "values": [
+                0.913
+              ]
+            },
+            "requirement_extraction.citation_grounding_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0,
+              "values": [
+                1.0
+              ]
+            },
+            "requirement_extraction.extra_requirements_count": {
+              "mean": 632.0,
+              "min": 632.0,
+              "max": 632.0,
+              "stdev": 0.0,
+              "values": [
+                632.0
+              ]
+            },
+            "matching.status_accuracy": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0,
+              "values": [
+                1.0
+              ]
+            },
+            "matching.rule_consistency_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0,
+              "values": [
+                1.0
+              ]
+            },
+            "matching.no_evidence_conclusions": {
+              "mean": 0.0,
+              "min": 0.0,
+              "max": 0.0,
+              "stdev": 0.0,
+              "values": [
+                0.0
+              ]
+            },
+            "schema_pass_rate": {
+              "mean": 1.0,
+              "min": 1.0,
+              "max": 1.0,
+              "stdev": 0.0,
+              "values": [
+                1.0
+              ]
+            },
+            "llm_http_calls": {
+              "mean": 51.0,
+              "min": 51.0,
+              "max": 51.0,
+              "stdev": 0.0,
+              "values": [
+                51.0
+              ]
+            },
+            "latency_ms_total": {
+              "mean": 523005.0,
+              "min": 523005.0,
+              "max": 523005.0,
+              "stdev": 0.0,
+              "values": [
+                523005.0
+              ]
+            },
+            "token_usage.total_tokens": {
+              "mean": 356578.0,
+              "min": 356578.0,
+              "max": 356578.0,
+              "stdev": 0.0,
+              "values": [
+                356578.0
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "results_file": "evaluation/ai_matching/real_eval_summary.json"
+  },
+  "vertical_job": {
+    "project_id": "proj_305ae724006b4a13aa6b0045f78a921b",
+    "job_id": "job_aba4f9395e894cd9a1b9d89dbbf72573",
+    "base_date": "2025-08-28",
+    "documents_count": 10,
+    "requirements_count": 655,
+    "matches_count": 655,
+    "risks_count": 653,
+    "tasks_count": 653,
+    "match_status_counts": {
+      "missing": 532,
+      "pending_review": 121,
+      "matched": 2
+    },
+    "duplicate_analysis_attempt": {
+      "status_code": 409,
+      "body_code": "analysis_already_active"
+    },
+    "evidence_verification": {
+      "requirements_total": 655,
+      "requirements_verified": 655,
+      "matches_total": 655,
+      "matches_verified": 655,
+      "risks_total": 653,
+      "risks_verified": 653,
+      "errors": []
+    },
+    "provider_runs": {
+      "run_count": 686,
+      "providers": [
+        "deterministic_retrieval",
+        "deterministic_router",
+        "openai_compatible"
+      ],
+      "models": [
+        "bm25_no_candidates",
+        "deepseek-v4.1-flash",
+        "manual_submission_route"
+      ],
+      "success_count": 686,
+      "failed_count": 0,
+      "call_count_total": 423,
+      "prompt_tokens": 644411,
+      "completion_tokens": 153889,
+      "total_tokens": 798300,
+      "latency_ms_total": 1310421,
+      "error_codes": [],
+      "uses_contract_stub": false
+    },
+    "review_persistence": {
+      "match_id": "match_03eb36852cb65d1e9ea92f03c26349ee",
+      "status": "confirmed",
+      "reviewed_at_present": true,
+      "persisted_after_refresh": true
+    },
+    "project_isolation": {
+      "other_project_id": "proj_ce5b1f5c18e247a98a0cbd9904677f61",
+      "matches": 0,
+      "requirements": 0,
+      "documents": 0
+    },
+    "elapsed_seconds": 1322.5
+  },
+  "mineru_worker_route": {
+    "project_id": "proj_989fe76c6d1c4a7185a7851cc076ee4e",
+    "document_id": "doc_8854d93296804fe089ee69d26e88d110",
+    "job_id": "job_08554e14f587468f9783addb61c19abc",
+    "job_status": "completed",
+    "document_parse_status": "parsed",
+    "document_page_count": 1,
+    "parser": {
+      "mode": "remote",
+      "version": "mineru-pipeline-3.4.4",
+      "provider": "mineru",
+      "duration_ms": 11126,
+      "raw_output_path": "/app/data/tmp/mineru/doc_8854d93296804fe089ee69d26e88d110/middle.json",
+      "external_processing_used": true
+    },
+    "requirements_count": 29,
+    "matches_count": 29,
+    "provider_runs": {
+      "count": 31,
+      "providers": [
+        "deterministic_retrieval",
+        "openai_compatible"
+      ],
+      "models": [
+        "bm25_no_candidates",
+        "deepseek-v4.1-flash"
+      ],
+      "call_count_total": 2,
+      "total_tokens": 6995,
+      "success_count": 31
+    },
+    "raw_output_exists": {
+      "zip": true,
+      "middle_json": true
+    }
+  },
+  "status_showcase": {
+    "project_id": "proj_1f761f17f5784c20a44827d84a8378e7",
+    "job_id": "job_2efabf1c8e754bc695cdda9490ff01d8",
+    "elapsed_seconds": 105.2,
+    "requirement_count": 38,
+    "match_count": 38,
+    "status_counts": {
+      "missing": 26,
+      "pending_review": 5,
+      "partially_matched": 4,
+      "mismatch": 2,
+      "expired": 1
+    },
+    "required_statuses_present": {
+      "matched": false,
+      "missing": true,
+      "pending_review": true,
+      "expired": true,
+      "mismatch": true
+    }
+  },
+  "frontend_real_check": {
+    "project_id": "proj_305ae724006b4a13aa6b0045f78a921b",
+    "real_mode_banner": true,
+    "fixture_banner_absent": true,
+    "model_id_visible": true,
+    "missing_wording_visible": true,
+    "drawer_model_id": true,
+    "drawer_provider_run_id": true,
+    "drawer_physical_page": true,
+    "drawer_rule_result": true,
+    "review_saved_notice": true,
+    "note_persisted_after_reload": true,
+    "review_status_persisted": true,
+    "console_errors": []
+  },
+  "verification": {
+    "backend_tests_passed": 130,
+    "frontend_tests_passed": 40,
+    "frontend_typecheck": true,
+    "frontend_build": true,
+    "ruff_check": true,
+    "ruff_format_check": true,
+    "compose_config_ok": true,
+    "alembic_check": "No new upgrade operations detected."
+  },
+  "unverified_or_limits": [
+    "single real LLM evaluation run (no repeat variance claim)",
+    "backup model hy4-flash reserved but not evaluated",
+    "evaluation harness uses line-level pdfplumber adapter, not P1-01 parser",
+    "MinerU OCR text differs on 2/25 GT snippets (rejected by strict contract, no fabrication)",
+    "synthetic material watermarks cause noisy subject names; deterministic rules mark pending_review",
+    "single worker long synchronous analysis does not independently refresh heartbeat"
+  ],
+  "acceptance_report": "docs/delivery/phase1/PHASE_1_ACCEPTANCE.md"
+}

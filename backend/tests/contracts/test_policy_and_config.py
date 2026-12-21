@@ -227,13 +227,20 @@ def test_settings_read_env_example_fields_and_mask_secrets(repo_root: Path) -> N
         llm_base_url="",
         llm_api_key="",
         llm_model="",
+        llm_backup_model="",
+        llm_enable_thinking="",
+        llm_reasoning_effort="",
         mineru_api_url="",
         mineru_api_key="",
     )
     assert blank.llm_base_url is None
     assert blank.llm_api_key is None
     assert blank.llm_model is None
+    assert blank.llm_backup_model is None
+    assert blank.llm_enable_thinking is None
+    assert blank.llm_reasoning_effort is None
     assert blank.mineru_api_url is None
     assert blank.mineru_api_key is None
     assert blank.llm_configured is False
     assert blank.mineru_configured is False
+    assert Settings(_env_file=None, llm_enable_thinking="false").llm_enable_thinking is False

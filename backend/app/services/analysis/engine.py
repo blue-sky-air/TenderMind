@@ -426,7 +426,7 @@ class AnalysisEngine:
             return []
 
         requirements: list[Requirement] = []
-        seen_keys: set[tuple[int, tuple[str, ...], str]] = set()
+        seen_ids: set[str] = set()
         for chunk in _chunk_entries(selected_entries, self._max_prompt_chars):
             call = self.provider.complete_json(
                 system_prompt=extraction_prompt.text,
@@ -450,15 +450,14 @@ class AnalysisEngine:
                     draft, request, diagnostics, allowed_block_ids
                 )
                 for requirement in built:
-                    key = (
-                        requirement.source.page_number,
-                        tuple(requirement.source.block_ids),
-                        normalize_whitespace(requirement.source.source_text),
-                    )
-                    if key in seen_keys:
+                    # Stable IDs are based on (page, normalized source_text), so
+                    # the same model sentence cited with a different block span
+                    # produces the same ID. Drop duplicates here to keep the
+                    # AnalysisResult contract (unique requirement/match IDs) valid.
+                    if requirement.id in seen_ids:
                         diagnostics.duplicate_requirements_skipped += 1
                         continue
-                    seen_keys.add(key)
+                    seen_ids.add(requirement.id)
                     requirements.append(requirement)
         return requirements
 

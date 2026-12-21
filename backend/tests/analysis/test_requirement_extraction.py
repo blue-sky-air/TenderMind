@@ -183,7 +183,7 @@ def test_two_stage_extraction_validates_citations_splits_compounds_and_scoring()
         {
             "select_requirement_candidates_v1": select,
             "extract_requirements_v1": extract,
-            "extract_material_facts_v1": lambda payload: {"document_id": payload["document_id"]},
+            "extract_material_facts_v2": lambda payload: {"document_id": payload["document_id"]},
             "match_evidence_v1": lambda payload: {
                 "status": "missing",
                 "reasoning": "not used",
@@ -271,6 +271,53 @@ def test_two_stage_extraction_validates_citations_splits_compounds_and_scoring()
     assert all(run.prompt_version for run in result.provider_runs)
 
 
+def test_duplicate_stable_requirement_ids_from_different_block_spans_are_skipped() -> None:
+    tender = _requirement_tender()
+    source_text = "投标人须提供有效的营业执照副本扫描件"
+
+    def select(payload: dict) -> dict:
+        return {"block_ids": ["b2", "b3"]}
+
+    def extract(payload: dict) -> dict:
+        base = {
+            "name": "营业执照副本",
+            "description": "提供营业执照副本及授权委托书",
+            "category": "qualification",
+            "mandatory": True,
+            "document_id": "tender_1",
+            "page_number": 1,
+            "source_text": source_text,
+            "condition": None,
+            "extraction_warnings": [],
+        }
+        return {
+            "requirements": [
+                {**base, "block_ids": ["b2"]},
+                {**base, "block_ids": ["b2", "b3"]},
+            ]
+        }
+
+    transport = TransportScript(
+        {
+            "select_requirement_candidates_v1": select,
+            "extract_requirements_v1": extract,
+        }
+    )
+    engine = AnalysisEngine(
+        OpenAICompatibleProvider(make_settings(), transport=transport),
+        document_policies={"tender_1": make_document("tender_1", allowed=True)},
+    )
+    request = AnalysisInput(
+        project=make_project(),
+        tender=tender,
+        enterprise_materials=[],
+        base_date=date(2025, 8, 28),
+    )
+    requirements, _runs, diagnostics = engine.extract_requirements(request)
+    assert len(requirements) == 1
+    assert diagnostics.duplicate_requirements_skipped == 1
+
+
 def test_invalid_selection_only_falls_back_to_chunk_blocks() -> None:
     tender = _requirement_tender()
     extraction_blocks: list[list[str]] = []
@@ -286,7 +333,7 @@ def test_invalid_selection_only_falls_back_to_chunk_blocks() -> None:
         {
             "select_requirement_candidates_v1": select,
             "extract_requirements_v1": extract,
-            "extract_material_facts_v1": lambda payload: {"document_id": payload["document_id"]},
+            "extract_material_facts_v2": lambda payload: {"document_id": payload["document_id"]},
             "match_evidence_v1": lambda payload: {
                 "status": "missing",
                 "reasoning": "not used",

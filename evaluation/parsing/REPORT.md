@@ -12,7 +12,7 @@
 2. **25 条 Ground Truth 原文回查全部通过**：25/25 在对应物理页 `page.text` 连续匹配；25/25 找到连续 block 区间；25/25 构造 `EvidenceRef` 后通过 P1-00 `verify_evidence_ref` 契约校验（`unverified_requirement_ids=[]`）。
 3. **表格 warning 保留且未被误报为失败**：`tender_001` 有 **18 页**出现表格结构 warning，共 **19 条 `missing_cells`（severity=`info`）**。这是 pdfplumber 将空单元格返回为 `None` 的结构不确定性提示，**不是 18 个解析错误**，也未隐藏：全部保留在页面、表格 block 和文档汇总 warning 中，供下游自动结论转人工复核。共 40 个表格，其余表格无 warning。
 4. **稳定 block ID**：同一文档重复解析两次，1062 个 block ID 完全一致（`stable_block_ids=true`）。
-5. **MinerU 远程通道只完成了人工编写响应 fixture 的离线验证，真实 MinerU 服务对照未执行/未验证**（原因见第 4 节）。
+5. **真实 MinerU 远程对照已完成**（2026-12-21，显式授权后）：`tender_001` 73 页经真实 MinerU v4 API（`mineru-pipeline-3.4.4`）解析成功，616 blocks / 42 表格 / 全部 bbox 合法，耗时约 64 秒；25 条 Ground Truth 中 23 条原文与连续 block 回查通过，剩余 2 条为 OCR 字符/空白标点差异（`ISO9001`→`IS09001`、`*.hntf 格式）,`→`*.hntf格式），`），未静默补写原文。
 
 ## 2. 自动化测试（默认不访问真实网络）
 
@@ -74,19 +74,57 @@ PYTHONPATH=backend /home/blue/anaconda3/envs/tendermind/bin/python \
 
 表格 warning 说明：`missing_cells` 是 `info` 级别，表示表格中存在返回 `None` 的单元格（按契约存为空字符串以放入 `list[list[str]]`），无法仅凭此判断单元格本身为空还是结构提取不确定；因此不把它计为解析失败。下游若基于带该 warning 的表格 block 生成自动结论，应转人工复核。
 
-## 4. 真实 MinerU 对照（未验证）
+## 4. 真实 MinerU 对照（2026-12-21 已执行）
 
-**状态：未验证 / 未执行。** 原因：
+### 4.1 真实调用与兼容性修复
 
-1. 当前环境未配置 `MINERU_API_URL` / `MINERU_API_KEY`（`Settings.mineru_configured=false`），本任务不添加真实密钥；
-2. `tender_001` 为 `public_real`，其 `external_processing_allowed` 默认 `false`，平台页面再分发/外发许可待协调者确认，不能自行改为 `true` 上传；
-3. 因此未对选定页面执行真实 MinerU 远程对照，未产生真实远程文本回查、表格结构、页数、耗时或失败数据。
+环境通过 `.env` 配置了独立 MinerU API 凭据（`MINERU_API_URL=https://mineru.net/api/v4`），协调者在验收会话中显式授权对公开招标文件 `tender_001` 执行远程对照。未传 `--allow-external` 时脚本退出码 2 且不发起网络调用，已实测。
 
-本报告中的 MinerU 数据全部来自**人工编写的公开文档结构响应 fixture**（`backend/tests/parsing/fixtures/mineru/`）与离线 transport 测试，不代表真实 MinerU 服务的识别准确率或可用性。待协调者配置并显式授权后，才可对同一批选页运行真实对照并补充记录；在此之前不得宣称真实 MinerU 通道已验收。
+真实调用发现并修复了两处与托管 MinerU v4 现网行为的差异：
+
+1. **上传预签名 URL 不能带 `Content-Type`**：此前 PUT 带 `Content-Type: application/pdf` 会触发 OSS `SignatureDoesNotMatch`（HTTP 403）；已改为裸 PUT（不带 Authorization/Content-Type），真实上传成功，并增加测试断言。
+2. **托管返回 ZIP 结构已更新**：真实 MinerU v4 现网返回 `layout.json`、`*_content_list.json`、`*_content_list_v2.json`、`*_model.json`、`full.md` 等（MinerU 3.4.4 pipeline），而非旧 fixture 的 `middle_json.json`。适配器现同时兼容旧 `middle_json.json` 与真实 `layout.json` 结构；优先使用 `preproc_blocks` 以避免整页表格的 `para_blocks` 删除行导致内容丢失，并将真实表格 HTML 转为 `ParsedTable.rows`、把嵌套 image/footnote 文本纳入 block。原始 ZIP 在解包前即落盘到忽略目录。
+
+### 4.2 实际结果
+
+运行命令：
+
+```bash
+PYTHONPATH=backend /home/blue/anaconda3/envs/tendermind/bin/python \
+  evaluation/parsing/evaluate_real_mineru.py --allow-external
+```
+
+机器可读结果：`evaluation/parsing/real_tender_001_results.json`；原始完整输出仅保存在忽略目录 `data/tmp/evaluation/tender_001.mineru.parsed.json` 与 `data/tmp/mineru/tender_001/`，不入库。
+
+| 指标 | 真实 MinerU 结果 |
+|---|---|
+| Provider / 版本 / 模式 | `mineru` / `mineru-pipeline-3.4.4` / `remote` |
+| 外部处理使用 | true（已显式授权） |
+| 页数 | 73（与本地一致） |
+| block 数 | 616（text=458，heading=113，table=42，other=3） |
+| 合法 normalized bbox | 616 / 616 |
+| 表格数 / 有表格页数 | 42 / 34 页 |
+| 表格结构 warning | 28 条 / 19 页：`irregular_table_rows` 12 条（warning）、`missing_cells` 16 条（info）；不隐藏，也不误算为解析错误 |
+| `needs_ocr=true` 页 | 0 |
+| Ground Truth 原文匹配 | 23 / 25 |
+| Ground Truth 连续 block 区间匹配 | 23 / 25 |
+| 通过 `verify_evidence_ref` 契约校验 | 23 / 25 |
+| 外部调用总耗时（含上传、轮询、下载） | 63,792 ms |
+
+未通过的 2 条均为 OCR/空白字符差异，非静默改写：
+
+- `tender_001_r18`（p64）：Ground Truth 为 `ISO9001`，MinerU 实际输出 `IS09001`（字母 O/数字 0 识别差异）。
+- `tender_001_r21`（p8）：Ground Truth 为 `*.hntf 格式）,`，MinerU 输出 `*.hntf格式），`（空格与半角/全角逗号差异）。
+
+### 4.3 边界与说明
+
+- MinerU 的真实价值在于表格页面：修复 `preproc_blocks` 选择后，页面 7/8/9/10/53/54 等表格内容均恢复可检索，真实输出 42 个表格覆盖 34 页；本地 pdfplumber 识别 40 个表格覆盖 32 页，二者表格切分并不完全相同，属于正常解析器差异。
+- 真实 MinerU 不提供统一的结构 warning 字段；当前 `irregular_table_rows` / `missing_cells` 由适配器依据 HTML 行列结构确定性检测，语义与本地 pdfplumber warning 保持一致，均提示下游人工复核而非直接判失败。
+- 真实 MinerU 的 OCR 文本不保证与 pdfplumber 文本层逐字符一致，因此基于 `source_text` 连续子串的 `EvidenceRef` 会拒绝上述 2 条 Ground Truth 引用；这是契约“失败关闭”的预期行为，不会伪造回查成功。
 
 ## 5. 已知限制
 
 - 本地解析沿用 EXP-03 的行级 block 策略，不虚构段落合并；`printed_page_number` 仍为 `null`。
-- 表格 `missing_cells` 只在底层返回 `None` 时提示（`tender_001` 为 19 条/18 页）；复杂合并单元格、跨页表格的语义结构仍需人工复核。
-- MinerU HTTP 客户端按 v4 公开批处理流程（`/file-urls/batch` → PUT → `/extract-results/batch/{batch_id}` → ZIP `middle_json.json`）实现；真实服务版本/字段差异未在真实网络验证，属于已知兼容风险。
+- 表格 `missing_cells` 只在底层返回 `None`/空单元格时提示（本地 `tender_001` 为 19 条/18 页；真实 MinerU 适配器检测 16 条/19 页警告页）；复杂合并单元格、跨页表格的语义结构仍需人工复核。
+- MinerU HTTP 客户端与适配器已对真实 v4 托管服务验证（`/file-urls/batch` → 裸 PUT → `/extract-results/batch/{batch_id}` → ZIP `layout.json`/`*_content_list.json`，MinerU 3.4.4 pipeline）；同时保留旧 `middle_json.json` fixture 兼容。托管服务未来若再次改变 ZIP/JSON 结构，仍需适配。
 - 未实现 DOCX/XLSX、OCR 本地引擎、复杂版面重排；扫描页仅标记并路由/失败关闭。

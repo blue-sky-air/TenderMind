@@ -33,6 +33,147 @@ from app.services.parsing.errors import (
 
 _IN_PROGRESS_STATES = {"pending", "running", "converting", "queued", "waiting-file"}
 _MIDDLE_JSON_NAMES = ("middle_json.json", "middle.json")
+_LAYOUT_JSON_NAME = "layout.json"
+
+
+def _basename(name: str) -> str:
+    return name.replace("\\", "/").rsplit("/", 1)[-1]
+
+
+def _collect_table_html(value: Any, parts: list[str]) -> None:
+    if isinstance(value, dict):
+        html = value.get("html")
+        if isinstance(html, str) and html.strip():
+            parts.append(html)
+        for key, item in value.items():
+            if key != "html":
+                _collect_table_html(item, parts)
+    elif isinstance(value, list):
+        for item in value:
+            _collect_table_html(item, parts)
+
+
+def _normalize_real_archive(
+    layout_payload: dict[str, Any],
+    content_list: list[Any] | None,
+) -> dict[str, Any]:
+    """Convert current MinerU v4 ``layout.json`` output to the page schema.
+
+    The hosted API currently returns a ZIP with prefixed ``layout.json`` and
+    ``*_content_list.json`` files (MinerU 3.x) instead of the legacy
+    ``middle_json.json``. Convert it into the same ``pages`` structure consumed
+    by the shared adapter without inventing page numbers or bboxes.
+    """
+
+    pdf_info = layout_payload.get("pdf_info")
+    if not isinstance(pdf_info, list) or not pdf_info:
+        raise MinerUResponseError(
+            "MinerU layout.json is missing a non-empty pdf_info list",
+            code="mineru_missing_pages",
+        )
+
+    table_html_by_page: dict[int, list[str]] = {}
+    if isinstance(content_list, list):
+        for item in content_list:
+            if not isinstance(item, dict) or item.get("type") != "table":
+                continue
+            page_idx = item.get("page_idx")
+            html = item.get("table_body")
+            if (
+                isinstance(page_idx, int)
+                and not isinstance(page_idx, bool)
+                and isinstance(html, str)
+            ):
+                if html.strip():
+                    table_html_by_page.setdefault(page_idx, []).append(html)
+
+    pages: list[dict[str, Any]] = []
+    for index, raw_page in enumerate(pdf_info):
+        if not isinstance(raw_page, dict):
+            raise MinerUResponseError(
+                f"MinerU layout page entry {index} is not an object",
+                code="mineru_invalid_page",
+            )
+        page_idx = raw_page.get("page_idx")
+        if isinstance(page_idx, bool) or not isinstance(page_idx, int) or page_idx < 0:
+            raise MinerUResponseError(
+                f"MinerU layout page entry {index} has an invalid page_idx",
+                code="mineru_invalid_page_index",
+            )
+        page_size = raw_page.get("page_size")
+        width: Any = None
+        height: Any = None
+        if isinstance(page_size, list) and len(page_size) == 2:
+            width, height = page_size
+        # Current hosted output keeps the complete preprocessed blocks (including
+        # full table HTML) in ``preproc_blocks``; ``para_blocks`` can contain
+        # deleted table lines for full-page tables. Prefer the complete source
+        # and fall back to para_blocks only when preproc_blocks is absent.
+        raw_blocks = raw_page.get("preproc_blocks")
+        if not isinstance(raw_blocks, list):
+            raw_blocks = raw_page.get("para_blocks")
+        if not isinstance(raw_blocks, list):
+            raise MinerUResponseError(
+                f"MinerU layout page_idx {page_idx} is missing a blocks list",
+                code="mineru_incomplete_page",
+                details={"page_idx": page_idx},
+            )
+        fallback_tables = list(table_html_by_page.get(page_idx, []))
+        blocks: list[dict[str, Any]] = []
+        for raw_block in raw_blocks:
+            if not isinstance(raw_block, dict):
+                raise MinerUResponseError(
+                    f"MinerU layout page_idx {page_idx} contains a non-object block",
+                    code="mineru_invalid_block",
+                )
+            raw_type = str(raw_block.get("type") or "text")
+            block: dict[str, Any] = {
+                "type": raw_type,
+                "bbox": raw_block.get("bbox"),
+                "bbox_unit": "point",
+            }
+            if raw_type.strip().lower() in {"table", "table_body"}:
+                html_parts: list[str] = []
+                _collect_table_html(raw_block, html_parts)
+                html = "\n".join(html_parts).strip()
+                if not html and fallback_tables:
+                    html = fallback_tables.pop(0)
+                if html:
+                    block["content"] = html
+            else:
+                lines = raw_block.get("lines")
+                if isinstance(lines, list) and lines:
+                    block["lines"] = lines
+                elif isinstance(raw_block.get("blocks"), list):
+                    nested_lines: list[Any] = []
+                    for nested in raw_block["blocks"]:
+                        if isinstance(nested, dict) and isinstance(nested.get("lines"), list):
+                            nested_lines.extend(nested["lines"])
+                    if nested_lines:
+                        block["lines"] = nested_lines
+                elif "content" in raw_block:
+                    block["content"] = raw_block["content"]
+            blocks.append(block)
+        pages.append(
+            {
+                "page_idx": page_idx,
+                "width": width,
+                "height": height,
+                "bbox_unit": "point",
+                "blocks": blocks,
+            }
+        )
+
+    backend = layout_payload.get("_backend")
+    version = layout_payload.get("_version_name")
+    version_parts = [
+        str(part).strip() for part in (backend, version) if isinstance(part, str) and part.strip()
+    ]
+    version_text = "mineru-" + "-".join(version_parts) if version_parts else "mineru"
+    return {
+        "pages": pages,
+        "metadata": {"producer": {"version": version_text}},
+    }
 
 
 @dataclass(frozen=True)
@@ -131,10 +272,11 @@ class MinerUHttpClient:
 
     def upload_file(self, upload_url: str, local_path: Path) -> None:
         content = local_path.read_bytes()
+        # The pre-signed object-storage URL is signed without a Content-Type
+        # header; sending one causes SignatureDoesNotMatch (HTTP 403).
         self._request(
             "PUT",
             upload_url,
-            headers={"Content-Type": "application/pdf"},
             content=content,
         )
 
@@ -234,18 +376,66 @@ class MinerUHttpClient:
         try:
             with zipfile.ZipFile(io.BytesIO(zip_bytes)) as archive:
                 names = archive.namelist()
+
+                def _decode_json(member: str) -> Any:
+                    raw = archive.read(member)
+                    try:
+                        return json.loads(raw.decode("utf-8"))
+                    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                        raise MinerUResponseError(
+                            f"MinerU result file {_basename(member)} is not valid UTF-8 JSON",
+                            code="mineru_invalid_json",
+                        ) from exc
+
                 selected: str | None = None
                 for preferred in _MIDDLE_JSON_NAMES:
-                    matches = sorted(name for name in names if Path(name).name == preferred)
+                    matches = sorted(name for name in names if _basename(name) == preferred)
                     if matches:
                         selected = matches[0]
                         break
-                if selected is None:
-                    raise MinerUResponseError(
-                        "MinerU result ZIP does not contain middle_json.json/middle.json",
-                        code="mineru_middle_json_missing",
+                if selected is not None:
+                    parsed = _decode_json(selected)
+                    if not isinstance(parsed, dict):
+                        raise MinerUResponseError(
+                            "MinerU middle JSON top-level value must be an object",
+                            code="mineru_invalid_json",
+                        )
+                    return parsed
+
+                layout_matches = sorted(
+                    name
+                    for name in names
+                    if _basename(name) == _LAYOUT_JSON_NAME
+                    or _basename(name).endswith("_layout.json")
+                )
+                if layout_matches:
+                    layout_payload = _decode_json(layout_matches[0])
+                    if not isinstance(layout_payload, dict):
+                        raise MinerUResponseError(
+                            "MinerU layout JSON top-level value must be an object",
+                            code="mineru_invalid_json",
+                        )
+                    content_list: Any = None
+                    for name in sorted(names):
+                        base = _basename(name)
+                        if base.endswith("_content_list.json"):
+                            content_list = _decode_json(name)
+                            break
+                    if content_list is None:
+                        for name in sorted(names):
+                            if _basename(name) == "content_list.json":
+                                content_list = _decode_json(name)
+                                break
+                    return _normalize_real_archive(
+                        layout_payload,
+                        content_list if isinstance(content_list, list) else None,
                     )
-                raw = archive.read(selected)
+
+                raise MinerUResponseError(
+                    "MinerU result ZIP does not contain middle_json.json/middle.json "
+                    "or layout.json",
+                    code="mineru_middle_json_missing",
+                )
         except MinerUResponseError:
             raise
         except (zipfile.BadZipFile, OSError, KeyError) as exc:
@@ -253,19 +443,6 @@ class MinerUHttpClient:
                 f"MinerU result ZIP is unreadable ({type(exc).__name__})",
                 code="mineru_invalid_zip",
             ) from exc
-        try:
-            parsed = json.loads(raw.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise MinerUResponseError(
-                "MinerU middle JSON is not valid UTF-8 JSON",
-                code="mineru_invalid_json",
-            ) from exc
-        if not isinstance(parsed, dict):
-            raise MinerUResponseError(
-                "MinerU middle JSON top-level value must be an object",
-                code="mineru_invalid_json",
-            )
-        return parsed
 
     # -- Internal helpers ------------------------------------------------------
 

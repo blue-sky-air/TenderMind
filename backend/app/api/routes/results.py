@@ -5,7 +5,7 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from app.api.deps import DbSession
-from app.schemas.api import MatchReviewRequest, TaskStatusUpdate
+from app.schemas.api import MatchReviewRequest, RiskStatusUpdate, TaskStatusUpdate
 from app.schemas.enums import MatchStatus, RiskSeverity, TaskStatus
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
@@ -46,6 +46,21 @@ def list_risks(
     severity: RiskSeverity | None = None,
 ) -> list[Risk]:
     return analysis_service.list_risks(session, project_id, severity=severity)
+
+
+@router.patch("/projects/{project_id}/risks/{risk_id}", response_model=Risk)
+def update_risk_status(
+    project_id: str,
+    risk_id: str,
+    payload: RiskStatusUpdate,
+    session: DbSession,
+) -> Risk:
+    return analysis_service.update_risk_status(
+        session,
+        project_id=project_id,
+        risk_id=risk_id,
+        request=payload,
+    )
 
 
 @router.get("/projects/{project_id}/tasks", response_model=list[Task])

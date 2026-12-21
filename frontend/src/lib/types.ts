@@ -24,6 +24,8 @@ export type MatchStatus =
 
 export type RiskSeverity = "critical" | "high" | "medium" | "low" | "info";
 
+export type RiskStatus = "open" | "acknowledged" | "dismissed";
+
 export type ReviewStatus = "unreviewed" | "confirmed" | "needs_followup";
 
 export type RuleResultStatus = "pass" | "fail" | "not_found" | "undetermined";
@@ -171,6 +173,9 @@ export interface Risk {
   evidence: EvidenceRef[];
   suggestion: string;
   requires_human_review: boolean;
+  status?: RiskStatus;
+  status_note?: string | null;
+  status_updated_at?: string | null;
 }
 
 export interface Task {
@@ -297,6 +302,11 @@ export interface MatchReviewRequest {
 
 export interface TaskStatusUpdateRequest {
   status: TaskStatus;
+}
+
+export interface RiskStatusUpdateRequest {
+  status: RiskStatus;
+  status_note?: string | null;
 }
 
 export interface HealthResponse {

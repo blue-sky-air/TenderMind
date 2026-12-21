@@ -297,6 +297,68 @@ describe("TenderMind 证据工作台（Fixture 演示模式）", () => {
     expect(within(dialog).getByText("补充符合时间要求的类似项目业绩")).toBeInTheDocument();
   });
 
+  it("风险侧栏支持按处理状态筛选与确认/忽略/恢复，并联动矩阵风险列与高风险统计", async () => {
+    const { user } = renderWorkbench();
+    expect(screen.getByRole("link", { name: /查看报告/ })).toHaveAttribute(
+      "href",
+      "/projects/proj_demo_001/report",
+    );
+
+    expect(within(screen.getByTestId("stat-high-risk")).getByText("3")).toBeInTheDocument();
+    let riskCard = screen.getByTestId("risk-card-risk_001");
+    await user.click(within(riskCard).getByRole("button", { name: "确认风险" }));
+    expect(within(riskCard).getByText("已确认")).toBeInTheDocument();
+    expect(within(screen.getByTestId("req-row-req_001")).getByText("高风险")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-high-risk")).getByText("3")).toBeInTheDocument();
+
+    await user.click(within(riskCard).getByRole("button", { name: "忽略" }));
+    expect(within(riskCard).getByText("已忽略")).toBeInTheDocument();
+    expect(within(screen.getByTestId("req-row-req_001")).getByText("无风险")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-high-risk")).getByText("2")).toBeInTheDocument();
+    expect(
+      within(screen.getByRole("group", { name: "快捷视图" })).getByRole("button", {
+        name: /高 \/ 严重风险/,
+      }),
+    ).toHaveTextContent("2");
+
+    const statusFilter = screen.getByRole("group", { name: "按风险处理状态筛选" });
+    await user.click(within(statusFilter).getByRole("button", { name: /已忽略/ }));
+    expect(screen.getByTestId("risk-card-risk_001")).toBeInTheDocument();
+    expect(screen.queryByTestId("risk-card-risk_002")).not.toBeInTheDocument();
+    await user.click(within(statusFilter).getByRole("button", { name: /已确认/ }));
+    expect(screen.getByText("该处理状态下暂无风险记录。")).toBeInTheDocument();
+    await user.click(within(statusFilter).getByRole("button", { name: /^全部/ }));
+
+    riskCard = screen.getByTestId("risk-card-risk_001");
+    await user.click(within(riskCard).getByRole("button", { name: "恢复待处理" }));
+    expect(within(riskCard).getByText("待处理")).toBeInTheDocument();
+    expect(within(screen.getByTestId("req-row-req_001")).getByText("高风险")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-high-risk")).getByText("3")).toBeInTheDocument();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("证据抽屉内可为风险填写处理备注并忽略，矩阵与统计同步更新", async () => {
+    const { user } = renderWorkbench();
+    await user.click(screen.getByTestId("req-row-req_001"));
+    const dialog = screen.getByRole("dialog");
+    const riskItem = within(dialog).getByTestId("drawer-risk-risk_001");
+    await user.type(
+      within(riskItem).getByLabelText("风险处理备注（可选）"),
+      "证书已过期，需尽快更换",
+    );
+    await user.click(within(riskItem).getByRole("button", { name: "忽略" }));
+    await waitFor(() => {
+      expect(within(dialog).getByTestId("drawer-risk-risk_001")).toHaveTextContent("已忽略");
+    });
+    expect(
+      within(dialog).getByTestId("drawer-risk-risk_001"),
+    ).toHaveTextContent("处理备注：证书已过期，需尽快更换");
+
+    await user.keyboard("{Escape}");
+    expect(within(screen.getByTestId("req-row-req_001")).getByText("无风险")).toBeInTheDocument();
+    expect(within(screen.getByTestId("stat-high-risk")).getByText("2")).toBeInTheDocument();
+  });
+
   it("演示模式下可直接切换待办状态并更新统计与完成度（仅本地状态）", async () => {
     const { user } = renderWorkbench();
     await user.click(screen.getByRole("tab", { name: /待办/ }));

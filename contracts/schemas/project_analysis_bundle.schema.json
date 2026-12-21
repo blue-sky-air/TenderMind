@@ -1204,6 +1204,35 @@
         "severity": {
           "$ref": "#/$defs/RiskSeverity"
         },
+        "status": {
+          "$ref": "#/$defs/RiskStatus",
+          "default": "open"
+        },
+        "status_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Note"
+        },
+        "status_updated_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Updated At"
+        },
         "suggestion": {
           "minLength": 1,
           "title": "Suggestion",
@@ -1233,6 +1262,15 @@
         "info"
       ],
       "title": "RiskSeverity",
+      "type": "string"
+    },
+    "RiskStatus": {
+      "enum": [
+        "open",
+        "acknowledged",
+        "dismissed"
+      ],
+      "title": "RiskStatus",
       "type": "string"
     },
     "RuleResult": {

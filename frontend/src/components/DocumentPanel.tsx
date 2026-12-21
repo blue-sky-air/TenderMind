@@ -3,23 +3,28 @@
 import { useRef, useState } from "react";
 import type { DragEvent, FormEvent } from "react";
 import {
+  AlertTriangle,
   CheckCircle2,
+  Eye,
   FileText,
   Loader2,
   RefreshCw,
+  Trash2,
   UploadCloud,
   X,
   XCircle,
 } from "lucide-react";
 import type { Document, DocumentUploadMetadata, DataOrigin, MaterialType } from "@/lib/types";
-import { errorCode, errorMessage } from "@/lib/api";
+import { ApiError, errorCode, errorMessage } from "@/lib/api";
 import { DATA_ORIGIN_META, MATERIAL_TYPE_LABELS, PARSE_STATUS_META } from "@/lib/labels";
 import { formatBytes, formatTimestamp } from "@/lib/viewModel";
 import { cn } from "@/lib/cn";
 import { DataOriginBadge, ParseStatusBadge } from "./badges";
+import { PdfPreviewDialog } from "./PdfPreviewDialog";
 import { Button } from "./ui/Button";
 import { Checkbox } from "./ui/Checkbox";
 import { Input, Label } from "./ui/Field";
+import { Modal } from "./ui/Dialog";
 import { Select } from "./ui/Select";
 
 interface UploadCardProps {
@@ -367,7 +372,17 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
   );
 }
 
-function DocumentCard({ document }: { document: Document }) {
+function DocumentCard({
+  document,
+  mode,
+  onPreview,
+  onRequestDelete,
+}: {
+  document: Document;
+  mode: "api" | "demo";
+  onPreview?: (document: Document) => void;
+  onRequestDelete?: (document: Document) => void;
+}) {
   const parseMeta = PARSE_STATUS_META[document.parse_status];
   return (
     <article
@@ -430,6 +445,33 @@ function DocumentCard({ document }: { document: Document }) {
       <p className="mt-2 text-xs text-ink-faint">
         上传于 {formatTimestamp(document.created_at)}
       </p>
+      {mode === "api" ? (
+        <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-line/70 pt-2.5">
+          {onPreview ? (
+            <Button
+              variant="secondary"
+              size="sm"
+              className="h-7 px-2.5 text-xs"
+              onClick={() => onPreview(document)}
+            >
+              <Eye className="size-3.5" aria-hidden="true" />
+              预览原文
+            </Button>
+          ) : null}
+          {onRequestDelete ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs text-risk hover:bg-risk/10 hover:text-risk"
+              aria-label={`删除文档 ${document.file_name}`}
+              onClick={() => onRequestDelete(document)}
+            >
+              <Trash2 className="size-3.5" aria-hidden="true" />
+              删除
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
     </article>
   );
 }
@@ -439,14 +481,57 @@ export function DocumentPanel({
   mode,
   onUpload,
   onRefresh,
+  onDelete,
 }: {
   documents: Document[];
   mode: "api" | "demo";
   onUpload?: (file: File, metadata: DocumentUploadMetadata) => Promise<void>;
   onRefresh?: () => Promise<void>;
+  onDelete?: (documentId: string, cascade: boolean) => Promise<void>;
 }) {
   const [refreshing, setRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState<string | null>(null);
+  const [previewTarget, setPreviewTarget] = useState<{
+    documentId: string;
+    fileName: string;
+    page: number;
+  } | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Document | null>(null);
+  const [deletePhase, setDeletePhase] = useState<"confirm" | "cascade">("confirm");
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  const openDeleteDialog = (document: Document) => {
+    setDeleteTarget(document);
+    setDeletePhase("confirm");
+    setDeleteError(null);
+  };
+
+  const closeDeleteDialog = () => {
+    if (deleting) return;
+    setDeleteTarget(null);
+    setDeleteError(null);
+    setDeletePhase("confirm");
+  };
+
+  const handleConfirmDelete = async (cascade: boolean) => {
+    if (!deleteTarget || !onDelete || deleting) return;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      await onDelete(deleteTarget.id, cascade);
+      setDeleteTarget(null);
+      setDeletePhase("confirm");
+    } catch (error) {
+      if (!cascade && error instanceof ApiError && error.code === "document_in_use") {
+        setDeletePhase("cascade");
+      } else {
+        setDeleteError(errorMessage(error));
+      }
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const tenderDocuments = documents.filter((document) => document.document_role === "tender");
   const enterpriseDocuments = documents.filter(
@@ -532,7 +617,24 @@ export function DocumentPanel({
               </p>
             ) : (
               tenderDocuments.map((document) => (
-                <DocumentCard key={document.id} document={document} />
+                <DocumentCard
+                  key={document.id}
+                  document={document}
+                  mode={mode}
+                  onPreview={
+                    mode === "api"
+                      ? (item) =>
+                          setPreviewTarget({
+                            documentId: item.id,
+                            fileName: item.file_name,
+                            page: 1,
+                          })
+                      : undefined
+                  }
+                  onRequestDelete={
+                    mode === "api" && onDelete ? openDeleteDialog : undefined
+                  }
+                />
               ))
             )}
           </div>
@@ -549,12 +651,123 @@ export function DocumentPanel({
               </p>
             ) : (
               enterpriseDocuments.map((document) => (
-                <DocumentCard key={document.id} document={document} />
+                <DocumentCard
+                  key={document.id}
+                  document={document}
+                  mode={mode}
+                  onPreview={
+                    mode === "api"
+                      ? (item) =>
+                          setPreviewTarget({
+                            documentId: item.id,
+                            fileName: item.file_name,
+                            page: 1,
+                          })
+                      : undefined
+                  }
+                  onRequestDelete={
+                    mode === "api" && onDelete ? openDeleteDialog : undefined
+                  }
+                />
               ))
             )}
           </div>
         </div>
       </div>
+
+      {previewTarget ? (
+        <PdfPreviewDialog
+          open
+          onOpenChange={(open) => {
+            if (!open) setPreviewTarget(null);
+          }}
+          documentId={previewTarget.documentId}
+          fileName={previewTarget.fileName}
+          page={previewTarget.page}
+        />
+      ) : null}
+
+      <Modal
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) closeDeleteDialog();
+        }}
+        title={deletePhase === "cascade" ? "该文档已被分析结果引用" : "删除文档？"}
+        description={
+          deletePhase === "cascade"
+            ? undefined
+            : "删除后无法恢复；若文档已被分析结果引用，系统会继续提示确认。"
+        }
+        testId="delete-document-dialog"
+        size="md"
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              size="sm"
+              disabled={deleting}
+              onClick={closeDeleteDialog}
+            >
+              取消
+            </Button>
+            {deletePhase === "confirm" ? (
+              <Button
+                variant="danger"
+                size="sm"
+                loading={deleting}
+                onClick={() => handleConfirmDelete(false)}
+              >
+                确认删除
+              </Button>
+            ) : (
+              <Button
+                variant="danger"
+                size="sm"
+                loading={deleting}
+                onClick={() => handleConfirmDelete(true)}
+              >
+                删除文档并清空分析结果
+              </Button>
+            )}
+          </>
+        }
+      >
+        {deleteTarget ? (
+          <div className="space-y-3 text-sm leading-relaxed text-ink-muted">
+            <div className="flex items-start gap-2.5 rounded-xl border border-line bg-canvas/50 px-3.5 py-3">
+              <FileText className="mt-0.5 size-4 shrink-0 text-ink-faint" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="break-all font-medium text-ink">{deleteTarget.file_name}</div>
+                <div className="mt-1 text-xs text-ink-faint">
+                  {PARSE_STATUS_META[deleteTarget.parse_status].label} ·{" "}
+                  {deleteTarget.page_count ? `${deleteTarget.page_count} 页` : "页数未知"}
+                </div>
+              </div>
+            </div>
+            {deletePhase === "cascade" ? (
+              <div className="rounded-xl border border-warn/35 bg-warn/[0.06] px-3.5 py-3 text-xs text-ink-muted">
+                <div className="flex items-center gap-1.5 font-medium text-warn">
+                  <AlertTriangle className="size-4" aria-hidden="true" />
+                  删除将同时清空本项目的全部分析结果，且不可恢复
+                </div>
+                <ul className="mt-2 list-disc space-y-1 pl-4">
+                  <li>全部要求、匹配、风险与待办</li>
+                  <li>全部人工复核结果、任务进度与风险处理状态</li>
+                  <li>当前分析任务记录（需重新上传文档后再次启动分析）</li>
+                </ul>
+              </div>
+            ) : null}
+            {deleteError ? (
+              <p
+                role="alert"
+                className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs text-risk"
+              >
+                删除失败：{deleteError}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+      </Modal>
     </div>
   );
 }

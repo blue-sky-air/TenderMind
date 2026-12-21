@@ -10,7 +10,9 @@ from app.worker import Worker
 from tests.api.helpers import create_project, create_project_with_documents
 
 
-def _run_analysis(client: TestClient, settings: Settings, database: Database, project_id: str) -> None:
+def _run_analysis(
+    client: TestClient, settings: Settings, database: Database, project_id: str
+) -> None:
     created = client.post(
         f"/api/v1/projects/{project_id}/analysis",
         json={"base_date": "2025-08-28"},

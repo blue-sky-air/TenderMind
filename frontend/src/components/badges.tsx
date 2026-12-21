@@ -4,6 +4,7 @@ import type {
   ParseStatus,
   ReviewStatus,
   RiskSeverity,
+  RiskStatus,
   RuleResultStatus,
   TaskPriority,
   TaskStatus,
@@ -13,6 +14,7 @@ import {
   PARSE_STATUS_META,
   PROVIDER_KIND_META,
   REVIEW_META,
+  RISK_STATUS_META,
   RULE_RESULT_META,
   SEVERITY_META,
   STATUS_META,
@@ -85,6 +87,27 @@ export function RiskBadge({
   title?: string;
 }) {
   const meta = SEVERITY_META[severity];
+  return (
+    <BaseBadge
+      label={meta.label}
+      badgeClass={meta.badgeClass}
+      dotClass={meta.dotClass}
+      size={size}
+      title={title ?? meta.hint}
+    />
+  );
+}
+
+export function RiskStatusBadge({
+  status,
+  size = "sm",
+  title,
+}: {
+  status: RiskStatus;
+  size?: BadgeSize;
+  title?: string;
+}) {
+  const meta = RISK_STATUS_META[status];
   return (
     <BaseBadge
       label={meta.label}

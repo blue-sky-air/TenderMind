@@ -13,13 +13,21 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import type { Document, MatchReviewRequest, ReviewStatus } from "@/lib/types";
+import type {
+  Document,
+  MatchReviewRequest,
+  ReviewStatus,
+  Risk,
+  RiskStatus,
+  RiskStatusUpdateRequest,
+} from "@/lib/types";
 import type { RequirementRow } from "@/lib/viewModel";
 import { errorMessage } from "@/lib/api";
 import {
   CATEGORY_META,
   REVIEW_META,
   TASK_STATUS_LABELS,
+  riskStatusOf,
   riskTypeLabel,
   ruleTypeLabel,
 } from "@/lib/labels";
@@ -28,11 +36,13 @@ import { cn } from "@/lib/cn";
 import {
   ReviewBadge,
   RiskBadge,
+  RiskStatusBadge,
   RuleBadge,
   StatusBadge,
   TaskPriorityBadge,
 } from "./badges";
 import { EvidenceSourceCard, ProviderBadge } from "./EvidenceSourceCard";
+import { PdfPreviewDialog } from "./PdfPreviewDialog";
 import { dialogCloseButtonClass, dialogOverlayClass } from "./ui/Dialog";
 import { Button } from "./ui/Button";
 import { Textarea } from "./ui/Field";
@@ -75,6 +85,131 @@ function SectionHeading({
   );
 }
 
+function DrawerRiskItem({
+  risk,
+  onUpdateRisk,
+}: {
+  risk: Risk;
+  onUpdateRisk?: (riskId: string, request: RiskStatusUpdateRequest) => Promise<void>;
+}) {
+  const status = riskStatusOf(risk);
+  const [noteDraft, setNoteDraft] = useState(risk.status_note ?? "");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNoteDraft(risk.status_note ?? "");
+    setError(null);
+  }, [risk.id, risk.status_note, risk.status]);
+
+  const handleUpdate = async (nextStatus: RiskStatus) => {
+    if (!onUpdateRisk || saving) return;
+    setSaving(true);
+    setError(null);
+    try {
+      const trimmed = noteDraft.trim();
+      await onUpdateRisk(risk.id, {
+        status: nextStatus,
+        status_note: nextStatus === "open" ? null : trimmed.length > 0 ? trimmed : null,
+      });
+    } catch (updateError) {
+      setError(errorMessage(updateError));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div
+      data-testid={`drawer-risk-${risk.id}`}
+      className={cn(
+        "rounded-xl border border-line bg-canvas/45 px-4 py-3.5",
+        status === "dismissed" && "opacity-75",
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <RiskBadge severity={risk.severity} />
+        <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+          {riskTypeLabel(risk.risk_type)}
+        </span>
+        <RiskStatusBadge status={status} />
+        {risk.requires_human_review ? (
+          <span className="text-xs text-warn">需人工复核</span>
+        ) : null}
+      </div>
+      <p className="mt-2 text-sm leading-relaxed text-ink">{risk.description}</p>
+      <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">建议：{risk.suggestion}</p>
+      {risk.status_note ? (
+        <p className="mt-2 rounded-lg border border-line bg-surface/70 px-2.5 py-2 text-xs leading-relaxed text-ink-muted">
+          处理备注：{risk.status_note}
+        </p>
+      ) : null}
+      {onUpdateRisk ? (
+        <div className="mt-3 border-t border-line/70 pt-3">
+          <label
+            htmlFor={`drawer-risk-note-${risk.id}`}
+            className="block text-xs font-medium text-ink-muted"
+          >
+            风险处理备注（可选）
+          </label>
+          <Textarea
+            id={`drawer-risk-note-${risk.id}`}
+            value={noteDraft}
+            onChange={(event) => setNoteDraft(event.target.value)}
+            disabled={saving}
+            rows={2}
+            placeholder="记录确认或忽略该风险的依据"
+            className="mt-1.5"
+          />
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            {status !== "acknowledged" ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={saving}
+                onClick={() => handleUpdate("acknowledged")}
+                className="hover:border-warn/40 hover:text-warn"
+              >
+                确认风险
+              </Button>
+            ) : null}
+            {status !== "dismissed" ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={saving}
+                onClick={() => handleUpdate("dismissed")}
+              >
+                忽略
+              </Button>
+            ) : null}
+            {status !== "open" ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={saving}
+                onClick={() => handleUpdate("open")}
+              >
+                恢复待处理
+              </Button>
+            ) : null}
+            {saving ? (
+              <span role="status" className="text-xs text-ink-faint">
+                正在保存风险状态…
+              </span>
+            ) : null}
+          </div>
+          {error ? (
+            <p role="alert" className="mt-2 text-xs text-risk">
+              风险状态更新失败：{error}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 function TechnicalDetails({
   label,
   children,
@@ -104,6 +239,7 @@ export function EvidenceDrawer({
   mode,
   printedPageLookup,
   onSubmitReview,
+  onUpdateRisk,
   onClose,
 }: {
   row: RequirementRow;
@@ -111,6 +247,7 @@ export function EvidenceDrawer({
   mode: "api" | "demo";
   printedPageLookup: (documentId: string, pageNumber: number) => number | null;
   onSubmitReview: (request: MatchReviewRequest) => Promise<void>;
+  onUpdateRisk?: (riskId: string, request: RiskStatusUpdateRequest) => Promise<void>;
   onClose: () => void;
 }) {
   const { requirement, match, risks, tasks } = row;
@@ -118,6 +255,11 @@ export function EvidenceDrawer({
   const scrollRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   const [noteDraft, setNoteDraft] = useState(match?.review_note ?? "");
+  const [preview, setPreview] = useState<{
+    documentId: string;
+    fileName: string;
+    page: number;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
   const [reviewError, setReviewError] = useState<string | null>(null);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
@@ -146,6 +288,17 @@ export function EvidenceDrawer({
   const categoryLabel = CATEGORY_META[requirement.category].label;
   const requiresReview = match?.requires_human_review ?? true;
   const reviewStatus = match?.review_status ?? "unreviewed";
+  const handlePreview =
+    mode === "api"
+      ? (documentId: string, pageNumber: number) => {
+          const document = documentMap.get(documentId);
+          setPreview({
+            documentId,
+            fileName: document?.file_name ?? documentId,
+            page: pageNumber,
+          });
+        }
+      : undefined;
 
   const handleReview = async (status: ReviewStatus) => {
     if (!match || saving) return;
@@ -182,6 +335,7 @@ export function EvidenceDrawer({
   };
 
   return (
+    <>
     <DialogPrimitive.Root
       open
       onOpenChange={(open) => {
@@ -314,6 +468,7 @@ export function EvidenceDrawer({
                     requirement.source.document_id,
                     requirement.source.page_number,
                   )}
+                  onPreview={handlePreview}
                 />
                 {requirement.condition ? (
                   <TechnicalDetails label="技术详情（结构化条件与要求 ID）">
@@ -380,6 +535,7 @@ export function EvidenceDrawer({
                           ? `证据 ${index + 1} / ${match.evidence.length}`
                           : undefined
                       }
+                      onPreview={handlePreview}
                     />
                   ))}
                 </div>
@@ -515,24 +671,7 @@ export function EvidenceDrawer({
                   </p>
                 ) : null}
                 {risks.map((risk) => (
-                  <div
-                    key={risk.id}
-                    className="rounded-xl border border-line bg-canvas/45 px-4 py-3.5"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <RiskBadge severity={risk.severity} />
-                      <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
-                        {riskTypeLabel(risk.risk_type)}
-                      </span>
-                      {risk.requires_human_review ? (
-                        <span className="text-xs text-warn">需人工复核</span>
-                      ) : null}
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-ink">{risk.description}</p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
-                      建议：{risk.suggestion}
-                    </p>
-                  </div>
+                  <DrawerRiskItem key={risk.id} risk={risk} onUpdateRisk={onUpdateRisk} />
                 ))}
                 {tasks.map((task) => (
                   <div
@@ -665,5 +804,17 @@ export function EvidenceDrawer({
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
+    {preview ? (
+      <PdfPreviewDialog
+        open
+        onOpenChange={(open) => {
+          if (!open) setPreview(null);
+        }}
+        documentId={preview.documentId}
+        fileName={preview.fileName}
+        page={preview.page}
+      />
+    ) : null}
+    </>
   );
 }

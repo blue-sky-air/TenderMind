@@ -60,6 +60,10 @@ def get_document_row(session: Session, project_id: str, document_id: str) -> Doc
     return session.scalar(stmt)
 
 
+def get_document_row_by_id(session: Session, document_id: str) -> DocumentRow | None:
+    return session.get(DocumentRow, document_id)
+
+
 def find_document_by_sha256(session: Session, project_id: str, sha256: str) -> DocumentRow | None:
     stmt = select(DocumentRow).where(
         DocumentRow.project_id == project_id, DocumentRow.sha256 == sha256

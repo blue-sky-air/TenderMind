@@ -7,12 +7,15 @@ import type {
   DocumentUploadMetadata,
   MatchResult,
   MatchReviewRequest,
+  Risk,
+  RiskStatusUpdateRequest,
   Task,
   TaskStatus,
 } from "@/lib/types";
 import {
   ApiError,
   createAnalysis,
+  deleteDocument,
   errorCode,
   errorMessage,
   getAnalysis,
@@ -20,6 +23,7 @@ import {
   loadProjectBundle,
   loadProjectResults,
   submitMatchReview,
+  updateRiskStatus,
   updateTaskStatus,
   uploadDocument,
   type ProjectResults,
@@ -288,6 +292,59 @@ export function ProjectWorkbench({
     [mode, projectId],
   );
 
+  const handleUpdateRisk = useCallback(
+    async (riskId: string, request: RiskStatusUpdateRequest): Promise<Risk> => {
+      if (mode !== "api") {
+        throw new Error("演示模式使用本地风险状态。");
+      }
+      const updated = await updateRiskStatus(projectId, riskId, request);
+      setBundle((current) =>
+        current
+          ? {
+              ...current,
+              risks: current.risks.map((risk) => (risk.id === updated.id ? updated : risk)),
+            }
+          : current,
+      );
+      return updated;
+    },
+    [mode, projectId],
+  );
+
+  const handleDeleteDocument = useCallback(
+    async (documentId: string, cascade: boolean): Promise<void> => {
+      if (mode !== "api") {
+        throw new Error("演示模式不支持删除文档。");
+      }
+      await deleteDocument(projectId, documentId, cascade);
+      try {
+        const refreshed = await loadProjectBundle(projectId);
+        setBundle(refreshed);
+      } catch {
+        // Deletion already succeeded; fall back to a local state update.
+        setBundle((current) =>
+          current
+            ? {
+                ...current,
+                documents: current.documents.filter((document) => document.id !== documentId),
+                ...(cascade
+                  ? {
+                      analysis_job: null,
+                      requirements: [],
+                      matches: [],
+                      risks: [],
+                      tasks: [],
+                      provider_runs: [],
+                    }
+                  : {}),
+              }
+            : current,
+        );
+      }
+    },
+    [mode, projectId],
+  );
+
   if (loading) {
     return (
       <div className="min-h-screen">
@@ -339,6 +396,7 @@ export function ProjectWorkbench({
       mode={mode}
       onReview={mode === "api" ? handleReview : undefined}
       onUpdateTask={mode === "api" ? handleUpdateTask : undefined}
+      onUpdateRisk={mode === "api" ? handleUpdateRisk : undefined}
       analysisSlot={
         <AnalysisPanel
           mode={mode}
@@ -359,6 +417,7 @@ export function ProjectWorkbench({
           mode={mode}
           onUpload={mode === "api" ? handleUpload : undefined}
           onRefresh={mode === "api" ? handleRefreshDocuments : undefined}
+          onDelete={mode === "api" ? handleDeleteDocument : undefined}
         />
       }
     />

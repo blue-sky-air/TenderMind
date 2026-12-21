@@ -3,12 +3,15 @@ import {
   ApiError,
   createAnalysis,
   createProject,
+  deleteDocument,
+  documentFileUrl,
   getAnalysis,
   getApiBaseUrl,
   getDashboardSummary,
   listProjects,
   loadProjectBundle,
   submitMatchReview,
+  updateRiskStatus,
   updateTaskStatus,
   uploadDocument,
 } from "@/lib/api";
@@ -197,6 +200,47 @@ describe("API 客户端", () => {
     expect(taskInit.method).toBe("PATCH");
     expect(taskInit.headers["Content-Type"]).toBe("application/json");
     expect(JSON.parse(taskInit.body as string)).toEqual({ status: "completed" });
+  });
+
+  it("风险状态更新、文档删除与 PDF 预览地址使用正确接口", async () => {
+    expect(documentFileUrl("doc 1")).toBe(
+      "http://localhost:8000/api/v1/documents/doc%201/file",
+    );
+    expect(documentFileUrl("doc_1", { page: 3 })).toBe(
+      "http://localhost:8000/api/v1/documents/doc_1/file#page=3",
+    );
+    expect(documentFileUrl("doc_1", { download: true })).toBe(
+      "http://localhost:8000/api/v1/documents/doc_1/file?download=true",
+    );
+
+    const updated = { id: "risk_1", status: "dismissed", status_note: "无需处理" };
+    fetchMock.mockResolvedValueOnce(jsonResponse(updated));
+    const riskResult = await updateRiskStatus("p1", "risk_1", {
+      status: "dismissed",
+      status_note: "无需处理",
+    });
+    expect(riskResult).toEqual(updated);
+    const [riskUrl, riskInit] = fetchMock.mock.calls[0];
+    expect(riskUrl).toBe("http://localhost:8000/api/v1/projects/p1/risks/risk_1");
+    expect(riskInit.method).toBe("PATCH");
+    expect(JSON.parse(riskInit.body as string)).toEqual({
+      status: "dismissed",
+      status_note: "无需处理",
+    });
+
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }));
+    await expect(deleteDocument("p 1", "doc/1")).resolves.toBeUndefined();
+    const [deleteUrl, deleteInit] = fetchMock.mock.calls[1];
+    expect(deleteUrl).toBe("http://localhost:8000/api/v1/projects/p%201/documents/doc%2F1");
+    expect(deleteInit.method).toBe("DELETE");
+
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 204 }));
+    await deleteDocument("p1", "doc_1", true);
+    const [cascadeUrl, cascadeInit] = fetchMock.mock.calls[2];
+    expect(cascadeUrl).toBe(
+      "http://localhost:8000/api/v1/projects/p1/documents/doc_1?cascade=true",
+    );
+    expect(cascadeInit.method).toBe("DELETE");
   });
 
   it("loadProjectBundle 并行加载项目、任务、要求、匹配、风险与待办", async () => {

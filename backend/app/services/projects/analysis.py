@@ -12,7 +12,7 @@ from app.core.time import utcnow
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.schemas.analysis_job import AnalysisJob
-from app.schemas.api import AnalysisCreateRequest, TaskStatusUpdate
+from app.schemas.api import AnalysisCreateRequest, RiskStatusUpdate, TaskStatusUpdate
 from app.schemas.enums import DocumentRole, MatchStatus, RiskSeverity, TaskStatus
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
@@ -133,6 +133,26 @@ def update_task_status(
     row.status = request.status.value
     session.commit()
     return analysis_repo.task_to_schema(row)
+
+
+def update_risk_status(
+    session: Session,
+    *,
+    project_id: str,
+    risk_id: str,
+    request: RiskStatusUpdate,
+    now: datetime | None = None,
+) -> Risk:
+    require_project(session, project_id)
+    row = analysis_repo.get_risk_row(session, risk_id, project_id=project_id)
+    if row is None:
+        raise NotFoundError("risk_not_found", "未找到指定风险记录")
+    row.status = request.status.value
+    note = (request.status_note or "").strip()
+    row.status_note = note or None
+    row.status_updated_at = now or utcnow()
+    session.commit()
+    return analysis_repo.risk_to_schema(row)
 
 
 def resolve_severity_filter(

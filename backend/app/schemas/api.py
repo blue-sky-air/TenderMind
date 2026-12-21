@@ -8,7 +8,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from app.schemas.document import DataPolicy, Document
-from app.schemas.enums import DocumentRole, MaterialType, ReviewStatus, TaskStatus
+from app.schemas.enums import DocumentRole, MaterialType, ReviewStatus, RiskStatus, TaskStatus
 from app.schemas.project import Project
 
 
@@ -69,6 +69,13 @@ class MatchReviewRequest(BaseModel):
 
     review_status: ReviewStatus
     review_note: str | None = None
+
+
+class RiskStatusUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    status: RiskStatus
+    status_note: str | None = Field(default=None, max_length=2000)
 
 
 class TaskStatusUpdate(BaseModel):

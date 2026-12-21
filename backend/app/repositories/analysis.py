@@ -111,6 +111,9 @@ def risk_to_schema(row: RiskRow) -> Risk:
             "evidence": [EvidenceRef.model_validate(item) for item in row.evidence or []],
             "suggestion": row.suggestion,
             "requires_human_review": row.requires_human_review,
+            "status": row.status or "open",
+            "status_note": row.status_note,
+            "status_updated_at": row.status_updated_at,
         }
     )
 
@@ -216,6 +219,21 @@ def clear_project_analysis_results(session: Session, project_id: str) -> None:
 
     for table in (TaskRow, RiskRow, MatchRow, RequirementRow):
         session.execute(delete(table).where(table.project_id == project_id))
+
+
+def has_analysis_history(session: Session, project_id: str) -> bool:
+    """Return True when the project has any analysis job record (any status)."""
+
+    stmt = select(AnalysisJobRow.id).where(AnalysisJobRow.project_id == project_id).limit(1)
+    return session.scalar(stmt) is not None
+
+
+def clear_project_analysis_and_jobs(session: Session, project_id: str) -> None:
+    """Clear results, provider runs and analysis jobs so a project starts fresh."""
+
+    for table in (TaskRow, RiskRow, MatchRow, RequirementRow, ProviderRunRow, AnalysisJobRow):
+        session.execute(delete(table).where(table.project_id == project_id))
+    session.flush()
 
 
 def clear_job_outputs(session: Session, job_id: str) -> None:
@@ -469,6 +487,9 @@ def persist_risks_and_tasks(
                 evidence=[item.model_dump(mode="json") for item in risk.evidence],
                 suggestion=risk.suggestion,
                 requires_human_review=risk.requires_human_review,
+                status=risk.status.value,
+                status_note=risk.status_note,
+                status_updated_at=risk.status_updated_at,
                 created_at=now,
             )
             for risk in risks
@@ -552,6 +573,14 @@ def list_task_schemas(
 
 def get_match_row(session: Session, match_id: str) -> MatchRow | None:
     return session.get(MatchRow, match_id)
+
+
+def get_risk_row(session: Session, risk_id: str, *, project_id: str) -> RiskRow | None:
+    stmt = select(RiskRow).where(
+        RiskRow.id == risk_id,
+        RiskRow.project_id == project_id,
+    )
+    return session.scalar(stmt)
 
 
 def get_task_row(session: Session, task_id: str, *, project_id: str) -> TaskRow | None:

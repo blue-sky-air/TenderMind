@@ -49,13 +49,14 @@ function makeApiBundle(): FixtureBundle {
 interface RouterState {
   bundle: FixtureBundle;
   documents: Document[];
-  job: AnalysisJob;
+  job: AnalysisJob | null;
   completed: boolean;
   gate?: Promise<void>;
   onRequest?: (
     method: string,
     path: string,
     init?: RequestInit,
+    url?: URL,
   ) => Response | Promise<Response> | null;
 }
 
@@ -64,13 +65,19 @@ function createRouter(state: RouterState) {
     const url = new URL(String(input));
     const path = url.pathname.replace(/^\/api\/v1/, "");
     const method = init?.method ?? "GET";
-    const custom = state.onRequest?.(method, path, init);
+    const custom = state.onRequest?.(method, path, init, url);
     if (custom) return custom;
     if (method === "GET" && path === "/projects/proj_1") {
       if (state.gate) await state.gate;
       return jsonResponse({ project: state.bundle.project, documents: state.documents });
     }
     if (method === "GET" && path === "/projects/proj_1/analysis") {
+      if (state.job === null) {
+        return jsonResponse(
+          { code: "analysis_job_not_found", message: "项目尚未创建分析任务" },
+          404,
+        );
+      }
       return jsonResponse(state.job);
     }
     if (method === "GET" && path === "/projects/proj_1/documents") {
@@ -538,6 +545,181 @@ describe("项目工作台（真实 API 模式）", () => {
     await user.keyboard("{Escape}");
     expect(within(screen.getByTestId("req-row-req_003")).getByText("未复核")).toBeInTheDocument();
     expect(screen.getByText("1 / 4 已确认")).toBeInTheDocument();
+  });
+
+  it("风险状态更新调用真实 PATCH 接口，失败时保留原状态并显示错误", async () => {
+    const state = makeState();
+    const patchRequests: Array<{ path: string; body: unknown }> = [];
+    let failNext = false;
+    state.onRequest = (method, path, init) => {
+      if (method === "PATCH" && path.startsWith("/projects/proj_1/risks/")) {
+        const payload = JSON.parse(String(init?.body)) as {
+          status: "open" | "acknowledged" | "dismissed";
+          status_note?: string | null;
+        };
+        patchRequests.push({ path, body: payload });
+        if (failNext) {
+          return jsonResponse({ code: "risk_update_failed", message: "数据库写入失败" }, 500);
+        }
+        const riskId = path.split("/").pop()!;
+        const updated = {
+          ...state.bundle.risks.find((risk) => risk.id === riskId)!,
+          status: payload.status,
+          status_note: payload.status_note ?? null,
+          status_updated_at: "2025-08-28T12:00:00Z",
+        };
+        state.bundle.risks = state.bundle.risks.map((risk) =>
+          risk.id === updated.id ? updated : risk,
+        );
+        return jsonResponse(updated);
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+    await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" });
+
+    await user.click(
+      within(screen.getByTestId("risk-card-risk_001")).getByRole("button", {
+        name: "确认风险",
+      }),
+    );
+    expect(
+      await within(screen.getByTestId("risk-card-risk_001")).findByText("已确认"),
+    ).toBeInTheDocument();
+    expect(patchRequests).toEqual([
+      {
+        path: "/projects/proj_1/risks/risk_001",
+        body: { status: "acknowledged", status_note: null },
+      },
+    ]);
+
+    failNext = true;
+    await user.click(
+      within(screen.getByTestId("risk-card-risk_001")).getByRole("button", { name: "忽略" }),
+    );
+    expect(
+      await within(screen.getByTestId("risk-card-risk_001")).findByRole("alert"),
+    ).toHaveTextContent("更新失败：数据库写入失败");
+    expect(within(screen.getByTestId("risk-card-risk_001")).getByText("已确认")).toBeInTheDocument();
+  });
+
+  it("证据抽屉与文档卡片可打开 PDF 原文预览，定位到证据页码并提供打开/下载链接", async () => {
+    const state = makeState();
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+    await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" });
+
+    await user.click(screen.getByTestId("req-row-req_001"));
+    const drawer = screen.getByRole("dialog");
+    const pageButtons = within(drawer).getAllByRole("button", { name: /物理第 1 页/ });
+    await user.click(pageButtons[0]);
+    const preview = await screen.findByTestId("pdf-preview-dialog");
+    expect(
+      within(preview).getByRole("heading", {
+        name: "synthetic_tender_contract_example.pdf",
+      }),
+    ).toBeInTheDocument();
+    const iframe = within(preview).getByTitle("synthetic_tender_contract_example.pdf 原文预览");
+    expect(iframe).toHaveAttribute(
+      "src",
+      "http://localhost:8000/api/v1/documents/doc_demo_tender/file#page=1",
+    );
+    expect(within(preview).getByRole("link", { name: /新标签页打开/ })).toHaveAttribute(
+      "href",
+      "http://localhost:8000/api/v1/documents/doc_demo_tender/file#page=1",
+    );
+    expect(within(preview).getByRole("link", { name: /下载文件/ })).toHaveAttribute(
+      "href",
+      "http://localhost:8000/api/v1/documents/doc_demo_tender/file?download=true",
+    );
+    await user.click(within(preview).getByRole("button", { name: "关闭预览" }));
+    expect(screen.queryByTestId("pdf-preview-dialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "关闭证据详情" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    const sheet = await openDocsSheet(user);
+    const docCard = within(sheet).getByTestId("document-doc_demo_tender");
+    await user.click(within(docCard).getByRole("button", { name: "预览原文" }));
+    const cardPreview = await screen.findByTestId("pdf-preview-dialog");
+    expect(
+      within(cardPreview).getByTitle("synthetic_tender_contract_example.pdf 原文预览"),
+    ).toHaveAttribute(
+      "src",
+      "http://localhost:8000/api/v1/documents/doc_demo_tender/file#page=1",
+    );
+  });
+
+  it("删除被引用的文档需二次确认，级联删除后清空分析结果并回到引导态", async () => {
+    const state = makeState();
+    const deleteCascadeFlags: boolean[] = [];
+    state.onRequest = (method, path, _init, url) => {
+      if (method === "DELETE" && path === "/projects/proj_1/documents/doc_demo_license") {
+        const cascade = url?.searchParams.get("cascade") === "true";
+        deleteCascadeFlags.push(cascade);
+        if (!cascade) {
+          return jsonResponse(
+            {
+              code: "document_in_use",
+              message: "该文档已被分析结果引用或项目已有分析任务；删除将同时清空分析结果，请确认后重试",
+            },
+            409,
+          );
+        }
+        state.documents = state.documents.filter((document) => document.id !== "doc_demo_license");
+        state.completed = false;
+        state.job = null;
+        return new Response(null, { status: 204 });
+      }
+      return null;
+    };
+    fetchMock.mockImplementation(createRouter(state));
+    const user = userEvent.setup();
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} pollIntervalMs={60000} />);
+    await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" });
+
+    const sheet = await openDocsSheet(user);
+    const docCard = within(sheet).getByTestId("document-doc_demo_license");
+    await user.click(
+      within(docCard).getByRole("button", {
+        name: "删除文档 synthetic_business_license_example.pdf",
+      }),
+    );
+
+    let modal = await screen.findByTestId("delete-document-dialog");
+    expect(within(modal).getByText("删除文档？")).toBeInTheDocument();
+    await user.click(within(modal).getByRole("button", { name: "确认删除" }));
+
+    await waitFor(() => {
+      expect(
+        within(screen.getByTestId("delete-document-dialog")).getByText(
+          "该文档已被分析结果引用",
+        ),
+      ).toBeInTheDocument();
+    });
+    modal = screen.getByTestId("delete-document-dialog");
+    expect(
+      within(modal).getByText(/清空本项目的全部分析结果/),
+    ).toBeInTheDocument();
+    expect(deleteCascadeFlags).toEqual([false]);
+
+    await user.click(
+      within(modal).getByRole("button", { name: "删除文档并清空分析结果" }),
+    );
+    await waitFor(() => {
+      expect(screen.queryByTestId("delete-document-dialog")).not.toBeInTheDocument();
+    });
+    expect(deleteCascadeFlags).toEqual([false, true]);
+    expect(within(sheet).queryByTestId("document-doc_demo_license")).not.toBeInTheDocument();
+    expect(within(sheet).getByTestId("document-doc_demo_tender")).toBeInTheDocument();
+
+    await user.click(within(sheet).getByRole("button", { name: "关闭" }));
+    expect(await screen.findByText(/从上传文档开始/)).toBeInTheDocument();
+    expect(screen.queryByTestId("req-row-req_001")).not.toBeInTheDocument();
+    expect(screen.getAllByText("尚未开始分析").length).toBeGreaterThan(0);
   });
 
   it("待办状态更新调用真实 PATCH 接口并持久化到界面，失败时保留原状态", async () => {

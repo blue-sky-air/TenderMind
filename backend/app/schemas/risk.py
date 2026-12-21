@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from app.schemas.enums import RiskSeverity
+from app.schemas.enums import RiskSeverity, RiskStatus
 from app.schemas.evidence import EvidenceRef
 
 
@@ -21,6 +23,9 @@ class Risk(BaseModel):
     evidence: list[EvidenceRef] = Field(default_factory=list)
     suggestion: str = Field(min_length=1)
     requires_human_review: bool
+    status: RiskStatus = RiskStatus.open
+    status_note: str | None = None
+    status_updated_at: datetime | None = None
 
     @field_validator("risk_type", "description", "suggestion")
     @classmethod

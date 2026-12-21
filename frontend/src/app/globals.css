@@ -141,3 +141,66 @@ summary::-webkit-details-marker {
     scroll-behavior: auto !important;
   }
 }
+
+@page {
+  size: A4;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+    font-size: 12px;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .report-sheet {
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .report-sheet,
+  .report-sheet * {
+    color: #111111 !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .report-sheet [class*="border"] {
+    border-color: #c4c4cc !important;
+  }
+
+  .report-sheet a {
+    text-decoration: none !important;
+  }
+
+  .report-sheet table {
+    page-break-inside: auto;
+  }
+
+  .report-sheet tr,
+  .report-sheet blockquote,
+  .report-sheet li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .report-sheet h1,
+  .report-sheet h2,
+  .report-sheet h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+}

@@ -325,12 +325,21 @@ class RiskRow(Base):
     evidence: Mapped[JSON_LIST] = mapped_column(JSONB, nullable=False, default=list)
     suggestion: Mapped[str] = mapped_column(Text, nullable=False)
     requires_human_review: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(16), nullable=False, default="open", server_default="open"
+    )
+    status_note: Mapped[str | None] = mapped_column(Text)
+    status_updated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
     __table_args__ = (
         CheckConstraint(
             "severity IN ('critical','high','medium','low','info')",
             name="severity_valid",
+        ),
+        CheckConstraint(
+            "status IN ('open','acknowledged','dismissed')",
+            name="status_valid",
         ),
         Index("ix_risks_project", "project_id"),
         Index("ix_risks_project_severity", "project_id", "severity"),

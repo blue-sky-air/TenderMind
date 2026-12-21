@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 from datetime import datetime
 from pathlib import Path
@@ -13,15 +14,18 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.config import Settings
-from app.core.errors import AppError, ConflictError, UnprocessableError
+from app.core.errors import AppError, ConflictError, NotFoundError, UnprocessableError
 from app.core.time import utcnow
 from app.models.tables import DocumentRow
+from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.schemas.api import DocumentUploadMetadata
 from app.schemas.document import Document
 from app.schemas.enums import ParseStatus
 from app.services.projects.projects import require_project
-from app.services.projects.storage import storage_display_path
+from app.services.projects.storage import resolve_document_path, storage_display_path
+
+logger = logging.getLogger("tendermind.documents")
 
 PDF_MAGIC = b"%PDF-"
 READ_CHUNK_BYTES = 1024 * 1024
@@ -155,3 +159,59 @@ def require_document(session: Session, project_id: str, document_id: str) -> Doc
             message="未找到指定文档",
         )
     return row
+
+
+def require_document_by_id(session: Session, document_id: str) -> DocumentRow:
+    row = document_repo.get_document_row_by_id(session, document_id)
+    if row is None:
+        raise NotFoundError("document_not_found", "未找到指定文档")
+    return row
+
+
+def resolve_existing_document_file(row: DocumentRow, settings: Settings) -> Path:
+    path = resolve_document_path(settings, row.storage_path)
+    if not path.is_file():
+        raise NotFoundError("document_file_missing", "文档原始文件缺失，请重新上传或联系管理员")
+    return path
+
+
+def delete_document(
+    session: Session,
+    *,
+    settings: Settings,
+    project_id: str,
+    document_id: str,
+    cascade: bool = False,
+) -> None:
+    require_project(session, project_id)
+    row = require_document(session, project_id, document_id)
+
+    active_job = analysis_repo.get_active_job_row(session, project_id)
+    if active_job is not None:
+        raise ConflictError(
+            "analysis_already_active",
+            "项目已有进行中的分析任务，暂不能删除文档",
+            details={"analysis_job_id": active_job.id, "status": active_job.status},
+        )
+
+    has_history = analysis_repo.has_analysis_history(session, project_id)
+    if has_history and not cascade:
+        raise ConflictError(
+            "document_in_use",
+            "该文档已被分析结果引用或项目已有分析任务；删除将同时清空分析结果，请确认后重试",
+            details={"document_id": row.id},
+        )
+    if has_history and cascade:
+        analysis_repo.clear_project_analysis_and_jobs(session, project_id)
+
+    storage_path = row.storage_path
+    session.delete(row)
+    session.commit()
+
+    try:
+        path = resolve_document_path(settings, storage_path).resolve()
+        upload_root = settings.resolved_upload_dir.resolve()
+        if path.is_relative_to(upload_root):
+            path.unlink(missing_ok=True)
+    except OSError:
+        logger.warning("failed to remove deleted document file from disk")

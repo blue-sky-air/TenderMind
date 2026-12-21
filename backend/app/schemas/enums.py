@@ -28,6 +28,12 @@ class RiskSeverity(StrEnum):
     info = "info"
 
 
+class RiskStatus(StrEnum):
+    open = "open"
+    acknowledged = "acknowledged"
+    dismissed = "dismissed"
+
+
 class ReviewStatus(StrEnum):
     unreviewed = "unreviewed"
     confirmed = "confirmed"

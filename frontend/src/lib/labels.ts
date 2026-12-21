@@ -9,6 +9,7 @@ import type {
   RequirementCategory,
   ReviewStatus,
   RiskSeverity,
+  RiskStatus,
   RuleResultStatus,
   TaskPriority,
   TaskStatus,
@@ -119,6 +120,33 @@ export const SEVERITY_META: Record<RiskSeverity, BadgeMeta> = {
     dotClass: "bg-info",
   },
 };
+
+export const RISK_STATUS_ORDER: RiskStatus[] = ["open", "acknowledged", "dismissed"];
+
+export const RISK_STATUS_META: Record<RiskStatus, BadgeMeta> = {
+  open: {
+    label: "待处理",
+    hint: "风险尚未人工处理",
+    badgeClass: "border-line-strong bg-elevated text-ink-muted",
+    dotClass: "bg-ink-faint",
+  },
+  acknowledged: {
+    label: "已确认",
+    hint: "人工已确认该风险成立，仍需跟进处理",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
+  },
+  dismissed: {
+    label: "已忽略",
+    hint: "人工已忽略该风险，不计入高风险统计与矩阵风险列",
+    badgeClass: "border-line bg-canvas text-ink-faint",
+    dotClass: "bg-line-strong",
+  },
+};
+
+export function riskStatusOf(risk: { status?: RiskStatus }): RiskStatus {
+  return risk.status ?? "open";
+}
 
 export const REVIEW_META: Record<ReviewStatus, BadgeMeta> = {
   unreviewed: {

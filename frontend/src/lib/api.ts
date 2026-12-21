@@ -13,6 +13,7 @@ import type {
   ProjectDetail,
   Requirement,
   Risk,
+  RiskStatusUpdateRequest,
   Task,
   TaskStatus,
   TaskStatusUpdateRequest,
@@ -175,6 +176,30 @@ export interface UploadDocumentInput {
   metadata: DocumentUploadMetadata;
 }
 
+export function documentFileUrl(
+  documentId: string,
+  options: { download?: boolean; page?: number } = {},
+): string {
+  const base = `${getApiBaseUrl()}/documents/${encodeURIComponent(documentId)}/file`;
+  const withQuery = options.download ? `${base}?download=true` : base;
+  if (!options.download && options.page && options.page > 0) {
+    return `${withQuery}#page=${options.page}`;
+  }
+  return withQuery;
+}
+
+export async function deleteDocument(
+  projectId: string,
+  documentId: string,
+  cascade = false,
+): Promise<void> {
+  const suffix = cascade ? "?cascade=true" : "";
+  await request<void>(
+    projectPath(projectId, `/documents/${encodeURIComponent(documentId)}${suffix}`),
+    { method: "DELETE" },
+  );
+}
+
 export async function uploadDocument(
   projectId: string,
   input: UploadDocumentInput,
@@ -274,6 +299,17 @@ export async function updateTaskStatus(
       json: payload,
     },
   );
+}
+
+export async function updateRiskStatus(
+  projectId: string,
+  riskId: string,
+  payload: RiskStatusUpdateRequest,
+): Promise<Risk> {
+  return request<Risk>(projectPath(projectId, `/risks/${encodeURIComponent(riskId)}`), {
+    method: "PATCH",
+    json: payload,
+  });
 }
 
 export async function submitMatchReview(

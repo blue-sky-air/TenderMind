@@ -79,7 +79,10 @@ export function buildRequirementRows(
 
   return data.requirements.map((requirement) => {
     const risks = sortRisks(risksByRequirement.get(requirement.id) ?? []);
-    const severities = Array.from(new Set(risks.map((risk) => risk.severity))).sort(
+    // Dismissed risks remain visible in drawers/sidebars but no longer drive
+    // matrix risk badges or high-risk statistics.
+    const activeRisks = risks.filter((risk) => (risk.status ?? "open") !== "dismissed");
+    const severities = Array.from(new Set(activeRisks.map((risk) => risk.severity))).sort(
       (a, b) => severityRank(a) - severityRank(b),
     );
     return {

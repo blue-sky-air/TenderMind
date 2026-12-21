@@ -51,7 +51,9 @@ export function demoDashboardSummary(bundle: BundleData): DashboardSummary {
       (match) => match.review_status === "unreviewed",
     ).length,
     high_risk_count: bundle.risks.filter(
-      (risk) => risk.severity === "critical" || risk.severity === "high",
+      (risk) =>
+        (risk.severity === "critical" || risk.severity === "high") &&
+        (risk.status ?? "open") !== "dismissed",
     ).length,
   };
 }

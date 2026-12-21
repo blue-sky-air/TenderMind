@@ -87,7 +87,10 @@ def get_dashboard_summary(session: Session) -> DashboardSummary:
         session.scalar(
             select(func.count())
             .select_from(RiskRow)
-            .where(RiskRow.severity.in_(("critical", "high")))
+            .where(
+                RiskRow.severity.in_(("critical", "high")),
+                RiskRow.status != "dismissed",
+            )
         )
         or 0
     )

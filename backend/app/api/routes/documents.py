@@ -5,7 +5,8 @@ from __future__ import annotations
 import json
 from typing import Annotated
 
-from fastapi import APIRouter, File, Form, UploadFile
+from fastapi import APIRouter, File, Form, Response, UploadFile
+from fastapi.responses import FileResponse
 from pydantic import ValidationError
 
 from app.api.deps import AppSettings, DbSession
@@ -102,3 +103,38 @@ def upload_document(
 @router.get("/projects/{project_id}/documents", response_model=list[Document])
 def list_documents(project_id: str, session: DbSession) -> list[Document]:
     return document_service.list_documents(session, project_id)
+
+
+@router.get("/documents/{document_id}/file")
+def get_document_file(
+    document_id: str,
+    session: DbSession,
+    settings: AppSettings,
+    download: bool = False,
+) -> FileResponse:
+    row = document_service.require_document_by_id(session, document_id)
+    path = document_service.resolve_existing_document_file(row, settings)
+    return FileResponse(
+        path,
+        media_type="application/pdf",
+        filename=row.file_name,
+        content_disposition_type="attachment" if download else "inline",
+    )
+
+
+@router.delete("/projects/{project_id}/documents/{document_id}", status_code=204)
+def delete_document(
+    project_id: str,
+    document_id: str,
+    session: DbSession,
+    settings: AppSettings,
+    cascade: bool = False,
+) -> Response:
+    document_service.delete_document(
+        session,
+        settings=settings,
+        project_id=project_id,
+        document_id=document_id,
+        cascade=cascade,
+    )
+    return Response(status_code=204)

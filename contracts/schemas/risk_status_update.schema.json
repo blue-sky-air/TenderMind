@@ -1,0 +1,37 @@
+{
+  "$defs": {
+    "RiskStatus": {
+      "enum": [
+        "open",
+        "acknowledged",
+        "dismissed"
+      ],
+      "title": "RiskStatus",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "$ref": "#/$defs/RiskStatus"
+    },
+    "status_note": {
+      "anyOf": [
+        {
+          "maxLength": 2000,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Status Note"
+    }
+  },
+  "required": [
+    "status"
+  ],
+  "title": "RiskStatusUpdate",
+  "type": "object"
+}

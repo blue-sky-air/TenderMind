@@ -13,6 +13,7 @@ import {
   ClipboardList,
   Clock,
   FileSearch,
+  FileText,
   Files,
   Filter,
   Hash,
@@ -32,7 +33,10 @@ import type {
   MatchReviewRequest,
   MatchStatus,
   RequirementCategory,
+  Risk,
   RiskSeverity,
+  RiskStatus,
+  RiskStatusUpdateRequest,
   Task,
   TaskStatus,
 } from "@/lib/types";
@@ -43,11 +47,14 @@ import {
   CATEGORY_META,
   CATEGORY_ORDER,
   DATA_ORIGIN_META,
+  RISK_STATUS_META,
+  RISK_STATUS_ORDER,
   SEVERITY_META,
   SEVERITY_ORDER,
   STATUS_META,
   STATUS_ORDER,
   TASK_STATUS_LABELS,
+  riskStatusOf,
   riskTypeLabel,
 } from "@/lib/labels";
 import {
@@ -72,12 +79,13 @@ import {
   ParseStatusBadge,
   ReviewBadge,
   RiskBadge,
+  RiskStatusBadge,
   StatusBadge,
   TaskPriorityBadge,
 } from "./badges";
 import { ProviderBadge } from "./EvidenceSourceCard";
 import { AppHeader, DemoModeBanner, SiteFooter } from "./Shell";
-import { Button } from "./ui/Button";
+import { Button, buttonVariants } from "./ui/Button";
 import { Input } from "./ui/Field";
 import { Select } from "./ui/Select";
 import { Sheet } from "./ui/Dialog";
@@ -136,6 +144,115 @@ function DefaultDocumentList({ documents }: { documents: Document[] }) {
         )}
       </div>
     </section>
+  );
+}
+
+function RiskCard({
+  risk,
+  linkedRequirementName,
+  onOpen,
+  onStatusChange,
+}: {
+  risk: Risk;
+  linkedRequirementName: string | null;
+  onOpen: (requirementId: string) => void;
+  onStatusChange: (riskId: string, request: RiskStatusUpdateRequest) => Promise<void>;
+}) {
+  const [updating, setUpdating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const status = riskStatusOf(risk);
+
+  const handleStatusChange = async (nextStatus: RiskStatus) => {
+    if (updating) return;
+    setUpdating(true);
+    setError(null);
+    try {
+      await onStatusChange(risk.id, {
+        status: nextStatus,
+        status_note: nextStatus === "open" ? null : risk.status_note ?? null,
+      });
+    } catch (updateError) {
+      setError(errorMessage(updateError));
+    } finally {
+      setUpdating(false);
+    }
+  };
+
+  return (
+    <div
+      data-testid={`risk-card-${risk.id}`}
+      className={cn(
+        "rounded-xl border border-line bg-canvas/45 p-3",
+        status === "dismissed" && "opacity-75",
+      )}
+    >
+      <button
+        type="button"
+        data-testid={`risk-${risk.id}`}
+        onClick={() => onOpen(risk.requirement_id)}
+        className="block w-full rounded-lg text-left transition-colors hover:text-accent-strong"
+      >
+        <div className="flex flex-wrap items-center gap-1.5">
+          <RiskBadge severity={risk.severity} />
+          <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+            {riskTypeLabel(risk.risk_type)}
+          </span>
+          <RiskStatusBadge status={status} />
+        </div>
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{risk.description}</p>
+        <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
+          建议：{risk.suggestion}
+        </p>
+        {linkedRequirementName ? (
+          <p className="mt-2 text-xs text-accent-strong">关联要求：{linkedRequirementName} →</p>
+        ) : null}
+      </button>
+      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5">
+        <div className="flex flex-wrap items-center gap-1">
+          {status !== "acknowledged" ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs hover:text-warn"
+              disabled={updating}
+              onClick={() => handleStatusChange("acknowledged")}
+            >
+              确认风险
+            </Button>
+          ) : null}
+          {status !== "dismissed" ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs text-ink-faint hover:text-ink"
+              disabled={updating}
+              onClick={() => handleStatusChange("dismissed")}
+            >
+              忽略
+            </Button>
+          ) : null}
+          {status !== "open" ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs"
+              disabled={updating}
+              onClick={() => handleStatusChange("open")}
+            >
+              恢复待处理
+            </Button>
+          ) : null}
+        </div>
+        {updating ? (
+          <Loader2 className="size-3.5 animate-spin text-ink-faint" aria-hidden="true" />
+        ) : null}
+      </div>
+      {error ? (
+        <p role="alert" className="mt-2 text-xs text-risk">
+          更新失败：{error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -234,6 +351,7 @@ export function Workbench({
   mode,
   onReview,
   onUpdateTask,
+  onUpdateRisk,
   analysisSlot,
   documentsSlot,
 }: {
@@ -241,15 +359,18 @@ export function Workbench({
   mode: "api" | "demo";
   onReview?: (matchId: string, request: MatchReviewRequest) => Promise<MatchResult>;
   onUpdateTask?: (taskId: string, status: TaskStatus) => Promise<Task>;
+  onUpdateRisk?: (riskId: string, request: RiskStatusUpdateRequest) => Promise<Risk>;
   analysisSlot?: ReactNode;
   documentsSlot?: ReactNode;
 }) {
-  const { project, documents, risks, provider_runs } = bundle;
+  const { project, documents, provider_runs } = bundle;
   const { toast } = useToast();
   const { state, update, resetFilters } = useWorkbenchFilterState();
   const isDesktop = useMediaQuery("(min-width: 768px)", true);
   const [matches, setMatches] = useState<MatchResult[]>(bundle.matches);
   const [tasks, setTasks] = useState<Task[]>(bundle.tasks);
+  const [risks, setRisks] = useState<Risk[]>(bundle.risks);
+  const [riskStatusFilter, setRiskStatusFilter] = useState<RiskStatus | "all">("all");
   const [rightTab, setRightTab] = useState<"risks" | "tasks">("risks");
   const [docsOpen, setDocsOpen] = useState(false);
 
@@ -260,6 +381,10 @@ export function Workbench({
   useEffect(() => {
     setTasks(bundle.tasks);
   }, [bundle.tasks]);
+
+  useEffect(() => {
+    setRisks(bundle.risks);
+  }, [bundle.risks]);
 
   const rows = useMemo(
     () =>
@@ -392,6 +517,20 @@ export function Workbench({
 
   const providerSummaries = useMemo(() => summarizeProviders(matches), [matches]);
   const sortedRisks = useMemo(() => sortRisks(risks), [risks]);
+  const riskStatusCounts = useMemo(() => {
+    const counts: Record<RiskStatus, number> = { open: 0, acknowledged: 0, dismissed: 0 };
+    for (const risk of risks) {
+      counts[riskStatusOf(risk)] += 1;
+    }
+    return counts;
+  }, [risks]);
+  const filteredRisks = useMemo(
+    () =>
+      riskStatusFilter === "all"
+        ? sortedRisks
+        : sortedRisks.filter((risk) => riskStatusOf(risk) === riskStatusFilter),
+    [sortedRisks, riskStatusFilter],
+  );
   const requirementById = useMemo(
     () => new Map(bundle.requirements.map((requirement) => [requirement.id, requirement])),
     [bundle.requirements],
@@ -463,6 +602,39 @@ export function Workbench({
       });
     },
     [mode, onUpdateTask, tasks, toast],
+  );
+
+  const handleUpdateRisk = useCallback(
+    async (riskId: string, request: RiskStatusUpdateRequest) => {
+      const risk = risks.find((item) => item.id === riskId);
+      if (!risk) {
+        throw new Error("未找到指定风险记录。");
+      }
+      let updated: Risk;
+      if (mode === "api") {
+        if (!onUpdateRisk) {
+          throw new Error("风险状态更新接口未接入。");
+        }
+        updated = await onUpdateRisk(riskId, request);
+      } else {
+        const note = request.status_note?.trim() ?? "";
+        updated = {
+          ...risk,
+          status: request.status,
+          status_note: note.length > 0 ? note : null,
+          status_updated_at: new Date().toISOString(),
+        };
+      }
+      setRisks((current) =>
+        current.map((item) => (item.id === updated.id ? updated : item)),
+      );
+      toast({
+        title: "风险状态已更新",
+        description: `“${riskTypeLabel(updated.risk_type)}”已标记为${RISK_STATUS_META[request.status].label}。`,
+        tone: "ok",
+      });
+    },
+    [mode, onUpdateRisk, risks, toast],
   );
 
   const filtersActive =
@@ -625,6 +797,13 @@ export function Workbench({
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <Link
+                href={`/projects/${project.id}/report`}
+                className={buttonVariants({ variant: "outline" })}
+              >
+                <FileText className="size-4" aria-hidden="true" />
+                查看报告
+              </Link>
               <Button variant="secondary" onClick={() => setDocsOpen(true)}>
                 <Files className="size-4" aria-hidden="true" />
                 文档与分析
@@ -642,6 +821,7 @@ export function Workbench({
             tone="neutral"
             active={!filtersActive}
             onClick={resetFilters}
+            testId="stat-total"
           />
           <StatCard
             label="已匹配"
@@ -651,6 +831,7 @@ export function Workbench({
             tone="ok"
             active={state.status === "matched"}
             onClick={() => update({ status: state.status === "matched" ? "all" : "matched" })}
+            testId="stat-matched"
           />
           <StatCard
             label="高风险要求"
@@ -660,6 +841,7 @@ export function Workbench({
             tone="risk"
             active={state.focus === "high_risk"}
             onClick={() => update({ focus: state.focus === "high_risk" ? "all" : "high_risk" })}
+            testId="stat-high-risk"
           />
           <StatCard
             label="后续待办"
@@ -669,6 +851,7 @@ export function Workbench({
             tone="accent"
             active={rightTab === "tasks"}
             onClick={() => setRightTab("tasks")}
+            testId="stat-tasks"
           />
         </section>
 
@@ -1324,39 +1507,59 @@ export function Workbench({
                     value="risks"
                     className="max-h-[520px] space-y-2 overflow-y-auto p-3"
                   >
-                    {sortedRisks.length === 0 ? (
+                    <div
+                      role="group"
+                      aria-label="按风险处理状态筛选"
+                      className="flex flex-wrap items-center gap-1.5 px-0.5 pb-1"
+                    >
+                      <button
+                        type="button"
+                        aria-pressed={riskStatusFilter === "all"}
+                        onClick={() => setRiskStatusFilter("all")}
+                        className={`${baseFilterButton} ${
+                          riskStatusFilter === "all" ? activeFilterButton : inactiveFilterButton
+                        }`}
+                      >
+                        全部
+                        <span className="text-xs opacity-70">{sortedRisks.length}</span>
+                      </button>
+                      {RISK_STATUS_ORDER.map((status) => (
+                        <button
+                          key={status}
+                          type="button"
+                          aria-pressed={riskStatusFilter === status}
+                          onClick={() => setRiskStatusFilter(status)}
+                          className={`${baseFilterButton} ${
+                            riskStatusFilter === status ? activeFilterButton : inactiveFilterButton
+                          }`}
+                          title={RISK_STATUS_META[status].hint}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`size-1.5 rounded-full ${RISK_STATUS_META[status].dotClass ?? "bg-ink-faint"}`}
+                          />
+                          {RISK_STATUS_META[status].label}
+                          <span className="text-xs opacity-70">{riskStatusCounts[status]}</span>
+                        </button>
+                      ))}
+                    </div>
+                    {filteredRisks.length === 0 ? (
                       <p className="rounded-xl border border-dashed border-line-strong bg-canvas/40 px-3 py-3 text-xs text-ink-faint">
-                        当前没有风险记录。
+                        {sortedRisks.length === 0
+                          ? "当前没有风险记录。"
+                          : "该处理状态下暂无风险记录。"}
                       </p>
                     ) : (
-                      sortedRisks.map((risk) => {
+                      filteredRisks.map((risk) => {
                         const linked = requirementById.get(risk.requirement_id);
                         return (
-                          <button
+                          <RiskCard
                             key={risk.id}
-                            type="button"
-                            data-testid={`risk-${risk.id}`}
-                            onClick={() => openRequirement(risk.requirement_id)}
-                            className="block w-full rounded-xl border border-line bg-canvas/45 px-3 py-3 text-left transition-colors hover:border-accent/35 hover:bg-elevated/50"
-                          >
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <RiskBadge severity={risk.severity} />
-                              <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
-                                {riskTypeLabel(risk.risk_type)}
-                              </span>
-                            </div>
-                            <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                              {risk.description}
-                            </p>
-                            <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
-                              建议：{risk.suggestion}
-                            </p>
-                            {linked ? (
-                              <p className="mt-2 text-xs text-accent-strong">
-                                关联要求：{linked.name} →
-                              </p>
-                            ) : null}
-                          </button>
+                            risk={risk}
+                            linkedRequirementName={linked?.name ?? null}
+                            onOpen={openRequirement}
+                            onStatusChange={handleUpdateRisk}
+                          />
                         );
                       })
                     )}
@@ -1535,6 +1738,7 @@ export function Workbench({
             getPrintedPageNumber(bundle, documentId, pageNumber)
           }
           onSubmitReview={handleSubmitReview}
+          onUpdateRisk={handleUpdateRisk}
           onClose={closeDrawer}
         />
       ) : null}

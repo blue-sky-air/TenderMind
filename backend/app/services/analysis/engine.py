@@ -15,6 +15,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import time
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
@@ -36,6 +37,7 @@ from app.schemas.evidence import EvidenceRef
 from app.schemas.matching import MatchResult
 from app.schemas.parsing import ParsedBlock, ParsedDocument
 from app.schemas.requirement import Requirement
+from app.schemas.retrieval_diagnostics import CitationDiagnostic, CitationRejection
 from app.schemas.risk import Risk
 from app.schemas.task import Task
 from app.schemas.validation import (
@@ -52,6 +54,7 @@ from app.services.analysis.llm_schemas import (
 )
 from app.services.analysis.matching import (
     SUBMISSION_REASONING,
+    FilteredEvidence,
     attach_grounded_bbox,
     filter_candidate_evidence,
     missing_reasoning,
@@ -59,9 +62,17 @@ from app.services.analysis.matching import (
 )
 from app.services.analysis.prompts import load_prompt
 from app.services.analysis.retrieval import (
+    PRODUCTION_RETRIEVAL_CONFIG,
     EvidenceIndex,
     MaterialRecord,
     facts_to_search_text,
+)
+from app.services.analysis.retrieval_diagnostics import (
+    PRODUCTION_RETRIEVAL_MIN_SCORE,
+    RequirementRetrievalDiagnostic,
+    RetrievalConfigIdentity,
+    build_candidate_diagnostics,
+    build_retrieval_config_identity,
 )
 from app.services.analysis.rules import evaluate_rules
 
@@ -108,6 +119,7 @@ class AnalysisDiagnostics:
     material_evidence_dropped: int = 0
     match_citations_dropped: int = 0
     matching_call_failures: int = 0
+    retrieval_diagnostics: list[RequirementRetrievalDiagnostic] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -144,6 +156,27 @@ def _entry_warning_codes(entry: _BlockEntry) -> list[str]:
     if entry.block.table is not None:
         codes.extend(warning.code for warning in entry.block.table.warnings)
     return sorted(set(codes))
+
+
+def _citation_diagnostic_payload(filtered: FilteredEvidence) -> dict[str, Any]:
+    diagnostic = CitationDiagnostic(
+        proposed_count=filtered.proposed_count,
+        accepted_count=len(filtered.evidence),
+        dropped_count=filtered.dropped_count,
+        duplicate_ignored_count=filtered.duplicate_ignored_count,
+        reason_counts=dict(filtered.reason_counts),
+        rejected=[
+            CitationRejection(
+                document_id=event.document_id,
+                page_number=event.page_number,
+                block_ids=list(event.block_ids),
+                reason_code=event.reason_code,  # type: ignore[arg-type]
+                candidate_rank=event.candidate_rank,
+            )
+            for event in filtered.rejection_events
+        ],
+    )
+    return diagnostic.model_dump(mode="json")
 
 
 def _iter_block_entries(document: ParsedDocument) -> list[_BlockEntry]:
@@ -247,6 +280,31 @@ class AnalysisEngine:
             policies.append(self._policy_for(document.document_id))
         return policies
 
+    def _build_analysis_index(
+        self,
+        request: AnalysisInput,
+        extractions: Mapping[str, MaterialExtractionResponse],
+    ) -> tuple[EvidenceIndex, RetrievalConfigIdentity]:
+        records = [
+            MaterialRecord(
+                project_id=request.project.id,
+                document=document,
+                facts_summary=facts_to_search_text(extractions.get(document.document_id)),
+            )
+            for document in request.enterprise_materials
+        ]
+        index = EvidenceIndex(records, config=PRODUCTION_RETRIEVAL_CONFIG)
+        config_identity = build_retrieval_config_identity(
+            PRODUCTION_RETRIEVAL_CONFIG,
+            top_k=self._retrieval_top_k,
+            min_score=PRODUCTION_RETRIEVAL_MIN_SCORE,
+            # Production matching always feeds extracted material facts into
+            # EvidenceIndex; the switch is recorded explicitly per job.
+            facts_summary_enabled=True,
+            facts_version=load_prompt("extract_materials").version,
+        )
+        return index, config_identity
+
     def analyze(self, request: AnalysisInput) -> AnalysisResult:
         result, _ = self.analyze_with_diagnostics(request)
         return result
@@ -292,16 +350,7 @@ class AnalysisEngine:
             )
             for document in request.enterprise_materials
         }
-        index = EvidenceIndex(
-            [
-                MaterialRecord(
-                    project_id=request.project.id,
-                    document=document,
-                    facts_summary=facts_to_search_text(extractions.get(document.document_id)),
-                )
-                for document in request.enterprise_materials
-            ]
-        )
+        index, config_identity = self._build_analysis_index(request, extractions)
         parsed_docs: dict[str, ParsedDocument] = {
             request.tender.document_id: request.tender,
             **{doc.document_id: doc for doc in request.enterprise_materials},
@@ -310,6 +359,7 @@ class AnalysisEngine:
             request,
             requirements,
             index,
+            config_identity,
             parsed_docs,
             dict(extractions),
             material_types,
@@ -337,16 +387,7 @@ class AnalysisEngine:
             )
             for document in request.enterprise_materials
         }
-        index = EvidenceIndex(
-            [
-                MaterialRecord(
-                    project_id=request.project.id,
-                    document=document,
-                    facts_summary=facts_to_search_text(extractions.get(document.document_id)),
-                )
-                for document in request.enterprise_materials
-            ]
-        )
+        index, config_identity = self._build_analysis_index(request, extractions)
         parsed_docs: dict[str, ParsedDocument] = {
             request.tender.document_id: request.tender,
             **{doc.document_id: doc for doc in request.enterprise_materials},
@@ -355,6 +396,7 @@ class AnalysisEngine:
             request,
             requirements,
             index,
+            config_identity,
             parsed_docs,
             extractions,
             material_types,
@@ -720,6 +762,7 @@ class AnalysisEngine:
         request: AnalysisInput,
         requirements: list[Requirement],
         index: EvidenceIndex,
+        config_identity: RetrievalConfigIdentity,
         parsed_docs: dict[str, ParsedDocument],
         extractions: dict[str, MaterialExtractionResponse],
         material_types: dict[str, str],
@@ -737,6 +780,19 @@ class AnalysisEngine:
         for requirement in requirements:
             match_id = _stable_id("match", request.project.id, requirement.id)
             if requirement.category == RequirementCategory.submission:
+                diagnostics.retrieval_diagnostics.append(
+                    RequirementRetrievalDiagnostic(
+                        requirement_id=requirement.id,
+                        match_id=match_id,
+                        requirement_category=requirement.category.value,
+                        requirement_mandatory=requirement.mandatory,
+                        route="submission_route",
+                        config=config_identity,
+                        latency_ms=0,
+                        trace=None,
+                        candidates=[],
+                    )
+                )
                 run = self._zero_call_run(
                     provider_name="deterministic_router",
                     model_name="manual_submission_route",
@@ -762,11 +818,28 @@ class AnalysisEngine:
                 )
                 continue
 
-            candidates = index.search(
+            retrieval_started = time.perf_counter()
+            candidates, retrieval_trace = index.search_with_trace(
                 project_id=request.project.id,
                 requirement=requirement,
                 top_k=self._retrieval_top_k,
+                min_score=PRODUCTION_RETRIEVAL_MIN_SCORE,
             )
+            retrieval_latency_ms = max(
+                0, int(round((time.perf_counter() - retrieval_started) * 1000))
+            )
+            retrieval_record = RequirementRetrievalDiagnostic(
+                requirement_id=requirement.id,
+                match_id=match_id,
+                requirement_category=requirement.category.value,
+                requirement_mandatory=requirement.mandatory,
+                route="retrieved",
+                config=config_identity,
+                latency_ms=retrieval_latency_ms,
+                trace=retrieval_trace.to_dict(),
+                candidates=build_candidate_diagnostics(candidates),
+            )
+            diagnostics.retrieval_diagnostics.append(retrieval_record)
             if not candidates:
                 run = self._zero_call_run(
                     provider_name="deterministic_retrieval",
@@ -854,6 +927,7 @@ class AnalysisEngine:
                 },
             )
             diagnostics.match_citations_dropped += filtered.dropped_count
+            retrieval_record.citation = _citation_diagnostic_payload(filtered)
             evidence_doc_ids = list(dict.fromkeys(ref.document_id for ref in filtered.evidence))
             rule_results = evaluate_rules(
                 requirement,

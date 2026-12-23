@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from app.schemas.enums import MatchStatus, RuleResultStatus
 from app.schemas.evidence import EvidenceRef
 from app.schemas.matching import MatchResult, RuleResult
 from app.schemas.parsing import ParsedDocument
+from app.schemas.retrieval_diagnostics import CITATION_REJECTION_REASON_CODES
 from app.schemas.validation import (
     EvidenceValidationError,
     normalize_whitespace,
@@ -47,10 +48,25 @@ _STOP_TOKENS = {
 
 
 @dataclass(frozen=True)
+class RejectedCitation:
+    """Structured locator for a rejected model citation (no source text)."""
+
+    document_id: str
+    page_number: int
+    block_ids: list[str]
+    reason_code: str
+    candidate_rank: int | None = None
+
+
+@dataclass(frozen=True)
 class FilteredEvidence:
     evidence: list[EvidenceRef]
     dropped_count: int
     rejection_reasons: list[str]
+    proposed_count: int = 0
+    duplicate_ignored_count: int = 0
+    rejection_events: list[RejectedCitation] = field(default_factory=list)
+    reason_counts: dict[str, int] = field(default_factory=dict)
 
 
 def _block_quality_flags(
@@ -97,35 +113,55 @@ def filter_candidate_evidence(
 
     valid: list[EvidenceRef] = []
     dropped = 0
+    duplicate_ignored = 0
     reasons: list[str] = []
+    rejection_events: list[RejectedCitation] = []
+    reason_counts = {code: 0 for code in CITATION_REJECTION_REASON_CODES}
+    evidence_list = list(evidence)
     seen: set[tuple[str, int, tuple[str, ...], str]] = set()
-    for ref in evidence:
+
+    def _reject(ref: EvidenceRef, code: str, candidate_rank: int | None = None) -> None:
+        nonlocal dropped
+        dropped += 1
+        reason_counts[code] += 1
+        rejection_events.append(
+            RejectedCitation(
+                document_id=ref.document_id,
+                page_number=ref.page_number,
+                block_ids=list(ref.block_ids),
+                reason_code=code,
+                candidate_rank=candidate_rank,
+            )
+        )
+
+    for ref in evidence_list:
         try:
             verify_evidence_ref(ref, parsed_docs)
         except (EvidenceValidationError, KeyError):
-            dropped += 1
+            _reject(ref, "parse_verify_failed")
             reasons.append(f"{ref.document_id} p{ref.page_number}: 引用无法在解析块中回查")
             continue
         if allowed_document_ids is not None and ref.document_id not in allowed_document_ids:
-            dropped += 1
+            _reject(ref, "out_of_project")
             reasons.append(f"{ref.document_id}: 不在本项目候选材料范围")
             continue
-        candidate = next(
-            (
-                item
-                for item in candidates
-                if item.document_id == ref.document_id
+        candidate = None
+        candidate_rank: int | None = None
+        for rank, item in enumerate(candidates, start=1):
+            if (
+                item.document_id == ref.document_id
                 and item.page_number == ref.page_number
-                and item.block_ids == ref.block_ids
-            ),
-            None,
-        )
+                and set(ref.block_ids).issubset(item.block_ids)
+            ):
+                candidate = item
+                candidate_rank = rank
+                break
         if candidate is None:
-            dropped += 1
+            _reject(ref, "not_in_candidates")
             reasons.append(f"{ref.document_id} p{ref.page_number}: 引用块不在召回候选中")
             continue
         if normalize_whitespace(ref.source_text) not in normalize_whitespace(candidate.source_text):
-            dropped += 1
+            _reject(ref, "source_text_mismatch", candidate_rank=candidate_rank)
             reasons.append(f"{ref.document_id} p{ref.page_number}: source_text 超出候选块原文")
             continue
         key = (
@@ -135,10 +171,19 @@ def filter_candidate_evidence(
             normalize_whitespace(ref.source_text),
         )
         if key in seen:
+            duplicate_ignored += 1
             continue
         seen.add(key)
         valid.append(attach_grounded_bbox(ref, parsed_docs))
-    return FilteredEvidence(evidence=valid, dropped_count=dropped, rejection_reasons=reasons)
+    return FilteredEvidence(
+        evidence=valid,
+        dropped_count=dropped,
+        rejection_reasons=reasons,
+        proposed_count=len(evidence_list),
+        duplicate_ignored_count=duplicate_ignored,
+        rejection_events=rejection_events,
+        reason_counts=reason_counts,
+    )
 
 
 def _requirement_tokens(requirement_text: str) -> set[str]:

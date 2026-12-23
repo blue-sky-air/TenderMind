@@ -11,11 +11,13 @@ from app.core.errors import ConflictError, NotFoundError, UnprocessableError
 from app.core.time import utcnow
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
+from app.repositories import retrieval_diagnostics as diagnostic_repo
 from app.schemas.analysis_job import AnalysisJob
 from app.schemas.api import AnalysisCreateRequest, RiskStatusUpdate, TaskStatusUpdate
 from app.schemas.enums import DocumentRole, MatchStatus, RiskSeverity, TaskStatus
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
+from app.schemas.retrieval_diagnostics import RetrievalDiagnostic
 from app.schemas.risk import Risk
 from app.schemas.task import Task
 from app.services.projects.projects import require_project
@@ -97,6 +99,22 @@ def list_matches(
 ) -> list[MatchResult]:
     require_project(session, project_id)
     return analysis_repo.list_match_schemas(session, project_id, status=status, severity=severity)
+
+
+def list_retrieval_diagnostics(
+    session: Session,
+    project_id: str,
+    *,
+    analysis_job_id: str | None = None,
+    requirement_id: str | None = None,
+) -> list[RetrievalDiagnostic]:
+    require_project(session, project_id)
+    return diagnostic_repo.list_retrieval_diagnostic_schemas(
+        session,
+        project_id,
+        analysis_job_id=analysis_job_id,
+        requirement_id=requirement_id,
+    )
 
 
 def list_risks(

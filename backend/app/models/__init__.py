@@ -8,6 +8,7 @@ from app.models.tables import (
     ProjectRow,
     ProviderRunRow,
     RequirementRow,
+    RetrievalDiagnosticRow,
     RiskRow,
     TaskRow,
 )
@@ -20,6 +21,7 @@ __all__ = [
     "ProjectRow",
     "ProviderRunRow",
     "RequirementRow",
+    "RetrievalDiagnosticRow",
     "RiskRow",
     "TaskRow",
 ]

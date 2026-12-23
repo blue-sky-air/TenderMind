@@ -1,0 +1,30 @@
+{
+  "dataset_id": "retrieval_pilot_v0",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-22",
+  "status": "pilot",
+  "report_label": "合成受控自动金标基线（tender_001 + 9 份合成材料；非人工双盲）",
+  "purpose": "offline_evidence_retrieval_evaluation",
+  "source_revision": "25a59953965214f9e769f8139e0855ceaa8df26e",
+  "annotation_guide_version": "1.0.0",
+  "parser_profiles": [
+    {
+      "provider": "pdfplumber",
+      "version": "0.11.11",
+      "config_hash": "2c61ed1123a7502f229085892fc8140f6f98936a51aa67cc9f7b9acef6fe6556"
+    }
+  ],
+  "license_policy": "per_document_manifest",
+  "split_method": "pilot_single_project",
+  "counts": {
+    "projects": 1,
+    "queries": 15,
+    "documents": 10,
+    "evidence_groups": 134,
+    "judgments": 135
+  },
+  "notes": "P0 试标数据集（自动金标版）：judgments 由合成材料生成器事实与 matching_cases/解析块自动构造（label_source=synthetic_generator），不是人工双盲标注；用于验证检索管线、指标与后续方案相对比较。",
+  "evaluation_reference_date": "2025-08-28",
+  "evaluation_reference_date_basis": "tender_001 第4页投标截止/开标时间 2025-08-28 9:00；投标有效期自投标截止之日起算",
+  "label_provenance": "synthetic_generator"
+}

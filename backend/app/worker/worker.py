@@ -17,6 +17,7 @@ from app.ports import AnalysisInput, AnalysisResult, ParseDocumentInput
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.repositories import projects as project_repo
+from app.repositories import retrieval_diagnostics as diagnostic_repo
 from app.schemas.analysis_job import AnalysisJob
 from app.schemas.document import DataPolicy, Document
 from app.schemas.enums import AnalysisJobStatus, AnalysisStep, DocumentRole, ParseStatus
@@ -395,6 +396,63 @@ class Worker:
                 raise WorkerStageError("analysis_result_invalid", "分析结果项目标识不一致")
         return result
 
+    @staticmethod
+    def _analyze_with_optional_diagnostics(analyzer, analysis_input: AnalysisInput):
+        analyze_with_diagnostics = getattr(analyzer, "analyze_with_diagnostics", None)
+        if callable(analyze_with_diagnostics):
+            outcome = analyze_with_diagnostics(analysis_input)
+            if not (isinstance(outcome, tuple) and len(outcome) == 2):
+                raise WorkerStageError(
+                    "analysis_result_invalid", "分析诊断输出不符合共享契约"
+                )
+            return outcome[0], outcome[1]
+        return analyzer.analyze(analysis_input), None
+
+    def _persist_retrieval_diagnostics(
+        self,
+        *,
+        job_id: str,
+        project_id: str,
+        diagnostics,
+    ) -> bool:
+        """Persist diagnostics in an isolated transaction after job completion.
+
+        Failure is logged with a stable code and never retried or allowed to
+        alter the completed analysis result.
+        """
+
+        if diagnostics is None or not hasattr(diagnostics, "retrieval_diagnostics"):
+            return False
+        records = list(diagnostics.retrieval_diagnostics or [])
+        try:
+            with self.db.session() as session:
+                job_row = analysis_repo.get_job_row(session, job_id)
+                if job_row is None:
+                    raise WorkerStageError("job_not_found", "分析任务不存在")
+                count = diagnostic_repo.replace_job_retrieval_diagnostics(
+                    session,
+                    job_id=job_id,
+                    project_id=project_id,
+                    job_attempt=job_row.attempt,
+                    records=records,
+                    now=self._now(),
+                )
+                session.commit()
+        except Exception as exc:  # noqa: BLE001 - diagnostics must not fail the job
+            self.logger.warning(
+                "retrieval_diagnostics_persist_failed job=%s records=%s error=%s",
+                job_id,
+                len(records),
+                type(exc).__name__,
+            )
+            return False
+        self.logger.info(
+            "retrieval diagnostics persisted: job=%s rows=%s",
+            job_id,
+            count,
+        )
+        return True
+
     def _run_analysis_stages(self, job_id: str) -> None:
         project_id, analysis_input, document_policies = self._load_analysis_input(job_id)
         if self.analyzer_resolver is None:
@@ -405,7 +463,9 @@ class Worker:
         else:
             analyzer = self.analyzer_resolver(self.settings)
         self._heartbeat(job_id)
-        raw_result = analyzer.analyze(analysis_input)
+        raw_result, diagnostics = self._analyze_with_optional_diagnostics(
+            analyzer, analysis_input
+        )
         self._heartbeat(job_id)
         result = self._validate_analysis_result(
             raw_result,
@@ -504,6 +564,13 @@ class Worker:
                 now=now,
                 completed_step=AnalysisStep.checking_rules.value,
             )
+        # Read-only diagnostics are persisted after the main result transaction
+        # commits and in a separate transaction; failures are isolated/logged.
+        self._persist_retrieval_diagnostics(
+            job_id=job_id,
+            project_id=project_id,
+            diagnostics=diagnostics,
+        )
         self.logger.info(
             "analysis job %s completed: requirements=%s matches=%s risks=%s tasks=%s",
             job_id,

@@ -15,6 +15,7 @@ from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -226,6 +227,73 @@ class ProviderRunRow(Base):
         ),
         Index("ix_provider_runs_project", "project_id"),
         Index("ix_provider_runs_job", "analysis_job_id"),
+    )
+
+
+class RetrievalDiagnosticRow(Base):
+    __tablename__ = "retrieval_diagnostics"
+
+    id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    project_id: Mapped[str] = mapped_column(
+        ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+    )
+    analysis_job_id: Mapped[str] = mapped_column(
+        ForeignKey("analysis_jobs.id", ondelete="CASCADE"), nullable=False
+    )
+    job_attempt: Mapped[int] = mapped_column(Integer, nullable=False)
+    requirement_id: Mapped[str] = mapped_column(String(96), nullable=False)
+    match_id: Mapped[str | None] = mapped_column(String(96))
+    requirement_category: Mapped[str] = mapped_column(String(32), nullable=False)
+    requirement_mandatory: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    route: Mapped[str] = mapped_column(String(24), nullable=False)
+    diagnostic_schema_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+    config_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    retrieval_policy_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    retrieval_config_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    implementation_sha256: Mapped[str | None] = mapped_column(String(64))
+    release_version: Mapped[str | None] = mapped_column(String(128))
+    top_k: Mapped[int] = mapped_column(Integer, nullable=False)
+    min_score: Mapped[float] = mapped_column(Float, nullable=False)
+    facts_summary_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    facts_version: Mapped[str | None] = mapped_column(String(128))
+    config_missing_fields: Mapped[JSON_OBJECT] = mapped_column(
+        JSONB, nullable=False, default=dict
+    )
+
+    latency_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    trace: Mapped[JSON_OBJECT | None] = mapped_column(JSONB(none_as_null=True))
+    candidates: Mapped[JSON_LIST] = mapped_column(JSONB, nullable=False, default=list)
+    citation: Mapped[JSON_OBJECT | None] = mapped_column(JSONB(none_as_null=True))
+
+    __table_args__ = (
+        UniqueConstraint(
+            "analysis_job_id",
+            "requirement_id",
+            name="uq_retrieval_diagnostics_job_requirement",
+        ),
+        CheckConstraint(
+            "requirement_category IN "
+            "('qualification','business','technical','scoring','submission')",
+            name="category_valid",
+        ),
+        CheckConstraint(
+            "route IN ('retrieved','submission_route')",
+            name="route_valid",
+        ),
+        CheckConstraint(
+            "(route = 'retrieved' AND trace IS NOT NULL) OR "
+            "(route = 'submission_route' AND trace IS NULL)",
+            name="route_trace_consistent",
+        ),
+        CheckConstraint("job_attempt >= 1", name="job_attempt_positive"),
+        CheckConstraint("top_k >= 0", name="top_k_non_negative"),
+        CheckConstraint("latency_ms >= 0", name="latency_non_negative"),
+        Index("ix_retrieval_diagnostics_project_created", "project_id", "created_at"),
+        Index("ix_retrieval_diagnostics_job", "analysis_job_id"),
+        Index("ix_retrieval_diagnostics_requirement", "requirement_id"),
+        Index("ix_retrieval_diagnostics_config", "retrieval_config_hash"),
     )
 
 

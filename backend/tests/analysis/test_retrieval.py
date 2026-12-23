@@ -190,3 +190,216 @@ def test_project_experience_returns_relevant_blocks_with_top_k_limit() -> None:
     assert hits[0].material_type == MaterialType.project_experience
     all_hits = index.search(project_id="proj_1", requirement=perf_req, top_k=10)
     assert {hit.document_id for hit in all_hits} == {"syn_004", "syn_006"}
+
+
+def test_soft_strong_term_coverage_fallback_recalls_paraphrased_evidence() -> None:
+    from app.services.analysis.retrieval import RetrievalConfig, RetrievalTrace
+
+    def mat(doc_id, material_type, pages):
+        return MaterialRecord(
+            project_id="proj_1",
+            document=make_parsed_document(
+                doc_id,
+                role=DocumentRole.enterprise_material,
+                material_type=material_type,
+                pages=pages,
+            ),
+        )
+
+    # "质最" / "证昼" simulate OCR/paraphrase drift where the strong topic
+    # phrase "质量管理体系" is absent but most query tokens still match.
+    records = [
+        mat(
+            "syn_002",
+            MaterialType.certification,
+            [[("b1", "质最管理体系认证证昼")]],
+        ),
+        mat(
+            "syn_001",
+            MaterialType.business_license,
+            [[("b1", "其他公司营业执照")]],
+        ),
+    ]
+    req = _req(
+        "质量管理体系认证证书",
+        "提供质量管理体系认证证书",
+        "提供质量管理体系认证证书",
+        RequirementCategory.qualification,
+    )
+    baseline = EvidenceIndex(records)
+    assert baseline.search(project_id="proj_1", requirement=req) == []
+
+    soft = EvidenceIndex(
+        records,
+        config=RetrievalConfig(
+            version="test_soft_coverage",
+            strong_term_policy="soft_coverage",
+            strong_term_fallback_coverage=0.45,
+        ),
+    )
+    hits, trace = soft.search_with_trace(project_id="proj_1", requirement=req)
+    assert [hit.document_id for hit in hits] == ["syn_002"]
+    assert isinstance(trace, RetrievalTrace)
+    assert trace.strong_term_fallback_candidates >= 1
+    assert trace.config_hash == soft.config.config_hash
+
+
+def test_soft_material_type_fallback_recovers_misrouted_class_only_when_needed() -> None:
+    from app.services.analysis.retrieval import RetrievalConfig
+
+    def mat(doc_id, material_type, text, project_id="proj_1"):
+        return MaterialRecord(
+            project_id=project_id,
+            document=make_parsed_document(
+                doc_id,
+                role=DocumentRole.enterprise_material,
+                material_type=material_type,
+                pages=[[("b1", text)]],
+            ),
+        )
+
+    req = _req(
+        "批量复制操作系统",
+        "设备管理须支持批量复制操作系统（含应用、驱动、分区）到多台设备，并提供第三方检测报告",
+        "支持批量复制操作系统，以上功能要求提供第三方检测报告及证明材料",
+        RequirementCategory.technical,
+    )
+    records = [
+        mat(
+            "syn_010",
+            MaterialType.technical_document,
+            "设备管理支持批量复制操作系统到多台设备，并提供第三方检测报告",
+        ),
+        mat(
+            "foreign",
+            MaterialType.technical_document,
+            "设备管理支持批量复制操作系统，并提供第三方检测报告",
+            project_id="proj_other",
+        ),
+    ]
+    # The material-type rule maps "检测报告" to certification/qualification,
+    # so a hard filter drops the technical_document material.
+    assert EvidenceIndex(records).search(project_id="proj_1", requirement=req) == []
+
+    soft = EvidenceIndex(
+        records,
+        config=RetrievalConfig(
+            version="test_soft_material_fallback",
+            material_type_policy="soft_fallback",
+        ),
+    )
+    hits, trace = soft.search_with_trace(project_id="proj_1", requirement=req)
+    assert [hit.document_id for hit in hits] == ["syn_010"]
+    assert trace.excluded_project == 1
+    assert trace.material_type_fallback_candidates >= 1
+
+
+def test_adjacent_context_expansion_stays_on_same_page_and_is_contiguous() -> None:
+    from app.services.analysis.retrieval import RetrievalConfig
+
+    doc = make_parsed_document(
+        "syn_001",
+        role=DocumentRole.enterprise_material,
+        material_type=MaterialType.business_license,
+        pages=[
+            [
+                ("p1_b1", "营业执照副本扫描件"),
+                ("p1_b2", "登记机关 市场监督管理局"),
+            ],
+            [("p2_b1", "附页 说明")],
+        ],
+    )
+    index = EvidenceIndex(
+        [MaterialRecord(project_id="proj_1", document=doc)],
+        config=RetrievalConfig(
+            version="test_context_expand",
+            expand_adjacent_blocks=1,
+        ),
+    )
+    req = _req(
+        "营业执照",
+        "投标人应提供营业执照副本扫描件",
+        "提供营业执照副本扫描件",
+    )
+    hits, trace = index.search_with_trace(project_id="proj_1", requirement=req, top_k=1)
+    assert len(hits) == 1
+    hit = hits[0]
+    assert hit.page_number == 1
+    assert hit.block_ids == ["p1_b1", "p1_b2"]
+    assert "登记机关" in hit.source_text
+    assert "p2_b1" not in hit.block_ids
+    assert hit.anchor_block_id == "p1_b1"
+    assert hit.context_expanded is True
+    assert trace.context_expanded_candidates == 1
+
+
+def test_diversity_keeps_one_candidate_per_document_block_type_before_backfill() -> None:
+    from app.services.analysis.retrieval import RetrievalConfig
+
+    block_types = {
+        "b1": "text",
+        "b2": "text",
+        "b3": "text",
+        "b4": "table",
+    }
+    doc_a = make_parsed_document(
+        "doc_a",
+        role=DocumentRole.enterprise_material,
+        material_type=MaterialType.certification,
+        pages=[
+            [
+                ("b1", "质量管理体系认证证书 正文一"),
+                ("b2", "质量管理体系认证证书 正文二"),
+                ("b3", "质量管理体系认证证书 正文三"),
+                ("b4", "质量管理体系认证证书 证书编号 X"),
+            ]
+        ],
+        block_types=block_types,
+    )
+    doc_b = make_parsed_document(
+        "doc_b",
+        role=DocumentRole.enterprise_material,
+        material_type=MaterialType.certification,
+        pages=[[("d_b1", "质量管理体系认证证书 另一份")]],
+    )
+    records = [
+        MaterialRecord(project_id="proj_1", document=doc_a),
+        MaterialRecord(project_id="proj_1", document=doc_b),
+    ]
+    req = _req(
+        "质量管理体系认证证书",
+        "提供质量管理体系认证证书",
+        "提供质量管理体系认证证书",
+    )
+    index = EvidenceIndex(
+        records,
+        config=RetrievalConfig(
+            version="test_diversity",
+            diversity_policy="document_block_type",
+            diversity_max_per_group=1,
+            diversity_backfill=True,
+        ),
+    )
+    hits, trace = index.search_with_trace(
+        project_id="proj_1", requirement=req, top_k=3
+    )
+    groups = [(hit.document_id, hit.anchor_block_type) for hit in hits]
+    assert len(groups) == len(set(groups))
+    assert ("doc_a", "text") in groups
+    assert ("doc_a", "table") in groups
+    assert ("doc_b", "text") in groups
+    assert trace.diversity_suppressed >= 1
+
+    no_backfill = EvidenceIndex(
+        records,
+        config=RetrievalConfig(
+            version="test_diversity_no_backfill",
+            diversity_policy="document_block_type",
+            diversity_max_per_group=1,
+            diversity_backfill=False,
+        ),
+    )
+    hits_no_backfill, _ = no_backfill.search_with_trace(
+        project_id="proj_1", requirement=req, top_k=6
+    )
+    assert len(hits_no_backfill) == 3

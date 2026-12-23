@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tendermind.local/schemas/retrieval/splits.schema.json",
+  "title": "TenderMind retrieval evaluation split assignments",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset_id",
+    "split_method",
+    "created_at",
+    "split_status",
+    "assignments",
+    "notes"
+  ],
+  "properties": {
+    "dataset_id": { "type": "string", "minLength": 1 },
+    "split_method": {
+      "enum": ["group_by_tender_project", "group_by_tender_project_cv", "pilot_single_project"]
+    },
+    "created_at": { "type": "string", "format": "date" },
+    "split_status": {
+      "enum": [
+        "pilot_single_project_not_statistically_independent",
+        "grouped_cv_ready",
+        "frozen"
+      ]
+    },
+    "assignments": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["project", "template_group", "ocr_variant_group"],
+      "properties": {
+        "project": {
+          "type": "object",
+          "additionalProperties": { "enum": ["train", "dev", "val", "holdout", "pilot"] }
+        },
+        "template_group": {
+          "type": "object",
+          "additionalProperties": { "enum": ["train", "dev", "val", "holdout", "pilot"] }
+        },
+        "ocr_variant_group": {
+          "type": "object",
+          "additionalProperties": { "enum": ["train", "dev", "val", "holdout", "pilot"] }
+        }
+      }
+    },
+    "folds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fold_id", "project_ids"],
+        "properties": {
+          "fold_id": { "type": "string", "minLength": 1 },
+          "project_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "notes": { "type": "string", "minLength": 1 }
+  }
+}

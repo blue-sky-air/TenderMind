@@ -13,6 +13,7 @@ from app.models.tables import (
     MatchRow,
     ProviderRunRow,
     RequirementRow,
+    RetrievalDiagnosticRow,
     RiskRow,
     TaskRow,
 )
@@ -229,9 +230,17 @@ def has_analysis_history(session: Session, project_id: str) -> bool:
 
 
 def clear_project_analysis_and_jobs(session: Session, project_id: str) -> None:
-    """Clear results, provider runs and analysis jobs so a project starts fresh."""
+    """Clear results, provider runs, diagnostics and jobs so a project starts fresh."""
 
-    for table in (TaskRow, RiskRow, MatchRow, RequirementRow, ProviderRunRow, AnalysisJobRow):
+    for table in (
+        TaskRow,
+        RiskRow,
+        MatchRow,
+        RequirementRow,
+        ProviderRunRow,
+        RetrievalDiagnosticRow,
+        AnalysisJobRow,
+    ):
         session.execute(delete(table).where(table.project_id == project_id))
     session.flush()
 
@@ -239,7 +248,14 @@ def clear_project_analysis_and_jobs(session: Session, project_id: str) -> None:
 def clear_job_outputs(session: Session, job_id: str) -> None:
     """Delete outputs for one job so retries never duplicate rows."""
 
-    for table in (TaskRow, RiskRow, MatchRow, RequirementRow, ProviderRunRow):
+    for table in (
+        TaskRow,
+        RiskRow,
+        MatchRow,
+        RequirementRow,
+        ProviderRunRow,
+        RetrievalDiagnosticRow,
+    ):
         session.execute(delete(table).where(table.analysis_job_id == job_id))
     session.flush()
 

@@ -9,6 +9,7 @@ from app.schemas.api import MatchReviewRequest, RiskStatusUpdate, TaskStatusUpda
 from app.schemas.enums import MatchStatus, RiskSeverity, TaskStatus
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
+from app.schemas.retrieval_diagnostics import RetrievalDiagnostic
 from app.schemas.risk import Risk
 from app.schemas.task import Task
 from app.services.projects import analysis as analysis_service
@@ -36,6 +37,24 @@ def list_matches(
         project_id,
         status=status,
         severity=severity_filter,
+    )
+
+
+@router.get(
+    "/projects/{project_id}/retrieval-diagnostics",
+    response_model=list[RetrievalDiagnostic],
+)
+def list_retrieval_diagnostics(
+    project_id: str,
+    session: DbSession,
+    analysis_job_id: str | None = None,
+    requirement_id: str | None = None,
+) -> list[RetrievalDiagnostic]:
+    return analysis_service.list_retrieval_diagnostics(
+        session,
+        project_id,
+        analysis_job_id=analysis_job_id,
+        requirement_id=requirement_id,
     )
 
 

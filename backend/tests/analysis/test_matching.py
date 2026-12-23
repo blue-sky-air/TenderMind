@@ -177,3 +177,55 @@ def test_match_construction_contract_checked_with_schema() -> None:
         provider_run_id="run_1",
     )
     assert match.status == MatchStatus.matched
+
+
+def test_filter_candidate_evidence_accepts_subset_of_expanded_candidate() -> None:
+    from app.schemas.enums import DocumentRole, MaterialType
+    from app.services.analysis.matching import filter_candidate_evidence
+    from app.services.analysis.retrieval import RetrievedCandidate
+    from tests.analysis.helpers import make_parsed_document
+
+    parsed = make_parsed_document(
+        "mat_expanded",
+        role=DocumentRole.enterprise_material,
+        material_type=MaterialType.business_license,
+        pages=[[("b1", "营业执照副本"), ("b2", "登记机关 市场监督管理局")]],
+    )
+    candidate = RetrievedCandidate(
+        document_id="mat_expanded",
+        page_number=1,
+        block_ids=["b1", "b2"],
+        source_text="营业执照副本\n登记机关 市场监督管理局",
+        score=1.0,
+        material_type=MaterialType.business_license,
+        matched_terms=["营业"],
+        context_expanded=True,
+        anchor_block_id="b1",
+    )
+    valid_ref = EvidenceRef(
+        document_id="mat_expanded",
+        page_number=1,
+        block_ids=["b2"],
+        source_text="登记机关 市场监督管理局",
+    )
+    filtered = filter_candidate_evidence(
+        [valid_ref],
+        candidates=[candidate],
+        parsed_docs={"mat_expanded": parsed},
+    )
+    assert filtered.dropped_count == 0
+    assert len(filtered.evidence) == 1
+
+    wrong_text_ref = EvidenceRef(
+        document_id="mat_expanded",
+        page_number=1,
+        block_ids=["b2"],
+        source_text="不存在的原文",
+    )
+    filtered_wrong = filter_candidate_evidence(
+        [wrong_text_ref],
+        candidates=[candidate],
+        parsed_docs={"mat_expanded": parsed},
+    )
+    assert filtered_wrong.dropped_count == 1
+    assert filtered_wrong.evidence == []

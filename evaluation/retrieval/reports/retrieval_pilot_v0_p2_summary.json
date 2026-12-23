@@ -1,0 +1,603 @@
+{
+  "dataset_id": "retrieval_pilot_v0",
+  "dataset_status": "pilot",
+  "label_provenance": "synthetic_generator",
+  "report_label": "合成受控自动金标基线（tender_001 + 9 份合成材料；非人工双盲）",
+  "source_revision": "25a59953965214f9e769f8139e0855ceaa8df26e",
+  "top_k": 6,
+  "generated_from_reports": [
+    "retrieval_pilot_v0_p2_00_baseline.json",
+    "retrieval_pilot_v0_p2_01_soft_strong.json",
+    "retrieval_pilot_v0_p2_02_soft_material_type.json",
+    "retrieval_pilot_v0_p2_03_context_expand.json",
+    "retrieval_pilot_v0_p2_04_diversity.json",
+    "retrieval_pilot_v0_p2_05_structured.json",
+    "retrieval_pilot_v0_p2_06_scheme_a.json"
+  ],
+  "experiments": [
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_00_baseline",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_00_baseline.json",
+        "markdown": "retrieval_pilot_v0_p2_00_baseline.md",
+        "trace": "retrieval_pilot_v0_p2_00_baseline_trace.jsonl"
+      },
+      "retriever_name": "bm25_baseline",
+      "config_version": "baseline_v1",
+      "retrieval_config_hash": "d135fb879b448de82d1d5835e7253b8b6dd5a9b4a8dc6c64c006491f3efd8444",
+      "retrieval_policy_hash": "5b258f57da0f53a931414744a9dcdd8604ba268e8b46ec16ab5f852cbae3b5aa",
+      "metrics": {
+        "evidence_recall@1": 0.428571,
+        "evidence_recall@3": 0.571429,
+        "evidence_recall@5": 0.761905,
+        "evidence_recall@6": 0.809524,
+        "decisive_recall@6": 0.75,
+        "requirement_success@6": 0.857143,
+        "joint_support_complete@6": 0.0,
+        "mrr": 0.557143,
+        "ndcg@6": 0.619375,
+        "false_positive_rate@6": 0.142857,
+        "judged_coverage@6": 0.275,
+        "average_returned_candidates": 3.133333,
+        "no_evidence_average_candidates": 0.75,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 0.807,
+        "latency_ms_p95": 4.667
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 2924,
+        "excluded_strong_term_document": 623,
+        "eligible_blocks": 758,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 661,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 50,
+        "returned": 47,
+        "strong_term_fallback_candidates": 0,
+        "material_type_fallback_candidates": 0,
+        "structured_boosted_candidates": 0,
+        "diversity_suppressed": 0,
+        "diversity_backfilled": 0,
+        "context_expanded_candidates": 0,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_r17",
+          "detail": "missed group eg_rq_tender001_r17_syn_004 (grade=3, docs=['syn_004'], rank=None)"
+        },
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "missed group eg_cross_subject_conflict (grade=3, docs=['syn_001', 'syn_006'], rank=None)"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r02",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    },
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_01_soft_strong",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_01_soft_strong.json",
+        "markdown": "retrieval_pilot_v0_p2_01_soft_strong.md",
+        "trace": "retrieval_pilot_v0_p2_01_soft_strong_trace.jsonl"
+      },
+      "retriever_name": "bm25_soft_strong",
+      "config_version": "p2_soft_strong_v1",
+      "retrieval_config_hash": "e17472a101bd3dd725f0757e3a141bcc4b257fc68acbbca1dd4b2c5cd9a1d80e",
+      "retrieval_policy_hash": "2cdfb7e787f19b2e50d4290c19548fccbcad70fc875996ad4a78ef0e37109376",
+      "metrics": {
+        "evidence_recall@1": 0.428571,
+        "evidence_recall@3": 0.571429,
+        "evidence_recall@5": 0.761905,
+        "evidence_recall@6": 0.809524,
+        "decisive_recall@6": 0.833333,
+        "requirement_success@6": 0.857143,
+        "joint_support_complete@6": 0.0,
+        "mrr": 0.557143,
+        "ndcg@6": 0.62801,
+        "false_positive_rate@6": 0.560606,
+        "judged_coverage@6": 0.555556,
+        "average_returned_candidates": 4.6,
+        "no_evidence_average_candidates": 3.375,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 1.299,
+        "latency_ms_p95": 5.693
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 2924,
+        "excluded_strong_term_document": 0,
+        "eligible_blocks": 1381,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 1188,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 124,
+        "returned": 69,
+        "strong_term_fallback_candidates": 96,
+        "material_type_fallback_candidates": 0,
+        "structured_boosted_candidates": 0,
+        "diversity_suppressed": 0,
+        "diversity_backfilled": 0,
+        "context_expanded_candidates": 0,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_r17",
+          "detail": "missed group eg_rq_tender001_r17_syn_006 (grade=2, docs=['syn_006'], rank=None)"
+        },
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "missed group eg_cross_subject_conflict (grade=3, docs=['syn_001', 'syn_006'], rank=None)"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r02",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r12",
+          "detail": "returned 3 candidates, judged_false=3"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r13",
+          "detail": "returned 6 candidates, judged_false=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r18_iso45001",
+          "detail": "returned 6 candidates, judged_false=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r21",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    },
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_02_soft_material_type",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_02_soft_material_type.json",
+        "markdown": "retrieval_pilot_v0_p2_02_soft_material_type.md",
+        "trace": "retrieval_pilot_v0_p2_02_soft_material_type_trace.jsonl"
+      },
+      "retriever_name": "bm25_soft_material_type",
+      "config_version": "p2_soft_material_type_v1",
+      "retrieval_config_hash": "c753dbae52c5047c403493d4ecc3825e07f277e80b8f5cf0586542453a797358",
+      "retrieval_policy_hash": "afed8ab8831ffd4f014c992f44b106d48711b25e78a78df0f2d4fdac29331ce3",
+      "metrics": {
+        "evidence_recall@1": 0.428571,
+        "evidence_recall@3": 0.571429,
+        "evidence_recall@5": 0.761905,
+        "evidence_recall@6": 0.809524,
+        "decisive_recall@6": 0.75,
+        "requirement_success@6": 0.857143,
+        "joint_support_complete@6": 0.0,
+        "mrr": 0.557143,
+        "ndcg@6": 0.619375,
+        "false_positive_rate@6": 0.333333,
+        "judged_coverage@6": 0.42,
+        "average_returned_candidates": 3.933333,
+        "no_evidence_average_candidates": 2.25,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 1.973,
+        "latency_ms_p95": 4.639
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 0,
+        "excluded_strong_term_document": 3020,
+        "eligible_blocks": 1285,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 1095,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 131,
+        "returned": 59,
+        "strong_term_fallback_candidates": 0,
+        "material_type_fallback_candidates": 93,
+        "structured_boosted_candidates": 0,
+        "diversity_suppressed": 0,
+        "diversity_backfilled": 0,
+        "context_expanded_candidates": 0,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_r17",
+          "detail": "missed group eg_rq_tender001_r17_syn_004 (grade=3, docs=['syn_004'], rank=None)"
+        },
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "missed group eg_cross_subject_conflict (grade=3, docs=['syn_001', 'syn_006'], rank=None)"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r02",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r03",
+          "detail": "returned 6 candidates, judged_false=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r04",
+          "detail": "returned 6 candidates, judged_false=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    },
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_03_context_expand",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_03_context_expand.json",
+        "markdown": "retrieval_pilot_v0_p2_03_context_expand.md",
+        "trace": "retrieval_pilot_v0_p2_03_context_expand_trace.jsonl"
+      },
+      "retriever_name": "bm25_context_expand",
+      "config_version": "p2_context_expand_v1",
+      "retrieval_config_hash": "5f179c17253a6fdaa4619db396b667276460b6a49436095d90513284ee7bab82",
+      "retrieval_policy_hash": "0c31d97f18c6468134d41fe63419d2f4b228f1bcd70ce8540588c747bf498528",
+      "metrics": {
+        "evidence_recall@1": 0.571429,
+        "evidence_recall@3": 0.714286,
+        "evidence_recall@5": 0.761905,
+        "evidence_recall@6": 0.809524,
+        "decisive_recall@6": 0.75,
+        "requirement_success@6": 0.857143,
+        "joint_support_complete@6": 0.0,
+        "mrr": 0.671429,
+        "ndcg@6": 0.706967,
+        "false_positive_rate@6": 0.142857,
+        "judged_coverage@6": 0.275,
+        "average_returned_candidates": 3.133333,
+        "no_evidence_average_candidates": 0.75,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 0.825,
+        "latency_ms_p95": 4.666
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 2924,
+        "excluded_strong_term_document": 623,
+        "eligible_blocks": 758,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 661,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 50,
+        "returned": 47,
+        "strong_term_fallback_candidates": 0,
+        "material_type_fallback_candidates": 0,
+        "structured_boosted_candidates": 0,
+        "diversity_suppressed": 0,
+        "diversity_backfilled": 0,
+        "context_expanded_candidates": 47,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_r17",
+          "detail": "missed group eg_rq_tender001_r17_syn_004 (grade=3, docs=['syn_004'], rank=None)"
+        },
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "missed group eg_cross_subject_conflict (grade=3, docs=['syn_001', 'syn_006'], rank=None)"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    },
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_04_diversity",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_04_diversity.json",
+        "markdown": "retrieval_pilot_v0_p2_04_diversity.md",
+        "trace": "retrieval_pilot_v0_p2_04_diversity_trace.jsonl"
+      },
+      "retriever_name": "bm25_diversity",
+      "config_version": "p2_diversity_v1",
+      "retrieval_config_hash": "8ac3b5826cade855d9573cef740444406a44ba531a5e73550cfcf267ff7d0a5e",
+      "retrieval_policy_hash": "e7eb43e8a95b706caccf6741491b5429851ffcce6b06d926dc645673b6c0a72e",
+      "metrics": {
+        "evidence_recall@1": 0.428571,
+        "evidence_recall@3": 0.761905,
+        "evidence_recall@5": 0.857143,
+        "evidence_recall@6": 1.0,
+        "decisive_recall@6": 1.0,
+        "requirement_success@6": 1.0,
+        "joint_support_complete@6": 1.0,
+        "mrr": 0.642857,
+        "ndcg@6": 0.725472,
+        "false_positive_rate@6": 0.125,
+        "judged_coverage@6": 0.316667,
+        "average_returned_candidates": 3.133333,
+        "no_evidence_average_candidates": 0.75,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 0.812,
+        "latency_ms_p95": 4.704
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 2924,
+        "excluded_strong_term_document": 623,
+        "eligible_blocks": 758,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 661,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 33,
+        "returned": 47,
+        "strong_term_fallback_candidates": 0,
+        "material_type_fallback_candidates": 0,
+        "structured_boosted_candidates": 0,
+        "diversity_suppressed": 36,
+        "diversity_backfilled": 19,
+        "context_expanded_candidates": 0,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r02",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=3"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "first relevant candidate rank=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    },
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_05_structured",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_05_structured.json",
+        "markdown": "retrieval_pilot_v0_p2_05_structured.md",
+        "trace": "retrieval_pilot_v0_p2_05_structured_trace.jsonl"
+      },
+      "retriever_name": "bm25_structured",
+      "config_version": "p2_structured_v1",
+      "retrieval_config_hash": "568b653d58e3b425424c35d370c927864f5d1196c04ba97494939af43b9fc37b",
+      "retrieval_policy_hash": "a8dbf7fd83ecb61826d1e08b656c46d3aef57df270ff77cf98965966298e5e72",
+      "metrics": {
+        "evidence_recall@1": 0.428571,
+        "evidence_recall@3": 0.571429,
+        "evidence_recall@5": 0.761905,
+        "evidence_recall@6": 0.809524,
+        "decisive_recall@6": 0.75,
+        "requirement_success@6": 0.857143,
+        "joint_support_complete@6": 0.0,
+        "mrr": 0.564286,
+        "ndcg@6": 0.625635,
+        "false_positive_rate@6": 0.142857,
+        "judged_coverage@6": 0.275,
+        "average_returned_candidates": 3.133333,
+        "no_evidence_average_candidates": 0.75,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 0.867,
+        "latency_ms_p95": 4.848
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 2924,
+        "excluded_strong_term_document": 623,
+        "eligible_blocks": 758,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 661,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 50,
+        "returned": 47,
+        "strong_term_fallback_candidates": 0,
+        "material_type_fallback_candidates": 0,
+        "structured_boosted_candidates": 53,
+        "diversity_suppressed": 0,
+        "diversity_backfilled": 0,
+        "context_expanded_candidates": 0,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_r17",
+          "detail": "missed group eg_rq_tender001_r17_syn_004 (grade=3, docs=['syn_004'], rank=None)"
+        },
+        {
+          "type": "missed_evidence",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "missed group eg_cross_subject_conflict (grade=3, docs=['syn_001', 'syn_006'], rank=None)"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r02",
+          "detail": "first relevant candidate rank=4"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=5"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    },
+    {
+      "report_prefix": "retrieval_pilot_v0_p2_06_scheme_a",
+      "report_files": {
+        "json": "retrieval_pilot_v0_p2_06_scheme_a.json",
+        "markdown": "retrieval_pilot_v0_p2_06_scheme_a.md",
+        "trace": "retrieval_pilot_v0_p2_06_scheme_a_trace.jsonl"
+      },
+      "retriever_name": "bm25_scheme_a",
+      "config_version": "scheme_a_v1",
+      "retrieval_config_hash": "624b123e3d5da85062506191d4cd921da81e0e37a2bf6cad3f5bb74fa244d5a5",
+      "retrieval_policy_hash": "89d757eb6ae3b753fb6dc360f9ef9b650ce40246ced6911e9cfe77af6535e09c",
+      "metrics": {
+        "evidence_recall@1": 0.571429,
+        "evidence_recall@3": 0.761905,
+        "evidence_recall@5": 0.857143,
+        "evidence_recall@6": 1.0,
+        "decisive_recall@6": 1.0,
+        "requirement_success@6": 1.0,
+        "joint_support_complete@6": 1.0,
+        "mrr": 0.714286,
+        "ndcg@6": 0.7884,
+        "false_positive_rate@6": 0.125,
+        "judged_coverage@6": 0.316667,
+        "average_returned_candidates": 3.133333,
+        "no_evidence_average_candidates": 0.75,
+        "citation_grounding_rate": 1.0,
+        "cross_project_candidate_count": 0,
+        "latency_ms_p50": 1.218,
+        "latency_ms_p95": 4.957
+      },
+      "diagnostics_filter_totals": {
+        "total_blocks": 4305,
+        "excluded_project": 0,
+        "excluded_material_type": 2924,
+        "excluded_strong_term_document": 623,
+        "eligible_blocks": 758,
+        "excluded_below_min_score": 0,
+        "excluded_no_matched_terms": 661,
+        "excluded_strong_term_block": 0,
+        "truncated_by_top_k": 39,
+        "returned": 47,
+        "strong_term_fallback_candidates": 0,
+        "material_type_fallback_candidates": 0,
+        "structured_boosted_candidates": 53,
+        "diversity_suppressed": 30,
+        "diversity_backfilled": 19,
+        "context_expanded_candidates": 47,
+        "deduplicated_candidates": 0
+      },
+      "error_cases": [
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r01",
+          "detail": "first relevant candidate rank=2"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_r17",
+          "detail": "first relevant candidate rank=3"
+        },
+        {
+          "type": "low_rank",
+          "query_id": "rq_tender001_cross_subject",
+          "detail": "first relevant candidate rank=6"
+        },
+        {
+          "type": "no_evidence_false_retrieval",
+          "query_id": "rq_tender001_r07",
+          "detail": "returned 6 candidates, judged_false=6"
+        }
+      ]
+    }
+  ]
+}

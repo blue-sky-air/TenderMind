@@ -127,3 +127,26 @@ PYTHONPATH=backend /home/blue/anaconda3/envs/tendermind/bin/python \
 - 表格 `missing_cells` 只在底层返回 `None`/空单元格时提示（本地 `tender_001` 为 19 条/18 页；真实 MinerU 适配器检测 16 条/19 页警告页）；复杂合并单元格、跨页表格的语义结构仍需人工复核。
 - MinerU HTTP 客户端与适配器已对真实 v4 托管服务验证（`/file-urls/batch` → 裸 PUT → `/extract-results/batch/{batch_id}` → ZIP `layout.json`/`*_content_list.json`，MinerU 3.4.4 pipeline）；同时保留旧 `middle_json.json` fixture 兼容。托管服务未来若再次改变 ZIP/JSON 结构，仍需适配。
 - 未实现 DOCX/XLSX、OCR 本地引擎、复杂版面重排；扫描页仅标记并路由/失败关闭。
+
+## 6. P1 任务 B 补充：解析质量离线诊断（2026-12-23）
+
+在不修改生产 parser 与 `backend/app/schemas/` 的前提下，新增离线诊断脚本：
+
+- 脚本：`evaluation/parsing/diagnose_parsing_quality.py`
+- 分切片报告：`evaluation/parsing/DIAGNOSTICS_REPORT.md`
+- 机器可读结果：`evaluation/parsing/parsing_quality_diagnostics.json`
+- 复现命令：
+
+```bash
+PYTHONPATH=backend backend/.venv/bin/python \
+  evaluation/parsing/diagnose_parsing_quality.py
+```
+
+诊断范围与主要观察（详见 `DIAGNOSTICS_REPORT.md`，本节仅摘要）：
+
+1. **样本切片**：2 个本地合成夹具（干净文本/4×4表格、扫描模拟/空白/正常页）+ `tender_001` 本地 pdfplumber（73 页/1062 blocks/40 表格）+ 真实 MinerU（73 页/616 blocks/42 表格）；逐页特征、warning 和异常样本均在诊断 JSON 中列出，并与 committed 汇总结果交叉核对一致。
+2. **已由 GT/契约验证**：本地通道 25/25 条 GT 引文通过 page_text + 连续 block + `verify_evidence_ref` 契约；真实 MinerU 23/25，通过条目与既有基线一致，失败 2 条（`tender_001_r18` p64、`tender_001_r21` p8）仍是字符混淆 `O/0` 与空白/全半角标点差异，失败原因分类仅为启发式排查。GT 只覆盖 11/73 页的引文片段，不是整页或 OCR 准确率。
+3. **空白页/疑似扫描页**：合成夹具第 1 页（无文本层+图像覆盖约 100%，未执行 OCR）触发 `page_no_text_layer`，第 2 页（无文本无图像）触发 `page_blank`；`tender_001` 两通道均无空白页、无 `needs_ocr` 页。当前 seed 仍没有真实扫描样本。
+4. **表格 warning**：本地 18 页 / 19 条（全部 `missing_cells` info）；真实 MinerU 19 页 / 28 条（12 条 `irregular_table_rows` warning + 16 条 `missing_cells` info）；均保留为结构复核提示，不等同于解析错误。额外以启发式列出本地 p29/p38/p39/p71 高空单元格比例但无 warning 的页面，需表格 GT 复核。
+5. **文本量/混合页启发式信号**：`tender_001` 本地低文本页 [19,28,38,41,70]，MinerU [19,28,41,70]；p27/p28 含图像但仍有文本层（混合图文启发式，未触发当前路由）；跨通道文本量相对差超阈值的页 [2,21,22,29,38]，表块数量差异页 [50,51]。这些均未经 GT 验证。
+6. **不能外推与后续补样**：不从单份 `tender_001` 推导总体 OCR 准确率；下一步优先补真实低质量扫描件、混合文本/OCR 页面、复杂/跨页表格及对应页级/单元格 GT，另补正常空白/模板页、乱码文本层样本与双人复核 GT。具体清单见 `DIAGNOSTICS_REPORT.md` 第 10 节和诊断 JSON 的 `next_sample_requirements`。

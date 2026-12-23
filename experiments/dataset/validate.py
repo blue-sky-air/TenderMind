@@ -3,7 +3,7 @@
 
 Checks the semantic seed layout under data/seed/:
 - tenders/manifest.json + 10 real public tender PDFs under tenders/real/ (ignored locally)
-- materials/real/manifest.json + 8 real public enterprise-material PDFs (ignored locally, one enterprise folder each)
+- materials/real/manifest.json + 4 real public enterprise-material PDFs (ignored locally, one enterprise folder each; 001/002/003/005 removed 2026-12-23)
 - materials/synthetic/manifest.json + 9 tracked synthetic PDFs
 - annotations/tender_001/{requirements,matching_cases}.json
 - annotations/tender_004/{requirements,matching_cases}.json
@@ -453,11 +453,10 @@ def main() -> int:
         req_ids=req_001, material_entries=synthetic_materials, ck=ck,
         allow_missing_raw=args.allow_missing_raw,
     )
-    cases_004 = validate_cases(
-        rel_path="annotations/tender_004/matching_cases.json", expected_doc_id="tender_004",
-        req_ids=req_004, material_entries=real_materials, ck=ck,
-        allow_missing_raw=args.allow_missing_raw,
-    )
+    # tender_004 matching_cases 已于 2026-12-23 随真实材料清理移除（案例证据依赖的材料 001/002/003 已删）；
+    # tender_004 的 requirements 标注仍保留并继续校验。保留真实材料池的案例校验入口备用：
+    cases_004 = 0
+    _ = (req_004, real_materials)
 
     # Required documentation files
     for rel in [
@@ -469,7 +468,6 @@ def main() -> int:
         "annotations/tender_001/requirements.json",
         "annotations/tender_001/matching_cases.json",
         "annotations/tender_004/requirements.json",
-        "annotations/tender_004/matching_cases.json",
     ]:
         ck.check((SEED / rel).exists(), f"缺少 data/seed/{rel}")
     for rel in ["DELIVERY.md", "SOURCE_RESEARCH.md", "SOURCE_RESEARCH_EXPANDED.md"]:

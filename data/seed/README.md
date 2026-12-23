@@ -15,16 +15,16 @@ data/seed/
 │   ├── real/                       # 真实招标 PDF（本地存在，默认不入库），命名 real_tender-<编号>_<日期>_<简称>.pdf
 │   └── synthetic/                  # 合成招标文件（当前无样本，预留）
 ├── materials/                      # 企业材料（按真实/合成分类；真实材料一家企业一个文件夹）
-│   ├── real/                       # 8 份真实企业材料，命名 real_material-<编号>_*.pdf
+│   ├── real/                       # 4 份真实企业材料，命名 real_material-<编号>_*.pdf；每家含 profile.md 介绍
 │   │   ├── manifest.json           # 元数据、URL、合规说明
 │   │   ├── .gitkeep
-│   │   ├── guangzhou-no3-municipal/          # 广州市第三市政工程有限公司（material_real_001）
-│   │   ├── beijing-daxing-prequalifying-list/ # 北京大兴公示附件·多家申请人名单（002）
-│   │   ├── beijing-ggzy-prequalifying-list/   # 北京 ggzy 公示附件·多家申请人名单（003）
-│   │   ├── linqiao-construction/     # 立乔建设集团有限公司（004）
-│   │   ├── spdb/                     # 浦发银行 2024 年报（005）
-│   │   ├── shanghai-zhiji/           # 上海之几信息科技有限公司（006 中标通知书 + 007 小微声明函）
-│   │   └── suzhou-z01-candidates/    # 苏地Z01评标公示·3家候选人（008）
+│   │   ├── guangzhou-no3-municipal/          # 已删 PDF（001），仅 profile.md 留档
+│   │   ├── beijing-daxing-prequalifying-list/ # 已删 PDF（002），仅 profile.md 留档
+│   │   ├── beijing-ggzy-prequalifying-list/   # 已删 PDF（003），仅 profile.md 留档
+│   │   ├── linqiao-construction/     # 立乔建设集团有限公司（004，保留）
+│   │   ├── spdb/                     # 已删 PDF（005 浦发年报），仅 profile.md 留档
+│   │   ├── shanghai-zhiji/           # 上海之几信息科技有限公司（006 中标通知书 + 007 小微声明函，保留）
+│   │   └── suzhou-z01-candidates/    # 苏地Z01评标公示·3家候选人（008，保留）
 │   └── synthetic/                  # 9 份明确标记的合成企业演示材料（已入库，同一家虚拟企业）
 │       ├── manifest.json           # synthetic=true、虚构事实、哈希与测试目的
 │       └── xinglan-zhisuan-demo/   # 星澜智算科技（演示）有限公司 synthetic_*.pdf
@@ -33,8 +33,7 @@ data/seed/
     │   ├── requirements.json       # tender_001 的 25 条人工标注要求
     │   └── matching_cases.json     # 10 个匹配/风险案例（合成材料）
     └── tender_004/
-        ├── requirements.json       # tender_004 的 15 条整理要求
-        └── matching_cases.json     # 11 个匹配/风险案例（真实材料）
+        └── requirements.json       # tender_004 的 15 条整理要求（matching_cases 已删，见 4.2）
 ```
 
 约定：
@@ -76,22 +75,18 @@ data/seed/
 
 ## 3. 企业材料
 
-### 3.1 真实企业材料（8 份，`committed_to_git=false`）
+### 3.1 真实企业材料（4 份，`committed_to_git=false`）
 
-全部位于 `data/seed/materials/real/<企业或来源-slug>/`（本地忽略，一家企业一个文件夹，文件名以 `real_` 开头），精确 URL、哈希、合规说明见 `materials/real/manifest.json`：
+全部位于 `data/seed/materials/real/<企业或来源-slug>/`（本地忽略，一家企业一个文件夹，文件名以 `real_` 开头），精确 URL、哈希、合规说明见 `materials/real/manifest.json`。2026-12-23 已删 001（广州三市政，重复且薄）、002/003（北京名单型公示附件，重复且抽取质量差）、005（浦发银行年报，38MB 且与投标口径错位）；这四家文件夹仅保留 `profile.md` 作删档记录，无 PDF、无 manifest 条目。今后真实材料不再扩充，缺口用合成材料覆盖。
 
 | document_id | 企业文件夹 | 类型 | 说明 | 页数 | 大小(bytes) |
 |---|---|---|---|---:|---:|
-| `material_real_001` | `guangzhou-no3-municipal/`（广州市第三市政工程有限公司） | 中标候选人公示信息表 | 东莞公共资源交易中心附件 | 2 | 78,607 |
-| `material_real_002` | `beijing-daxing-prequalifying-list/`（多家申请人名单） | 中标候选人公示附件 | 北京市大兴区政府网站附件 | 7 | 150,571 |
-| `material_real_003` | `beijing-ggzy-prequalifying-list/`（多家申请人名单） | 中标候选人公示附件 | 北京市公共资源交易平台附件 | 7 | 159,200 |
 | `material_real_004` | `linqiao-construction/`（立乔建设集团有限公司） | 中标候选人公示信息表 | 公共资源交易公示附件（百度智能云 CDN） | 3 | 107,753 |
-| `material_real_005` | `spdb/`（浦发银行） | 上市公司年度报告（含审计报告） | 上海证券交易所浦发银行 2024 年报 | 444 | 39,565,794 |
 | `material_real_006` | `shanghai-zhiji/`（上海之几信息科技有限公司） | 中标通知书 | 江苏政采云附件，¥168.5万，与 tender_011 同项目配对 | 1 | 94,083 |
 | `material_real_007` | `shanghai-zhiji/`（上海之几信息科技有限公司） | 小微企业声明函 | 随中标公告公示的投标文件附件，与 tender_011 配对 | 1 | 136,457 |
 | `material_real_008` | `suzhou-z01-candidates/`（鸿灌环境/江苏成章/中天建设 3家） | 评标结果公示 | 苏州公共资源交易平台附件 | 4 | 176,903 |
 
-> 合规提示：真实企业公示信息/上市公司年报含公开主体信息；仅用于内部研究与展示评测，外发或再分发前须重新评估合规要求；真实分析仍需逐份勾选“允许外部处理”。其中 `material_real_005` 约 38MB，仍只保存在本地，不入 Git。
+> 合规提示：真实企业公示信息含公开主体信息；仅用于内部研究与展示评测，外发或再分发前须重新评估合规要求；真实分析仍需逐份勾选“允许外部处理”。（原 38MB 的浦发银行年报 005 已删。）
 
 ### 3.2 合成企业材料（9 份，`synthetic: true`）
 
@@ -131,8 +126,7 @@ data/seed/
 ### 4.2 `annotations/tender_004/`
 
 - `requirements.json`：扩充样本 `tender_004` 的 **15 条**人工整理要求，覆盖 `qualification` 7、`submission` 3、`business` 2、`scoring` 2、`technical` 1；参考日期 `2025-05-16`。
-- `matching_cases.json`：**11 个案例**，参考日期 `2025-05-16`，状态分布 `matched` 2、`partially_matched` 1、`mismatch` 3、`missing` 2、`pending_review` 3；材料来源为 `materials/real/manifest.json` 中 4 份真实中标候选人公示材料（`material_real_001`~`004`）。
-- 跨项目材料仅作为候选证据用于测试检索与判定边界：数值/条款等价（如投标有效期 90 日）可正向匹配；其它项目的工期、保证金、资质类别不得当作对 `tender_004` 的响应。
+- `matching_cases.json`：**已于 2026-12-23 随真实材料清理删除**。原 11 个案例的证据依赖真实公示材料 001~004，其中 001/002/003 的 PDF 已删并移除 manifest 条目；如需恢复匹配评测，改用合成材料对 tender_001 的案例集，或按保留的 004/008 真实材料重新标注。跨项目材料仅作为候选证据的边界口径保持不变：数值/条款等价（如投标有效期 90 日）可正向匹配；其它项目的工期、保证金、资质类别不得当作对 `tender_004` 的响应。
 
 ### 4.3 匹配状态口径
 

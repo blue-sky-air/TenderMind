@@ -1,4 +1,7 @@
 # TenderMind 项目计划书
+
+> **背景文档**：本文是项目立项阶段的产品背景计划书。当前阶段路线与执行重点以 [PRODUCTION_IMPROVEMENT_PLAN.md](PRODUCTION_IMPROVEMENT_PLAN.md) 为准；检索的现行规范与报告见 [retrieval/EVALUATION.md](retrieval/EVALUATION.md) 等文件，解析设计提案见 [parsing/OCR_ROUTING.md](parsing/OCR_ROUTING.md)，总入口见 [README.md](README.md)。
+
 ## AI-Powered Tender Intelligence & Bid Copilot
 ### 招投标智能分析与企业投标决策助手
 

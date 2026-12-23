@@ -1,0 +1,18 @@
+# 启动：docker compose -f evaluation/retrieval/annotation_app/docker-compose.yml up -d --build
+# 日志里会打印标注员 A / B / 仲裁者链接；数据持久化到 data/tmp/annotation_app
+services:
+  annotation:
+    build:
+      context: ..
+      dockerfile: annotation_app/Dockerfile
+    container_name: tendermind-annotation
+    ports:
+      - "${ANNOTATION_PORT:-8090}:8090"
+    environment:
+      ANNOTATION_PUBLIC_URL: ${ANNOTATION_PUBLIC_URL:-}
+      ANNOTATION_TOKEN_A: ${ANNOTATION_TOKEN_A:-}
+      ANNOTATION_TOKEN_B: ${ANNOTATION_TOKEN_B:-}
+      ANNOTATION_TOKEN_REVIEWER: ${ANNOTATION_TOKEN_REVIEWER:-}
+    volumes:
+      - ../../../data/tmp/annotation_app:/data
+    restart: unless-stopped

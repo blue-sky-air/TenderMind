@@ -31,6 +31,22 @@ backend/raw_outputs/
 # Generated diagram tool working artifacts (final HTML lives in docs/)
 .archify/
 
+# Regenerable evaluation artifacts (rerun tools under evaluation/retrieval/tools/)
+evaluation/parsing/parsing_quality_diagnostics.json
+evaluation/retrieval/worksheets/retrieval_pilot_v0/materials/
+evaluation/retrieval/worksheets/retrieval_pilot_v0/materials_blocks.json
+evaluation/retrieval/worksheets/retrieval_pilot_v0/pool_review_template.jsonl
+evaluation/retrieval/worksheets/retrieval_pilot_v0/query_list.md
+evaluation/retrieval/worksheets/retrieval_pilot_v0/worksheet_*.csv
+evaluation/retrieval/reports/*.json
+!evaluation/retrieval/reports/retrieval_pilot_v0_p2_00_baseline.json
+!evaluation/retrieval/reports/retrieval_pilot_v0_p2_06_scheme_a.json
+!evaluation/retrieval/reports/retrieval_pilot_v0_p2_summary.json
+!evaluation/retrieval/reports/p3_components_benchmark.json
+evaluation/retrieval/reports/*_trace.jsonl
+!evaluation/retrieval/reports/retrieval_pilot_v0_p2_06_scheme_a_trace.jsonl
+!evaluation/retrieval/reports/real_case_diagnostic_v0_p2_scheme_a_sanitized_trace.jsonl
+
 # OS / editor
 .DS_Store
 .idea/

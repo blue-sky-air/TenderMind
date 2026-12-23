@@ -17,7 +17,8 @@
 - [7. 本地开发与测试](#7-本地开发与测试)
 - [8. 评测与验收](#8-评测与验收)
 - [9. 已知限制与后续方向](#9-已知限制与后续方向)
-- [10. 文档索引](#10-文档索引)
+- [10. 检索默认配置、诊断接口与远程原型开关](#10-检索默认配置诊断接口与远程原型开关)
+- [11. 文档索引](#11-文档索引)
 
 ## 1. 系统架构
 
@@ -647,7 +648,16 @@ Phase 2 候选方向：
 - 重复模型评测、备用模型对比和额外要求人工抽样复核；
 - 演示预置项目、故障演练、权限和私有部署治理。
 
-## 10. 文档索引
+## 10. 检索默认配置、诊断接口与远程原型开关
+
+详细依据：检索评测规范 [retrieval/EVALUATION.md](retrieval/EVALUATION.md)、P2 方案 A 报告 [retrieval/P2_SCHEME_A.md](retrieval/P2_SCHEME_A.md)、质量监控方案 [retrieval/QUALITY_MONITORING.md](retrieval/QUALITY_MONITORING.md)。本节仅记录当前代码事实：
+
+- **生产默认检索是 P2 方案 A（`scheme_a_v1`）**：`backend/app/services/analysis/engine.py` 以 `PRODUCTION_RETRIEVAL_CONFIG` 构造 `EvidenceIndex`。策略要点——强词改为软覆盖回退（覆盖率 ≥0.5 加小 boost，不再整份文档硬门槛）、材料类型改为排序先验加受控越界回退、确定性结构化（数字/字段短语）小幅加分、可选同页相邻 block 上下文扩展、按 `(document_id, block_type)` 多样性选取后 backfill。`RetrievalConfig.baseline()` 保留原始 P0 硬过滤行为供离线对照。每次分析记录 `config_hash` 与逐要求 trace（过滤计数、通道命中、排序原因），trace 不含原文片段。
+- **检索诊断持久化**：worker 在分析后把逐要求诊断写入 `retrieval_diagnostics` 表（migration `0003_retrieval_diagnostics`，同一 job 重跑幂等替换），只读接口为 `GET /projects/{project_id}/retrieval-diagnostics`（可选 `analysis_job_id` / `requirement_id` 过滤）。离线只读质量报告器见 `evaluation/retrieval/tools/monitor_retrieval_quality.py`，口径见质量监控文档实现附录。
+- **上传预检**：PDF 在落盘前真实打开校验，加密/损坏/零页直接拒绝且不留残留文件；页数上限由 `MAX_PDF_PAGES`（默认 500）控制，见 §5 配置参考。
+- **P3 原型未进生产路径**：`backend/app/services/retrieval/`（本地 embedding、混合检索、向量索引、远程 SiliconFlow embedding/reranker）仅供离线评测工具与测试引用，生产分析引擎零引用。远程开关 `REMOTE_EMBEDDING_ENABLED` / `REMOTE_RERANKER_ENABLED` 默认 `false`；启用仍须逐文档通过独立外发许可闸门（target=`embedding`/`reranker`，与 `llm`/`mineru` 许可互不继承），见 §4。
+
+## 11. 文档索引
 
 | 文档 | 内容 |
 |---|---|
@@ -659,5 +669,8 @@ Phase 2 候选方向：
 | [种子数据集说明](../data/seed/README.md) | 数据来源、合成材料、标注口径、下载与哈希 |
 | [模型评测报告](../evaluation/ai_matching/REPORT.md) | 真实模型指标、方法、限制和主备模型说明 |
 | [解析评估报告](../evaluation/parsing/REPORT.md) | pdfplumber 与真实 MinerU 对照 |
-| [项目计划书](PROJECT_PLAN.md) | 产品目标与整体规划 |
+| [项目计划书（背景文档）](PROJECT_PLAN.md) | 产品目标与整体规划 |
+| [生产化改进路线（当前主计划）](PRODUCTION_IMPROVEMENT_PLAN.md) | 当前 H0 演示重点与赛后 P0–P6 路线 |
+| [检索评测规范](retrieval/EVALUATION.md) | P0 标注规范、指标定义与许可边界（权威版本） |
+| [P2 方案 A 报告](retrieval/P2_SCHEME_A.md) | 轻依赖检索逐项实验与生产默认依据 |
 | [探索任务入口（历史归档）](archive/exploration/README.md) | 早期数据、开源、解析、AI 和 Mini Demo 探索 |

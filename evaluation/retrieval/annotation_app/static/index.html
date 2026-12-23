@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TenderMind · 证据盲标台</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div id="loginView" class="login-view hidden">
+      <div class="login-card">
+        <div class="login-mark">证</div>
+        <p class="eyebrow">TenderMind P0</p>
+        <h1>打开你的标注台</h1>
+        <p class="login-desc">
+          请粘贴组织者发给你的完整链接；如果只拿到一串 token，也可以直接粘贴到下面。
+        </p>
+        <form id="loginForm">
+          <label class="field-label" for="tokenInput">访问 token 或完整链接</label>
+          <input
+            id="tokenInput"
+            class="text-input"
+            type="text"
+            autocomplete="off"
+            placeholder="例如：AbCdEf12 或 http://.../?token=AbCdEf12"
+          />
+          <button class="btn primary wide" type="submit">进入标注台</button>
+        </form>
+        <p id="loginError" class="login-error hidden"></p>
+        <p class="login-hint">
+          标注员 A / B 只会看到自己的答案；仲裁者链接可以查看对比与导出。
+        </p>
+      </div>
+    </div>
+
+    <div id="loadingView" class="loading-view hidden">
+      <div class="spinner"></div>
+      <p>正在打开标注材料…</p>
+    </div>
+
+    <div id="appView" class="app hidden">
+      <header class="topbar" id="topbar"></header>
+      <div class="shell" id="shell">
+        <aside class="query-rail panel" id="queryRail"></aside>
+        <main class="main" id="main"></main>
+        <aside class="guide-panel panel" id="guidePanel">
+          <div class="guide-head">
+            <div>
+              <p class="eyebrow">随手速查</p>
+              <h2>怎么标？</h2>
+            </div>
+            <button class="icon-btn" data-action="toggle-guide" title="收起说明">×</button>
+          </div>
+          <div class="guide-body" id="guideBody"></div>
+        </aside>
+      </div>
+      <div class="guide-backdrop" id="guideBackdrop" data-action="toggle-guide"></div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -65,6 +65,26 @@ class Settings(BaseSettings):
     mineru_poll_interval_seconds: float = Field(default=5.0, gt=0)
     mineru_poll_max_attempts: int = Field(default=60, ge=1)
 
+    # Remote embedding / reranker (SiliconFlow; disabled by default)
+    siliconflow_api_key: SecretStr | None = None
+    remote_embedding_enabled: bool = False
+    remote_embedding_base_url: str = "https://api.siliconflow.cn/v1"
+    remote_embedding_api_key: SecretStr | None = None
+    remote_embedding_model: str = "Qwen/Qwen3-Embedding-4B"
+    remote_embedding_dimensions: int | None = Field(default=None, ge=1)
+    remote_embedding_timeout_seconds: float = Field(default=30.0, gt=0)
+    remote_embedding_max_retries: int = Field(default=2, ge=0, le=10)
+    remote_embedding_batch_size: int = Field(default=16, ge=1, le=256)
+    remote_embedding_query_instruction: str | None = None
+    remote_reranker_enabled: bool = False
+    remote_reranker_base_url: str = "https://api.siliconflow.cn/v1"
+    remote_reranker_api_key: SecretStr | None = None
+    remote_reranker_model: str = "Qwen/Qwen3-Reranker-4B"
+    remote_reranker_instruction: str | None = None
+    remote_reranker_timeout_seconds: float = Field(default=30.0, gt=0)
+    remote_reranker_max_retries: int = Field(default=2, ge=0, le=10)
+    remote_reranker_max_documents_per_request: int = Field(default=64, ge=1, le=512)
+
     @field_validator(
         "llm_base_url",
         "llm_api_key",
@@ -74,6 +94,12 @@ class Settings(BaseSettings):
         "llm_reasoning_effort",
         "mineru_api_url",
         "mineru_api_key",
+        "siliconflow_api_key",
+        "remote_embedding_api_key",
+        "remote_embedding_dimensions",
+        "remote_embedding_query_instruction",
+        "remote_reranker_api_key",
+        "remote_reranker_instruction",
         mode="before",
     )
     @classmethod
@@ -107,6 +133,43 @@ class Settings(BaseSettings):
             self.mineru_api_url
             and self.mineru_api_key is not None
             and self.mineru_api_key.get_secret_value().strip()
+        )
+
+    @staticmethod
+    def _secret_value(value: SecretStr | None) -> str | None:
+        if value is None:
+            return None
+        raw = value.get_secret_value().strip()
+        return raw or None
+
+    @property
+    def remote_embedding_resolved_api_key(self) -> str | None:
+        return self._secret_value(self.remote_embedding_api_key) or self._secret_value(
+            self.siliconflow_api_key
+        )
+
+    @property
+    def remote_reranker_resolved_api_key(self) -> str | None:
+        return self._secret_value(self.remote_reranker_api_key) or self._secret_value(
+            self.siliconflow_api_key
+        )
+
+    @property
+    def remote_embedding_configured(self) -> bool:
+        return bool(
+            self.remote_embedding_enabled
+            and self.remote_embedding_base_url.strip()
+            and self.remote_embedding_model.strip()
+            and self.remote_embedding_resolved_api_key
+        )
+
+    @property
+    def remote_reranker_configured(self) -> bool:
+        return bool(
+            self.remote_reranker_enabled
+            and self.remote_reranker_base_url.strip()
+            and self.remote_reranker_model.strip()
+            and self.remote_reranker_resolved_api_key
         )
 
 

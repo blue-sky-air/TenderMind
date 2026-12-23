@@ -1,0 +1,653 @@
+{
+  "generated_at": "2026-12-23T03:25:32.124724+00:00",
+  "dataset_id": "retrieval_pilot_v0",
+  "dataset_status": "pilot",
+  "corpus": {
+    "blocks": 287,
+    "characters": 5929,
+    "queries": 15,
+    "projects": 1,
+    "scope_note": "Pilot block texts used for real latency/resource measurement; larger index scales tile embeddings synthetically and are NOT quality data."
+  },
+  "environment": {
+    "platform": "Linux-7.3.9-zen1-1-zen-x86_64-with-glibc2.44",
+    "python": "3.12.16",
+    "cpu_count": 28,
+    "memory_total_bytes": 16515579904,
+    "embedding_gpu_library": {
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.1",
+      "cuda_available": true,
+      "cuda_version": "13.2",
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "device_count": 1
+    },
+    "reranker_gpu_library": {
+      "torch": "2.15.0+cu132",
+      "transformers": "5.24.1",
+      "cuda_available": true,
+      "cuda_version": "13.2",
+      "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "device_count": 1
+    },
+    "ml_python": "/home/blue/anaconda3/envs/doc-hermes/bin/python"
+  },
+  "data_policy": {
+    "provider": "local_process_only",
+    "local_files_only": true,
+    "external_provider_used": false,
+    "note": "模型推理仅在本机 worker 子进程完成；benchmark 不发送原文到远程服务，报告不包含原文片段，只包含聚合资源/延迟。"
+  },
+  "models": {
+    "embedding": {
+      "model_id": "Qwen/Qwen3-Embedding-0.6B",
+      "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "license": "Apache-2.0",
+      "license_source": "Hugging Face model metadata observed 2026-12-23"
+    },
+    "reranker": {
+      "model_id": "BAAI/bge-reranker-base",
+      "model_revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+      "license": "MIT",
+      "license_source": "Hugging Face model metadata observed 2026-12-23"
+    }
+  },
+  "embedding": {
+    "gpu": {
+      "description": {
+        "provider": "local_transformers",
+        "task": "embedding",
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "model_path": "/home/blue/.cache/huggingface/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "device": "cuda",
+        "dtype": "bfloat16",
+        "max_length": 512,
+        "batch_size": 32,
+        "local_files_only": true,
+        "query_instruction_sha256": "79ce66f80476863c3d06552e20a0b76dd993ab9e46f49585e6fc7a2f6c791aee",
+        "external_provider_used": false,
+        "load_seconds": 1.6538,
+        "library": {
+          "torch": "2.15.0+cu132",
+          "transformers": "5.24.1",
+          "cuda_available": true,
+          "cuda_version": "13.2",
+          "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "device_count": 1
+        }
+      },
+      "load_wall_ms": 2225.011,
+      "dimension": 1024,
+      "token_stats": {
+        "ok": true,
+        "count": 287,
+        "token_count_total": 4139,
+        "token_count_p50": 2,
+        "token_count_p95": 35.7,
+        "token_count_max": 285,
+        "char_count_total": 5929,
+        "id": 3
+      },
+      "batch_benchmarks": [
+        {
+          "batch_size": 1,
+          "texts": 32,
+          "tokens": 511,
+          "latency_ms": 403.98,
+          "client_wall_ms": 405.534,
+          "per_text_ms": 12.624,
+          "texts_per_second": 79.21,
+          "tokens_per_second": 1264.9,
+          "sample_note": "first 32 blocks (batch=1 sequential overhead sample)"
+        },
+        {
+          "batch_size": 8,
+          "texts": 287,
+          "tokens": 4139,
+          "latency_ms": 1583.681,
+          "client_wall_ms": 1591.326,
+          "per_text_ms": 5.518,
+          "texts_per_second": 181.22,
+          "tokens_per_second": 2613.5,
+          "sample_note": null
+        },
+        {
+          "batch_size": 16,
+          "texts": 287,
+          "tokens": 4139,
+          "latency_ms": 2735.517,
+          "client_wall_ms": 2743.057,
+          "per_text_ms": 9.531,
+          "texts_per_second": 104.92,
+          "tokens_per_second": 1513.1,
+          "sample_note": null
+        },
+        {
+          "batch_size": 32,
+          "texts": 287,
+          "tokens": 4139,
+          "latency_ms": 5511.224,
+          "client_wall_ms": 5518.511,
+          "per_text_ms": 19.203,
+          "texts_per_second": 52.08,
+          "tokens_per_second": 751.0,
+          "sample_note": null
+        }
+      ],
+      "scale_benchmark": {
+        "texts": 2870,
+        "note": "pilot block texts repeated 10x for throughput only",
+        "batch_size": 16,
+        "tokens": 41390,
+        "latency_ms": 26737.321,
+        "texts_per_second": 107.34,
+        "tokens_per_second": 1548.0
+      },
+      "query_latency": {
+        "ok": true,
+        "samples": 60,
+        "latency_ms_p50": 12.821,
+        "latency_ms_p95": 13.197,
+        "latency_ms_mean": 12.845,
+        "latency_ms_min": 12.514,
+        "latency_ms_max": 13.792,
+        "total_ms": 770.695,
+        "total_tokens": 6484,
+        "tokens_per_second": 8413.2,
+        "stats": {
+          "rss_bytes": 1901400064,
+          "peak_rss_bytes": 2294964224,
+          "total_encoded_texts": 3839,
+          "total_encoded_tokens": 62426,
+          "last_call": {
+            "num_texts": 1,
+            "total_tokens": 69,
+            "batches": 1,
+            "batch_size": 1,
+            "elapsed_ms": 13.084
+          },
+          "gpu_available": true,
+          "gpu_memory_allocated_bytes": 1191568384,
+          "gpu_peak_memory_allocated_bytes": 2487160832,
+          "gpu_memory_reserved_bytes": 3047161856
+        },
+        "id": 10
+      },
+      "stats": {
+        "rss_bytes": 1896169472,
+        "peak_rss_bytes": 2294964224,
+        "total_encoded_texts": 3839,
+        "total_encoded_tokens": 62426,
+        "last_call": {
+          "num_texts": 1,
+          "total_tokens": 69,
+          "batches": 1,
+          "batch_size": 1,
+          "elapsed_ms": 13.084
+        },
+        "gpu_available": true,
+        "gpu_memory_allocated_bytes": 1191568384,
+        "gpu_peak_memory_allocated_bytes": 2487160832,
+        "gpu_memory_reserved_bytes": 3047161856
+      }
+    },
+    "cpu": {
+      "description": {
+        "provider": "local_transformers",
+        "task": "embedding",
+        "model_id": "Qwen/Qwen3-Embedding-0.6B",
+        "model_revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "model_path": "/home/blue/.cache/huggingface/hub/models--Qwen--Qwen3-Embedding-0.6B/snapshots/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+        "device": "cpu",
+        "dtype": "float32",
+        "max_length": 512,
+        "batch_size": 8,
+        "local_files_only": true,
+        "query_instruction_sha256": "79ce66f80476863c3d06552e20a0b76dd993ab9e46f49585e6fc7a2f6c791aee",
+        "external_provider_used": false,
+        "load_seconds": 1.5947,
+        "library": {
+          "torch": "2.15.0+cu132",
+          "transformers": "5.24.1",
+          "cuda_available": true,
+          "cuda_version": "13.2",
+          "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "device_count": 1
+        }
+      },
+      "load_wall_ms": 2469.082,
+      "sample_texts": 64,
+      "tokens": 952,
+      "latency_ms": 6771.535,
+      "client_wall_ms": 6774.704,
+      "per_text_ms": 105.805,
+      "texts_per_second": 9.45,
+      "query_latency": {
+        "ok": true,
+        "samples": 3,
+        "latency_ms_p50": 238.026,
+        "latency_ms_p95": 290.754,
+        "latency_ms_mean": 247.437,
+        "latency_ms_min": 207.673,
+        "latency_ms_max": 296.612,
+        "total_ms": 742.312,
+        "total_tokens": 343,
+        "tokens_per_second": 462.1,
+        "stats": {
+          "rss_bytes": 3624828928,
+          "peak_rss_bytes": 4451328000,
+          "total_encoded_texts": 68,
+          "total_encoded_tokens": 1298,
+          "last_call": {
+            "num_texts": 1,
+            "total_tokens": 102,
+            "batches": 1,
+            "batch_size": 1,
+            "elapsed_ms": 237.954
+          },
+          "gpu_available": true,
+          "gpu_memory_allocated_bytes": 0,
+          "gpu_peak_memory_allocated_bytes": 0,
+          "gpu_memory_reserved_bytes": 0
+        },
+        "id": 4
+      },
+      "stats": {
+        "rss_bytes": 3624828928,
+        "peak_rss_bytes": 4451328000,
+        "total_encoded_texts": 68,
+        "total_encoded_tokens": 1298,
+        "last_call": {
+          "num_texts": 1,
+          "total_tokens": 102,
+          "batches": 1,
+          "batch_size": 1,
+          "elapsed_ms": 237.954
+        },
+        "gpu_available": true,
+        "gpu_memory_allocated_bytes": 0,
+        "gpu_peak_memory_allocated_bytes": 0,
+        "gpu_memory_reserved_bytes": 0
+      }
+    }
+  },
+  "vector_index": {
+    "in_memory": [
+      {
+        "backend": "in_memory_numpy",
+        "rows": 287,
+        "synthetic_tiling": false,
+        "dimension": 1024,
+        "build_seconds": 0.001468,
+        "build_seconds_index_only": 0.001448,
+        "index_size_bytes": 1219642,
+        "process_rss_delta_bytes": 135168,
+        "query_latency": {
+          "samples": 75,
+          "p50_ms": 0.1,
+          "p95_ms": 0.171,
+          "mean_ms": 0.1177,
+          "max_ms": 0.5771
+        }
+      },
+      {
+        "backend": "in_memory_numpy",
+        "rows": 2870,
+        "synthetic_tiling": true,
+        "dimension": 1024,
+        "build_seconds": 0.007322,
+        "build_seconds_index_only": 0.007305,
+        "index_size_bytes": 12199280,
+        "process_rss_delta_bytes": 9908224,
+        "query_latency": {
+          "samples": 75,
+          "p50_ms": 0.99,
+          "p95_ms": 2.203,
+          "mean_ms": 1.2639,
+          "max_ms": 6.8701
+        }
+      },
+      {
+        "backend": "in_memory_numpy",
+        "rows": 28700,
+        "synthetic_tiling": true,
+        "dimension": 1024,
+        "build_seconds": 0.074897,
+        "build_seconds_index_only": 0.074881,
+        "index_size_bytes": 122021490,
+        "process_rss_delta_bytes": 118181888,
+        "query_latency": {
+          "samples": 75,
+          "p50_ms": 21.503,
+          "p95_ms": 23.046,
+          "mean_ms": 21.8679,
+          "max_ms": 36.1225
+        }
+      }
+    ],
+    "pgvector": {
+      "available": true,
+      "server_version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "extension_version": "1.0.0",
+      "results": [
+        {
+          "backend": "pgvector_exact",
+          "rows": 287,
+          "synthetic_tiling": false,
+          "dimension": 1024,
+          "insert_seconds": 0.146136,
+          "build_seconds": 0.146136,
+          "table_total_size_bytes": 1761280,
+          "hnsw_index_size_bytes": 0,
+          "query_latency": {
+            "samples": 75,
+            "p50_ms": 1.826,
+            "p95_ms": 3.446,
+            "mean_ms": 1.9921,
+            "max_ms": 6.1755
+          },
+          "plan_node_types": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan",
+            "Limit",
+            "Sort"
+          ],
+          "index_used_by_planner": true
+        },
+        {
+          "backend": "pgvector_hnsw",
+          "rows": 287,
+          "synthetic_tiling": false,
+          "dimension": 1024,
+          "insert_seconds": 0.146136,
+          "index_seconds": 0.046076,
+          "build_seconds": 0.192212,
+          "table_total_size_bytes": 3784704,
+          "hnsw_index_size_bytes": 2023424,
+          "query_latency": {
+            "samples": 75,
+            "p50_ms": 1.741,
+            "p95_ms": 3.268,
+            "mean_ms": 1.9553,
+            "max_ms": 4.4785
+          },
+          "plan_node_types": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "index_used_by_planner": false
+        },
+        {
+          "backend": "pgvector_exact",
+          "rows": 2870,
+          "synthetic_tiling": true,
+          "dimension": 1024,
+          "insert_seconds": 0.942178,
+          "build_seconds": 0.942178,
+          "table_total_size_bytes": 16687104,
+          "hnsw_index_size_bytes": 0,
+          "query_latency": {
+            "samples": 75,
+            "p50_ms": 12.035,
+            "p95_ms": 13.139,
+            "mean_ms": 12.2366,
+            "max_ms": 17.1731
+          },
+          "plan_node_types": [
+            "Bitmap Heap Scan",
+            "Bitmap Index Scan",
+            "Limit",
+            "Sort"
+          ],
+          "index_used_by_planner": true
+        },
+        {
+          "backend": "pgvector_hnsw",
+          "rows": 2870,
+          "synthetic_tiling": true,
+          "dimension": 1024,
+          "insert_seconds": 0.942178,
+          "index_seconds": 0.156954,
+          "build_seconds": 1.099132,
+          "table_total_size_bytes": 19046400,
+          "hnsw_index_size_bytes": 2359296,
+          "query_latency": {
+            "samples": 75,
+            "p50_ms": 12.394,
+            "p95_ms": 13.046,
+            "mean_ms": 12.5314,
+            "max_ms": 15.7685
+          },
+          "plan_node_types": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "index_used_by_planner": false
+        },
+        {
+          "backend": "pgvector_exact",
+          "rows": 28700,
+          "synthetic_tiling": true,
+          "dimension": 1024,
+          "insert_seconds": 9.475019,
+          "build_seconds": 9.475019,
+          "table_total_size_bytes": 166551552,
+          "hnsw_index_size_bytes": 0,
+          "query_latency": {
+            "samples": 75,
+            "p50_ms": 141.683,
+            "p95_ms": 145.714,
+            "mean_ms": 142.3932,
+            "max_ms": 159.5289
+          },
+          "plan_node_types": [
+            "Limit",
+            "Seq Scan",
+            "Sort"
+          ],
+          "index_used_by_planner": false
+        },
+        {
+          "backend": "pgvector_hnsw",
+          "rows": 28700,
+          "synthetic_tiling": true,
+          "dimension": 1024,
+          "insert_seconds": 9.475019,
+          "index_seconds": 4.192998,
+          "build_seconds": 13.668017,
+          "table_total_size_bytes": 207609856,
+          "hnsw_index_size_bytes": 41058304,
+          "query_latency": {
+            "samples": 75,
+            "p50_ms": 1.803,
+            "p95_ms": 2.206,
+            "mean_ms": 1.7071,
+            "max_ms": 2.3262
+          },
+          "plan_node_types": [
+            "Index Scan",
+            "Limit"
+          ],
+          "index_used_by_planner": true
+        }
+      ]
+    }
+  },
+  "reranker": {
+    "gpu": {
+      "description": {
+        "provider": "local_transformers",
+        "task": "reranker",
+        "model_id": "BAAI/bge-reranker-base",
+        "model_revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+        "model_path": "/home/blue/.cache/huggingface/hub/models--BAAI--bge-reranker-base/snapshots/2cfc18c9415c912f9d8155881c133215df768a70",
+        "device": "cuda",
+        "dtype": "float16",
+        "max_length": 512,
+        "batch_size": 32,
+        "local_files_only": true,
+        "external_provider_used": false,
+        "load_seconds": 2.5682,
+        "library": {
+          "torch": "2.15.0+cu132",
+          "transformers": "5.24.1",
+          "cuda_available": true,
+          "cuda_version": "13.2",
+          "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "device_count": 1
+        }
+      },
+      "load_wall_ms": 3152.076,
+      "batch_benchmarks": [
+        {
+          "batch_size": 1,
+          "pairs": 64,
+          "latency_ms": 239.883,
+          "per_pair_ms": 3.748,
+          "pairs_per_second": 266.8
+        },
+        {
+          "batch_size": 8,
+          "pairs": 64,
+          "latency_ms": 126.589,
+          "per_pair_ms": 1.978,
+          "pairs_per_second": 505.57
+        },
+        {
+          "batch_size": 16,
+          "pairs": 64,
+          "latency_ms": 154.327,
+          "per_pair_ms": 2.411,
+          "pairs_per_second": 414.7
+        },
+        {
+          "batch_size": 32,
+          "pairs": 64,
+          "latency_ms": 219.603,
+          "per_pair_ms": 3.431,
+          "pairs_per_second": 291.43
+        }
+      ],
+      "single_candidate_latency": {
+        "ok": true,
+        "samples": 16,
+        "latency_ms_p50": 3.039,
+        "latency_ms_p95": 3.355,
+        "latency_ms_mean": 3.074,
+        "total_ms": 49.19,
+        "stats": {
+          "scored_pairs": 274,
+          "last_call": {
+            "num_pairs": 1,
+            "batches": 1,
+            "batch_size": 1,
+            "elapsed_ms": 2.956
+          },
+          "vmhwm_bytes": 2781462528,
+          "vmrss_bytes": 2132340736,
+          "gpu_memory_allocated_bytes": 564131840,
+          "gpu_peak_memory_allocated_bytes": 777797120,
+          "gpu_memory_reserved_bytes": 880803840
+        },
+        "id": 7
+      },
+      "query_pool_20_latency": {
+        "samples": 15,
+        "p50_ms": 50.257,
+        "p95_ms": 75.404,
+        "mean_ms": 45.329
+      },
+      "stats": {
+        "scored_pairs": 574,
+        "last_call": {
+          "num_pairs": 20,
+          "batches": 1,
+          "batch_size": 32,
+          "elapsed_ms": 45.425
+        },
+        "vmhwm_bytes": 2781462528,
+        "vmrss_bytes": 2132381696,
+        "gpu_memory_allocated_bytes": 564131840,
+        "gpu_peak_memory_allocated_bytes": 777797120,
+        "gpu_memory_reserved_bytes": 880803840
+      }
+    },
+    "cpu": {
+      "description": {
+        "provider": "local_transformers",
+        "task": "reranker",
+        "model_id": "BAAI/bge-reranker-base",
+        "model_revision": "2cfc18c9415c912f9d8155881c133215df768a70",
+        "model_path": "/home/blue/.cache/huggingface/hub/models--BAAI--bge-reranker-base/snapshots/2cfc18c9415c912f9d8155881c133215df768a70",
+        "device": "cpu",
+        "dtype": "float32",
+        "max_length": 512,
+        "batch_size": 4,
+        "local_files_only": true,
+        "external_provider_used": false,
+        "load_seconds": 2.2017,
+        "library": {
+          "torch": "2.15.0+cu132",
+          "transformers": "5.24.1",
+          "cuda_available": true,
+          "cuda_version": "13.2",
+          "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "device_count": 1
+        }
+      },
+      "load_wall_ms": 2998.891,
+      "pairs": 8,
+      "batch_size": 4,
+      "latency_ms": 211.54,
+      "per_pair_ms": 26.442,
+      "pairs_per_second": 37.82,
+      "single_candidate_latency": {
+        "ok": true,
+        "samples": 4,
+        "latency_ms_p50": 33.498,
+        "latency_ms_p95": 35.385,
+        "latency_ms_mean": 33.386,
+        "total_ms": 133.544,
+        "stats": {
+          "scored_pairs": 13,
+          "last_call": {
+            "num_pairs": 1,
+            "batches": 1,
+            "batch_size": 1,
+            "elapsed_ms": 30.912
+          },
+          "vmhwm_bytes": 1809690624,
+          "vmrss_bytes": 1809690624,
+          "gpu_memory_allocated_bytes": 0,
+          "gpu_peak_memory_allocated_bytes": 0,
+          "gpu_memory_reserved_bytes": 0
+        },
+        "id": 4
+      },
+      "stats": {
+        "scored_pairs": 13,
+        "last_call": {
+          "num_pairs": 1,
+          "batches": 1,
+          "batch_size": 1,
+          "elapsed_ms": 30.912
+        },
+        "vmhwm_bytes": 1809690624,
+        "vmrss_bytes": 1809690624,
+        "gpu_memory_allocated_bytes": 0,
+        "gpu_peak_memory_allocated_bytes": 0,
+        "gpu_memory_reserved_bytes": 0
+      }
+    }
+  },
+  "total_benchmark_seconds": 95.713,
+  "limitations": [
+    "本机开发环境测量（单 GPU/单进程），不是生产容量或 SLA 结论。",
+    "pilot 仅 287 个 block 文本；index scale 行由 embedding 复制构造，仅用于索引构建/查询成本测量。",
+    "embedding/reranker 延迟为本地 worker 进程内测量；端到端检索另含进程通信与业务逻辑开销。",
+    "模型许可来自 Hugging Face 元数据快照，生产部署前仍需法务/数据策略复核。"
+  ]
+}

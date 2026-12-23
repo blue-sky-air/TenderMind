@@ -11,6 +11,8 @@ from typing import Literal
 
 from app.schemas.document import DataPolicy, Document
 
+ExternalProcessingTarget = Literal["mineru", "llm", "embedding", "reranker"]
+
 
 class ExternalProcessingDenied(PermissionError):
     """Raised before any network call when external processing is not allowed."""
@@ -27,7 +29,7 @@ class ExternalProcessingDenied(PermissionError):
 def ensure_external_processing_allowed(
     subject: Document | DataPolicy,
     *,
-    target: Literal["mineru", "llm"],
+    target: ExternalProcessingTarget,
 ) -> None:
     """Fail closed unless the subject explicitly allows external processing."""
 

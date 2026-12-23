@@ -16,6 +16,7 @@ x-backend-env: &backend-env
   DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-tendermind}:${POSTGRES_PASSWORD:-tendermind_dev_password}@postgres:5432/${POSTGRES_DB:-tendermind}
   UPLOAD_DIR: /app/data/uploads
   MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-52428800}
+  MAX_PDF_PAGES: ${MAX_PDF_PAGES:-500}
   CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
   LLM_BASE_URL: ${LLM_BASE_URL:-}
   LLM_API_KEY: ${LLM_API_KEY:-}

@@ -9,7 +9,10 @@ from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
+import pdfplumber
 from fastapi import UploadFile
+from pdfminer.pdfdocument import PDFEncryptionError
+from pdfminer.pdfpage import PDFPage
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -41,6 +44,54 @@ def _safe_file_name(raw_name: str | None) -> str:
 def _check_pdf_name(file_name: str) -> None:
     if not file_name or Path(file_name).suffix.lower() != ".pdf":
         raise UnprocessableError("invalid_file_type", "仅支持上传扩展名为 .pdf 的 PDF 文件")
+
+
+def _is_encryption_error(exc: BaseException) -> bool:
+    """Detect PDF password/encryption errors wrapped by pdfplumber/pdfminer."""
+    seen: set[int] = set()
+    pending: list[BaseException] = [exc]
+    while pending:
+        current = pending.pop()
+        if id(current) in seen:
+            continue
+        seen.add(id(current))
+        if isinstance(current, PDFEncryptionError):
+            return True
+        if current.__cause__ is not None:
+            pending.append(current.__cause__)
+        if current.__context__ is not None:
+            pending.append(current.__context__)
+        pending.extend(arg for arg in current.args if isinstance(arg, BaseException))
+    return False
+
+
+def _preflight_pdf(path: Path, *, max_pages: int) -> int:
+    """Open the staged PDF and enforce structural/resource checks before storage."""
+    try:
+        with pdfplumber.open(str(path)) as pdf:
+            if getattr(pdf.doc, "encryption", None) is not None:
+                raise UnprocessableError("pdf_encrypted", "暂不支持上传加密的 PDF 文件")
+            page_count = 0
+            for _page in PDFPage.create_pages(pdf.doc):
+                page_count += 1
+                if page_count > max_pages:
+                    raise UnprocessableError(
+                        "pdf_too_many_pages",
+                        f"PDF 页数超过上限 {max_pages} 页",
+                        details={"max_pages": max_pages},
+                    )
+    except UnprocessableError:
+        raise
+    except Exception as exc:
+        if _is_encryption_error(exc):
+            raise UnprocessableError(
+                "pdf_encrypted",
+                "暂不支持上传加密的 PDF 文件",
+            ) from exc
+        raise UnprocessableError("invalid_pdf", "文件内容不是可读取的 PDF") from exc
+    if page_count == 0:
+        raise UnprocessableError("pdf_zero_pages", "PDF 文件不包含任何页面")
+    return page_count
 
 
 def list_documents(session: Session, project_id: str) -> list[Document]:
@@ -106,6 +157,8 @@ def upload_document(
                 details={"document_id": existing.id, "sha256": sha256},
             )
 
+        page_count = _preflight_pdf(temp_path, max_pages=settings.max_pdf_pages)
+
         document_id = f"doc_{uuid4().hex}"
         final_path = project_dir / f"{document_id}.pdf"
         os.replace(temp_path, final_path)
@@ -125,7 +178,7 @@ def upload_document(
             sha256=sha256,
             size_bytes=total_bytes,
             storage_path=storage_path,
-            page_count=None,
+            page_count=page_count,
             parse_status=ParseStatus.uploaded,
             created_at=timestamp,
         )

@@ -67,6 +67,7 @@ def test_upload_pdf_validates_policy_and_saves_file(
     assert document["external_processing_allowed"] is False
     assert document["parse_status"] == "uploaded"
     assert document["size_bytes"] == len(file_bytes)
+    assert document["page_count"] == 1
     assert len(document["sha256"]) == 64
 
     stored = upload_dir / project_id / f"{document['id']}.pdf"
@@ -81,6 +82,90 @@ def test_upload_pdf_validates_policy_and_saves_file(
     listed = client.get(f"/api/v1/projects/{project_id}/documents")
     assert listed.status_code == 200
     assert [item["id"] for item in listed.json()] == [document["id"]]
+
+
+def test_upload_rejects_corrupt_encrypted_and_zero_page_pdfs_without_residue(
+    client: TestClient,
+    upload_dir: Path,
+) -> None:
+    project = create_project(client)
+    project_id = project["id"]
+    project_dir = upload_dir / project_id
+
+    cases = [
+        ("header-only.pdf", b"%PDF-1.4\n%%EOF\n", "invalid_pdf"),
+        (
+            "truncated.pdf",
+            b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\n",
+            "invalid_pdf",
+        ),
+        ("encrypted.pdf", pdf_bytes("encrypted", encrypted_password="secret"), "pdf_encrypted"),
+        (
+            "encrypted-empty-password.pdf",
+            pdf_bytes("encrypted-empty", encrypted_password=""),
+            "pdf_encrypted",
+        ),
+        ("zero-pages.pdf", pdf_bytes("zero-pages", pages=0), "pdf_zero_pages"),
+    ]
+    for file_name, content, expected_code in cases:
+        response = upload_document(
+            client,
+            project_id,
+            file_name=file_name,
+            content=content,
+        )
+        assert response.status_code == 422, (file_name, response.text)
+        assert response.json()["code"] == expected_code, (file_name, response.json())
+        assert not project_dir.exists() or list(project_dir.iterdir()) == []
+
+    assert client.get(f"/api/v1/projects/{project_id}/documents").json() == []
+
+    accepted = upload_document(
+        client,
+        project_id,
+        file_name="valid-after-failures.pdf",
+        content=pdf_bytes("valid-after-failures"),
+    )
+    assert accepted.status_code == 201, accepted.text
+    assert accepted.json()["page_count"] == 1
+    assert [path.name for path in project_dir.iterdir()] == [f"{accepted.json()['id']}.pdf"]
+
+
+def test_upload_enforces_configurable_pdf_page_limit(
+    test_database_url: str,
+    upload_dir: Path,
+) -> None:
+    limited_settings = make_settings(
+        test_database_url,
+        upload_dir / "page-limit",
+        max_pdf_pages=2,
+    )
+    limited_app = create_app(settings=limited_settings)
+    with TestClient(limited_app) as limited_client:
+        project = create_project(limited_client)
+        project_id = project["id"]
+        project_dir = limited_settings.resolved_upload_dir / project_id
+
+        oversized = upload_document(
+            limited_client,
+            project_id,
+            file_name="three-pages.pdf",
+            content=pdf_bytes("three-pages", pages=3),
+        )
+        assert oversized.status_code == 422
+        assert oversized.json()["code"] == "pdf_too_many_pages"
+        assert oversized.json()["details"] == {"max_pages": 2}
+        assert not project_dir.exists() or list(project_dir.iterdir()) == []
+        assert limited_client.get(f"/api/v1/projects/{project_id}/documents").json() == []
+
+        at_limit = upload_document(
+            limited_client,
+            project_id,
+            file_name="two-pages.pdf",
+            content=pdf_bytes("two-pages", pages=2),
+        )
+        assert at_limit.status_code == 201, at_limit.text
+        assert at_limit.json()["page_count"] == 2
 
 
 def test_upload_requires_note_when_external_processing_allowed(client: TestClient) -> None:

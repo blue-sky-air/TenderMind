@@ -40,6 +40,7 @@ class Settings(BaseSettings):
     # Local file storage / uploads / API
     upload_dir: Path = Path("data/uploads")
     max_upload_bytes: int = Field(default=50 * 1024 * 1024, gt=0)
+    max_pdf_pages: int = Field(default=500, gt=0)
     cors_origins: str = "http://localhost:3000"
 
     # OpenAI-compatible LLM provider (configured via environment, never hardcoded)

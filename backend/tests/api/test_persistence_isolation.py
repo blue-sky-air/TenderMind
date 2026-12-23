@@ -125,13 +125,14 @@ def test_postgres_schema_tables_constraints_and_active_job_index(
         "tasks",
         "analysis_jobs",
         "provider_runs",
+        "retrieval_diagnostics",
     }
     assert required <= tables
     assert "alembic_version" in tables
 
     with engine.connect() as connection:
         version = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
-        assert version == "0002_risk_status"
+        assert version == "0003_retrieval_diagnostics"
 
     risk_columns = {column["name"] for column in inspector.get_columns("risks")}
     assert {"status", "status_note", "status_updated_at"} <= risk_columns

@@ -10,18 +10,24 @@
 data/seed/
 ├── .gitignore                      # 排除真实 PDF 原始文件（许可/合规待确认）
 ├── README.md                       # 本文件
-├── tenders/                        # 真实公开招标文件
-│   ├── manifest.json               # 8 份真实招标文件的元数据、URL、SHA-256、policy
-│   └── raw/                        # 8 份真实招标 PDF（本地存在，默认不入库）
-│       └── .gitkeep
-├── materials/                      # 企业材料
-│   ├── real/                       # 5 份真实企业材料
+├── tenders/                        # 招标文件（按真实/合成分类，文件名带 real_/synthetic_ 前缀）
+│   ├── manifest.json               # 10 份真实招标文件的元数据、URL、SHA-256、policy
+│   ├── real/                       # 真实招标 PDF（本地存在，默认不入库），命名 real_tender-<编号>_<日期>_<简称>.pdf
+│   └── synthetic/                  # 合成招标文件（当前无样本，预留）
+├── materials/                      # 企业材料（按真实/合成分类；真实材料一家企业一个文件夹）
+│   ├── real/                       # 8 份真实企业材料，命名 real_material-<编号>_*.pdf
 │   │   ├── manifest.json           # 元数据、URL、合规说明
 │   │   ├── .gitkeep
-│   │   └── *.pdf                   # 本地存在，默认不入库
-│   └── synthetic/                  # 9 份明确标记的合成企业演示材料（已入库）
+│   │   ├── guangzhou-no3-municipal/          # 广州市第三市政工程有限公司（material_real_001）
+│   │   ├── beijing-daxing-prequalifying-list/ # 北京大兴公示附件·多家申请人名单（002）
+│   │   ├── beijing-ggzy-prequalifying-list/   # 北京 ggzy 公示附件·多家申请人名单（003）
+│   │   ├── linqiao-construction/     # 立乔建设集团有限公司（004）
+│   │   ├── spdb/                     # 浦发银行 2024 年报（005）
+│   │   ├── shanghai-zhiji/           # 上海之几信息科技有限公司（006 中标通知书 + 007 小微声明函）
+│   │   └── suzhou-z01-candidates/    # 苏地Z01评标公示·3家候选人（008）
+│   └── synthetic/                  # 9 份明确标记的合成企业演示材料（已入库，同一家虚拟企业）
 │       ├── manifest.json           # synthetic=true、虚构事实、哈希与测试目的
-│       └── synthetic_*.pdf
+│       └── xinglan-zhisuan-demo/   # 星澜智算科技（演示）有限公司 synthetic_*.pdf
 └── annotations/                    # 评测标注
     ├── tender_001/
     │   ├── requirements.json       # tender_001 的 25 条人工标注要求
@@ -34,13 +40,13 @@ data/seed/
 约定：
 
 - 三个 `manifest.json` 的 `local_path` 均相对 `data/seed/`。
-- 真实原始 PDF（`tenders/raw/*.pdf`、`materials/real/*.pdf`）因为再分发许可未明示或含公开主体信息，**只保存在本地并由 `data/seed/.gitignore` 排除，不提交 Git**；其他工作区可按 manifest 的 URL 重新下载并校验 SHA-256。
+- 真实原始 PDF（`tenders/real/**/*.pdf`、`materials/real/**/*.pdf`）因为再分发许可未明示或含公开主体信息，**只保存在本地并由 `data/seed/.gitignore` 排除，不提交 Git**；其他工作区可按 manifest 的 URL 重新下载并校验 SHA-256（manifest 的 `local_path` 已更新为新路径/文件名）。
 - 合成 PDF、三个 manifest 和 `annotations/` 下的标注文件提交入库。
 - 原 `excerpts/` 只有说明性占位文件、没有实际摘录，已移除；标注原文片段统一保存在 `annotations/*/requirements.json` 的 `source_text` 中。
 
-## 2. 真实公开招标文件（8 份）
+## 2. 真实公开招标文件（10 份）
 
-全部位于 `data/seed/tenders/raw/`（本地忽略）。其中 `tender_001`~`tender_003` 为初始 3 份，`tender_004`/`006`/`007`/`008`/`010` 为 2026-12-21 扩充的 5 份。精确 URL、公告日期、文件特征与再分发说明见 `tenders/manifest.json`。
+全部位于 `data/seed/tenders/real/`（本地忽略，文件名以 `real_` 开头标明真实性；合成招标文件预留 `tenders/synthetic/`，当前无样本）。其中 `tender_001`~`tender_003` 为初始 3 份，`tender_004`/`006`/`007`/`008`/`010` 为 2026-12-21 扩充的 5 份，`tender_011`/`012` 为 2026-12-23 配对调研新增。精确 URL、公告日期、文件特征与再分发说明见 `tenders/manifest.json`。
 
 | document_id | 场景 | 标题 | 页数 | 大小(bytes) | SHA-256 |
 |---|---|---|---:|---:|---|
@@ -52,6 +58,8 @@ data/seed/
 | `tender_007` | 货物 / AIGC 教学平台 | 中南大学 AIGC 教学平台项目招标文件 | 104 | 986,331 | `ee013b0d186b7db87c568da66f229c96578ba12682682bbe98ae8698d8fc3abb` |
 | `tender_008` | 货物 / 医疗设备（示范文本） | 安徽医科大超声仪采购项目招标文件 | 68 | 581,009 | `75081836854463cbec1297628d48e03f8ff31bbf939fc44de9a9ce01a248eb11` |
 | `tender_010` | 货物 / 评分细则密集 | 上海市评分细则密集样本招标文件 | 31 | 1,072,365 | `ae9b200554c2a9788f87ef1effca5a4f12b4cbf90a169abdc55a3dd816e75afb` |
+| `tender_011` | 服务 / 医疗信息化系统 | 常州市第一人民医院教育教学管理系统项目招标文件（JSZC-320400-JZCG-G2026-0333，废标后以 0408 重招，与 material_real_006/007 配对） | 80 | 2,711,859 | `55816c43b63b44515a2431277b402d7661a2e4d7f78e2fda5508a479989adc0d` |
+| `tender_012` | 工程 / 设计服务 | 数智科创城G区方案设计、初步设计、施工图设计及后续服务招标文件（A3300000090010871001001） | 138 | 1,207,630 | `199c5152f93d806814b32531d9b7794ada7f02642837db18271f1e717fa1252c` |
 
 主要来源与获取说明：
 
@@ -68,23 +76,26 @@ data/seed/
 
 ## 3. 企业材料
 
-### 3.1 真实企业材料（5 份，`committed_to_git=false`）
+### 3.1 真实企业材料（8 份，`committed_to_git=false`）
 
-全部位于 `data/seed/materials/real/`（本地忽略），精确 URL、哈希、合规说明见 `materials/real/manifest.json`：
+全部位于 `data/seed/materials/real/<企业或来源-slug>/`（本地忽略，一家企业一个文件夹，文件名以 `real_` 开头），精确 URL、哈希、合规说明见 `materials/real/manifest.json`：
 
-| document_id | 类型 | 说明 | 页数 | 大小(bytes) |
-|---|---|---|---:|---:|
-| `material_real_001` | 中标候选人公示信息表 | 东莞公共资源交易中心附件 | 2 | 78,607 |
-| `material_real_002` | 中标候选人公示附件 | 北京市大兴区政府网站附件 | 7 | 150,571 |
-| `material_real_003` | 中标候选人公示附件 | 北京市公共资源交易平台附件 | 7 | 159,200 |
-| `material_real_004` | 中标候选人公示信息表 | 公共资源交易公示附件（百度智能云 CDN） | 3 | 107,753 |
-| `material_real_005` | 上市公司年度报告（含审计报告） | 上海证券交易所浦发银行 2024 年报 | 444 | 39,565,794 |
+| document_id | 企业文件夹 | 类型 | 说明 | 页数 | 大小(bytes) |
+|---|---|---|---|---:|---:|
+| `material_real_001` | `guangzhou-no3-municipal/`（广州市第三市政工程有限公司） | 中标候选人公示信息表 | 东莞公共资源交易中心附件 | 2 | 78,607 |
+| `material_real_002` | `beijing-daxing-prequalifying-list/`（多家申请人名单） | 中标候选人公示附件 | 北京市大兴区政府网站附件 | 7 | 150,571 |
+| `material_real_003` | `beijing-ggzy-prequalifying-list/`（多家申请人名单） | 中标候选人公示附件 | 北京市公共资源交易平台附件 | 7 | 159,200 |
+| `material_real_004` | `linqiao-construction/`（立乔建设集团有限公司） | 中标候选人公示信息表 | 公共资源交易公示附件（百度智能云 CDN） | 3 | 107,753 |
+| `material_real_005` | `spdb/`（浦发银行） | 上市公司年度报告（含审计报告） | 上海证券交易所浦发银行 2024 年报 | 444 | 39,565,794 |
+| `material_real_006` | `shanghai-zhiji/`（上海之几信息科技有限公司） | 中标通知书 | 江苏政采云附件，¥168.5万，与 tender_011 同项目配对 | 1 | 94,083 |
+| `material_real_007` | `shanghai-zhiji/`（上海之几信息科技有限公司） | 小微企业声明函 | 随中标公告公示的投标文件附件，与 tender_011 配对 | 1 | 136,457 |
+| `material_real_008` | `suzhou-z01-candidates/`（鸿灌环境/江苏成章/中天建设 3家） | 评标结果公示 | 苏州公共资源交易平台附件 | 4 | 176,903 |
 
 > 合规提示：真实企业公示信息/上市公司年报含公开主体信息；仅用于内部研究与展示评测，外发或再分发前须重新评估合规要求；真实分析仍需逐份勾选“允许外部处理”。其中 `material_real_005` 约 38MB，仍只保存在本地，不入 Git。
 
 ### 3.2 合成企业材料（9 份，`synthetic: true`）
 
-全部位于 `data/seed/materials/synthetic/`，已提交入库。每份 PDF 同时具有：
+全部位于 `data/seed/materials/synthetic/xinglan-zhisuan-demo/`（同一家虚拟企业一个文件夹，文件名以 `synthetic_` 开头），已提交入库。每份 PDF 同时具有：
 
 - 文件名以 `synthetic_` 开头；
 - PDF 内可见水印 `合成演示材料 | SYNTHETIC`、顶部红字 `SYNTHETIC | 合成演示材料 | 非真实文件`、页脚 `synthetic: true`；

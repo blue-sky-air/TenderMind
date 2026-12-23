@@ -2,8 +2,8 @@
 """Validate TenderMind EXP-01 seed dataset.
 
 Checks the semantic seed layout under data/seed/:
-- tenders/manifest.json + 8 real public tender PDFs (ignored locally)
-- materials/real/manifest.json + 5 real public enterprise-material PDFs (ignored locally)
+- tenders/manifest.json + 10 real public tender PDFs under tenders/real/ (ignored locally)
+- materials/real/manifest.json + 8 real public enterprise-material PDFs (ignored locally, one enterprise folder each)
 - materials/synthetic/manifest.json + 9 tracked synthetic PDFs
 - annotations/tender_001/{requirements,matching_cases}.json
 - annotations/tender_004/{requirements,matching_cases}.json
@@ -215,7 +215,7 @@ def validate_manifest(
 
         local_path = entry.get("local_path", "")
         expected_prefix = {
-            "tender": "tenders/raw/",
+            "tender": "tenders/real/",
             "real_material": "materials/real/",
             "synthetic_material": "materials/synthetic/",
         }[kind]

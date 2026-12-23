@@ -23,6 +23,8 @@ from reportlab.pdfgen import canvas
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT_DIR = ROOT / "data" / "seed" / "materials" / "synthetic"
+# 一家虚拟企业一个文件夹（星澜智算演示）；manifest.json 仍放在 OUT_DIR 下。
+PDF_DIR = OUT_DIR / "xinglan-zhisuan-demo"
 FONT = "STSong-Light"
 
 COMPANY = "星澜智算科技（演示）有限公司"
@@ -672,7 +674,7 @@ def build_materials() -> list[dict]:
     ]
 
     for spec in specs:
-        path = OUT_DIR / spec["filename"]
+        path = PDF_DIR / spec["filename"]
         spec["builder"](path)
         pages = 1
         materials.append(
@@ -683,7 +685,7 @@ def build_materials() -> list[dict]:
                 "origin": "synthetic",
                 "title": spec["title"],
                 "file_name": spec["filename"],
-                "local_path": f"materials/synthetic/{spec['filename']}",
+                "local_path": f"materials/synthetic/xinglan-zhisuan-demo/{spec['filename']}",
                 "announcement_url": None,
                 "download_url": None,
                 "retrieved_at": GENERATED_AT,
@@ -711,7 +713,7 @@ def build_materials() -> list[dict]:
 
 
 def main() -> None:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
     pdfmetrics.registerFont(UnicodeCIDFont(FONT))
     materials = build_materials()
     payload = {

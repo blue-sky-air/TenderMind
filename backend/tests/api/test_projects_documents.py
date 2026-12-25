@@ -263,3 +263,65 @@ def test_upload_rejects_invalid_files_size_and_duplicates(
     missing_project = upload_document(client, "proj_missing")
     assert missing_project.status_code == 404
     assert missing_project.json()["code"] == "project_not_found"
+
+
+def test_auto_material_type_classification_and_manual_correction(
+    client: TestClient,
+) -> None:
+    project = create_project(client)
+    project_id = project["id"]
+
+    # Text-layer keywords drive auto-detection (ISO9001 certificate text).
+    detected = upload_document(
+        client,
+        project_id,
+        file_name="iso9001-certificate.pdf",
+        content=pdf_bytes("ISO9001 certificate quality management"),
+        document_role="enterprise_material",
+        material_type_auto=True,
+    )
+    assert detected.status_code == 201, detected.text
+    body = detected.json()
+    assert body["material_type"] == "certification"
+    assert body["classification_status"] == "auto_detected"
+    assert body["material_type_confidence"] is not None
+    assert body["material_type_confidence"] > 0.5
+    assert "iso9001" in body["classification_signals"]
+
+    # No recognizable keywords -> other + auto_unknown warning state.
+    unknown = upload_document(
+        client,
+        project_id,
+        file_name="mystery.pdf",
+        content=pdf_bytes("plain generic content"),
+        document_role="enterprise_material",
+        material_type_auto=True,
+    )
+    assert unknown.status_code == 201, unknown.text
+    unknown_body = unknown.json()
+    assert unknown_body["material_type"] == "other"
+    assert unknown_body["classification_status"] == "auto_unknown"
+    assert unknown_body["material_type_confidence"] == 0.0
+
+    # Manual correction clears classification metadata.
+    corrected = client.patch(
+        f"/api/v1/projects/{project_id}/documents/{unknown_body['id']}",
+        json={"material_type": "financial_document"},
+    )
+    assert corrected.status_code == 200, corrected.text
+    assert corrected.json()["material_type"] == "financial_document"
+    assert corrected.json()["classification_status"] is None
+    assert corrected.json()["material_type_confidence"] is None
+    assert corrected.json()["classification_signals"] == []
+
+    # Tender documents cannot be retyped.
+    tender = upload_document(
+        client, project_id, file_name="tender2.pdf", content=pdf_bytes("tender2")
+    )
+    assert tender.status_code == 201, tender.text
+    rejected = client.patch(
+        f"/api/v1/projects/{project_id}/documents/{tender.json()['id']}",
+        json={"material_type": "other"},
+    )
+    assert rejected.status_code == 422
+    assert rejected.json()["code"] == "invalid_document_role"

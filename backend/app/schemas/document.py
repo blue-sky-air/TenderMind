@@ -43,6 +43,11 @@ class Document(DataPolicy):
     file_type: Literal["pdf"] = "pdf"
     document_role: DocumentRole
     material_type: MaterialType | None = None
+    # Automatic material-type recognition at upload (local text-layer rules).
+    # Null for manually typed uploads and tender documents.
+    material_type_confidence: float | None = Field(default=None, ge=0.0, le=1.0)
+    classification_status: Literal["auto_detected", "auto_uncertain", "auto_unknown"] | None = None
+    classification_signals: list[str] = Field(default_factory=list)
     sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
     size_bytes: int = Field(ge=0)
     storage_path: str = Field(min_length=1)

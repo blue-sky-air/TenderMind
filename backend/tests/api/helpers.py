@@ -165,6 +165,7 @@ def upload_document(
     data_origin: str = "synthetic",
     document_role: str = "tender",
     material_type: str | None = None,
+    material_type_auto: bool = False,
     external_processing_allowed: bool = False,
     external_processing_note: str | None = "合成测试材料，默认禁止外发。",
 ):
@@ -177,6 +178,8 @@ def upload_document(
         data["external_processing_note"] = external_processing_note
     if material_type is not None:
         data["material_type"] = material_type
+    if material_type_auto:
+        data["material_type_auto"] = "true"
     return client.post(
         f"/api/v1/projects/{project_id}/documents",
         data=data,

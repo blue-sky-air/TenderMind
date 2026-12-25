@@ -60,7 +60,7 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
   const [dataOrigin, setDataOrigin] = useState<DataOrigin>("user_upload");
   const [externalAllowed, setExternalAllowed] = useState(false);
   const [externalNote, setExternalNote] = useState("");
-  const [materialType, setMaterialType] = useState<MaterialType>("business_license");
+  const [materialType, setMaterialType] = useState<MaterialType | "auto">("auto");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [queue, setQueue] = useState<QueueEntry[]>([]);
@@ -125,7 +125,9 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
       external_processing_allowed: externalAllowed,
       external_processing_note: externalNote.trim().length > 0 ? externalNote.trim() : null,
       document_role: role,
-      material_type: role === "enterprise_material" ? materialType : null,
+      material_type:
+        role === "enterprise_material" && materialType !== "auto" ? materialType : null,
+      material_type_auto: role === "enterprise_material" && materialType === "auto",
     };
 
     const entries: QueueEntry[] = files.map((item) => ({
@@ -258,13 +260,22 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
             <Select
               id={materialId}
               value={materialType}
-              onValueChange={(value) => setMaterialType(value as MaterialType)}
-              options={MATERIAL_TYPE_OPTIONS.map((type) => ({
-                value: type,
-                label: MATERIAL_TYPE_LABELS[type],
-              }))}
+              onValueChange={(value) => setMaterialType(value as MaterialType | "auto")}
+              options={[
+                { value: "auto", label: "自动识别（推荐，批量上传）" },
+                ...MATERIAL_TYPE_OPTIONS.map((type) => ({
+                  value: type,
+                  label: MATERIAL_TYPE_LABELS[type],
+                })),
+              ]}
               className="mt-1.5"
             />
+            {materialType === "auto" ? (
+              <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
+                按文件文本内容自动判断类型；识别不出的归为「其他」并在列表中提醒，可手动修改。
+                扫描件无文本层时无法识别，请上传后核对。
+              </p>
+            ) : null}
           </div>
         ) : null}
 
@@ -377,13 +388,34 @@ function DocumentCard({
   mode,
   onPreview,
   onRequestDelete,
+  onUpdateMaterialType,
 }: {
   document: Document;
   mode: "api" | "demo";
   onPreview?: (document: Document) => void;
   onRequestDelete?: (document: Document) => void;
+  onUpdateMaterialType?: (document: Document, materialType: MaterialType) => Promise<void>;
 }) {
   const parseMeta = PARSE_STATUS_META[document.parse_status];
+  const [changingType, setChangingType] = useState(false);
+  const [typeChangeError, setTypeChangeError] = useState<string | null>(null);
+  const classification = document.classification_status;
+  const confidencePct =
+    document.material_type_confidence != null
+      ? Math.round(document.material_type_confidence * 100)
+      : null;
+  const handleTypeChange = async (value: string) => {
+    if (!onUpdateMaterialType || document.material_type === value) return;
+    setChangingType(true);
+    setTypeChangeError(null);
+    try {
+      await onUpdateMaterialType(document, value as MaterialType);
+    } catch (error) {
+      setTypeChangeError(errorMessage(error));
+    } finally {
+      setChangingType(false);
+    }
+  };
   return (
     <article
       data-testid={`document-${document.id}`}
@@ -442,6 +474,68 @@ function DocumentCard({
           外发说明：{document.external_processing_note}
         </p>
       ) : null}
+      {classification ? (
+        <div
+          className={cn(
+            "mt-2 rounded-lg border px-2.5 py-2 text-xs leading-relaxed",
+            classification === "auto_detected"
+              ? "border-line bg-surface/60 text-ink-muted"
+              : "border-warn/35 bg-warn/[0.06] text-warn",
+          )}
+        >
+          {classification === "auto_unknown" ? (
+            <span>未识别到材料类型，已归为「其他」，请在下方手动确认类型。</span>
+          ) : classification === "auto_uncertain" ? (
+            <span>
+              自动识别置信度较低
+              {confidencePct != null ? `（${confidencePct}%）` : ""}，暂定为「
+              {document.material_type ? MATERIAL_TYPE_LABELS[document.material_type] : "其他"}
+              」，请核对是否正确。
+            </span>
+          ) : (
+            <span>
+              自动识别为「
+              {document.material_type ? MATERIAL_TYPE_LABELS[document.material_type] : "其他"}」
+              {confidencePct != null ? `（置信度 ${confidencePct}%）` : ""}。
+            </span>
+          )}
+          {document.classification_signals && document.classification_signals.length > 0 ? (
+            <span className="mt-0.5 block text-ink-faint">
+              依据：{document.classification_signals.join("、")}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      {mode === "api" &&
+      document.document_role === "enterprise_material" &&
+      onUpdateMaterialType ? (
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <Label htmlFor={`material-type-${document.id}`} className="text-xs">
+            材料类型
+          </Label>
+          <Select
+            id={`material-type-${document.id}`}
+            value={document.material_type ?? "other"}
+            onValueChange={(value) => void handleTypeChange(value)}
+            disabled={changingType}
+            options={MATERIAL_TYPE_OPTIONS.map((type) => ({
+              value: type,
+              label: MATERIAL_TYPE_LABELS[type],
+            }))}
+            className="w-36"
+          />
+          {changingType ? (
+            <span className="text-xs text-ink-faint">保存中…</span>
+          ) : (
+            <span className="text-xs text-ink-faint">选错可直接改，分析开始后不能改</span>
+          )}
+          {typeChangeError ? (
+            <span role="alert" className="text-xs text-risk">
+              {typeChangeError}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       <p className="mt-2 text-xs text-ink-faint">
         上传于 {formatTimestamp(document.created_at)}
       </p>
@@ -482,12 +576,14 @@ export function DocumentPanel({
   onUpload,
   onRefresh,
   onDelete,
+  onUpdateMaterialType,
 }: {
   documents: Document[];
   mode: "api" | "demo";
   onUpload?: (file: File, metadata: DocumentUploadMetadata) => Promise<void>;
   onRefresh?: () => Promise<void>;
   onDelete?: (documentId: string, cascade: boolean) => Promise<void>;
+  onUpdateMaterialType?: (documentId: string, materialType: MaterialType) => Promise<void>;
 }) {
   const [refreshing, setRefreshing] = useState(false);
   const [refreshError, setRefreshError] = useState<string | null>(null);
@@ -667,6 +763,11 @@ export function DocumentPanel({
                   }
                   onRequestDelete={
                     mode === "api" && onDelete ? openDeleteDialog : undefined
+                  }
+                  onUpdateMaterialType={
+                    mode === "api" && onUpdateMaterialType
+                      ? (item, materialType) => onUpdateMaterialType(item.id, materialType)
+                      : undefined
                   }
                 />
               ))

@@ -11,7 +11,7 @@ from pydantic import ValidationError
 
 from app.api.deps import AppSettings, DbSession
 from app.core.errors import UnprocessableError, validation_error_details
-from app.schemas.api import DocumentUploadMetadata
+from app.schemas.api import DocumentMaterialTypeUpdate, DocumentUploadMetadata
 from app.schemas.document import Document
 from app.schemas.enums import DataOrigin, DocumentRole
 from app.services.projects import documents as document_service
@@ -27,7 +27,12 @@ def _build_upload_metadata(
     external_processing_allowed: bool,
     external_processing_note: str | None,
     material_type: str | None,
+    material_type_auto: bool = False,
 ) -> DocumentUploadMetadata:
+    # ``auto`` is a transport-only sentinel: server-side auto-classification.
+    auto = material_type_auto or material_type == "auto"
+    if material_type == "auto":
+        material_type = None
     if metadata_json:
         try:
             payload = json.loads(metadata_json)
@@ -45,6 +50,8 @@ def _build_upload_metadata(
                     "errors": [{"loc": ["metadata"], "msg": "object required", "type": "dict"}]
                 },
             )
+        if payload.get("material_type") == "auto":
+            payload = {**payload, "material_type": None, "material_type_auto": True}
         try:
             return DocumentUploadMetadata.model_validate(payload)
         except ValidationError as exc:
@@ -61,6 +68,7 @@ def _build_upload_metadata(
             external_processing_note=external_processing_note or None,
             document_role=document_role,
             material_type=material_type or None,
+            material_type_auto=auto,
         )
     except ValidationError as exc:
         raise UnprocessableError(
@@ -82,6 +90,7 @@ def upload_document(
     external_processing_allowed: Annotated[bool, Form()] = False,
     external_processing_note: Annotated[str | None, Form()] = None,
     material_type: Annotated[str | None, Form()] = None,
+    material_type_auto: Annotated[bool, Form()] = False,
 ) -> Document:
     parsed_metadata = _build_upload_metadata(
         metadata_json=metadata,
@@ -90,6 +99,7 @@ def upload_document(
         external_processing_allowed=external_processing_allowed,
         external_processing_note=external_processing_note,
         material_type=material_type,
+        material_type_auto=material_type_auto,
     )
     return document_service.upload_document(
         session,
@@ -97,6 +107,23 @@ def upload_document(
         project_id=project_id,
         upload=file,
         metadata=parsed_metadata,
+    )
+
+
+@router.patch(
+    "/projects/{project_id}/documents/{document_id}", response_model=Document
+)
+def update_document_material_type(
+    project_id: str,
+    document_id: str,
+    payload: DocumentMaterialTypeUpdate,
+    session: DbSession,
+) -> Document:
+    return document_service.update_material_type(
+        session,
+        project_id=project_id,
+        document_id=document_id,
+        material_type=payload.material_type,
     )
 
 

@@ -8,6 +8,7 @@ import type {
   HealthResponse,
   MatchResult,
   MatchReviewRequest,
+  MaterialType,
   Project,
   ProjectCreateRequest,
   ProjectDetail,
@@ -218,10 +219,24 @@ export async function uploadDocument(
   if (input.metadata.material_type) {
     formData.append("material_type", input.metadata.material_type);
   }
+  if (input.metadata.material_type_auto) {
+    formData.append("material_type_auto", "true");
+  }
   return request<Document>(projectPath(projectId, "/documents"), {
     method: "POST",
     formData,
   });
+}
+
+export async function updateDocumentMaterialType(
+  projectId: string,
+  documentId: string,
+  materialType: MaterialType,
+): Promise<Document> {
+  return request<Document>(
+    projectPath(projectId, `/documents/${encodeURIComponent(documentId)}`),
+    { method: "PATCH", json: { material_type: materialType } },
+  );
 }
 
 export async function createAnalysis(

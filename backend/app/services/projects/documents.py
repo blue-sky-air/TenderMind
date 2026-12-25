@@ -24,7 +24,8 @@ from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.schemas.api import DocumentUploadMetadata
 from app.schemas.document import Document
-from app.schemas.enums import ParseStatus
+from app.schemas.enums import DocumentRole, MaterialType, ParseStatus
+from app.services.projects.classify import classify_material_text
 from app.services.projects.projects import require_project
 from app.services.projects.storage import resolve_document_path, storage_display_path
 
@@ -94,6 +95,30 @@ def _preflight_pdf(path: Path, *, max_pages: int) -> int:
     return page_count
 
 
+def _extract_text_for_classification(path: Path, *, head_pages: int = 10) -> tuple[str, str]:
+    """Best-effort local text-layer extraction for upload-time classification.
+
+    Scanned PDFs yield little/no text; callers treat that as unrecognized
+    (``other`` + warning) rather than failing the upload.
+    """
+    head_parts: list[str] = []
+    rest_parts: list[str] = []
+    try:
+        with pdfplumber.open(str(path)) as pdf:
+            for index, page in enumerate(pdf.pages):
+                text = page.extract_text() or ""
+                if index < head_pages:
+                    head_parts.append(text)
+                else:
+                    rest_parts.append(text)
+                if index >= 60:
+                    break
+    except Exception:  # noqa: BLE001 - classification must never fail an upload
+        logger.warning("material classification text extraction failed", exc_info=True)
+        return "", ""
+    return "\n".join(head_parts), "\n".join(rest_parts)
+
+
 def list_documents(session: Session, project_id: str) -> list[Document]:
     require_project(session, project_id)
     return document_repo.list_document_schemas(session, project_id)
@@ -159,6 +184,23 @@ def upload_document(
 
         page_count = _preflight_pdf(temp_path, max_pages=settings.max_pdf_pages)
 
+        effective_material_type = metadata.material_type
+        classification_confidence: float | None = None
+        classification_status: str | None = None
+        classification_signals: list[str] = []
+        if (
+            metadata.material_type_auto
+            and metadata.document_role == DocumentRole.enterprise_material
+        ):
+            head_text, rest_text = _extract_text_for_classification(temp_path)
+            classification = classify_material_text(
+                head_text, rest_text=rest_text, file_name=file_name
+            )
+            effective_material_type = classification.material_type
+            classification_confidence = classification.confidence
+            classification_status = classification.status
+            classification_signals = list(classification.signals)
+
         document_id = f"doc_{uuid4().hex}"
         final_path = project_dir / f"{document_id}.pdf"
         os.replace(temp_path, final_path)
@@ -171,7 +213,10 @@ def upload_document(
             file_name=file_name,
             file_type="pdf",
             document_role=metadata.document_role,
-            material_type=metadata.material_type,
+            material_type=effective_material_type,
+            material_type_confidence=classification_confidence,
+            classification_status=classification_status,  # type: ignore[arg-type]
+            classification_signals=classification_signals,
             data_origin=metadata.data_origin,
             external_processing_allowed=metadata.external_processing_allowed,
             external_processing_note=metadata.external_processing_note,
@@ -201,6 +246,48 @@ def upload_document(
     finally:
         if temp_path is not None:
             temp_path.unlink(missing_ok=True)
+
+
+def update_material_type(
+    session: Session,
+    *,
+    project_id: str,
+    document_id: str,
+    material_type: MaterialType,
+    now: datetime | None = None,
+) -> Document:
+    """Manually correct a document's material type (e.g. after auto-detection).
+
+    Blocked while an analysis is active or after analysis history exists,
+    because historical results were produced with the previous type.
+    """
+    require_project(session, project_id)
+    row = require_document(session, project_id, document_id)
+    if row.document_role != DocumentRole.enterprise_material.value:
+        raise UnprocessableError(
+            "invalid_document_role", "仅企业材料可以修改材料类型"
+        )
+    active_job = analysis_repo.get_active_job_row(session, project_id)
+    if active_job is not None:
+        raise ConflictError(
+            "analysis_already_active",
+            "项目已有进行中的分析任务，暂不能修改材料类型",
+            details={"analysis_job_id": active_job.id, "status": active_job.status},
+        )
+    if analysis_repo.has_analysis_history(session, project_id):
+        raise ConflictError(
+            "document_in_use",
+            "该项目已产生分析结果，修改材料类型将使历史结果不一致；请删除文档后重新上传",
+            details={"document_id": row.id},
+        )
+    row.material_type = material_type.value
+    row.material_type_confidence = None
+    row.classification_status = None
+    row.classification_signals = []
+    row.updated_at = now or utcnow()
+    session.commit()
+    session.refresh(row)
+    return document_repo.document_to_schema(row)
 
 
 def require_document(session: Session, project_id: str, document_id: str) -> DocumentRow:

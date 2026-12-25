@@ -224,6 +224,30 @@
     "Document": {
       "additionalProperties": false,
       "properties": {
+        "classification_signals": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Classification Signals",
+          "type": "array"
+        },
+        "classification_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "auto_detected",
+                "auto_uncertain",
+                "auto_unknown"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Classification Status"
+        },
         "created_at": {
           "anyOf": [
             {
@@ -286,6 +310,20 @@
             }
           ],
           "default": null
+        },
+        "material_type_confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Material Type Confidence"
         },
         "page_count": {
           "anyOf": [

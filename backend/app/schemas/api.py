@@ -48,14 +48,31 @@ class DocumentUploadMetadata(DataPolicy):
 
     document_role: DocumentRole
     material_type: MaterialType | None = None
+    # When true, the server auto-classifies the material type from the PDF
+    # text layer at upload; unrecognized documents fall back to ``other``.
+    material_type_auto: bool = False
 
     @model_validator(mode="after")
     def _check_role_material_type(self) -> DocumentUploadMetadata:
-        if self.document_role == DocumentRole.enterprise_material and self.material_type is None:
+        if self.document_role == DocumentRole.enterprise_material and (
+            self.material_type is None and not self.material_type_auto
+        ):
             raise ValueError("enterprise_material documents require material_type")
-        if self.document_role == DocumentRole.tender and self.material_type is not None:
+        if self.document_role == DocumentRole.enterprise_material and (
+            self.material_type is not None and self.material_type_auto
+        ):
+            raise ValueError("material_type and material_type_auto are mutually exclusive")
+        if self.document_role == DocumentRole.tender and (
+            self.material_type is not None or self.material_type_auto
+        ):
             raise ValueError("tender documents must not set material_type")
         return self
+
+
+class DocumentMaterialTypeUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    material_type: MaterialType
 
 
 class AnalysisCreateRequest(BaseModel):

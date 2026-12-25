@@ -69,6 +69,11 @@
         }
       ],
       "default": null
+    },
+    "material_type_auto": {
+      "default": false,
+      "title": "Material Type Auto",
+      "type": "boolean"
     }
   },
   "required": [

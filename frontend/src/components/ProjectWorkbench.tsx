@@ -7,6 +7,7 @@ import type {
   DocumentUploadMetadata,
   MatchResult,
   MatchReviewRequest,
+  MaterialType,
   Risk,
   RiskStatusUpdateRequest,
   Task,
@@ -23,6 +24,7 @@ import {
   loadProjectBundle,
   loadProjectResults,
   submitMatchReview,
+  updateDocumentMaterialType,
   updateRiskStatus,
   updateTaskStatus,
   uploadDocument,
@@ -246,6 +248,26 @@ export function ProjectWorkbench({
     [mode, projectId],
   );
 
+  const handleUpdateMaterialType = useCallback(
+    async (documentId: string, materialType: MaterialType) => {
+      if (mode !== "api") {
+        throw new Error("演示模式不支持修改材料类型。");
+      }
+      const updated = await updateDocumentMaterialType(projectId, documentId, materialType);
+      setBundle((current) =>
+        current
+          ? {
+              ...current,
+              documents: current.documents.map((document) =>
+                document.id === updated.id ? updated : document,
+              ),
+            }
+          : current,
+      );
+    },
+    [mode, projectId],
+  );
+
   const handleRefreshDocuments = useCallback(async () => {
     if (mode !== "api") return;
     const docs = await listDocuments(projectId);
@@ -418,6 +440,7 @@ export function ProjectWorkbench({
           onUpload={mode === "api" ? handleUpload : undefined}
           onRefresh={mode === "api" ? handleRefreshDocuments : undefined}
           onDelete={mode === "api" ? handleDeleteDocument : undefined}
+          onUpdateMaterialType={mode === "api" ? handleUpdateMaterialType : undefined}
         />
       }
     />

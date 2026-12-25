@@ -66,6 +66,9 @@ class DocumentRow(Base):
     file_type: Mapped[str] = mapped_column(String(16), nullable=False, default="pdf")
     document_role: Mapped[str] = mapped_column(String(32), nullable=False)
     material_type: Mapped[str | None] = mapped_column(String(64))
+    material_type_confidence: Mapped[float | None] = mapped_column(Float)
+    classification_status: Mapped[str | None] = mapped_column(String(32))
+    classification_signals: Mapped[JSON_LIST] = mapped_column(JSONB, nullable=False, default=list)
     data_origin: Mapped[str] = mapped_column(String(32), nullable=False)
     external_processing_allowed: Mapped[bool] = mapped_column(
         Boolean, nullable=False, default=False

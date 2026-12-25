@@ -100,6 +100,8 @@ export interface DataPolicy {
   external_processing_note: string | null;
 }
 
+export type ClassificationStatus = "auto_detected" | "auto_uncertain" | "auto_unknown";
+
 export interface Document extends DataPolicy {
   id: string;
   project_id: string;
@@ -107,6 +109,9 @@ export interface Document extends DataPolicy {
   file_type: "pdf";
   document_role: DocumentRole;
   material_type: MaterialType | null;
+  material_type_confidence?: number | null;
+  classification_status?: ClassificationStatus | null;
+  classification_signals?: string[];
   sha256: string;
   size_bytes: number;
   storage_path: string;
@@ -293,6 +298,11 @@ export interface AnalysisCreateRequest {
 export interface DocumentUploadMetadata extends DataPolicy {
   document_role: DocumentRole;
   material_type: MaterialType | null;
+  material_type_auto?: boolean;
+}
+
+export interface DocumentMaterialTypeUpdateRequest {
+  material_type: MaterialType;
 }
 
 export interface MatchReviewRequest {

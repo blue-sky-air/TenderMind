@@ -189,6 +189,10 @@ export function documentFileUrl(
   return withQuery;
 }
 
+export async function deleteProject(projectId: string): Promise<void> {
+  await request<void>(projectPath(projectId, ""), { method: "DELETE" });
+}
+
 export async function deleteDocument(
   projectId: string,
   documentId: string,

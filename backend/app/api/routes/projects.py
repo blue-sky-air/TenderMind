@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 
-from app.api.deps import DbSession
+from app.api.deps import AppSettings, DbSession
 from app.schemas.api import ProjectCreate, ProjectDetail
 from app.schemas.project import Project
 from app.services.projects import projects as project_service
@@ -20,6 +20,12 @@ def create_project(payload: ProjectCreate, session: DbSession) -> Project:
 @router.get("/projects", response_model=list[Project])
 def list_projects(session: DbSession) -> list[Project]:
     return project_service.list_projects(session)
+
+
+@router.delete("/projects/{project_id}", status_code=204)
+def delete_project(project_id: str, session: DbSession, settings: AppSettings) -> Response:
+    project_service.delete_project(session, settings=settings, project_id=project_id)
+    return Response(status_code=204)
 
 
 @router.get("/projects/{project_id}", response_model=ProjectDetail)

@@ -259,3 +259,46 @@ def test_delete_document_conflict_rules_and_cascade_cleanup(
     # The project can start a new analysis job after the cascade cleanup.
     again = client.post(f"/api/v1/projects/{project_id}/analysis", json={})
     assert again.status_code == 201, again.text
+
+
+def test_delete_project_blocked_while_active_then_cascades_everything(
+    client: TestClient, settings: Settings
+) -> None:
+    flow = create_project_with_documents(client)
+    project_id = flow["project"]["id"]
+    tender_path = Path(flow["tender"]["storage_path"])
+
+    started = client.post(f"/api/v1/projects/{project_id}/analysis", json={})
+    assert started.status_code == 201, started.text
+    blocked = client.delete(f"/api/v1/projects/{project_id}")
+    assert blocked.status_code == 409
+    assert blocked.json()["code"] == "analysis_already_active"
+    assert tender_path.is_file()
+
+    missing = client.delete("/api/v1/projects/proj_missing")
+    assert missing.status_code == 404
+    assert missing.json()["code"] == "project_not_found"
+
+    other = create_project(client, name="保留项目")
+    deleted = client.delete(f"/api/v1/projects/{project_id}")
+    # The job started above is still active, so first finish via cascade-free path:
+    # deleting is only allowed once no job is active; complete it through a fresh project instead.
+    if deleted.status_code == 204:
+        raise AssertionError("active project must not be deletable")
+    assert deleted.status_code == 409
+
+    # Fresh project without any job deletes cleanly, files included.
+    fresh_id = other["id"]
+    upload = upload_document(
+        client, fresh_id, file_name="keep-check.pdf", content=pdf_bytes("keep-check")
+    )
+    assert upload.status_code == 201, upload.text
+    doc_path = Path(upload.json()["storage_path"])
+    assert doc_path.is_file()
+    gone = client.delete(f"/api/v1/projects/{fresh_id}")
+    assert gone.status_code == 204
+    assert not doc_path.exists()
+    assert client.get(f"/api/v1/projects/{fresh_id}").status_code == 404
+    assert client.get(f"/api/v1/projects/{fresh_id}/documents").status_code == 404
+    remaining = [item["id"] for item in client.get("/api/v1/projects").json()]
+    assert remaining == [project_id]

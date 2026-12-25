@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
+import logging
+import shutil
 from datetime import datetime
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from app.core.errors import NotFoundError
+from app.core.config import Settings
+from app.core.errors import ConflictError, NotFoundError
 from app.core.time import utcnow
 from app.models.tables import AnalysisJobRow, MatchRow, ProjectRow, RiskRow
+from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.repositories import projects as project_repo
 from app.schemas.api import DashboardSummary, ProjectCreate, ProjectDetail
 from app.schemas.project import Project
+
+logger = logging.getLogger("tendermind.projects")
 
 
 def require_project(session: Session, project_id: str) -> ProjectRow:
@@ -44,6 +50,33 @@ def create_project(
 
 def list_projects(session: Session) -> list[Project]:
     return [project_repo.project_to_schema(row) for row in project_repo.list_project_rows(session)]
+
+
+def delete_project(session: Session, *, settings: Settings, project_id: str) -> None:
+    """Delete a project with all its documents, files and analysis results.
+
+    Database rows cascade via FK ``ondelete=CASCADE``; uploaded files under
+    ``<upload_dir>/<project_id>/`` are removed after the row commits.
+    Blocked while an analysis job is active.
+    """
+    row = require_project(session, project_id)
+    active_job = analysis_repo.get_active_job_row(session, project_id)
+    if active_job is not None:
+        raise ConflictError(
+            "analysis_already_active",
+            "项目已有进行中的分析任务，暂不能删除项目",
+            details={"analysis_job_id": active_job.id, "status": active_job.status},
+        )
+    session.delete(row)
+    session.commit()
+
+    try:
+        upload_root = settings.resolved_upload_dir.resolve()
+        project_dir = (upload_root / project_id).resolve()
+        if project_dir.is_relative_to(upload_root) and project_dir.exists():
+            shutil.rmtree(project_dir, ignore_errors=True)
+    except OSError:
+        logger.warning("failed to remove deleted project files from disk")
 
 
 def get_project_detail(session: Session, project_id: str) -> ProjectDetail:

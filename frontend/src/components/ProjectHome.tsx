@@ -15,10 +15,18 @@ import {
   Plus,
   Search,
   ShieldAlert,
+  Trash2,
   X,
 } from "lucide-react";
 import type { DashboardSummary, Project } from "@/lib/types";
-import { createProject, errorCode, errorMessage, getDashboardSummary, listProjects } from "@/lib/api";
+import {
+  createProject,
+  deleteProject,
+  errorCode,
+  errorMessage,
+  getDashboardSummary,
+  listProjects,
+} from "@/lib/api";
 import { demoDashboardSummary, demoProjectDescription, isDemoMode, loadDemoAnalysisBundle } from "@/lib/demo";
 import { bundleFromAnalysis } from "@/lib/demo";
 import { formatTimestamp } from "@/lib/viewModel";
@@ -55,11 +63,13 @@ function ProjectCard({
   href,
   badge,
   description,
+  onDeleteRequest,
 }: {
   project: Project;
   href: string;
   badge?: string;
   description?: string | null;
+  onDeleteRequest?: (project: Project) => void;
 }) {
   const shownDescription = description === undefined ? project.description : description;
   return (
@@ -103,7 +113,20 @@ function ProjectCard({
           更新于 {formatTimestamp(project.updated_at ?? project.created_at)}
         </div>
       </dl>
-      <div className="mt-4 flex items-center justify-end border-t border-line pt-3.5">
+      <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5">
+        {onDeleteRequest ? (
+          <button
+            type="button"
+            onClick={() => onDeleteRequest(project)}
+            aria-label={`删除项目 ${project.name}`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-risk transition-colors hover:border-risk/35 hover:bg-risk/10"
+          >
+            <Trash2 className="size-3.5" aria-hidden="true" />
+            删除项目
+          </button>
+        ) : (
+          <span />
+        )}
         <Link
           href={href}
           className="inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent-strong transition-colors hover:bg-accent/20"
@@ -133,6 +156,9 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
   const [description, setDescription] = useState("");
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<LoadError | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
+  const [deletingProject, setDeletingProject] = useState(false);
+  const [deleteProjectError, setDeleteProjectError] = useState<string | null>(null);
   const [demoBadge, setDemoBadge] = useState<string | undefined>(undefined);
 
   useEffect(() => {
@@ -232,6 +258,24 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
       setCreateError({ code: errorCode(error), message: errorMessage(error) });
     } finally {
       setCreating(false);
+    }
+  };
+
+  const handleConfirmDeleteProject = async () => {
+    if (!deleteTarget || deletingProject) return;
+    setDeletingProject(true);
+    setDeleteProjectError(null);
+    try {
+      await deleteProject(deleteTarget.id);
+      setProjects((current) =>
+        current.filter((project) => project.id !== deleteTarget.id),
+      );
+      setDeleteTarget(null);
+      setReloadKey((value) => value + 1);
+    } catch (error: unknown) {
+      setDeleteProjectError(errorMessage(error));
+    } finally {
+      setDeletingProject(false);
     }
   };
 
@@ -427,6 +471,14 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
                           project={project}
                           href={`/projects/${project.id}`}
                           badge={mode === "demo" ? "演示示例 · 非真实项目" : undefined}
+                          onDeleteRequest={
+                            mode === "api"
+                              ? (target) => {
+                                  setDeleteProjectError(null);
+                                  setDeleteTarget(target);
+                                }
+                              : undefined
+                          }
                         />
                       ))}
                     </div>
@@ -520,6 +572,57 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
           </form>
         </Modal>
       ) : null}
+
+      <Modal
+        open={deleteTarget !== null}
+        onOpenChange={(open) => {
+          if (!open && !deletingProject) {
+            setDeleteTarget(null);
+            setDeleteProjectError(null);
+          }
+        }}
+        title="删除项目？"
+        description={
+          deleteTarget
+            ? `将永久删除项目「${deleteTarget.name}」的全部文档、分析结果与人工复核记录，操作不可恢复。`
+            : undefined
+        }
+        testId="delete-project-dialog"
+        size="md"
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              size="sm"
+              type="button"
+              disabled={deletingProject}
+              onClick={() => {
+                setDeleteTarget(null);
+                setDeleteProjectError(null);
+              }}
+            >
+              取消
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              loading={deletingProject}
+              onClick={() => void handleConfirmDeleteProject()}
+            >
+              {deletingProject ? "正在删除…" : "确认删除项目"}
+            </Button>
+          </>
+        }
+      >
+        {deleteProjectError ? (
+          <p
+            role="alert"
+            className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs text-risk"
+          >
+            删除失败：{deleteProjectError}
+          </p>
+        ) : null}
+      </Modal>
     </div>
   );
 }

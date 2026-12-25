@@ -17,7 +17,7 @@ import json
 import re
 import time
 import uuid
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Protocol, TypeVar
 
@@ -28,6 +28,7 @@ from app.ports import AnalysisInput, AnalysisResult
 from app.providers.llm.provider import LLMCallResult, LLMRequestError
 from app.schemas.document import DataPolicy, Document
 from app.schemas.enums import (
+    AnalysisStep,
     MatchStatus,
     RequirementCategory,
     RiskSeverity,
@@ -94,6 +95,14 @@ class JSONLLMProvider(Protocol):
         response_model: type[T],
         source_documents: Sequence[Document | DataPolicy],
     ) -> LLMCallResult[T]: ...
+
+
+class PauseRequested(Exception):
+    """Raised via the progress callback when the user requested a pause.
+
+    Deliberately not an AnalysisEngineError: the worker treats it as a
+    cooperative stop at the next stage/batch boundary, not a failure.
+    """
 
 
 class AnalysisEngineError(RuntimeError):
@@ -259,11 +268,25 @@ class AnalysisEngine:
         document_policies: Mapping[str, Document | DataPolicy],
         retrieval_top_k: int = 6,
         max_prompt_block_chars: int = MAX_PROMPT_BLOCK_CHARS,
+        progress_callback: Callable[[str], None] | None = None,
     ) -> None:
         self.provider = provider
         self._document_policies = dict(document_policies)
         self._retrieval_top_k = retrieval_top_k
         self._max_prompt_chars = max_prompt_block_chars
+        # Optional sub-stage progress hook (worker persists job status +
+        # heartbeat). Callback failures must never fail the analysis.
+        self._progress_callback = progress_callback
+
+    def _progress(self, step: str) -> None:
+        if self._progress_callback is None:
+            return
+        try:
+            self._progress_callback(step)
+        except PauseRequested:
+            raise
+        except Exception:  # noqa: BLE001 - progress is best-effort only
+            pass
 
     def _policy_for(self, document_id: str) -> Document | DataPolicy:
         policy = self._document_policies.get(document_id)
@@ -379,7 +402,9 @@ class AnalysisEngine:
         requirements = self._extract_requirements(
             request, tender_policy, provider_runs, diagnostics
         )
+        self._progress(AnalysisStep.extracting_materials.value)
         extractions = self._extract_materials(request, provider_runs, diagnostics)
+        self._progress(AnalysisStep.retrieving_evidence.value)
 
         material_types = {
             document.document_id: (
@@ -432,6 +457,7 @@ class AnalysisEngine:
         extraction_prompt = load_prompt("extract_requirements")
         selected_entries: list[_BlockEntry] = []
         for chunk in _chunk_entries(entries, self._max_prompt_chars):
+            self._progress(AnalysisStep.extracting_requirements.value)
             call = self.provider.complete_json(
                 system_prompt=selection_prompt.text,
                 user_payload={
@@ -470,6 +496,7 @@ class AnalysisEngine:
         requirements: list[Requirement] = []
         seen_ids: set[str] = set()
         for chunk in _chunk_entries(selected_entries, self._max_prompt_chars):
+            self._progress(AnalysisStep.extracting_requirements.value)
             call = self.provider.complete_json(
                 system_prompt=extraction_prompt.text,
                 user_payload={
@@ -637,6 +664,7 @@ class AnalysisEngine:
             policy = self._policy_for(material.document_id)
             merged = MaterialExtractionResponse(document_id=material.document_id)
             for chunk in _chunk_entries(entries, self._max_prompt_chars):
+                self._progress(AnalysisStep.extracting_materials.value)
                 diagnostics.material_chunks += 1
                 call = self.provider.complete_json(
                     system_prompt=prompt.text,
@@ -776,8 +804,13 @@ class AnalysisEngine:
             for document in request.enterprise_materials
         }
         tender_policy = self._document_policies[request.tender.document_id]
+        # Retrieval runs per-requirement inside the loop below, immediately
+        # before each match call; reporting "matching" from here is the
+        # closest available sub-step signal.
+        self._progress(AnalysisStep.matching.value)
 
         for requirement in requirements:
+            self._progress(AnalysisStep.matching.value)
             match_id = _stable_id("match", request.project.id, requirement.id)
             if requirement.category == RequirementCategory.submission:
                 diagnostics.retrieval_diagnostics.append(
@@ -995,6 +1028,15 @@ class AnalysisEngine:
     # ------------------------------------------------------------------
     # Risk and task generation with missing-semantics wording
     # ------------------------------------------------------------------
+    def generate_risks_and_tasks(
+        self,
+        request: AnalysisInput,
+        requirements: list[Requirement],
+        matches: list[MatchResult],
+    ) -> tuple[list[Risk], list[Task]]:
+        """Public staged wrapper (worker checkpoint flow) around the private impl."""
+        return self._generate_risks_and_tasks(request, requirements, matches)
+
     def _generate_risks_and_tasks(
         self,
         request: AnalysisInput,

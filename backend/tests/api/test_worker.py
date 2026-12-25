@@ -524,3 +524,212 @@ def test_real_parser_and_analysis_engine_complete_through_worker(
         assert len(runs) == 4
         assert sum(row.call_count for row in runs) == 2
         assert all("test-only-key" not in str(row) for row in runs)
+
+
+class StagedFakeAnalyzer:
+    """Staged-interface fake: counts stage calls, can die during matching."""
+
+    def __init__(
+        self,
+        *,
+        fail_matching: bool = False,
+        pause_on_match: bool = False,
+        database: Database | None = None,
+        job_id: str | None = None,
+    ) -> None:
+        self.fail_matching = fail_matching
+        self.pause_on_match = pause_on_match
+        self.database = database
+        self.job_id = job_id
+        self.calls = {"requirements": 0, "materials": 0, "matching": 0}
+        self._progress_callback = None
+
+    @staticmethod
+    def _run(run_id: str):
+        from types import SimpleNamespace
+
+        from app.schemas.provider import ProviderRunMeta
+
+        return ProviderRunMeta(
+            id=run_id,
+            provider="fake_staged",
+            model="fake_staged_model",
+            prompt_version="fake_staged_v1",
+            input_hash="b" * 64,
+            output_hash="c" * 64,
+            call_count=1,
+            token_usage=None,
+            latency_ms=1,
+            success=True,
+            error_code=None,
+            error_message=None,
+        )
+
+    def extract_requirements(self, request):
+        from types import SimpleNamespace
+
+        from app.schemas.enums import RequirementCategory
+        from app.schemas.evidence import EvidenceRef
+        from app.schemas.requirement import Requirement
+
+        self.calls["requirements"] += 1
+        block = request.tender.pages[0].blocks[0]
+        requirement = Requirement(
+            id="req_staged_1",
+            project_id=request.project.id,
+            category=RequirementCategory.qualification,
+            name="测试要求",
+            description="投标人应具备测试条件",
+            mandatory=True,
+            source=EvidenceRef(
+                document_id=request.tender.document_id,
+                page_number=block.page_number,
+                block_ids=[block.block_id],
+                source_text=block.text,
+            ),
+        )
+        return [requirement], [self._run("prun_staged_req")], SimpleNamespace(
+            retrieval_diagnostics=[]
+        )
+
+    def extract_materials(self, request):
+        from types import SimpleNamespace
+
+        from app.services.analysis.llm_schemas import MaterialExtractionResponse
+
+        self.calls["materials"] += 1
+        extractions = {
+            doc.document_id: MaterialExtractionResponse(document_id=doc.document_id)
+            for doc in request.enterprise_materials
+        }
+        return extractions, [self._run("prun_staged_mat")], SimpleNamespace(
+            retrieval_diagnostics=[]
+        )
+
+    def match_requirements(self, request, requirements, extractions):
+        from types import SimpleNamespace
+
+        from app.schemas.enums import MatchStatus
+        from app.schemas.matching import MatchResult
+
+        self.calls["matching"] += 1
+        if self.fail_matching:
+            raise KeyboardInterrupt  # simulate worker being killed mid-stage
+        if self.pause_on_match and self.database is not None and self.job_id:
+            with self.database.session() as session:
+                row = analysis_repo.get_job_row(session, self.job_id)
+                row.pause_requested = True
+                session.commit()
+        matches = [
+            MatchResult(
+                id=f"match_{req.id}",
+                requirement_id=req.id,
+                status=MatchStatus.pending_review,
+                reasoning="测试匹配：转人工复核",
+                evidence=[],
+                rule_results=[],
+                requires_human_review=True,
+                provider="fake_staged",
+                model="fake_staged_model",
+                prompt_version="fake_staged_v1",
+                provider_run_id="prun_staged_match",
+            )
+            for req in requirements
+        ]
+        return matches, [self._run("prun_staged_match")], SimpleNamespace(
+            retrieval_diagnostics=[]
+        )
+
+    def generate_risks_and_tasks(self, request, requirements, matches):
+        return [], []
+
+
+def test_staged_worker_resumes_after_interruption_without_redoing_stages(
+    client: TestClient, settings: Settings, database: Database
+) -> None:
+    import pytest
+
+    project_id, job_id = _create_job(client)
+    failing = StagedFakeAnalyzer(fail_matching=True)
+    worker1 = Worker(
+        settings=settings,
+        database=database,
+        analyzer_resolver=lambda _settings: failing,
+    )
+    with pytest.raises(KeyboardInterrupt):
+        worker1.run_once()
+    assert failing.calls == {"requirements": 1, "materials": 1, "matching": 1}
+    # Requirements checkpoint survived the interruption.
+    assert len(client.get(f"/api/v1/projects/{project_id}/requirements").json()) == 1
+
+    # Simulate worker restart after heartbeat timeout: stale recovery requeues.
+    past = datetime.now(UTC) - timedelta(seconds=3600)
+    with database.session() as session:
+        row = analysis_repo.get_job_row(session, job_id)
+        row.heartbeat_at = past
+        session.commit()
+
+    ok = StagedFakeAnalyzer()
+    worker2 = Worker(
+        settings=settings,
+        database=database,
+        analyzer_resolver=lambda _settings: ok,
+    )
+    assert worker2.run_once() == job_id
+    # Completed stages were not redone; only matching ran.
+    assert ok.calls == {"requirements": 0, "materials": 0, "matching": 1}
+    job = client.get(f"/api/v1/projects/{project_id}/analysis").json()
+    assert job["status"] == "completed"
+    assert job["attempt"] == 2
+    assert len(client.get(f"/api/v1/projects/{project_id}/requirements").json()) == 1
+    assert len(client.get(f"/api/v1/projects/{project_id}/matches").json()) == 1
+
+
+def test_pause_then_resume_skips_completed_matching(
+    client: TestClient, settings: Settings, database: Database
+) -> None:
+    project_id, job_id = _create_job(client)
+    pausing = StagedFakeAnalyzer(
+        pause_on_match=True, database=database, job_id=job_id
+    )
+    worker1 = Worker(
+        settings=settings,
+        database=database,
+        analyzer_resolver=lambda _settings: pausing,
+    )
+    assert worker1.run_once() == job_id
+    job = client.get(f"/api/v1/projects/{project_id}/analysis").json()
+    assert job["status"] == "paused", job
+    assert job["pause_requested"] is True
+    # Matching checkpoint for the finished batch was persisted before pausing.
+    assert len(client.get(f"/api/v1/projects/{project_id}/matches").json()) == 1
+
+    resumed = client.post(f"/api/v1/projects/{project_id}/analysis/resume")
+    assert resumed.status_code == 200, resumed.text
+    assert resumed.json()["status"] == "queued"
+    assert resumed.json()["pause_requested"] is False
+
+    ok = StagedFakeAnalyzer()
+    worker2 = Worker(
+        settings=settings,
+        database=database,
+        analyzer_resolver=lambda _settings: ok,
+    )
+    assert worker2.run_once() == job_id
+    assert ok.calls == {"requirements": 0, "materials": 0, "matching": 0}
+    job = client.get(f"/api/v1/projects/{project_id}/analysis").json()
+    assert job["status"] == "completed"
+
+
+def test_pause_resume_endpoint_conflicts(client: TestClient) -> None:
+    project_id, job_id = _create_job(client)
+    paused = client.post(f"/api/v1/projects/{project_id}/analysis/pause")
+    assert paused.status_code == 200, paused.text
+    assert paused.json()["pause_requested"] is True
+    # Idempotent while still queued.
+    again = client.post(f"/api/v1/projects/{project_id}/analysis/pause")
+    assert again.status_code == 200
+    # Cannot resume a job that has not actually paused yet.
+    early_resume = client.post(f"/api/v1/projects/{project_id}/analysis/resume")
+    assert early_resume.status_code == 409
+    assert early_resume.json()["code"] == "analysis_not_paused"

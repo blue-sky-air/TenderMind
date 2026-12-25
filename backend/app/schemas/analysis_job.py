@@ -26,13 +26,17 @@ TERMINAL_ANALYSIS_STATUSES: frozenset[AnalysisJobStatus] = frozenset(
 # Normal forward steps plus `failed` from any non-terminal state. Active
 # statuses may also return to `queued` only for stale-heartbeat recovery
 # (increment attempt, clear current_step/completed_at).
+_PAUSED = AnalysisJobStatus.paused
 ALLOWED_ANALYSIS_TRANSITIONS: dict[AnalysisJobStatus, frozenset[AnalysisJobStatus]] = {
-    AnalysisJobStatus.queued: frozenset({AnalysisJobStatus.parsing, AnalysisJobStatus.failed}),
+    AnalysisJobStatus.queued: frozenset(
+        {AnalysisJobStatus.parsing, AnalysisJobStatus.failed, _PAUSED}
+    ),
     AnalysisJobStatus.parsing: frozenset(
         {
             AnalysisJobStatus.extracting_requirements,
             AnalysisJobStatus.failed,
             AnalysisJobStatus.queued,
+            _PAUSED,
         }
     ),
     AnalysisJobStatus.extracting_requirements: frozenset(
@@ -40,6 +44,7 @@ ALLOWED_ANALYSIS_TRANSITIONS: dict[AnalysisJobStatus, frozenset[AnalysisJobStatu
             AnalysisJobStatus.extracting_materials,
             AnalysisJobStatus.failed,
             AnalysisJobStatus.queued,
+            _PAUSED,
         }
     ),
     AnalysisJobStatus.extracting_materials: frozenset(
@@ -47,6 +52,7 @@ ALLOWED_ANALYSIS_TRANSITIONS: dict[AnalysisJobStatus, frozenset[AnalysisJobStatu
             AnalysisJobStatus.retrieving_evidence,
             AnalysisJobStatus.failed,
             AnalysisJobStatus.queued,
+            _PAUSED,
         }
     ),
     AnalysisJobStatus.retrieving_evidence: frozenset(
@@ -54,6 +60,7 @@ ALLOWED_ANALYSIS_TRANSITIONS: dict[AnalysisJobStatus, frozenset[AnalysisJobStatu
             AnalysisJobStatus.matching,
             AnalysisJobStatus.failed,
             AnalysisJobStatus.queued,
+            _PAUSED,
         }
     ),
     AnalysisJobStatus.matching: frozenset(
@@ -61,6 +68,7 @@ ALLOWED_ANALYSIS_TRANSITIONS: dict[AnalysisJobStatus, frozenset[AnalysisJobStatu
             AnalysisJobStatus.checking_rules,
             AnalysisJobStatus.failed,
             AnalysisJobStatus.queued,
+            _PAUSED,
         }
     ),
     AnalysisJobStatus.checking_rules: frozenset(
@@ -68,8 +76,10 @@ ALLOWED_ANALYSIS_TRANSITIONS: dict[AnalysisJobStatus, frozenset[AnalysisJobStatu
             AnalysisJobStatus.completed,
             AnalysisJobStatus.failed,
             AnalysisJobStatus.queued,
+            _PAUSED,
         }
     ),
+    _PAUSED: frozenset({AnalysisJobStatus.queued, AnalysisJobStatus.failed}),
     AnalysisJobStatus.completed: frozenset(),
     AnalysisJobStatus.failed: frozenset(),
 }
@@ -98,6 +108,7 @@ class AnalysisJob(BaseModel):
     current_step: AnalysisStep | None = None
     base_date: date | None = None
     attempt: int = Field(default=0, ge=0)
+    pause_requested: bool = False
     error_code: str | None = None
     error_message: str | None = None
     created_at: datetime
@@ -113,6 +124,8 @@ class AnalysisJob(BaseModel):
                 raise ValueError("current_step must equal active status")
         if self.status == AnalysisJobStatus.queued and self.current_step is not None:
             raise ValueError("queued job must have current_step=null")
+        if self.status == AnalysisJobStatus.paused and self.current_step is None:
+            raise ValueError("paused job must retain its resume current_step")
         if self.status == AnalysisJobStatus.failed:
             if not (self.error_code and self.error_code.strip()):
                 raise ValueError("failed job requires error_code")

@@ -8,11 +8,13 @@ import {
   ChevronRight,
   Clock,
   Loader2,
+  Pause,
   Play,
   RefreshCw,
   RotateCcw,
 } from "lucide-react";
 import type { AnalysisJob, AnalysisStep } from "@/lib/types";
+import { errorMessage } from "@/lib/api";
 import { ANALYSIS_STATUS_META, ANALYSIS_STEP_LABELS, ANALYSIS_STEP_ORDER } from "@/lib/labels";
 import { formatTimestamp, isActiveAnalysisStatus } from "@/lib/viewModel";
 import { cn } from "@/lib/cn";
@@ -40,6 +42,8 @@ export function AnalysisPanel({
   onBaseDateChange,
   onStart,
   onRefresh,
+  onPause,
+  onResume,
   starting,
   refreshing = false,
   error,
@@ -51,20 +55,26 @@ export function AnalysisPanel({
   onBaseDateChange: (value: string) => void;
   onStart: () => void;
   onRefresh?: () => void;
+  onPause?: () => Promise<void>;
+  onResume?: () => Promise<void>;
   starting: boolean;
   refreshing?: boolean;
   error: string | null;
   notice: string | null;
 }) {
   const [confirmRerun, setConfirmRerun] = useState(false);
+  const [pauseBusy, setPauseBusy] = useState(false);
+  const [pauseError, setPauseError] = useState<string | null>(null);
   const active = isActiveAnalysisStatus(job?.status);
+  const paused = job?.status === "paused";
   const stepCompleted = (step: AnalysisStep): string | null =>
     job?.step_completed_at?.[step] ?? null;
   const isStepDone = (step: AnalysisStep): boolean =>
     Boolean(job?.step_completed_at?.[step]) ||
     job?.status === "completed" ||
     (job?.status === "checking_rules" && step !== "checking_rules");
-  const isStepActive = (step: AnalysisStep): boolean => job?.status === step;
+  const isStepActive = (step: AnalysisStep): boolean =>
+    job?.status === step || (job?.status === "paused" && job?.current_step === step);
 
   const completedRerun = job?.status === "completed";
   const actionLabel = starting
@@ -128,22 +138,63 @@ export function AnalysisPanel({
                 className={cn("mt-1 h-8 w-[148px] px-2.5 text-xs")}
               />
             </div>
-            <Button
-              variant="primary"
-              size="sm"
-              onClick={handleStartClick}
-              disabled={starting || active}
-              className="h-8"
-            >
-              {active ? (
-                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
-              ) : completedRerun ? (
-                <RotateCcw className="size-3.5" aria-hidden="true" />
-              ) : (
-                <Play className="size-3.5" aria-hidden="true" />
-              )}
-              {actionLabel}
-            </Button>
+            {paused && onResume ? (
+              <Button
+                variant="primary"
+                size="sm"
+                disabled={pauseBusy}
+                className="h-8"
+                onClick={() => {
+                  setPauseBusy(true);
+                  setPauseError(null);
+                  void onResume()
+                    .catch((err: unknown) => setPauseError(errorMessage(err)))
+                    .finally(() => setPauseBusy(false));
+                }}
+              >
+                {pauseBusy ? (
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Play className="size-3.5" aria-hidden="true" />
+                )}
+                {pauseBusy ? "正在继续…" : "继续分析"}
+              </Button>
+            ) : (
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={handleStartClick}
+                disabled={starting || active}
+                className="h-8"
+              >
+                {active ? (
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                ) : completedRerun ? (
+                  <RotateCcw className="size-3.5" aria-hidden="true" />
+                ) : (
+                  <Play className="size-3.5" aria-hidden="true" />
+                )}
+                {actionLabel}
+              </Button>
+            )}
+            {active && onPause ? (
+              <Button
+                variant="secondary"
+                size="sm"
+                disabled={pauseBusy || job?.pause_requested === true}
+                className="h-8"
+                onClick={() => {
+                  setPauseBusy(true);
+                  setPauseError(null);
+                  void onPause()
+                    .catch((err: unknown) => setPauseError(errorMessage(err)))
+                    .finally(() => setPauseBusy(false));
+                }}
+              >
+                <Pause className="size-3.5" aria-hidden="true" />
+                {job?.pause_requested ? "等待当前阶段结束…" : "暂停"}
+              </Button>
+            ) : null}
             {onRefresh ? (
               <Button variant="secondary" size="sm" onClick={onRefresh} disabled={refreshing}>
                 <RefreshCw
@@ -171,6 +222,24 @@ export function AnalysisPanel({
           className="mt-3 rounded-lg border border-info/30 bg-info/10 px-3 py-2 text-xs leading-relaxed text-info"
         >
           {notice}
+        </p>
+      ) : null}
+      {pauseError ? (
+        <p
+          role="alert"
+          className="mt-3 rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs leading-relaxed text-risk"
+        >
+          暂停/继续操作失败：{pauseError}
+        </p>
+      ) : null}
+      {paused ? (
+        <p
+          role="status"
+          className="mt-3 rounded-lg border border-warn/35 bg-warn/[0.06] px-3 py-2 text-xs leading-relaxed text-warn"
+        >
+          任务已暂停，已完成阶段的结果已存档；点击“继续分析”将从
+          {job?.current_step ? ANALYSIS_STEP_LABELS[job.current_step] : "当前阶段"}
+          继续，不会重跑已完成部分。
         </p>
       ) : null}
 
@@ -271,7 +340,7 @@ export function AnalysisPanel({
                       ) : (
                         <Clock className="size-3" aria-hidden="true" />
                       )}
-                      {current ? "执行中" : done ? "已完成" : "未开始"}
+                      {current ? (paused ? "已暂停" : "执行中") : done ? "已完成" : "未开始"}
                     </span>
                   </div>
                   <div className="mt-1.5 font-medium text-ink">{ANALYSIS_STEP_LABELS[step]}</div>

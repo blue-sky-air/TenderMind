@@ -151,6 +151,7 @@ class AnalysisJobRow(Base):
     current_step: Mapped[str | None] = mapped_column(String(32))
     base_date: Mapped[date | None] = mapped_column(Date)
     attempt: Mapped[int] = mapped_column(Integer, nullable=False, default=1)
+    pause_requested: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     error_code: Mapped[str | None] = mapped_column(String(64))
     error_message: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -158,19 +159,25 @@ class AnalysisJobRow(Base):
     heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     step_completed_at: Mapped[JSON_OBJECT] = mapped_column(JSONB, nullable=False, default=dict)
+    # Checkpoint: material extraction responses keyed by document_id, stored
+    # as soon as the extracting_materials stage finishes so a resumed job
+    # does not repeat those LLM calls. Null until that stage completes.
+    material_extractions: Mapped[JSON_OBJECT | None] = mapped_column(JSONB)
 
     __table_args__ = (
         CheckConstraint(
             "status IN ('queued','parsing','extracting_requirements',"
             "'extracting_materials','retrieving_evidence','matching','checking_rules',"
-            "'completed','failed')",
+            "'paused','completed','failed')",
             name="status_valid",
         ),
         CheckConstraint("attempt >= 0", name="attempt_non_negative"),
         CheckConstraint(
             "(status NOT IN ('parsing','extracting_requirements','extracting_materials',"
             "'retrieving_evidence','matching','checking_rules') OR current_step = status) OR "
-            "(status = 'queued' AND current_step IS NULL)",
+            "(status = 'queued' AND current_step IS NULL) OR "
+            "(status = 'paused' AND current_step IN ('parsing','extracting_requirements',"
+            "'extracting_materials','retrieving_evidence','matching','checking_rules'))",
             name="active_step_consistent",
         ),
         CheckConstraint(

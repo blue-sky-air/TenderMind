@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import logging
+import threading
 from collections.abc import Callable
 from datetime import datetime
+from types import SimpleNamespace
 
 from sqlalchemy.orm import Session
 
@@ -18,7 +20,7 @@ from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.repositories import projects as project_repo
 from app.repositories import retrieval_diagnostics as diagnostic_repo
-from app.schemas.analysis_job import AnalysisJob
+from app.schemas.analysis_job import AnalysisJob, validate_analysis_transition
 from app.schemas.document import DataPolicy, Document
 from app.schemas.enums import AnalysisJobStatus, AnalysisStep, DocumentRole, ParseStatus
 from app.schemas.parsing import ParsedDocument
@@ -28,6 +30,8 @@ from app.schemas.validation import (
     verify_evidence_refs,
     verify_match_evidence,
 )
+from app.services.analysis.engine import PauseRequested
+from app.services.analysis.llm_schemas import MaterialExtractionResponse
 from app.services.projects.storage import resolve_document_path
 from app.worker.config import WorkerSettings
 from app.worker.errors import ProviderNotConfiguredError, WorkerStageError
@@ -136,8 +140,34 @@ class Worker:
         try:
             self._run_parsing_stage(job_id)
             self._run_analysis_stages(job_id)
+        except PauseRequested:
+            self._handle_pause(job_id)
         except Exception as exc:  # noqa: BLE001 - mapped to safe status/error below
             self._handle_failure(job_id, exc)
+
+    def _raise_if_paused(self, job_id: str) -> None:
+        with self.db.session() as session:
+            row = analysis_repo.get_job_row(session, job_id)
+            if row is not None and row.pause_requested:
+                raise PauseRequested
+
+    def _handle_pause(self, job_id: str) -> None:
+        now = self._now()
+        with self.db.session() as session:
+            row = analysis_repo.get_job_row(session, job_id)
+            if row is None or row.status in TERMINAL_STATUSES:
+                return
+            if row.status == AnalysisJobStatus.paused.value:
+                return
+            # current_step already names the resume point for active jobs;
+            # a just-claimed job sits at parsing. Transition validates the move.
+            validate_analysis_transition(
+                AnalysisJobStatus(row.status), AnalysisJobStatus.paused
+            )
+            row.status = AnalysisJobStatus.paused.value
+            row.heartbeat_at = now
+            session.commit()
+        self.logger.info("analysis job %s paused by user request", job_id)
 
     def _handle_failure(self, job_id: str, exc: Exception) -> None:
         now = self._now()
@@ -169,6 +199,7 @@ class Worker:
                 stage_status,
                 code,
                 type(exc).__name__,
+                exc_info=exc,
             )
 
     def _map_failure(self, exc: Exception, stage_status: str) -> tuple[str, str]:
@@ -192,6 +223,88 @@ class Worker:
         with self.db.session() as session:
             self._touch_heartbeat_session(session, job_id, now)
             session.commit()
+
+    # Forward-only sub-stage order used for progress reporting and for
+    # tolerating statuses the engine callback may already have advanced.
+    _STAGE_ORDER = (
+        AnalysisJobStatus.parsing.value,
+        AnalysisJobStatus.extracting_requirements.value,
+        AnalysisJobStatus.extracting_materials.value,
+        AnalysisJobStatus.retrieving_evidence.value,
+        AnalysisJobStatus.matching.value,
+        AnalysisJobStatus.checking_rules.value,
+        AnalysisJobStatus.completed.value,
+    )
+
+    def _set_progress(self, job_id: str, step: str) -> None:
+        """Persist engine sub-stage progress (best-effort, never raises)."""
+        previous_by_target = {
+            AnalysisJobStatus.extracting_materials.value: (
+                AnalysisJobStatus.extracting_requirements.value
+            ),
+            AnalysisJobStatus.retrieving_evidence.value: (
+                AnalysisJobStatus.extracting_materials.value
+            ),
+            AnalysisJobStatus.matching.value: (
+                AnalysisJobStatus.retrieving_evidence.value
+            ),
+        }
+        previous = previous_by_target.get(step)
+        try:
+            now = self._now()
+            with self.db.session() as session:
+                row = analysis_repo.get_job_row(session, job_id)
+                if row is None or row.status in TERMINAL_STATUSES:
+                    return
+                if row.status == AnalysisJobStatus.paused.value:
+                    return
+                if row.pause_requested:
+                    raise PauseRequested
+                if row.status == step:
+                    row.heartbeat_at = now
+                    session.commit()
+                    return
+                if previous is None or row.status != previous:
+                    return  # already advanced (or not yet at the expected stage)
+                analysis_repo.transition_job_row(
+                    session,
+                    row,
+                    target=AnalysisJobStatus(step),
+                    now=now,
+                    completed_step=previous,
+                )
+        except PauseRequested:
+            raise
+        except Exception:  # noqa: BLE001 - progress must never fail analysis
+            self.logger.warning("progress update failed job=%s step=%s", job_id, step)
+
+    def _advance_to(
+        self,
+        session: Session,
+        row,
+        target: AnalysisJobStatus,
+        now: datetime,
+    ) -> None:
+        """Advance stepwise to ``target`` if not already there or beyond it.
+
+        Always commits: callers persist rows (requirements/matches/risks) in
+        the same session and historically relied on the transition's commit.
+        """
+        target_value = target.value
+        if target_value not in self._STAGE_ORDER or row.status not in self._STAGE_ORDER:
+            session.commit()
+            return
+        while self._STAGE_ORDER.index(row.status) < self._STAGE_ORDER.index(target_value):
+            current = AnalysisJobStatus(row.status)
+            next_value = self._STAGE_ORDER[self._STAGE_ORDER.index(row.status) + 1]
+            analysis_repo.transition_job_row(
+                session,
+                row,
+                target=AnalysisJobStatus(next_value),
+                now=now,
+                completed_step=current.value,
+            )
+        session.commit()
 
     def _set_document_status(self, document_id: str, status: ParseStatus) -> None:
         now = self._now()
@@ -221,6 +334,7 @@ class Worker:
 
         parser = self.parser_resolver(self.settings)
         for document in documents:
+            self._raise_if_paused(job_id)
             self._parse_one_document(job_id, project, document, parser)
 
         now = self._now()
@@ -243,6 +357,31 @@ class Worker:
         document: Document,
         parser,
     ) -> None:
+        # Checkpoint: a document parsed by an earlier attempt is not re-parsed.
+        with self.db.session() as session:
+            existing_row = session.get(DocumentRow, document.id)
+            snapshot = existing_row.parsed_document if existing_row is not None else None
+            already_parsed = (
+                existing_row is not None
+                and existing_row.parse_status == ParseStatus.parsed.value
+                and snapshot is not None
+            )
+        if already_parsed:
+            try:
+                parsed_check = ParsedDocument.model_validate(snapshot)
+                if (
+                    parsed_check.document_id == document.id
+                    and parsed_check.file_name == document.file_name
+                    and parsed_check.document_role == document.document_role
+                    and parsed_check.material_type == document.material_type
+                ):
+                    self.logger.info(
+                        "document %s already parsed; skipping re-parse", document.id
+                    )
+                    self._heartbeat(job_id)
+                    return
+            except Exception:  # noqa: BLE001 - corrupted snapshot falls through to re-parse
+                pass
         self._set_document_status(document.id, ParseStatus.parsing)
         self._heartbeat(job_id)
         local_path = resolve_document_path(self.settings, document.storage_path)
@@ -453,6 +592,198 @@ class Worker:
         )
         return True
 
+    @staticmethod
+    def _is_staged_analyzer(analyzer) -> bool:
+        return all(
+            hasattr(analyzer, name)
+            for name in (
+                "extract_requirements",
+                "extract_materials",
+                "match_requirements",
+                "generate_risks_and_tasks",
+            )
+        )
+
+    def _run_staged_analysis(
+        self, analyzer, job_id: str, project_id: str, analysis_input
+    ):
+        """Stage-by-stage execution with per-stage DB checkpoints.
+
+        Each completed stage is persisted before moving on, so a job that is
+        interrupted (worker restart / stale-heartbeat recovery) resumes
+        after the last persisted stage instead of redoing every LLM call.
+        Matching persists per batch of requirements.
+        """
+        parsed_documents = {
+            analysis_input.tender.document_id: analysis_input.tender,
+            **{doc.document_id: doc for doc in analysis_input.enterprise_materials},
+        }
+        diagnostic_records: list = []
+        self._raise_if_paused(job_id)
+
+        # --- Stage: requirements (checkpoint: requirements + provider runs)
+        with self.db.session() as session:
+            requirements = analysis_repo.list_job_requirement_schemas(session, job_id)
+        if not requirements:
+            requirements, runs, _diag = analyzer.extract_requirements(analysis_input)
+            for requirement in requirements:
+                if (
+                    requirement.project_id != project_id
+                    or requirement.source.document_id != analysis_input.tender.document_id
+                ):
+                    raise WorkerStageError(
+                        "evidence_validation_failed", "分析结果证据引用校验失败"
+                    )
+                try:
+                    verify_evidence_ref(requirement.source, parsed_documents)
+                except EvidenceValidationError as exc:
+                    raise WorkerStageError(
+                        "evidence_validation_failed", "分析结果证据引用校验失败"
+                    ) from exc
+            now = self._now()
+            with self.db.session() as session:
+                job_row = analysis_repo.get_job_row(session, job_id)
+                if job_row is None:
+                    raise WorkerStageError("job_not_found", "分析任务不存在")
+                analysis_repo.persist_requirements(
+                    session,
+                    job_id=job_id,
+                    project_id=project_id,
+                    requirements=list(requirements),
+                    provider_runs=list(runs),
+                    now=now,
+                )
+                self._advance_to(
+                    session, job_row, AnalysisJobStatus.extracting_materials, now
+                )
+        else:
+            now = self._now()
+            with self.db.session() as session:
+                job_row = analysis_repo.get_job_row(session, job_id)
+                if job_row is not None:
+                    self._advance_to(
+                        session, job_row, AnalysisJobStatus.extracting_materials, now
+                    )
+
+        # --- Stage: material facts (checkpoint: extractions JSON on the job)
+        material_ids = [doc.document_id for doc in analysis_input.enterprise_materials]
+        with self.db.session() as session:
+            job_row = analysis_repo.get_job_row(session, job_id)
+            stored = dict(job_row.material_extractions or {}) if job_row else {}
+        if material_ids and all(mid in stored for mid in material_ids):
+            extractions = {
+                mid: MaterialExtractionResponse.model_validate(stored[mid])
+                for mid in material_ids
+            }
+            now = self._now()
+            with self.db.session() as session:
+                job_row = analysis_repo.get_job_row(session, job_id)
+                if job_row is not None:
+                    self._advance_to(
+                        session, job_row, AnalysisJobStatus.retrieving_evidence, now
+                    )
+        else:
+            extractions, runs, _diag = analyzer.extract_materials(analysis_input)
+            now = self._now()
+            with self.db.session() as session:
+                job_row = analysis_repo.get_job_row(session, job_id)
+                if job_row is None:
+                    raise WorkerStageError("job_not_found", "分析任务不存在")
+                analysis_repo.persist_provider_runs(
+                    session,
+                    job_id=job_id,
+                    project_id=project_id,
+                    runs=list(runs),
+                    now=now,
+                )
+                job_row.material_extractions = {
+                    doc_id: resp.model_dump(mode="json")
+                    for doc_id, resp in extractions.items()
+                }
+                self._advance_to(
+                    session, job_row, AnalysisJobStatus.retrieving_evidence, now
+                )
+
+        # --- Stage: matching (checkpoint: matches persisted per batch)
+        with self.db.session() as session:
+            done_ids = {
+                match.requirement_id
+                for match in analysis_repo.list_job_match_schemas(session, job_id)
+            }
+        remaining = [r for r in requirements if r.id not in done_ids]
+        batch_size = 10
+        for start in range(0, len(remaining), batch_size):
+            self._raise_if_paused(job_id)
+            batch = remaining[start : start + batch_size]
+            batch_matches, runs, diag = analyzer.match_requirements(
+                analysis_input, batch, extractions
+            )
+            diagnostic_records.extend(getattr(diag, "retrieval_diagnostics", []) or [])
+            batch_ids = {r.id for r in batch}
+            for match in batch_matches:
+                if match.requirement_id not in batch_ids:
+                    raise WorkerStageError(
+                        "evidence_validation_failed", "分析结果证据引用校验失败"
+                    )
+                try:
+                    verify_match_evidence(match, parsed_documents)
+                except EvidenceValidationError as exc:
+                    raise WorkerStageError(
+                        "evidence_validation_failed", "分析结果证据引用校验失败"
+                    ) from exc
+            now = self._now()
+            with self.db.session() as session:
+                analysis_repo.persist_provider_runs(
+                    session,
+                    job_id=job_id,
+                    project_id=project_id,
+                    runs=list(runs),
+                    now=now,
+                )
+                analysis_repo.persist_matches(
+                    session,
+                    job_id=job_id,
+                    project_id=project_id,
+                    matches=list(batch_matches),
+                    now=now,
+                )
+                session.commit()
+
+        self._raise_if_paused(job_id)
+        # --- Stage: deterministic risks/tasks (cheap; recomputed on resume)
+        with self.db.session() as session:
+            job_row = analysis_repo.get_job_row(session, job_id)
+            if job_row is None:
+                raise WorkerStageError("job_not_found", "分析任务不存在")
+            matches_all = analysis_repo.list_job_match_schemas(session, job_id)
+            self._advance_to(session, job_row, AnalysisJobStatus.checking_rules, now)
+        risks, tasks = analyzer.generate_risks_and_tasks(
+            analysis_input, list(requirements), list(matches_all)
+        )
+        now = self._now()
+        with self.db.session() as session:
+            job_row = analysis_repo.get_job_row(session, job_id)
+            if job_row is None:
+                raise WorkerStageError("job_not_found", "分析任务不存在")
+            analysis_repo.persist_risks_and_tasks(
+                session,
+                job_id=job_id,
+                project_id=project_id,
+                risks=list(risks),
+                tasks=list(tasks),
+                now=now,
+            )
+            self._advance_to(session, job_row, AnalysisJobStatus.completed, now)
+        self.logger.info(
+            "analysis job %s completed (staged): requirements=%s matches=%s risks=%s tasks=%s",
+            job_id,
+            len(requirements),
+            len(matches_all),
+            len(risks),
+            len(tasks),
+        )
+        return SimpleNamespace(retrieval_diagnostics=diagnostic_records)
+
     def _run_analysis_stages(self, job_id: str) -> None:
         project_id, analysis_input, document_policies = self._load_analysis_input(job_id)
         if self.analyzer_resolver is None:
@@ -462,10 +793,41 @@ class Worker:
             )
         else:
             analyzer = self.analyzer_resolver(self.settings)
+        # Sub-stage progress: the engine reports each stage as it starts so
+        # the UI does not sit on "extracting_requirements" for the whole run.
+        if hasattr(analyzer, "_progress_callback"):
+            analyzer._progress_callback = lambda step: self._set_progress(job_id, step)  # noqa: SLF001
         self._heartbeat(job_id)
-        raw_result, diagnostics = self._analyze_with_optional_diagnostics(
-            analyzer, analysis_input
+        stop_heartbeat = threading.Event()
+
+        def _heartbeat_loop() -> None:
+            while not stop_heartbeat.wait(15):
+                try:
+                    self._heartbeat(job_id)
+                except Exception:  # noqa: BLE001 - heartbeat is best-effort
+                    pass
+
+        heartbeat_thread = threading.Thread(
+            target=_heartbeat_loop, name="tendermind-heartbeat", daemon=True
         )
+        heartbeat_thread.start()
+        try:
+            if self._is_staged_analyzer(analyzer):
+                staged_diagnostics = self._run_staged_analysis(
+                    analyzer, job_id, project_id, analysis_input
+                )
+                self._persist_retrieval_diagnostics(
+                    job_id=job_id,
+                    project_id=project_id,
+                    diagnostics=staged_diagnostics,
+                )
+                return
+            raw_result, diagnostics = self._analyze_with_optional_diagnostics(
+                analyzer, analysis_input
+            )
+        finally:
+            stop_heartbeat.set()
+            heartbeat_thread.join(timeout=5)
         self._heartbeat(job_id)
         result = self._validate_analysis_result(
             raw_result,
@@ -486,13 +848,7 @@ class Worker:
                 result=result,
                 now=now,
             )
-            analysis_repo.transition_job_row(
-                session,
-                job_row,
-                target=AnalysisJobStatus.extracting_materials,
-                now=now,
-                completed_step=AnalysisStep.extracting_requirements.value,
-            )
+            self._advance_to(session, job_row, AnalysisJobStatus.extracting_materials, now)
 
         # Stage: extracting_materials (enterprise parsed docs already persisted)
         now = self._now()
@@ -500,13 +856,7 @@ class Worker:
             job_row = analysis_repo.get_job_row(session, job_id)
             if job_row is None:
                 raise WorkerStageError("job_not_found", "分析任务不存在")
-            analysis_repo.transition_job_row(
-                session,
-                job_row,
-                target=AnalysisJobStatus.retrieving_evidence,
-                now=now,
-                completed_step=AnalysisStep.extracting_materials.value,
-            )
+            self._advance_to(session, job_row, AnalysisJobStatus.retrieving_evidence, now)
 
         # Stage: retrieving_evidence (evidence refs were verified above)
         now = self._now()
@@ -514,13 +864,7 @@ class Worker:
             job_row = analysis_repo.get_job_row(session, job_id)
             if job_row is None:
                 raise WorkerStageError("job_not_found", "分析任务不存在")
-            analysis_repo.transition_job_row(
-                session,
-                job_row,
-                target=AnalysisJobStatus.matching,
-                now=now,
-                completed_step=AnalysisStep.retrieving_evidence.value,
-            )
+            self._advance_to(session, job_row, AnalysisJobStatus.matching, now)
 
         # Stage: matching (persist matches before rules/risks/tasks)
         now = self._now()
@@ -535,13 +879,7 @@ class Worker:
                 matches=result.matches,
                 now=now,
             )
-            analysis_repo.transition_job_row(
-                session,
-                job_row,
-                target=AnalysisJobStatus.checking_rules,
-                now=now,
-                completed_step=AnalysisStep.matching.value,
-            )
+            self._advance_to(session, job_row, AnalysisJobStatus.checking_rules, now)
 
         # Stage: checking_rules (persist risks/tasks and complete job)
         now = self._now()
@@ -557,13 +895,7 @@ class Worker:
                 tasks=result.tasks,
                 now=now,
             )
-            analysis_repo.transition_job_row(
-                session,
-                job_row,
-                target=AnalysisJobStatus.completed,
-                now=now,
-                completed_step=AnalysisStep.checking_rules.value,
-            )
+            self._advance_to(session, job_row, AnalysisJobStatus.completed, now)
         # Read-only diagnostics are persisted after the main result transaction
         # commits and in a separate transaction; failures are isolated/logged.
         self._persist_retrieval_diagnostics(

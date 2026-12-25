@@ -65,6 +65,7 @@ export type AnalysisJobStatus =
   | "retrieving_evidence"
   | "matching"
   | "checking_rules"
+  | "paused"
   | "completed"
   | "failed";
 
@@ -228,6 +229,7 @@ export interface AnalysisJob {
   current_step: AnalysisStep | null;
   base_date: string | null;
   attempt: number;
+  pause_requested?: boolean;
   error_code: string | null;
   error_message: string | null;
   created_at: string;

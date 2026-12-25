@@ -23,6 +23,8 @@ import {
   listDocuments,
   loadProjectBundle,
   loadProjectResults,
+  pauseAnalysis,
+  resumeAnalysis,
   submitMatchReview,
   updateDocumentMaterialType,
   updateRiskStatus,
@@ -268,6 +270,20 @@ export function ProjectWorkbench({
     [mode, projectId],
   );
 
+  const handlePauseAnalysis = useCallback(async () => {
+    if (mode !== "api") return;
+    const job = await pauseAnalysis(projectId);
+    setAnalysisNotice("已请求暂停，将在当前阶段结束后停下并存档进度。");
+    setBundle((current) => (current ? { ...current, analysis_job: job } : current));
+  }, [mode, projectId]);
+
+  const handleResumeAnalysis = useCallback(async () => {
+    if (mode !== "api") return;
+    const job = await resumeAnalysis(projectId);
+    setAnalysisNotice("已继续分析，将从存档进度的下一阶段继续。");
+    setBundle((current) => (current ? { ...current, analysis_job: job } : current));
+  }, [mode, projectId]);
+
   const handleRefreshDocuments = useCallback(async () => {
     if (mode !== "api") return;
     const docs = await listDocuments(projectId);
@@ -427,6 +443,8 @@ export function ProjectWorkbench({
           onBaseDateChange={setBaseDate}
           onStart={handleStartAnalysis}
           onRefresh={mode === "api" ? refreshAnalysis : undefined}
+          onPause={mode === "api" ? handlePauseAnalysis : undefined}
+          onResume={mode === "api" ? handleResumeAnalysis : undefined}
           starting={starting}
           refreshing={refreshingAnalysis}
           error={analysisError}

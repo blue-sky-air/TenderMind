@@ -51,6 +51,7 @@ def analysis_job_to_schema(row: AnalysisJobRow) -> AnalysisJob:
             "current_step": row.current_step,
             "base_date": row.base_date,
             "attempt": row.attempt,
+            "pause_requested": bool(row.pause_requested),
             "error_code": row.error_code,
             "error_message": row.error_message,
             "created_at": row.created_at,
@@ -376,17 +377,17 @@ def touch_job_heartbeat(session: Session, row: AnalysisJobRow, now: datetime) ->
     session.commit()
 
 
-def persist_requirements_and_provider_runs(
+def persist_provider_runs(
     session: Session,
     *,
     job_id: str,
     project_id: str,
-    result: AnalysisResult,
+    runs: list[ProviderRunMeta],
     now: datetime,
 ) -> None:
-    clear_job_outputs(session, job_id)
+    """Append provider-run rows for one stage (checkpoint-friendly)."""
     run_rows: list[ProviderRunRow] = []
-    for meta in result.provider_runs:
+    for meta in runs:
         run_schema = _provider_run_schema(meta, project_id=project_id, job_id=job_id, now=now)
         run_rows.append(
             ProviderRunRow(
@@ -413,7 +414,17 @@ def persist_requirements_and_provider_runs(
         )
     session.add_all(run_rows)
     session.flush()
-    for requirement in result.requirements:
+
+
+def _insert_requirements(
+    session: Session,
+    *,
+    job_id: str,
+    project_id: str,
+    requirements: list[Requirement],
+    now: datetime,
+) -> None:
+    for requirement in requirements:
         session.add(
             RequirementRow(
                 id=requirement.id,
@@ -430,6 +441,61 @@ def persist_requirements_and_provider_runs(
             )
         )
     session.flush()
+
+
+def persist_requirements(
+    session: Session,
+    *,
+    job_id: str,
+    project_id: str,
+    requirements: list[Requirement],
+    provider_runs: list[ProviderRunMeta],
+    now: datetime,
+) -> None:
+    """Checkpoint-persist one stage's requirements (clears prior job outputs)."""
+    clear_job_outputs(session, job_id)
+    persist_provider_runs(
+        session, job_id=job_id, project_id=project_id, runs=provider_runs, now=now
+    )
+    _insert_requirements(
+        session, job_id=job_id, project_id=project_id, requirements=requirements, now=now
+    )
+
+
+def persist_requirements_and_provider_runs(
+    session: Session,
+    *,
+    job_id: str,
+    project_id: str,
+    result: AnalysisResult,
+    now: datetime,
+) -> None:
+    persist_requirements(
+        session,
+        job_id=job_id,
+        project_id=project_id,
+        requirements=result.requirements,
+        provider_runs=list(result.provider_runs),
+        now=now,
+    )
+
+
+def list_job_requirement_schemas(session: Session, job_id: str) -> list[Requirement]:
+    stmt = (
+        select(RequirementRow)
+        .where(RequirementRow.analysis_job_id == job_id)
+        .order_by(RequirementRow.created_at, RequirementRow.id)
+    )
+    return [requirement_to_schema(row) for row in session.scalars(stmt)]
+
+
+def list_job_match_schemas(session: Session, job_id: str) -> list[MatchResult]:
+    stmt = (
+        select(MatchRow)
+        .where(MatchRow.analysis_job_id == job_id)
+        .order_by(MatchRow.created_at, MatchRow.id)
+    )
+    return [match_to_schema(row) for row in session.scalars(stmt)]
 
 
 def _provider_run_schema(

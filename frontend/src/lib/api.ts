@@ -258,6 +258,14 @@ export async function createAnalysis(
 }
 
 /** `GET /analysis` returns 404 before any job exists; map that to `null`. */
+export async function pauseAnalysis(projectId: string): Promise<AnalysisJob> {
+  return request<AnalysisJob>(projectPath(projectId, "/analysis/pause"), { method: "POST" });
+}
+
+export async function resumeAnalysis(projectId: string): Promise<AnalysisJob> {
+  return request<AnalysisJob>(projectPath(projectId, "/analysis/resume"), { method: "POST" });
+}
+
 export async function getAnalysis(
   projectId: string,
   signal?: AbortSignal,

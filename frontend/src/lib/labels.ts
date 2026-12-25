@@ -311,6 +311,12 @@ export const ANALYSIS_STATUS_META: Record<AnalysisJobStatus, BadgeMeta> = {
     badgeClass: "border-info/35 bg-info/10 text-info",
     dotClass: "bg-info",
   },
+  paused: {
+    label: "已暂停",
+    hint: "分析已暂停，已完成阶段的结果已存档，继续后不会重跑",
+    badgeClass: "border-warn/35 bg-warn/10 text-warn",
+    dotClass: "bg-warn",
+  },
   completed: {
     label: "分析完成",
     hint: "分析任务已完成，结果来自已持久化的真实任务数据",

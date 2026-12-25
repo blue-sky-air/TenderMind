@@ -12,9 +12,15 @@ from app.core.time import utcnow
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.repositories import retrieval_diagnostics as diagnostic_repo
-from app.schemas.analysis_job import AnalysisJob
+from app.schemas.analysis_job import AnalysisJob, validate_analysis_transition
 from app.schemas.api import AnalysisCreateRequest, RiskStatusUpdate, TaskStatusUpdate
-from app.schemas.enums import DocumentRole, MatchStatus, RiskSeverity, TaskStatus
+from app.schemas.enums import (
+    AnalysisJobStatus,
+    DocumentRole,
+    MatchStatus,
+    RiskSeverity,
+    TaskStatus,
+)
 from app.schemas.matching import MatchResult
 from app.schemas.requirement import Requirement
 from app.schemas.retrieval_diagnostics import RetrievalDiagnostic
@@ -39,6 +45,13 @@ def create_analysis_job(
             "analysis_already_active",
             "项目已有进行中的分析任务",
             details={"analysis_job_id": active.id, "status": active.status},
+        )
+    latest_before = analysis_repo.get_latest_job_row(session, project_id)
+    if latest_before is not None and latest_before.status == AnalysisJobStatus.paused.value:
+        raise ConflictError(
+            "analysis_paused",
+            "项目存在已暂停的分析任务，请先继续该任务或等待其结束",
+            details={"analysis_job_id": latest_before.id, "status": latest_before.status},
         )
 
     documents = document_repo.list_document_rows(session, project_id)
@@ -75,6 +88,58 @@ def create_analysis_job(
     if latest is None:
         raise NotFoundError("analysis_job_not_found", "未找到分析任务")
     return analysis_repo.analysis_job_to_schema(latest)
+
+
+def pause_analysis_job(
+    session: Session, *, project_id: str, now: datetime | None = None
+) -> AnalysisJob:
+    """Request a cooperative pause; the worker honors it at the next stage/batch boundary."""
+    require_project(session, project_id)
+    row = analysis_repo.get_latest_job_row(session, project_id)
+    if row is None:
+        raise NotFoundError("analysis_job_not_found", "项目尚未创建分析任务")
+    if row.status == AnalysisJobStatus.paused.value:
+        return analysis_repo.analysis_job_to_schema(row)  # idempotent
+    if row.status in (
+        AnalysisJobStatus.completed.value,
+        AnalysisJobStatus.failed.value,
+    ):
+        raise ConflictError(
+            "analysis_not_active", "分析任务已结束，无法暂停", details={"status": row.status}
+        )
+    # NOTE: do not touch heartbeat_at here - it is the worker's liveness
+    # signal; refreshing it from the API would delay stale-job recovery.
+    row.pause_requested = True
+    session.commit()
+    session.refresh(row)
+    return analysis_repo.analysis_job_to_schema(row)
+
+
+def resume_analysis_job(
+    session: Session, *, project_id: str, now: datetime | None = None
+) -> AnalysisJob:
+    """Requeue a paused job; staged checkpoints make it continue, not restart."""
+    require_project(session, project_id)
+    row = analysis_repo.get_latest_job_row(session, project_id)
+    if row is None:
+        raise NotFoundError("analysis_job_not_found", "项目尚未创建分析任务")
+    if row.status != AnalysisJobStatus.paused.value:
+        raise ConflictError(
+            "analysis_not_paused",
+            "分析任务未处于暂停状态，无法继续",
+            details={"status": row.status},
+        )
+    validate_analysis_transition(AnalysisJobStatus(row.status), AnalysisJobStatus.queued)
+    row.pause_requested = False
+    row.status = AnalysisJobStatus.queued.value
+    row.current_step = None
+    row.completed_at = None
+    row.error_code = None
+    row.error_message = None
+    row.heartbeat_at = now or utcnow()
+    session.commit()
+    session.refresh(row)
+    return analysis_repo.analysis_job_to_schema(row)
 
 
 def get_current_analysis_job(session: Session, project_id: str) -> AnalysisJob:

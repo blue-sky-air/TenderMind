@@ -93,6 +93,11 @@
           "title": "Id",
           "type": "string"
         },
+        "pause_requested": {
+          "default": false,
+          "title": "Pause Requested",
+          "type": "boolean"
+        },
         "project_id": {
           "minLength": 1,
           "title": "Project Id",
@@ -144,6 +149,7 @@
         "retrieving_evidence",
         "matching",
         "checking_rules",
+        "paused",
         "completed",
         "failed"
       ],

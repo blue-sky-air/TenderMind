@@ -322,8 +322,9 @@ queued
 - 单 Worker 轮询 `queued` 任务，先原子认领再处理，避免多 Worker 重复认领；当前设计按**单 Worker**部署。
 - 阶段状态和中间结果分阶段提交，避免单个长事务。
 - 解析阶段每份文档保存 `ParsedDocument` 快照并更新 `parse_status`；解析失败时文档状态记为 `failed`，未授权远程解析则记为 `requires_manual_review`。
-- 心跳字段 `heartbeat_at` 在阶段边界和长调用前后更新。`recover_stale_jobs` 会把心跳超时的活动任务重排为 `queued` 并增加 `attempt`；达到 `WORKER_MAX_ATTEMPTS` 后标记 `failed`（`heartbeat_timeout`）。
-- 已知限制：长时间同步分析调用期间没有独立心跳线程，因此不按多 Worker 并发部署，也不把同步长调用当作可在中途精确续跑的工作流。
+- 心跳字段 `heartbeat_at` 在阶段边界更新，且分析期间有独立心跳线程每 15 秒刷新；引擎通过 progress 回调在各子阶段开始时推进 `current_step`。`recover_stale_jobs` 会把心跳超时的活动任务重排为 `queued` 并增加 `attempt`；达到 `WORKER_MAX_ATTEMPTS` 后标记 `failed`（`heartbeat_timeout`）。
+- 节点存档续跑：解析快照按文档保存（已解析文档直接跳过重解析）；`extracting_requirements` 完成后要求与该阶段 provider runs 立即落库；`extracting_materials` 完成后材料事实提取结果存入 `analysis_jobs.material_extractions`；`matching` 按每 10 条要求一批落库匹配结果与 runs。Worker 中断后恢复时按已存档内容跳过对应阶段（匹配只补未匹配的要求），风险/待办为确定性本地计算，恢复时重算后落库。无分阶段接口的分析器（演示桩等）仍走整段批量路径（无存档）。
+- 暂停/继续：`POST /projects/{id}/analysis/pause` 置 `pause_requested`，Worker 在解析文档间、引擎分块/逐条进度回调与各阶段边界检查并抛 `PauseRequested`，落为 `paused` 状态（保留 `current_step` 作恢复点，已完成存档不丢）；`POST .../analysis/resume` 清除标志并把 `paused` 转回 `queued`（不增加 attempt、不清存档），随后按存档续跑。任务进行中（已置暂停标志）或无已暂停任务时 resume 返回 409；已暂停时不能新建分析任务。
 - 要求、匹配、风险、待办使用确定性 ID，项目级结果在落库时替换/幂等写入，重复执行不会产生重复结果。
 - 安全错误映射：`ExternalProcessingDenied` → `external_processing_denied`；Provider 未配置 → `provider_not_configured` / `analysis_provider_not_configured`；解析阶段异常 → `parsing_failed`；其他分析异常 → `analysis_failed`。API 和任务只保存安全错误信息，不返回堆栈或密钥。
 
@@ -634,7 +635,7 @@ PYTHONPATH=backend python evaluation/parsing/evaluate_real_mineru.py --allow-ext
 - 模型额外提取要求较多，25 条抽样 Ground Truth 不能覆盖全部合理要求，额外结果仍需人工抽查。
 - MinerU 有少量 OCR 字符差异，严格证据契约会拒绝无法回查的引用。
 - 合成 PDF 水印字符可能混入主体名称，确定性规则会因此转人工复核。
-- 单 Worker 长时间同步分析期间没有独立心跳线程；当前按单 Worker 部署。
+- 单 Worker 部署（心跳线程与分阶段存档已实现，见 3.9；仍不按多 Worker 并发部署）。
 - 跨页要求不能由单个 `EvidenceRef` 拼接，当前会拒绝或转人工。
 - 尚未实现登录、多租户、复杂权限、完整商业 SaaS 和自动提交投标。
 - 前端暂无 PDF 页面渲染、文本高亮、bbox 叠加、报告导出；文件仅支持 PDF。

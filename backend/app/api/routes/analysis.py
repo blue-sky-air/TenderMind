@@ -41,6 +41,16 @@ def create_analysis_job(
     )
 
 
+@router.post("/projects/{project_id}/analysis/pause", response_model=AnalysisJob)
+def pause_analysis_job(project_id: str, session: DbSession) -> AnalysisJob:
+    return analysis_service.pause_analysis_job(session, project_id=project_id)
+
+
+@router.post("/projects/{project_id}/analysis/resume", response_model=AnalysisJob)
+def resume_analysis_job(project_id: str, session: DbSession) -> AnalysisJob:
+    return analysis_service.resume_analysis_job(session, project_id=project_id)
+
+
 @router.get("/projects/{project_id}/analysis", response_model=AnalysisJob)
 def get_current_analysis_job(project_id: str, session: DbSession) -> AnalysisJob:
     return analysis_service.get_current_analysis_job(session, project_id)

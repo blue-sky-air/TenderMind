@@ -99,6 +99,7 @@ class AnalysisJobStatus(StrEnum):
     retrieving_evidence = "retrieving_evidence"
     matching = "matching"
     checking_rules = "checking_rules"
+    paused = "paused"
     completed = "completed"
     failed = "failed"
 

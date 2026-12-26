@@ -40,15 +40,33 @@ class ProjectCreate(BaseModel):
 class ProjectUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    name: str | None = None
     project_code: str | None = None
     purchaser: str | None = None
+    description: str | None = None
 
-    @field_validator("project_code", "purchaser", mode="before")
+    @field_validator("name", mode="before")
+    @classmethod
+    def _normalize_name(cls, value: object) -> object:
+        if isinstance(value, str):
+            normalized = value.strip()
+            if not normalized:
+                raise ValueError("project name must not be blank")
+            return normalized
+        return value
+
+    @field_validator("project_code", "purchaser", "description", mode="before")
     @classmethod
     def _normalize_optional_text(cls, value: object) -> object:
         if isinstance(value, str):
             return value.strip() or None
         return value
+
+    @model_validator(mode="after")
+    def _check_optional_name(self) -> ProjectUpdate:
+        if "name" in self.model_fields_set and self.name is None:
+            raise ValueError("project name must not be blank")
+        return self
 
 
 class ProjectDetail(BaseModel):

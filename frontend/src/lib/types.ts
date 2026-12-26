@@ -409,8 +409,10 @@ export interface ProjectCreateRequest {
 }
 
 export interface ProjectUpdateRequest {
+  name: string;
   project_code: string | null;
   purchaser: string | null;
+  description: string | null;
 }
 
 export interface AnalysisCreateRequest {

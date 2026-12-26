@@ -1,6 +1,10 @@
 {
   "additionalProperties": false,
   "properties": {
+    "name": {
+      "type": "string",
+      "title": "Name"
+    },
     "project_code": {
       "anyOf": [
         {
@@ -24,6 +28,18 @@
       ],
       "default": null,
       "title": "Purchaser"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
     }
   },
   "title": "ProjectUpdate",

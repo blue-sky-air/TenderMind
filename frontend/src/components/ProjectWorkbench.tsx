@@ -56,7 +56,7 @@ import { Button } from "./ui/Button";
 import { AppHeader, ErrorPanel, LoadingPanel, SiteFooter } from "./Shell";
 import { Workbench } from "./Workbench";
 import { buttonVariants } from "./ui/Button";
-import { Input, Label } from "./ui/Field";
+import { Input, Label, Textarea } from "./ui/Field";
 
 interface LoadError {
   code: string;
@@ -72,8 +72,10 @@ function ProjectSettingsEditor({
   mode: "api" | "demo";
   onSave: (payload: ProjectUpdateRequest) => Promise<Project>;
 }) {
+  const [name, setName] = useState(project.name);
   const [purchaser, setPurchaser] = useState(project.purchaser ?? "");
   const [projectCode, setProjectCode] = useState(project.project_code ?? "");
+  const [description, setDescription] = useState(project.description ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -84,13 +86,23 @@ function ProjectSettingsEditor({
     setSaving(true);
     setError(null);
     setSaved(false);
+    const normalizedName = name.trim();
+    if (!normalizedName) {
+      setError("项目名称不能为空。");
+      setSaving(false);
+      return;
+    }
     try {
       const updated = await onSave({
+        name: normalizedName,
         purchaser: purchaser.trim() || null,
         project_code: projectCode.trim() || null,
+        description: description.trim() || null,
       });
+      setName(updated.name);
       setPurchaser(updated.purchaser ?? "");
       setProjectCode(updated.project_code ?? "");
+      setDescription(updated.description ?? "");
       setSaved(true);
     } catch (saveError) {
       setError(errorMessage(saveError));
@@ -107,12 +119,28 @@ function ProjectSettingsEditor({
       </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
+          <Label htmlFor="settings-project-name">项目名称</Label>
+          <Input id="settings-project-name" value={name} onChange={(event) => setName(event.target.value)} disabled={mode !== "api" || saving} placeholder="填写项目名称" className="mt-1.5" />
+        </div>
+        <div>
           <Label htmlFor="settings-purchaser">采购单位</Label>
           <Input id="settings-purchaser" value={purchaser} onChange={(event) => setPurchaser(event.target.value)} disabled={mode !== "api" || saving} placeholder="填写采购单位" className="mt-1.5" />
         </div>
         <div>
           <Label htmlFor="settings-project-code">项目编号</Label>
           <Input id="settings-project-code" value={projectCode} onChange={(event) => setProjectCode(event.target.value)} disabled={mode !== "api" || saving} placeholder="填写项目编号" className="mt-1.5" />
+        </div>
+        <div className="sm:col-span-2">
+          <Label htmlFor="settings-project-description">项目描述</Label>
+          <Textarea
+            id="settings-project-description"
+            rows={3}
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            disabled={mode !== "api" || saving}
+            placeholder="填写项目背景、范围或补充说明"
+            className="mt-1.5"
+          />
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-3">

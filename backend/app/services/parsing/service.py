@@ -15,6 +15,7 @@ from app.ports import ParseDocumentInput
 from app.providers.mineru import MinerUProvider
 from app.providers.mineru.config import MinerUConfig
 from app.schemas.parsing import ParsedDocument
+from app.schemas.pipeline import ParserMode
 from app.services.parsing.errors import MinerUNotConfiguredError
 from app.services.parsing.local_pdfplumber import PdfplumberParser
 
@@ -23,14 +24,18 @@ class DocumentParsingService:
     """DocumentParserPort implementation with a data-policy-aware route.
 
     Route rules:
-    - Ordinary text PDFs are parsed locally with pdfplumber first.
-    - Pages with no text layer and images (scanned pages) require MinerU.
+    - ``local_only``: always pdfplumber. Scanned pages keep their
+      ``page_no_text_layer``/``needs_ocr`` warnings for downstream manual
+      review; MinerU is never invoked.
+    - ``auto``: ordinary text PDFs are parsed locally first. Pages with no
+      text layer and images (scanned pages) route the whole document to MinerU.
+    - ``forced_remote``: every document goes straight to MinerU.
     - Documents listed in ``force_remote_document_ids`` (coordinator-configured
-      complex layouts) go straight to MinerU.
-    - Any MinerU route checks the external-processing gate before invoking the
-      provider; unauthorized/scanned documents fail explicitly and never fall
-      back to a fabricated success. Remote failures are not masked by local
-      partial results.
+      complex layouts) go straight to MinerU in ``auto`` mode.
+    - Any MinerU route checks the external-processing gate (target ``mineru``)
+      before invoking the provider; unauthorized/scanned documents fail
+      explicitly and never fall back to a fabricated success. Remote failures
+      are not masked by local partial results.
     """
 
     def __init__(
@@ -39,9 +44,11 @@ class DocumentParsingService:
         local_parser: PdfplumberParser | None = None,
         mineru_provider: MinerUProvider | None = None,
         force_remote_document_ids: Iterable[str] = (),
+        parser_mode: ParserMode | str = ParserMode.auto,
     ) -> None:
         self._local_parser = local_parser or PdfplumberParser()
         self._mineru_provider = mineru_provider
+        self.parser_mode = ParserMode(parser_mode)
         self._force_remote = frozenset(
             str(document_id).strip()
             for document_id in force_remote_document_ids
@@ -49,13 +56,20 @@ class DocumentParsingService:
         )
 
     def parse(self, request: ParseDocumentInput) -> ParsedDocument:
-        if request.document.id in self._force_remote:
+        if self.parser_mode is ParserMode.forced_remote:
+            return self._parse_remote(
+                request,
+                expected_page_count=request.document.page_count,
+            )
+        if self.parser_mode is ParserMode.auto and request.document.id in self._force_remote:
             return self._parse_remote(
                 request,
                 expected_page_count=request.document.page_count,
             )
 
         local_document = self._local_parser.parse(request)
+        if self.parser_mode is ParserMode.local_only:
+            return local_document
         needs_remote = any(
             warning.code == "page_no_text_layer"
             for page in local_document.pages
@@ -95,6 +109,7 @@ def build_document_parsing_service(
     force_remote_document_ids: Iterable[str] | None = None,
     transport: httpx.BaseTransport | None = None,
     sleep: Callable[[float], None] = time.sleep,
+    parser_mode: ParserMode | str | None = None,
 ) -> DocumentParsingService:
     """Build the default parser service from Settings/env.
 
@@ -120,4 +135,5 @@ def build_document_parsing_service(
     return DocumentParsingService(
         mineru_provider=provider,
         force_remote_document_ids=force_ids,
+        parser_mode=parser_mode or ParserMode.auto,
     )

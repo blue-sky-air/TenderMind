@@ -126,6 +126,32 @@
       "title": "Pause Requested",
       "type": "boolean"
     },
+    "pipeline_config_hash": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipeline Config Hash"
+    },
+    "pipeline_snapshot": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pipeline Snapshot"
+    },
     "project_id": {
       "minLength": 1,
       "title": "Project Id",

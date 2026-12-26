@@ -37,6 +37,7 @@ from app.schemas.enums import (
 from app.schemas.evidence import EvidenceRef
 from app.schemas.matching import MatchResult
 from app.schemas.parsing import ParsedBlock, ParsedDocument
+from app.schemas.pipeline import PipelineSnapshot
 from app.schemas.requirement import Requirement
 from app.schemas.retrieval_diagnostics import CitationDiagnostic, CitationRejection
 from app.schemas.risk import Risk
@@ -269,9 +270,15 @@ class AnalysisEngine:
         retrieval_top_k: int = 6,
         max_prompt_block_chars: int = MAX_PROMPT_BLOCK_CHARS,
         progress_callback: Callable[[str], None] | None = None,
+        retriever_factory: Callable[[list[MaterialRecord]], Any] | None = None,
+        pipeline_snapshot: PipelineSnapshot | None = None,
     ) -> None:
         self.provider = provider
         self._document_policies = dict(document_policies)
+        self._retriever_factory = retriever_factory
+        self._pipeline_snapshot = pipeline_snapshot
+        if pipeline_snapshot is not None:
+            retrieval_top_k = pipeline_snapshot.effective.retrieval_params.top_k
         self._retrieval_top_k = retrieval_top_k
         self._max_prompt_chars = max_prompt_block_chars
         # Optional sub-stage progress hook (worker persists job status +
@@ -307,7 +314,7 @@ class AnalysisEngine:
         self,
         request: AnalysisInput,
         extractions: Mapping[str, MaterialExtractionResponse],
-    ) -> tuple[EvidenceIndex, RetrievalConfigIdentity]:
+    ) -> tuple[Any, RetrievalConfigIdentity]:
         records = [
             MaterialRecord(
                 project_id=request.project.id,
@@ -316,15 +323,25 @@ class AnalysisEngine:
             )
             for document in request.enterprise_materials
         ]
-        index = EvidenceIndex(records, config=PRODUCTION_RETRIEVAL_CONFIG)
+        if self._retriever_factory is not None:
+            index = self._retriever_factory(records)
+        else:
+            index = EvidenceIndex(records, config=PRODUCTION_RETRIEVAL_CONFIG)
+        base_config = getattr(index, "base_retrieval_config", PRODUCTION_RETRIEVAL_CONFIG)
+        extra_payload: dict[str, Any] = {}
+        if self._pipeline_snapshot is not None:
+            extra_payload["pipeline_snapshot_hash"] = self._pipeline_snapshot.effective_config_hash
+            extra_payload["pipeline_preset_id"] = self._pipeline_snapshot.preset_id
+            extra_payload["pipeline_customized"] = self._pipeline_snapshot.customized
         config_identity = build_retrieval_config_identity(
-            PRODUCTION_RETRIEVAL_CONFIG,
+            base_config,
             top_k=self._retrieval_top_k,
             min_score=PRODUCTION_RETRIEVAL_MIN_SCORE,
             # Production matching always feeds extracted material facts into
-            # EvidenceIndex; the switch is recorded explicitly per job.
+            # the retrieval base channel; the switch is recorded per job.
             facts_summary_enabled=True,
             facts_version=load_prompt("extract_materials").version,
+            extra_payload=extra_payload,
         )
         return index, config_identity
 

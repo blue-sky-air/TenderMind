@@ -3,18 +3,47 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.policy_targets import EXTERNAL_TARGETS, ExternalTarget
 from app.schemas.enums import DataOrigin, DocumentRole, MaterialType, ParseStatus
+
+
+class ExternalTargets(BaseModel):
+    """Per-target external-processing consent for one document.
+
+    A target permission never implies another target: LLM consent does not
+    authorize remote embedding or reranking, and MinerU consent does not
+    authorize LLM calls.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    mineru: bool = False
+    llm: bool = False
+    embedding: bool = False
+    reranker: bool = False
+
+    def allows(self, target: ExternalTarget | str) -> bool:
+        return bool(getattr(self, str(target), False))
+
+    def any_allowed(self) -> bool:
+        return any(self.allows(target) for target in EXTERNAL_TARGETS)
+
+    def enabled_targets(self) -> list[str]:
+        return [target for target in EXTERNAL_TARGETS if self.allows(target)]
 
 
 class DataPolicy(BaseModel):
     """External-processing policy saved with every document.
 
     `public_real` is not automatically allowed to leave the machine. Turning
-    on `external_processing_allowed` requires an authorization note.
+    on `external_processing_allowed` requires an authorization note. When the
+    master switch is on and no per-target selection is supplied, all four
+    targets default to allowed (the upload UI may then uncheck individual
+    targets); an explicit per-target selection is always respected.
     """
 
     model_config = ConfigDict(extra="forbid")
@@ -22,14 +51,39 @@ class DataPolicy(BaseModel):
     data_origin: DataOrigin
     external_processing_allowed: bool = False
     external_processing_note: str | None = None
+    external_targets: ExternalTargets = Field(default_factory=ExternalTargets)
+
+    @model_validator(mode="before")
+    @classmethod
+    def _default_targets_from_master(cls, data: Any) -> Any:
+        if isinstance(data, dict):
+            data = dict(data)
+            targets = data.get("external_targets")
+            if targets is None:
+                if data.get("external_processing_allowed"):
+                    data["external_targets"] = {target: True for target in EXTERNAL_TARGETS}
+            elif data.get("external_processing_allowed") is None:
+                if isinstance(targets, ExternalTargets):
+                    data["external_processing_allowed"] = targets.any_allowed()
+                elif isinstance(targets, dict):
+                    data["external_processing_allowed"] = any(
+                        bool(targets.get(target)) for target in EXTERNAL_TARGETS
+                    )
+        return data
 
     @model_validator(mode="after")
     def _check_external_note(self) -> DataPolicy:
-        if self.external_processing_allowed and not (
+        if self.external_targets.any_allowed():
+            self.external_processing_allowed = True
+        if self.external_processing_allowed and not self.external_targets.any_allowed():
+            raise ValueError(
+                "external_processing_allowed requires at least one allowed external target"
+            )
+        if self.external_targets.any_allowed() and not (
             self.external_processing_note and self.external_processing_note.strip()
         ):
             raise ValueError(
-                "external_processing_note is required when external_processing_allowed is true"
+                "external_processing_note is required when external processing is allowed"
             )
         return self
 

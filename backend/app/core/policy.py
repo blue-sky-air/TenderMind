@@ -7,11 +7,10 @@ authorization note permits network calls.
 
 from __future__ import annotations
 
-from typing import Literal
-
+from app.policy_targets import ExternalTarget
 from app.schemas.document import DataPolicy, Document
 
-ExternalProcessingTarget = Literal["mineru", "llm", "embedding", "reranker"]
+ExternalProcessingTarget = ExternalTarget
 
 
 class ExternalProcessingDenied(PermissionError):
@@ -36,5 +35,12 @@ def ensure_external_processing_allowed(
     document_id = (
         getattr(subject, "id", None) or getattr(subject, "document_id", None) or "<unknown>"
     )
-    if not subject.external_processing_allowed:
+    targets = getattr(subject, "external_targets", None)
+    if targets is not None:
+        allowed = targets.allows(target)
+    else:
+        # Legacy subjects without per-target consent keep the master-switch
+        # semantics so older payloads fail closed exactly as before.
+        allowed = bool(subject.external_processing_allowed)
+    if not allowed:
         raise ExternalProcessingDenied(str(document_id), target)

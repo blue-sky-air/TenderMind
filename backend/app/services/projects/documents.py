@@ -220,6 +220,7 @@ def upload_document(
             data_origin=metadata.data_origin,
             external_processing_allowed=metadata.external_processing_allowed,
             external_processing_note=metadata.external_processing_note,
+            external_targets=metadata.external_targets,
             sha256=sha256,
             size_bytes=total_bytes,
             storage_path=storage_path,

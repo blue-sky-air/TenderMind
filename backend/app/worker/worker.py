@@ -24,6 +24,7 @@ from app.schemas.analysis_job import AnalysisJob, validate_analysis_transition
 from app.schemas.document import DataPolicy, Document
 from app.schemas.enums import AnalysisJobStatus, AnalysisStep, DocumentRole, ParseStatus
 from app.schemas.parsing import ParsedDocument
+from app.schemas.pipeline import ParserMode, PipelineSnapshot
 from app.schemas.validation import (
     EvidenceValidationError,
     verify_evidence_ref,
@@ -79,6 +80,83 @@ class Worker:
         self.analyzer_resolver = analyzer_resolver
         self._now = now or utcnow
         self.logger = logger or logging.getLogger("tendermind.worker")
+        self._local_ml_client = None
+        self._local_ml_providers: dict[str, tuple[object | None, object | None]] = {}
+
+    def close(self) -> None:
+        client = self._local_ml_client
+        self._local_ml_client = None
+        self._local_ml_providers = {}
+        if client is not None:
+            try:
+                client.close()
+            except Exception:  # noqa: BLE001 - shutdown must not mask the real outcome
+                pass
+
+    def _get_local_ml_client(self):
+        if self._local_ml_client is None:
+            from app.services.retrieval.local_ml_client import LocalMLClient
+
+            self._local_ml_client = LocalMLClient(self.settings.local_ml_python)
+        return self._local_ml_client
+
+    def _get_local_ml_providers(
+        self, snapshot: PipelineSnapshot
+    ) -> tuple[object | None, object | None]:
+        """Return cached subprocess-backed local providers for this snapshot.
+
+        Only used when a local ML interpreter is configured (settings or
+        ``P3_ML_PYTHON``); otherwise returns ``(None, None)`` and the factory
+        falls back to in-process providers, whose failures degrade inside
+        the hybrid retriever the same way.
+        """
+        import os
+
+        effective = snapshot.effective
+        wants_local = (
+            effective.embedding.route.value == "local" or effective.reranker.route.value == "local"
+        )
+        if not wants_local:
+            return None, None
+        if not (self.settings.local_ml_python or os.environ.get("P3_ML_PYTHON")):
+            return None, None
+        cache_key = effective.model_dump_json()
+        cached = self._local_ml_providers.get(cache_key)
+        if cached is not None:
+            return cached
+        from app.services.retrieval.local_ml_client import (
+            WorkerEmbeddingProvider,
+            WorkerReranker,
+        )
+
+        client = self._get_local_ml_client()
+        embedder: object | None = None
+        reranker: object | None = None
+        try:
+            if effective.embedding.route.value == "local":
+                embedder = WorkerEmbeddingProvider.load(
+                    client,
+                    model_id=effective.embedding.model_id or "Qwen/Qwen3-Embedding-0.6B",
+                    max_length=effective.embedding.max_length,
+                    batch_size=effective.embedding.batch_size,
+                    query_instruction=effective.embedding.query_instruction,
+                    revision=effective.embedding.revision,
+                )
+            if effective.reranker.route.value == "local":
+                reranker = WorkerReranker.load(
+                    client,
+                    model_id=effective.reranker.model_id or "Qwen/Qwen3-Reranker-0.6B",
+                    max_length=effective.reranker.max_length,
+                    batch_size=effective.reranker.batch_size,
+                    instruction=effective.reranker.instruction,
+                    revision=effective.reranker.revision,
+                )
+        except Exception as exc:  # noqa: BLE001 - degrade to in-process/BM25 paths
+            self.logger.warning("local ML subprocess unavailable: %s", type(exc).__name__)
+            return None, None
+        result = (embedder, reranker)
+        self._local_ml_providers[cache_key] = result
+        return result
 
     # ------------------------------------------------------------------
     # Queue recovery and claiming
@@ -161,9 +239,7 @@ class Worker:
                 return
             # current_step already names the resume point for active jobs;
             # a just-claimed job sits at parsing. Transition validates the move.
-            validate_analysis_transition(
-                AnalysisJobStatus(row.status), AnalysisJobStatus.paused
-            )
+            validate_analysis_transition(AnalysisJobStatus(row.status), AnalysisJobStatus.paused)
             row.status = AnalysisJobStatus.paused.value
             row.heartbeat_at = now
             session.commit()
@@ -245,9 +321,7 @@ class Worker:
             AnalysisJobStatus.retrieving_evidence.value: (
                 AnalysisJobStatus.extracting_materials.value
             ),
-            AnalysisJobStatus.matching.value: (
-                AnalysisJobStatus.retrieving_evidence.value
-            ),
+            AnalysisJobStatus.matching.value: (AnalysisJobStatus.retrieving_evidence.value),
         }
         previous = previous_by_target.get(step)
         try:
@@ -306,6 +380,26 @@ class Worker:
             )
         session.commit()
 
+    @staticmethod
+    def _snapshot_from_job_row(job_row) -> PipelineSnapshot | None:
+        raw = getattr(job_row, "pipeline_snapshot", None)
+        if not raw:
+            return None
+        try:
+            return PipelineSnapshot.model_validate(raw)
+        except Exception:  # noqa: BLE001 - legacy/corrupt snapshot falls back to defaults
+            return None
+
+    def _resolve_parser(self, parser_mode: ParserMode | None):
+        if self.parser_resolver is resolve_document_parser:
+            return resolve_document_parser(self.settings, parser_mode=parser_mode)
+        import inspect
+
+        parameters = inspect.signature(self.parser_resolver).parameters
+        if "parser_mode" in parameters:
+            return self.parser_resolver(self.settings, parser_mode=parser_mode)  # type: ignore[call-arg]
+        return self.parser_resolver(self.settings)
+
     def _set_document_status(self, document_id: str, status: ParseStatus) -> None:
         now = self._now()
         with self.db.session() as session:
@@ -324,6 +418,7 @@ class Worker:
             if project_row is None:
                 raise WorkerStageError("project_not_found", "分析任务所属项目不存在")
             project = project_repo.project_to_schema(project_row)
+            snapshot = self._snapshot_from_job_row(job_row)
             documents = [
                 document_repo.document_to_schema(row)
                 for row in document_repo.list_document_rows(session, project_id)
@@ -332,10 +427,13 @@ class Worker:
         if not documents:
             raise WorkerStageError("tender_document_required", "分析任务缺少文档")
 
-        parser = self.parser_resolver(self.settings)
+        parser_mode = snapshot.effective.parser_mode if snapshot else ParserMode.auto
+        parser = self._resolve_parser(parser_mode)
         for document in documents:
             self._raise_if_paused(job_id)
-            self._parse_one_document(job_id, project, document, parser)
+            self._parse_one_document(
+                job_id, project, document, parser, expected_parser_mode=parser_mode
+            )
 
         now = self._now()
         with self.db.session() as session:
@@ -356,6 +454,8 @@ class Worker:
         project,
         document: Document,
         parser,
+        *,
+        expected_parser_mode: ParserMode | None = None,
     ) -> None:
         # Checkpoint: a document parsed by an earlier attempt is not re-parsed.
         with self.db.session() as session:
@@ -369,15 +469,19 @@ class Worker:
         if already_parsed:
             try:
                 parsed_check = ParsedDocument.model_validate(snapshot)
+                expected_modes: set[str] | None = None
+                if expected_parser_mode is ParserMode.local_only:
+                    expected_modes = {"local"}
+                elif expected_parser_mode is ParserMode.forced_remote:
+                    expected_modes = {"remote"}
                 if (
                     parsed_check.document_id == document.id
                     and parsed_check.file_name == document.file_name
                     and parsed_check.document_role == document.document_role
                     and parsed_check.material_type == document.material_type
+                    and (expected_modes is None or parsed_check.parser.mode in expected_modes)
                 ):
-                    self.logger.info(
-                        "document %s already parsed; skipping re-parse", document.id
-                    )
+                    self.logger.info("document %s already parsed; skipping re-parse", document.id)
                     self._heartbeat(job_id)
                     return
             except Exception:  # noqa: BLE001 - corrupted snapshot falls through to re-parse
@@ -397,6 +501,7 @@ class Worker:
                 data_origin=document.data_origin,
                 external_processing_allowed=document.external_processing_allowed,
                 external_processing_note=document.external_processing_note,
+                external_targets=document.external_targets,
             ),
         )
         try:
@@ -436,7 +541,9 @@ class Worker:
             self._touch_heartbeat_session(session, job_id, now)
             session.commit()
 
-    def _load_analysis_input(self, job_id: str) -> tuple[str, AnalysisInput, dict[str, Document]]:
+    def _load_analysis_input(
+        self, job_id: str
+    ) -> tuple[str, AnalysisInput, dict[str, Document], PipelineSnapshot | None]:
         with self.db.session() as session:
             job_row = analysis_repo.get_job_row(session, job_id)
             if job_row is None:
@@ -481,7 +588,12 @@ class Worker:
                 base_date=base_date,
                 demo_mode=self.settings.demo_mode,
             )
-            return project_id, analysis_input, document_policies
+            return (
+                project_id,
+                analysis_input,
+                document_policies,
+                self._snapshot_from_job_row(job_row),
+            )
 
     def _validate_analysis_result(
         self,
@@ -541,9 +653,7 @@ class Worker:
         if callable(analyze_with_diagnostics):
             outcome = analyze_with_diagnostics(analysis_input)
             if not (isinstance(outcome, tuple) and len(outcome) == 2):
-                raise WorkerStageError(
-                    "analysis_result_invalid", "分析诊断输出不符合共享契约"
-                )
+                raise WorkerStageError("analysis_result_invalid", "分析诊断输出不符合共享契约")
             return outcome[0], outcome[1]
         return analyzer.analyze(analysis_input), None
 
@@ -604,9 +714,7 @@ class Worker:
             )
         )
 
-    def _run_staged_analysis(
-        self, analyzer, job_id: str, project_id: str, analysis_input
-    ):
+    def _run_staged_analysis(self, analyzer, job_id: str, project_id: str, analysis_input):
         """Stage-by-stage execution with per-stage DB checkpoints.
 
         Each completed stage is persisted before moving on, so a job that is
@@ -631,9 +739,7 @@ class Worker:
                     requirement.project_id != project_id
                     or requirement.source.document_id != analysis_input.tender.document_id
                 ):
-                    raise WorkerStageError(
-                        "evidence_validation_failed", "分析结果证据引用校验失败"
-                    )
+                    raise WorkerStageError("evidence_validation_failed", "分析结果证据引用校验失败")
                 try:
                     verify_evidence_ref(requirement.source, parsed_documents)
                 except EvidenceValidationError as exc:
@@ -653,17 +759,13 @@ class Worker:
                     provider_runs=list(runs),
                     now=now,
                 )
-                self._advance_to(
-                    session, job_row, AnalysisJobStatus.extracting_materials, now
-                )
+                self._advance_to(session, job_row, AnalysisJobStatus.extracting_materials, now)
         else:
             now = self._now()
             with self.db.session() as session:
                 job_row = analysis_repo.get_job_row(session, job_id)
                 if job_row is not None:
-                    self._advance_to(
-                        session, job_row, AnalysisJobStatus.extracting_materials, now
-                    )
+                    self._advance_to(session, job_row, AnalysisJobStatus.extracting_materials, now)
 
         # --- Stage: material facts (checkpoint: extractions JSON on the job)
         material_ids = [doc.document_id for doc in analysis_input.enterprise_materials]
@@ -672,16 +774,13 @@ class Worker:
             stored = dict(job_row.material_extractions or {}) if job_row else {}
         if material_ids and all(mid in stored for mid in material_ids):
             extractions = {
-                mid: MaterialExtractionResponse.model_validate(stored[mid])
-                for mid in material_ids
+                mid: MaterialExtractionResponse.model_validate(stored[mid]) for mid in material_ids
             }
             now = self._now()
             with self.db.session() as session:
                 job_row = analysis_repo.get_job_row(session, job_id)
                 if job_row is not None:
-                    self._advance_to(
-                        session, job_row, AnalysisJobStatus.retrieving_evidence, now
-                    )
+                    self._advance_to(session, job_row, AnalysisJobStatus.retrieving_evidence, now)
         else:
             extractions, runs, _diag = analyzer.extract_materials(analysis_input)
             now = self._now()
@@ -697,12 +796,9 @@ class Worker:
                     now=now,
                 )
                 job_row.material_extractions = {
-                    doc_id: resp.model_dump(mode="json")
-                    for doc_id, resp in extractions.items()
+                    doc_id: resp.model_dump(mode="json") for doc_id, resp in extractions.items()
                 }
-                self._advance_to(
-                    session, job_row, AnalysisJobStatus.retrieving_evidence, now
-                )
+                self._advance_to(session, job_row, AnalysisJobStatus.retrieving_evidence, now)
 
         # --- Stage: matching (checkpoint: matches persisted per batch)
         with self.db.session() as session:
@@ -722,9 +818,7 @@ class Worker:
             batch_ids = {r.id for r in batch}
             for match in batch_matches:
                 if match.requirement_id not in batch_ids:
-                    raise WorkerStageError(
-                        "evidence_validation_failed", "分析结果证据引用校验失败"
-                    )
+                    raise WorkerStageError("evidence_validation_failed", "分析结果证据引用校验失败")
                 try:
                     verify_match_evidence(match, parsed_documents)
                 except EvidenceValidationError as exc:
@@ -785,12 +879,28 @@ class Worker:
         return SimpleNamespace(retrieval_diagnostics=diagnostic_records)
 
     def _run_analysis_stages(self, job_id: str) -> None:
-        project_id, analysis_input, document_policies = self._load_analysis_input(job_id)
+        project_id, analysis_input, document_policies, snapshot = self._load_analysis_input(job_id)
         if self.analyzer_resolver is None:
-            analyzer = resolve_analysis_provider(
-                self.settings,
-                document_policies=document_policies,
+            resolver_kwargs: dict[str, object] = {
+                "document_policies": document_policies,
+            }
+            import inspect
+
+            params = inspect.signature(resolve_analysis_provider).parameters
+            has_var_kw = any(
+                parameter.kind is inspect.Parameter.VAR_KEYWORD for parameter in params.values()
             )
+            if "pipeline_snapshot" in params or has_var_kw:
+                resolver_kwargs["pipeline_snapshot"] = snapshot
+            if snapshot is not None and (
+                "embedder" in params or "reranker" in params or has_var_kw
+            ):
+                ml_embedder, ml_reranker = self._get_local_ml_providers(snapshot)
+                if "embedder" in params or has_var_kw:
+                    resolver_kwargs["embedder"] = ml_embedder
+                if "reranker" in params or has_var_kw:
+                    resolver_kwargs["reranker"] = ml_reranker
+            analyzer = resolve_analysis_provider(self.settings, **resolver_kwargs)  # type: ignore[arg-type]
         else:
             analyzer = self.analyzer_resolver(self.settings)
         # Sub-stage progress: the engine reports each stage as it starts so

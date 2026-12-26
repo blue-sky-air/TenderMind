@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProjectWorkbench } from "@/components/ProjectWorkbench";
 import { contractFixture as demoAnalysisBundle } from "./helpers";
 import type { AnalysisJob, Document, MatchResult, Task } from "@/lib/types";
+import { presetPipelineConfig } from "@/lib/pipelinePresets";
 
 const demoProjectId = demoAnalysisBundle.project.id;
 
@@ -83,6 +84,12 @@ function createRouter(state: RouterState) {
     if (method === "GET" && path === "/projects/proj_1/documents") {
       return jsonResponse(state.documents);
     }
+    if (method === "GET" && path === "/projects/proj_1/pipeline-config") {
+      return jsonResponse(presetPipelineConfig("local_privacy_v1"));
+    }
+    if (method === "PUT" && path === "/projects/proj_1/pipeline-config") {
+      return jsonResponse(JSON.parse(String(init?.body)));
+    }
     if (method === "GET" && path === "/projects/proj_1/requirements") {
       return jsonResponse(state.completed ? state.bundle.requirements : []);
     }
@@ -151,7 +158,7 @@ describe("项目工作台（真实 API 模式）", () => {
     expect(screen.queryByRole("note", { name: "Fixture 演示模式边界" })).not.toBeInTheDocument();
     expect(screen.getByTestId("req-row-req_001")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "MinerU 使用署名" })).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(6);
+    expect(fetchMock).toHaveBeenCalledTimes(7);
 
     const user = userEvent.setup();
     const sheet = await openDocsSheet(user);
@@ -162,15 +169,47 @@ describe("项目工作台（真实 API 模式）", () => {
     expect(within(sheet).getAllByTitle(/openai_compatible/).length).toBeGreaterThan(0);
   });
 
+  it("流水线档位面板可切换预设并保存", async () => {
+    const state = makeState();
+    fetchMock.mockImplementation(createRouter(state));
+    render(<ProjectWorkbench projectId="proj_1" demoMode={false} />);
+    expect(await screen.findByRole("heading", { level: 1, name: "真实 API 测试项目" })).toBeInTheDocument();
+
+    const user = userEvent.setup();
+    const sheet = await openDocsSheet(user);
+    expect(within(sheet).getAllByText("本地隐私档").length).toBeGreaterThan(0);
+    await user.click(within(sheet).getByRole("button", { name: /远程质量档/ }));
+    await user.click(within(sheet).getByRole("button", { name: "保存配置" }));
+    expect(await within(sheet).findByText(/流水线配置已保存/)).toBeInTheDocument();
+    const putCall = fetchMock.mock.calls.find(
+      ([input, init]) =>
+        String(input).includes("/pipeline-config") && (init as RequestInit)?.method === "PUT",
+    );
+    expect(putCall).toBeDefined();
+    const body = JSON.parse(String((putCall?.[1] as RequestInit).body)) as {
+      preset_id: string;
+      parser_mode: string;
+      embedding: { route: string; dimensions: number };
+      reranker: { route: string; model_id: string };
+    };
+    expect(body.preset_id).toBe("remote_quality_v1");
+    expect(body.parser_mode).toBe("auto");
+    expect(body.embedding).toMatchObject({ route: "remote", dimensions: 2560 });
+    expect(body.reranker).toMatchObject({
+      route: "remote",
+      model_id: "Qwen/Qwen3-Reranker-4B",
+    });
+  });
+
   it("后端失败展示安全错误与重试入口，绝不自动切换到演示数据", async () => {
     let fail = true;
     const state = makeState();
     fetchMock.mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = new URL(String(input));
-      if (fail && url.pathname.endsWith("/projects/proj_1")) {
+      if (fail && url.pathname.endsWith("/api/v1/projects/proj_1")) {
+        fail = false;
         return jsonResponse({ code: "database_unavailable", message: "数据库暂时不可用" }, 503);
       }
-      fail = false;
       return createRouter(state)(input, init);
     });
     const user = userEvent.setup();

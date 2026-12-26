@@ -68,6 +68,8 @@ class HybridRetrievalConfig:
     max_candidates_per_document_block_type: int | None = None
     backfill_after_diversity: bool = True
     rerank_pool_k: int = 20
+    rerank_mode: str = "pure"
+    rerank_blend_alpha: float = 1.0
     max_passage_chars: int = 1200
 
     def __post_init__(self) -> None:
@@ -96,6 +98,10 @@ class HybridRetrievalConfig:
             raise ValueError("max_candidates_per_document_block_type must be >= 1")
         if self.rerank_pool_k < self.top_k:
             raise ValueError("rerank_pool_k must be >= top_k")
+        if self.rerank_mode not in {"pure", "rrf_blend"}:
+            raise ValueError("rerank_mode must be pure or rrf_blend")
+        if not 0.0 <= self.rerank_blend_alpha <= 1.0:
+            raise ValueError("rerank_blend_alpha must be between 0 and 1")
 
     def channel_weights(self) -> dict[str, float]:
         return {
@@ -702,22 +708,41 @@ class HybridEvidenceRetriever:
                     raise ValueError(
                         f"reranker returned {len(scores)} scores for {len(selected)} candidates"
                     )
+                # Pure mode sorts by rerank score alone.  RRF-blend mode keeps
+                # the fused order as a guard: a candidate both stages rank
+                # highly wins, so a reranker cannot single-handedly demote
+                # fusion-backed decisive evidence out of the pool.
+                rerank_rank_by_index = {
+                    idx: rank + 1
+                    for rank, idx in enumerate(
+                        sorted(range(len(selected)), key=lambda i: (-scores[i], i))
+                    )
+                }
                 reranked: list[tuple[float, int, HybridCandidate]] = []
                 for rank_index, (candidate, rerank_score) in enumerate(
                     zip(selected, scores, strict=True)
                 ):
                     components = dict(candidate.score_components)
                     components["rerank"] = float(rerank_score)
+                    if config.rerank_mode == "rrf_blend":
+                        alpha = config.rerank_blend_alpha
+                        blended = alpha / (config.rrf_k + rerank_rank_by_index[rank_index]) + (
+                            1 - alpha
+                        ) / (config.rrf_k + rank_index + 1)
+                        components["rerank_blend"] = float(blended)
+                        final_score = float(blended)
+                    else:
+                        final_score = float(rerank_score)
                     reranked.append(
                         (
-                            float(rerank_score),
+                            final_score,
                             rank_index,
                             HybridCandidate(
                                 document_id=candidate.document_id,
                                 page_number=candidate.page_number,
                                 block_ids=list(candidate.block_ids),
                                 source_text=candidate.source_text,
-                                score=float(rerank_score),
+                                score=final_score,
                                 material_type=candidate.material_type,
                                 matched_terms=list(candidate.matched_terms),
                                 channel_hits=list(candidate.channel_hits),

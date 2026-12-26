@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from app.schemas.document import DataPolicy, Document
 from app.schemas.enums import DocumentRole, MaterialType, ReviewStatus, RiskStatus, TaskStatus
+from app.schemas.pipeline import PipelineBlocker, PipelineConfig, PipelineDowngrade
 from app.schemas.project import Project
 
 
@@ -75,10 +76,33 @@ class DocumentMaterialTypeUpdate(BaseModel):
     material_type: MaterialType
 
 
+class PipelineConfigPreviewRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    config: PipelineConfig | None = None
+
+
+class PipelineConfigPreviewResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_id: str = Field(min_length=1)
+    selected: PipelineConfig
+    effective: PipelineConfig | None = None
+    preset_id: str | None = None
+    customized: bool = False
+    effective_config_hash: str | None = None
+    outbound_targets: list[str] = Field(default_factory=list)
+    downgrades: list[PipelineDowngrade] = Field(default_factory=list)
+    blockers: list[PipelineBlocker] = Field(default_factory=list)
+
+
 class AnalysisCreateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     base_date: date | None = None
+    # None follows the project's saved consent-conflict policy.
+    consent_resolution: Literal["block", "auto_downgrade"] | None = None
+    remember_consent_resolution: bool = False
 
 
 class MatchReviewRequest(BaseModel):

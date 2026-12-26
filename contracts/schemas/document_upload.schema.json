@@ -17,6 +17,34 @@
       "title": "DocumentRole",
       "type": "string"
     },
+    "ExternalTargets": {
+      "additionalProperties": false,
+      "description": "Per-target external-processing consent for one document.\n\nA target permission never implies another target: LLM consent does not\nauthorize remote embedding or reranking, and MinerU consent does not\nauthorize LLM calls.",
+      "properties": {
+        "embedding": {
+          "default": false,
+          "title": "Embedding",
+          "type": "boolean"
+        },
+        "llm": {
+          "default": false,
+          "title": "Llm",
+          "type": "boolean"
+        },
+        "mineru": {
+          "default": false,
+          "title": "Mineru",
+          "type": "boolean"
+        },
+        "reranker": {
+          "default": false,
+          "title": "Reranker",
+          "type": "boolean"
+        }
+      },
+      "title": "ExternalTargets",
+      "type": "object"
+    },
     "MaterialType": {
       "enum": [
         "business_license",
@@ -58,6 +86,9 @@
       ],
       "default": null,
       "title": "External Processing Note"
+    },
+    "external_targets": {
+      "$ref": "#/$defs/ExternalTargets"
     },
     "material_type": {
       "anyOf": [

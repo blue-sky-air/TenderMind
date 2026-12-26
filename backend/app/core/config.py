@@ -56,6 +56,14 @@ class Settings(BaseSettings):
     llm_enable_thinking: bool | None = None
     # Optional standard reasoning effort (e.g. "none"/"low"/"high"/"max").
     llm_reasoning_effort: str | None = None
+    # Reserved local LLM route (OpenAI-compatible local endpoint such as a
+    # self-hosted vLLM/Ollama). Interface is reserved; the route stays
+    # unavailable for benchmark presets until an operator enables it here
+    # after testing it on sufficient hardware.
+    llm_local_base_url: str | None = None
+    llm_local_api_key: SecretStr | None = None
+    llm_local_model: str | None = None
+    llm_local_tested: bool = False
 
     # Remote MinerU provider
     mineru_api_url: str | None = None
@@ -64,6 +72,10 @@ class Settings(BaseSettings):
     mineru_max_retries: int = Field(default=2, ge=0, le=10)
     mineru_poll_interval_seconds: float = Field(default=5.0, gt=0)
     mineru_poll_max_attempts: int = Field(default=60, ge=1)
+
+    # Local ML subprocess interpreter for production local embedding/reranker.
+    # Empty means the worker process interpreter (or P3_ML_PYTHON env).
+    local_ml_python: str | None = None
 
     # Remote embedding / reranker (SiliconFlow; disabled by default)
     siliconflow_api_key: SecretStr | None = None
@@ -92,6 +104,9 @@ class Settings(BaseSettings):
         "llm_backup_model",
         "llm_enable_thinking",
         "llm_reasoning_effort",
+        "llm_local_base_url",
+        "llm_local_api_key",
+        "llm_local_model",
         "mineru_api_url",
         "mineru_api_key",
         "siliconflow_api_key",
@@ -152,6 +167,17 @@ class Settings(BaseSettings):
     def remote_reranker_resolved_api_key(self) -> str | None:
         return self._secret_value(self.remote_reranker_api_key) or self._secret_value(
             self.siliconflow_api_key
+        )
+
+    @property
+    def llm_local_configured(self) -> bool:
+        return bool(
+            self.llm_local_base_url
+            and self.llm_local_base_url.strip()
+            and self.llm_local_model
+            and self.llm_local_model.strip()
+            and self.llm_local_api_key is not None
+            and self.llm_local_api_key.get_secret_value().strip()
         )
 
     @property

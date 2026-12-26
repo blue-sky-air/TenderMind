@@ -38,6 +38,7 @@ def create_analysis_job(
         session,
         project_id=project_id,
         request=payload or AnalysisCreateRequest(),
+        settings=settings,
     )
 
 

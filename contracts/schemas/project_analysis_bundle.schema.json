@@ -98,6 +98,32 @@
           "title": "Pause Requested",
           "type": "boolean"
         },
+        "pipeline_config_hash": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline Config Hash"
+        },
+        "pipeline_snapshot": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pipeline Snapshot"
+        },
         "project_id": {
           "minLength": 1,
           "title": "Project Id",
@@ -290,6 +316,9 @@
           "default": null,
           "title": "External Processing Note"
         },
+        "external_targets": {
+          "$ref": "#/$defs/ExternalTargets"
+        },
         "file_name": {
           "minLength": 1,
           "title": "File Name",
@@ -443,6 +472,34 @@
         "source_text"
       ],
       "title": "EvidenceRef",
+      "type": "object"
+    },
+    "ExternalTargets": {
+      "additionalProperties": false,
+      "description": "Per-target external-processing consent for one document.\n\nA target permission never implies another target: LLM consent does not\nauthorize remote embedding or reranking, and MinerU consent does not\nauthorize LLM calls.",
+      "properties": {
+        "embedding": {
+          "default": false,
+          "title": "Embedding",
+          "type": "boolean"
+        },
+        "llm": {
+          "default": false,
+          "title": "Llm",
+          "type": "boolean"
+        },
+        "mineru": {
+          "default": false,
+          "title": "Mineru",
+          "type": "boolean"
+        },
+        "reranker": {
+          "default": false,
+          "title": "Reranker",
+          "type": "boolean"
+        }
+      },
+      "title": "ExternalTargets",
       "type": "object"
     },
     "MatchResult": {

@@ -41,7 +41,15 @@ def _doc_id(doc: Any) -> str:
 
 def _doc_allowed(doc: Any) -> bool:
     if isinstance(doc, Mapping):
-        return bool(doc.get("external_provider_allowed", False))
+        if "external_provider_allowed" in doc:
+            return bool(doc.get("external_provider_allowed", False))
+        targets = doc.get("external_targets") or {}
+        if isinstance(targets, Mapping):
+            return any(bool(targets.get(target)) for target in ("embedding", "reranker"))
+        return bool(doc.get("external_processing_allowed", False))
+    targets = getattr(doc, "external_targets", None)
+    if targets is not None:
+        return targets.any_allowed()
     return bool(doc.external_processing_allowed)
 
 

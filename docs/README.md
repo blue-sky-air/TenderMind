@@ -9,6 +9,7 @@
 | [PRODUCTION_IMPROVEMENT_PLAN.md](PRODUCTION_IMPROVEMENT_PLAN.md) | ★ 唯一路线图：当前以黑客松核心链路演示为目标（H0），赛后保留 P0–P6 生产化路线 |
 | [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) | 系统架构、核心数据链与契约、分析流水线、配置、API、本地开发、测试与评测（§10 检索默认配置与诊断接口） |
 | [architecture/ARCHITECTURE.md](architecture/ARCHITECTURE.md) | Phase 1 架构决策、数据策略、共享 Schema、状态机与端口契约 |
+| [architecture/MODULAR_PROFILES_AND_SYNTHETIC_E2E.md](architecture/MODULAR_PROFILES_AND_SYNTHETIC_E2E.md) | 模块化流水线档位（本地隐私/本地增强/远程质量）与合成端到端评测：项目级配置快照、按目标外发许可与自动降档、模型冻结参数、任务拆分 T1–T11；主体已实施（pilot），合成集见 `evaluation/synthetic_e2e/` |
 | [architecture/tendermind-workflow.html](architecture/tendermind-workflow.html) | TenderMind 招标符合性分析工作流流程图（独立 HTML，浏览器直接打开） |
 | [PROJECT_PLAN.md](PROJECT_PLAN.md) | 产品背景计划书（背景文档，阶段路线以主计划书为准） |
 | [agent_tasks/README.md](agent_tasks/README.md) | 现行任务书索引：当前一周黑客松任务（3）+ 赛后候选任务（5） |

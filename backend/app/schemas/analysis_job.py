@@ -116,6 +116,8 @@ class AnalysisJob(BaseModel):
     heartbeat_at: datetime | None = None
     completed_at: datetime | None = None
     step_completed_at: dict[AnalysisStep, datetime] = Field(default_factory=dict)
+    pipeline_snapshot: dict | None = None
+    pipeline_config_hash: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
 
     @model_validator(mode="after")
     def _check_job_contract(self) -> AnalysisJob:

@@ -112,8 +112,12 @@ class OpenAICompatibleProvider:
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], float] = time.perf_counter,
         stats: ProviderStats | None = None,
+        gate_external_processing: bool = True,
     ) -> None:
         self._settings = settings
+        # False only for a server-registered local LLM endpoint, whose
+        # traffic never leaves the machine and therefore needs no consent.
+        self._gate_external_processing = gate_external_processing
         self._transport = transport
         self._sleep = sleep
         self._clock = clock
@@ -150,6 +154,8 @@ class OpenAICompatibleProvider:
     def _authorize_sources(self, source_documents: Sequence[Document | DataPolicy]) -> None:
         if not source_documents:
             raise ValueError("at least one source document is required for an LLM call")
+        if not self._gate_external_processing:
+            return
         for document in source_documents:
             ensure_external_processing_allowed(document, target="llm")
 

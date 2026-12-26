@@ -95,10 +95,20 @@ export interface EvidenceRef {
   quality_flags: string[];
 }
 
+export type ExternalTarget = "mineru" | "llm" | "embedding" | "reranker";
+
+export interface ExternalTargets {
+  mineru: boolean;
+  llm: boolean;
+  embedding: boolean;
+  reranker: boolean;
+}
+
 export interface DataPolicy {
   data_origin: DataOrigin;
   external_processing_allowed: boolean;
   external_processing_note: string | null;
+  external_targets?: ExternalTargets;
 }
 
 export type ClassificationStatus = "auto_detected" | "auto_uncertain" | "auto_unknown";
@@ -222,6 +232,109 @@ export interface ProviderRun extends ProviderRunMeta {
   created_at: string;
 }
 
+export type ParserMode = "local_only" | "auto" | "forced_remote";
+export type RetrieverKind = "bm25_scheme_a" | "hybrid";
+export type ModuleRoute = "none" | "local" | "remote";
+export type ConsentConflictPolicy = "block" | "auto_downgrade";
+export type PipelinePresetId = "local_privacy_v1" | "local_enhanced_v1" | "remote_quality_v1";
+
+export interface EmbeddingConfig {
+  route: ModuleRoute;
+  model_id: string | null;
+  dimensions: number | null;
+  revision: string | null;
+  query_instruction: string;
+  max_length: number;
+  batch_size: number;
+}
+
+export interface RerankerConfig {
+  route: ModuleRoute;
+  model_id: string | null;
+  revision: string | null;
+  instruction: string;
+  max_length: number;
+  batch_size: number;
+}
+
+export interface LLMConfig {
+  route_id: string;
+}
+
+export interface RetrievalParams {
+  top_k: number;
+  candidate_pool_k: number;
+  rrf_k: number;
+  bm25_weight: number;
+  vector_weight: number;
+  structured_weight: number;
+  min_bm25_score: number;
+  vector_min_score: number;
+  vector_standalone_min_score: number;
+  context_window_blocks: number;
+  max_candidates_per_document: number;
+  max_candidates_per_document_block_type: number;
+  rerank_pool_k: number;
+  rerank_mode: "pure" | "rrf_blend";
+  rerank_blend_alpha: number;
+  max_passage_chars: number;
+  material_type_policy: string;
+  material_type_prior_weight: number;
+}
+
+export interface PipelineConfig {
+  config_version: number;
+  preset_id: PipelinePresetId | null;
+  parser_mode: ParserMode;
+  retriever: RetrieverKind;
+  embedding: EmbeddingConfig;
+  reranker: RerankerConfig;
+  llm: LLMConfig;
+  consent_conflict_policy: ConsentConflictPolicy;
+  retrieval_params: RetrievalParams;
+}
+
+export interface PipelineDowngrade {
+  module: string;
+  from_value: string;
+  to_value: string;
+  reason_code: string;
+  document_ids: string[];
+}
+
+export interface PipelineBlocker {
+  module: string;
+  target: string | null;
+  document_id: string | null;
+  reason_code: string;
+  message: string;
+}
+
+export interface PipelineSnapshot {
+  config_version: number;
+  preset_id: PipelinePresetId | null;
+  customized: boolean;
+  selected: PipelineConfig;
+  effective: PipelineConfig;
+  selected_config_hash: string;
+  effective_config_hash: string;
+  downgrades: PipelineDowngrade[];
+  outbound_targets: string[];
+  providers: Array<Record<string, unknown>>;
+}
+
+export interface PipelineConfigPreviewResponse {
+  project_id: string;
+  selected: PipelineConfig;
+  effective: PipelineConfig | null;
+  preset_id: PipelinePresetId | null;
+  customized: boolean;
+  effective_config_hash: string | null;
+  outbound_targets: string[];
+  downgrades: PipelineDowngrade[];
+  blockers: PipelineBlocker[];
+}
+
 export interface AnalysisJob {
   id: string;
   project_id: string;
@@ -237,6 +350,8 @@ export interface AnalysisJob {
   heartbeat_at: string | null;
   completed_at: string | null;
   step_completed_at: Partial<Record<AnalysisStep, string>>;
+  pipeline_snapshot?: PipelineSnapshot | null;
+  pipeline_config_hash?: string | null;
 }
 
 export interface ProjectDetail {
@@ -295,6 +410,8 @@ export interface ProjectCreateRequest {
 
 export interface AnalysisCreateRequest {
   base_date?: string | null;
+  consent_resolution?: ConsentConflictPolicy | null;
+  remember_consent_resolution?: boolean;
 }
 
 export interface DocumentUploadMetadata extends DataPolicy {

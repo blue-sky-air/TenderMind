@@ -354,6 +354,8 @@ export function Workbench({
   onUpdateRisk,
   analysisSlot,
   documentsSlot,
+  pipelineProfileSlot,
+  pipelineBadge,
 }: {
   bundle: BundleData;
   mode: "api" | "demo";
@@ -362,6 +364,8 @@ export function Workbench({
   onUpdateRisk?: (riskId: string, request: RiskStatusUpdateRequest) => Promise<Risk>;
   analysisSlot?: ReactNode;
   documentsSlot?: ReactNode;
+  pipelineProfileSlot?: ReactNode;
+  pipelineBadge?: ReactNode;
 }) {
   const { project, documents, provider_runs } = bundle;
   const { toast } = useToast();
@@ -784,6 +788,7 @@ export function Workbench({
                   <ClipboardList className="size-3.5" aria-hidden="true" />
                   待复核 {pendingReviewCount}
                 </span>
+                {pipelineBadge}
                 {(Object.keys(DATA_ORIGIN_META) as Array<keyof typeof DATA_ORIGIN_META>).map(
                   (origin) =>
                     originCounts[origin] ? (
@@ -1718,6 +1723,7 @@ export function Workbench({
             </div>
           </section>
 
+          {pipelineProfileSlot}
           {analysisSlot}
           {documentsSlot ?? <DefaultDocumentList documents={documents} />}
 

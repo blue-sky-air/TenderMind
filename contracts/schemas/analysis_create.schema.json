@@ -13,6 +13,27 @@
       ],
       "default": null,
       "title": "Base Date"
+    },
+    "consent_resolution": {
+      "anyOf": [
+        {
+          "enum": [
+            "block",
+            "auto_downgrade"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Consent Resolution"
+    },
+    "remember_consent_resolution": {
+      "default": false,
+      "title": "Remember Consent Resolution",
+      "type": "boolean"
     }
   },
   "title": "AnalysisCreateRequest",

@@ -9,6 +9,8 @@ import type {
   MatchResult,
   MatchReviewRequest,
   MaterialType,
+  PipelineConfig,
+  PipelineConfigPreviewResponse,
   Project,
   ProjectCreateRequest,
   ProjectDetail,
@@ -88,7 +90,7 @@ async function toApiError(response: Response): Promise<ApiError> {
 }
 
 interface RequestOptions {
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   json?: unknown;
   formData?: FormData;
   signal?: AbortSignal;
@@ -219,6 +221,24 @@ export async function uploadDocument(
   if (input.metadata.external_processing_note) {
     formData.append("external_processing_note", input.metadata.external_processing_note);
   }
+  if (input.metadata.external_targets) {
+    formData.append(
+      "external_mineru_allowed",
+      input.metadata.external_targets.mineru ? "true" : "false",
+    );
+    formData.append(
+      "external_llm_allowed",
+      input.metadata.external_targets.llm ? "true" : "false",
+    );
+    formData.append(
+      "external_embedding_allowed",
+      input.metadata.external_targets.embedding ? "true" : "false",
+    );
+    formData.append(
+      "external_reranker_allowed",
+      input.metadata.external_targets.reranker ? "true" : "false",
+    );
+  }
   formData.append("document_role", input.metadata.document_role);
   if (input.metadata.material_type) {
     formData.append("material_type", input.metadata.material_type);
@@ -243,14 +263,47 @@ export async function updateDocumentMaterialType(
   );
 }
 
+export async function getPipelineConfig(
+  projectId: string,
+  signal?: AbortSignal,
+): Promise<PipelineConfig> {
+  return request<PipelineConfig>(projectPath(projectId, "/pipeline-config"), { signal });
+}
+
+export async function updatePipelineConfig(
+  projectId: string,
+  config: PipelineConfig,
+): Promise<PipelineConfig> {
+  return request<PipelineConfig>(projectPath(projectId, "/pipeline-config"), {
+    method: "PUT",
+    json: config,
+  });
+}
+
+export async function previewPipelineConfig(
+  projectId: string,
+  config?: PipelineConfig,
+): Promise<PipelineConfigPreviewResponse> {
+  return request<PipelineConfigPreviewResponse>(
+    projectPath(projectId, "/pipeline-config/preview"),
+    { method: "POST", json: { config: config ?? null } },
+  );
+}
+
 export async function createAnalysis(
   projectId: string,
   payload: AnalysisCreateRequest = {},
 ): Promise<AnalysisJob> {
-  const body =
-    payload.base_date && payload.base_date.trim().length > 0
-      ? { base_date: payload.base_date.trim() }
-      : {};
+  const body: Record<string, unknown> = {};
+  if (payload.base_date && payload.base_date.trim().length > 0) {
+    body.base_date = payload.base_date.trim();
+  }
+  if (payload.consent_resolution) {
+    body.consent_resolution = payload.consent_resolution;
+  }
+  if (payload.remember_consent_resolution) {
+    body.remember_consent_resolution = true;
+  }
   return request<AnalysisJob>(projectPath(projectId, "/analysis"), {
     method: "POST",
     json: body,

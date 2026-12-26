@@ -7,6 +7,7 @@ from datetime import datetime
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.core.config import Settings
 from app.core.errors import ConflictError, NotFoundError, UnprocessableError
 from app.core.time import utcnow
 from app.repositories import analysis as analysis_repo
@@ -22,10 +23,12 @@ from app.schemas.enums import (
     TaskStatus,
 )
 from app.schemas.matching import MatchResult
+from app.schemas.pipeline import ConsentConflictPolicy, PipelineSnapshot
 from app.schemas.requirement import Requirement
 from app.schemas.retrieval_diagnostics import RetrievalDiagnostic
 from app.schemas.risk import Risk
 from app.schemas.task import Task
+from app.services.projects import pipeline as pipeline_service
 from app.services.projects.projects import require_project
 
 
@@ -35,8 +38,9 @@ def create_analysis_job(
     project_id: str,
     request: AnalysisCreateRequest,
     now: datetime | None = None,
+    settings: Settings | None = None,
 ) -> AnalysisJob:
-    require_project(session, project_id)
+    project_row = require_project(session, project_id)
     timestamp = now or utcnow()
 
     active = analysis_repo.get_active_job_row(session, project_id)
@@ -68,12 +72,45 @@ def create_analysis_job(
         )
 
     base_date = request.base_date or timestamp.date()
+
+    snapshot: PipelineSnapshot | None = None
+    if settings is not None and not settings.demo_mode:
+        override = (
+            ConsentConflictPolicy(request.consent_resolution)
+            if request.consent_resolution
+            else None
+        )
+        resolution = pipeline_service.resolve_pipeline_for_job(
+            session,
+            project_row=project_row,
+            settings=settings,
+            policy_override=override,
+        )
+        if resolution.blockers or resolution.snapshot is None:
+            raise ConflictError(
+                "pipeline_consent_conflict",
+                "流水线配置与文档外发许可或提供方可用性冲突，未启动分析",
+                details={
+                    "blockers": [item.model_dump(mode="json") for item in resolution.blockers],
+                    "downgrades": [item.model_dump(mode="json") for item in resolution.downgrades],
+                },
+            )
+        snapshot = resolution.snapshot
+        if override is ConsentConflictPolicy.auto_downgrade and (
+            request.remember_consent_resolution
+        ):
+            pipeline_service.remember_consent_policy(
+                session, project_row=project_row, policy=override, now=timestamp
+            )
+
     analysis_repo.clear_project_analysis_results(session, project_id)
     analysis_repo.create_analysis_job_row(
         session,
         project_id=project_id,
         base_date=base_date,
         now=timestamp,
+        pipeline_snapshot=snapshot.model_dump(mode="json") if snapshot else None,
+        pipeline_config_hash=snapshot.effective_config_hash if snapshot else None,
     )
     try:
         session.commit()

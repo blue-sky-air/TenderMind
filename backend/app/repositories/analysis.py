@@ -59,6 +59,8 @@ def analysis_job_to_schema(row: AnalysisJobRow) -> AnalysisJob:
             "heartbeat_at": row.heartbeat_at,
             "completed_at": row.completed_at,
             "step_completed_at": _step_map(row.step_completed_at),
+            "pipeline_snapshot": row.pipeline_snapshot,
+            "pipeline_config_hash": row.pipeline_config_hash,
         }
     )
 
@@ -193,6 +195,8 @@ def create_analysis_job_row(
     project_id: str,
     base_date: date,
     now: datetime,
+    pipeline_snapshot: dict | None = None,
+    pipeline_config_hash: str | None = None,
 ) -> AnalysisJobRow:
     row = AnalysisJobRow(
         id=f"job_{uuid4().hex}",
@@ -208,6 +212,8 @@ def create_analysis_job_row(
         heartbeat_at=None,
         completed_at=None,
         step_completed_at={},
+        pipeline_snapshot=pipeline_snapshot,
+        pipeline_config_hash=pipeline_config_hash,
     )
     session.add(row)
     return row

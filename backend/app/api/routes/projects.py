@@ -5,8 +5,15 @@ from __future__ import annotations
 from fastapi import APIRouter, Response
 
 from app.api.deps import AppSettings, DbSession
-from app.schemas.api import ProjectCreate, ProjectDetail
+from app.schemas.api import (
+    PipelineConfigPreviewRequest,
+    PipelineConfigPreviewResponse,
+    ProjectCreate,
+    ProjectDetail,
+)
+from app.schemas.pipeline import PipelineConfig
 from app.schemas.project import Project
+from app.services.projects import pipeline as pipeline_service
 from app.services.projects import projects as project_service
 
 router = APIRouter(tags=["projects"])
@@ -31,3 +38,32 @@ def delete_project(project_id: str, session: DbSession, settings: AppSettings) -
 @router.get("/projects/{project_id}", response_model=ProjectDetail)
 def get_project(project_id: str, session: DbSession) -> ProjectDetail:
     return project_service.get_project_detail(session, project_id)
+
+
+@router.get("/projects/{project_id}/pipeline-config", response_model=PipelineConfig)
+def get_pipeline_config(project_id: str, session: DbSession) -> PipelineConfig:
+    return pipeline_service.get_project_pipeline_config(session, project_id=project_id)
+
+
+@router.put("/projects/{project_id}/pipeline-config", response_model=PipelineConfig)
+def update_pipeline_config(
+    project_id: str, payload: PipelineConfig, session: DbSession
+) -> PipelineConfig:
+    return pipeline_service.update_project_pipeline_config(
+        session, project_id=project_id, config=payload
+    )
+
+
+@router.post(
+    "/projects/{project_id}/pipeline-config/preview",
+    response_model=PipelineConfigPreviewResponse,
+)
+def preview_pipeline_config(
+    project_id: str,
+    payload: PipelineConfigPreviewRequest,
+    session: DbSession,
+    settings: AppSettings,
+) -> PipelineConfigPreviewResponse:
+    return pipeline_service.preview_project_pipeline_config(
+        session, project_id=project_id, settings=settings, config=payload.config
+    )

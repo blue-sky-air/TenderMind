@@ -84,6 +84,7 @@ def build_retrieval_config_identity(
     facts_version: str | None,
     implementation_path: Path | None = None,
     release_version: str | None = None,
+    extra_payload: dict[str, Any] | None = None,
 ) -> RetrievalConfigIdentity:
     """Build distinct policy/config hashes and record unavailable fields.
 
@@ -123,6 +124,7 @@ def build_retrieval_config_identity(
         "facts_summary_enabled": bool(facts_summary_enabled),
         "facts_version": effective_facts_version,
         "missing_fields": dict(missing_fields),
+        "extra": dict(extra_payload or {}),
     }
     return RetrievalConfigIdentity(
         config_version=config.version,

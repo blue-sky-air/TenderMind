@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.tables import ProjectRow
+from app.schemas.pipeline import default_pipeline_config
 from app.schemas.project import Project
 
 
@@ -41,6 +42,7 @@ def create_project_row(
         project_code=project_code,
         purchaser=purchaser,
         description=description,
+        pipeline_config=default_pipeline_config().model_dump(mode="json"),
         created_at=now,
         updated_at=now,
     )

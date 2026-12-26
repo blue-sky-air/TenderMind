@@ -55,6 +55,7 @@ def main(argv: list[str] | None = None) -> int:
         logger.info("worker stopping on interrupt")
         return 0
     finally:
+        worker.close()
         database.dispose()
 
 

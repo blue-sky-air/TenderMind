@@ -46,6 +46,7 @@ class ProjectRow(Base):
     project_code: Mapped[str | None] = mapped_column(String(128))
     purchaser: Mapped[str | None] = mapped_column(String(255))
     description: Mapped[str | None] = mapped_column(Text)
+    pipeline_config: Mapped[JSON_OBJECT | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
@@ -74,6 +75,18 @@ class DocumentRow(Base):
         Boolean, nullable=False, default=False
     )
     external_processing_note: Mapped[str | None] = mapped_column(Text)
+    external_mineru_allowed: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
+    external_llm_allowed: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
+    external_embedding_allowed: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
+    external_reranker_allowed: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default="false"
+    )
     sha256: Mapped[str] = mapped_column(String(64), nullable=False)
     size_bytes: Mapped[int] = mapped_column(BigInteger, nullable=False)
     storage_path: Mapped[str] = mapped_column(Text, nullable=False)
@@ -163,6 +176,8 @@ class AnalysisJobRow(Base):
     # as soon as the extracting_materials stage finishes so a resumed job
     # does not repeat those LLM calls. Null until that stage completes.
     material_extractions: Mapped[JSON_OBJECT | None] = mapped_column(JSONB)
+    pipeline_snapshot: Mapped[JSON_OBJECT | None] = mapped_column(JSONB)
+    pipeline_config_hash: Mapped[str | None] = mapped_column(String(64))
 
     __table_args__ = (
         CheckConstraint(
@@ -268,9 +283,7 @@ class RetrievalDiagnosticRow(Base):
     min_score: Mapped[float] = mapped_column(Float, nullable=False)
     facts_summary_enabled: Mapped[bool] = mapped_column(Boolean, nullable=False)
     facts_version: Mapped[str | None] = mapped_column(String(128))
-    config_missing_fields: Mapped[JSON_OBJECT] = mapped_column(
-        JSONB, nullable=False, default=dict
-    )
+    config_missing_fields: Mapped[JSON_OBJECT] = mapped_column(JSONB, nullable=False, default=dict)
 
     latency_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     trace: Mapped[JSON_OBJECT | None] = mapped_column(JSONB(none_as_null=True))

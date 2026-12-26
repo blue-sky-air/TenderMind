@@ -1,0 +1,30 @@
+{
+  "dataset_id": "synthetic_e2e_v1",
+  "schema_version": "1.0.0",
+  "created_at": "2026-12-26",
+  "status": "main",
+  "report_label": "合成受控自动金标（多项目合成招标与材料；非人工双盲）",
+  "purpose": "offline_evidence_retrieval_evaluation",
+  "source_revision": "0039debcd1f57b813de41700d013e771d886d390",
+  "annotation_guide_version": "1.0.0",
+  "parser_profiles": [
+    {
+      "provider": "pdfplumber",
+      "version": "0.11.11",
+      "config_hash": "2c61ed1123a7502f229085892fc8140f6f98936a51aa67cc9f7b9acef6fe6556"
+    }
+  ],
+  "license_policy": "per_document_manifest",
+  "split_method": "group_by_tender_project",
+  "evaluation_reference_date": "2025-08-28",
+  "evaluation_reference_date_basis": "合成生成器事实库固定的参考日期",
+  "label_provenance": "synthetic_generator",
+  "counts": {
+    "projects": 11,
+    "queries": 137,
+    "documents": 114,
+    "evidence_groups": 1270,
+    "judgments": 1281
+  },
+  "notes": "多项目合成集：开发项目用于调参，留出项目冻结配置后验收；仍为合成受控自动金标，不作真实质量结论。"
+}

@@ -14,9 +14,21 @@ import {
   X,
   XCircle,
 } from "lucide-react";
-import type { Document, DocumentUploadMetadata, DataOrigin, MaterialType } from "@/lib/types";
+import type {
+  Document,
+  DocumentUploadMetadata,
+  DataOrigin,
+  ExternalTarget,
+  ExternalTargets,
+  MaterialType,
+} from "@/lib/types";
 import { ApiError, errorCode, errorMessage } from "@/lib/api";
-import { DATA_ORIGIN_META, MATERIAL_TYPE_LABELS, PARSE_STATUS_META } from "@/lib/labels";
+import {
+  DATA_ORIGIN_META,
+  EXTERNAL_TARGET_LABELS,
+  MATERIAL_TYPE_LABELS,
+  PARSE_STATUS_META,
+} from "@/lib/labels";
 import { formatBytes, formatTimestamp } from "@/lib/viewModel";
 import { cn } from "@/lib/cn";
 import { DataOriginBadge, ParseStatusBadge } from "./badges";
@@ -59,6 +71,12 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
   const [dragging, setDragging] = useState(false);
   const [dataOrigin, setDataOrigin] = useState<DataOrigin>("user_upload");
   const [externalAllowed, setExternalAllowed] = useState(false);
+  const [externalTargets, setExternalTargets] = useState<ExternalTargets>({
+    mineru: true,
+    llm: true,
+    embedding: true,
+    reranker: true,
+  });
   const [externalNote, setExternalNote] = useState("");
   const [materialType, setMaterialType] = useState<MaterialType | "auto">("auto");
   const [submitting, setSubmitting] = useState(false);
@@ -119,11 +137,22 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
       setError("允许外部处理时必须填写外发许可说明。");
       return;
     }
+    if (
+      externalAllowed &&
+      !externalTargets.mineru &&
+      !externalTargets.llm &&
+      !externalTargets.embedding &&
+      !externalTargets.reranker
+    ) {
+      setError("至少选择一个允许的外发目标，或关闭外部处理开关。");
+      return;
+    }
 
     const metadata: DocumentUploadMetadata = {
       data_origin: dataOrigin,
       external_processing_allowed: externalAllowed,
       external_processing_note: externalNote.trim().length > 0 ? externalNote.trim() : null,
+      external_targets: externalAllowed ? externalTargets : undefined,
       document_role: role,
       material_type:
         role === "enterprise_material" && materialType !== "auto" ? materialType : null,
@@ -300,11 +329,37 @@ function UploadCard({ role, title, submitLabel, onUpload }: UploadCardProps) {
           <Checkbox
             id={allowedId}
             checked={externalAllowed}
-            onCheckedChange={setExternalAllowed}
+            onCheckedChange={(checked) => {
+              setExternalAllowed(checked);
+              if (checked) {
+                setExternalTargets({
+                  mineru: true,
+                  llm: true,
+                  embedding: true,
+                  reranker: true,
+                });
+              }
+            }}
             disabled={submitting}
-            label="允许外部处理（远程 MinerU / LLM）"
-            description="默认禁止外发；即使配置了 API Key，未显式授权也不会进入远程处理。"
+            label="允许外部处理（远程 MinerU / LLM / Embedding / Reranker）"
+            description="默认禁止外发；开启后四类目标默认允许，可逐项关闭。即使配置了 API Key，未显式授权也不会进入远程处理。"
           />
+          {externalAllowed ? (
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {(Object.keys(EXTERNAL_TARGET_LABELS) as ExternalTarget[]).map((target) => (
+                <Checkbox
+                  key={target}
+                  id={`${allowedId}-${target}`}
+                  checked={externalTargets[target]}
+                  onCheckedChange={(checked) =>
+                    setExternalTargets((current) => ({ ...current, [target]: checked }))
+                  }
+                  disabled={submitting}
+                  label={EXTERNAL_TARGET_LABELS[target]}
+                />
+              ))}
+            </div>
+          ) : null}
           {externalAllowed ? (
             <div className="mt-3">
               <Label htmlFor={noteId} className="text-warn">

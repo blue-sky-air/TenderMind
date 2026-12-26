@@ -1,12 +1,18 @@
 import type {
   AnalysisJobStatus,
   AnalysisStep,
+  ConsentConflictPolicy,
   DataOrigin,
   DocumentRole,
+  ExternalTarget,
   MatchStatus,
   MaterialType,
+  ModuleRoute,
+  ParserMode,
   ParseStatus,
+  PipelinePresetId,
   RequirementCategory,
+  RetrieverKind,
   ReviewStatus,
   RiskSeverity,
   RiskStatus,
@@ -445,6 +451,59 @@ export const PROVIDER_KIND_META: Record<
     hint: "由配置的模型服务生成，可在技术详情中核对模型与版本",
     badgeClass: "border-accent/40 bg-accent/10 text-accent-strong",
   },
+};
+
+export const PIPELINE_PRESET_META: Record<
+  PipelinePresetId,
+  { label: string; hint: string; badgeClass: string; summary: string }
+> = {
+  local_privacy_v1: {
+    label: "本地隐私档",
+    hint: "解析与检索留在本地；LLM 仍为远程（本地 LLM 未验证）",
+    badgeClass: "border-ok/30 bg-ok/10 text-ok",
+    summary: "本地解析＋BM25；无 GPU；成本最低",
+  },
+  local_enhanced_v1: {
+    label: "本地增强档",
+    hint: "向量检索与重排在本机模型完成，材料不出本地（LLM 除外）",
+    badgeClass: "border-info/35 bg-info/10 text-info",
+    summary: "本地解析＋本地 Qwen3 Embedding/Reranker；需要 GPU",
+  },
+  remote_quality_v1: {
+    label: "远程质量档",
+    hint: "MinerU、远程 Embedding/Reranker 与 LLM 均可外发",
+    badgeClass: "border-accent/40 bg-accent/10 text-accent-strong",
+    summary: "自动解析路由＋远程 Qwen3 4B；质量优先，成本最高",
+  },
+};
+
+export const PARSER_MODE_LABELS: Record<ParserMode, string> = {
+  local_only: "仅本地解析",
+  auto: "本地优先，扫描页转远程",
+  forced_remote: "强制远程解析",
+};
+
+export const RETRIEVER_LABELS: Record<RetrieverKind, string> = {
+  bm25_scheme_a: "BM25 方案 A",
+  hybrid: "混合检索（BM25＋向量）",
+};
+
+export const MODULE_ROUTE_LABELS: Record<ModuleRoute, string> = {
+  none: "关闭",
+  local: "本地模型",
+  remote: "远程 API",
+};
+
+export const CONSENT_POLICY_LABELS: Record<ConsentConflictPolicy, string> = {
+  block: "冲突时拦截",
+  auto_downgrade: "冲突时自动降档",
+};
+
+export const EXTERNAL_TARGET_LABELS: Record<ExternalTarget, string> = {
+  mineru: "远程解析",
+  llm: "LLM",
+  embedding: "远程 Embedding",
+  reranker: "远程 Reranker",
 };
 
 export function providerKind(provider: string): ProviderKind {

@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from app.api.deps import AppSettings, DbSession
 from app.core.errors import UnprocessableError, validation_error_details
 from app.schemas.api import DocumentMaterialTypeUpdate, DocumentUploadMetadata
-from app.schemas.document import Document
+from app.schemas.document import Document, ExternalTargets
 from app.schemas.enums import DataOrigin, DocumentRole
 from app.services.projects import documents as document_service
 
@@ -28,6 +28,7 @@ def _build_upload_metadata(
     external_processing_note: str | None,
     material_type: str | None,
     material_type_auto: bool = False,
+    external_targets: ExternalTargets | None = None,
 ) -> DocumentUploadMetadata:
     # ``auto`` is a transport-only sentinel: server-side auto-classification.
     auto = material_type_auto or material_type == "auto"
@@ -62,6 +63,9 @@ def _build_upload_metadata(
             ) from exc
 
     try:
+        targets_kwargs: dict[str, object] = {}
+        if external_targets is not None:
+            targets_kwargs["external_targets"] = external_targets
         return DocumentUploadMetadata(
             data_origin=data_origin,
             external_processing_allowed=external_processing_allowed,
@@ -69,6 +73,7 @@ def _build_upload_metadata(
             document_role=document_role,
             material_type=material_type or None,
             material_type_auto=auto,
+            **targets_kwargs,  # type: ignore[arg-type]
         )
     except ValidationError as exc:
         raise UnprocessableError(
@@ -91,7 +96,27 @@ def upload_document(
     external_processing_note: Annotated[str | None, Form()] = None,
     material_type: Annotated[str | None, Form()] = None,
     material_type_auto: Annotated[bool, Form()] = False,
+    external_mineru_allowed: Annotated[bool | None, Form()] = None,
+    external_llm_allowed: Annotated[bool | None, Form()] = None,
+    external_embedding_allowed: Annotated[bool | None, Form()] = None,
+    external_reranker_allowed: Annotated[bool | None, Form()] = None,
 ) -> Document:
+    external_targets: ExternalTargets | None = None
+    if any(
+        value is not None
+        for value in (
+            external_mineru_allowed,
+            external_llm_allowed,
+            external_embedding_allowed,
+            external_reranker_allowed,
+        )
+    ):
+        external_targets = ExternalTargets(
+            mineru=bool(external_mineru_allowed),
+            llm=bool(external_llm_allowed),
+            embedding=bool(external_embedding_allowed),
+            reranker=bool(external_reranker_allowed),
+        )
     parsed_metadata = _build_upload_metadata(
         metadata_json=metadata,
         data_origin=data_origin,
@@ -100,6 +125,7 @@ def upload_document(
         external_processing_note=external_processing_note,
         material_type=material_type,
         material_type_auto=material_type_auto,
+        external_targets=external_targets,
     )
     return document_service.upload_document(
         session,
@@ -110,9 +136,7 @@ def upload_document(
     )
 
 
-@router.patch(
-    "/projects/{project_id}/documents/{document_id}", response_model=Document
-)
+@router.patch("/projects/{project_id}/documents/{document_id}", response_model=Document)
 def update_document_material_type(
     project_id: str,
     document_id: str,

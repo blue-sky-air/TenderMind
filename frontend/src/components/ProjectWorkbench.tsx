@@ -4,10 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type {
   BundleData,
+  ConsentConflictPolicy,
   DocumentUploadMetadata,
+  ExternalTarget,
   MatchResult,
   MatchReviewRequest,
   MaterialType,
+  PipelineBlocker,
+  PipelineConfig,
   Risk,
   RiskStatusUpdateRequest,
   Task,
@@ -20,6 +24,7 @@ import {
   errorCode,
   errorMessage,
   getAnalysis,
+  getPipelineConfig,
   listDocuments,
   loadProjectBundle,
   loadProjectResults,
@@ -27,15 +32,21 @@ import {
   resumeAnalysis,
   submitMatchReview,
   updateDocumentMaterialType,
+  updatePipelineConfig,
   updateRiskStatus,
   updateTaskStatus,
   uploadDocument,
   type ProjectResults,
 } from "@/lib/api";
+import { EXTERNAL_TARGET_LABELS, PIPELINE_PRESET_META } from "@/lib/labels";
+import { matchingPresetId } from "@/lib/pipelinePresets";
 import { bundleFromAnalysis, isDemoMode, loadDemoAnalysisBundle } from "@/lib/demo";
 import { isActiveAnalysisStatus } from "@/lib/viewModel";
 import { AnalysisPanel } from "./AnalysisPanel";
 import { DocumentPanel } from "./DocumentPanel";
+import { PipelineProfilePanel } from "./PipelineProfilePanel";
+import { Modal } from "./ui/Dialog";
+import { Button } from "./ui/Button";
 import { AppHeader, ErrorPanel, LoadingPanel, SiteFooter } from "./Shell";
 import { Workbench } from "./Workbench";
 import { buttonVariants } from "./ui/Button";
@@ -66,6 +77,34 @@ export function ProjectWorkbench({
   const [analysisError, setAnalysisError] = useState<string | null>(null);
   const [analysisNotice, setAnalysisNotice] = useState<string | null>(null);
   const [pollTick, setPollTick] = useState(0);
+  const [pipelineConfig, setPipelineConfig] = useState<PipelineConfig | null>(null);
+  const [consentBlockers, setConsentBlockers] = useState<PipelineBlocker[]>([]);
+  const [consentDialogOpen, setConsentDialogOpen] = useState(false);
+  const [rememberDowngrade, setRememberDowngrade] = useState(false);
+
+  useEffect(() => {
+    if (mode !== "api") return;
+    let cancelled = false;
+    getPipelineConfig(projectId)
+      .then((config) => {
+        if (!cancelled) setPipelineConfig(config);
+      })
+      .catch(() => {
+        if (!cancelled) setPipelineConfig(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, projectId]);
+
+  const handleSavePipelineConfig = useCallback(
+    async (next: PipelineConfig) => {
+      const saved = await updatePipelineConfig(projectId, next);
+      setPipelineConfig(saved);
+      return saved;
+    },
+    [projectId],
+  );
 
   useEffect(() => {
     if (mode === "demo") {
@@ -183,16 +222,20 @@ export function ProjectWorkbench({
     }
   }, [mode, projectId]);
 
-  const handleStartAnalysis = async () => {
+  const handleStartAnalysis = async (
+    consentResolution?: ConsentConflictPolicy,
+    rememberConsentResolution = false,
+  ) => {
     if (mode !== "api" || starting) return;
     setStarting(true);
     setAnalysisError(null);
     setAnalysisNotice(null);
     try {
-      const job = await createAnalysis(
-        projectId,
-        baseDate.trim().length > 0 ? { base_date: baseDate } : {},
-      );
+      const job = await createAnalysis(projectId, {
+        ...(baseDate.trim().length > 0 ? { base_date: baseDate } : {}),
+        ...(consentResolution ? { consent_resolution: consentResolution } : {}),
+        ...(rememberConsentResolution ? { remember_consent_resolution: true } : {}),
+      });
       let results: ProjectResults | null = null;
       if (job.status === "completed") {
         results = await loadProjectResults(projectId);
@@ -211,7 +254,15 @@ export function ProjectWorkbench({
         return results ? { ...next, ...results } : next;
       });
     } catch (error: unknown) {
-      if (error instanceof ApiError && error.status === 409) {
+      if (error instanceof ApiError && error.code === "pipeline_consent_conflict") {
+        const rawBlockers = error.details?.blockers;
+        const blockers: PipelineBlocker[] = Array.isArray(rawBlockers)
+          ? (rawBlockers as PipelineBlocker[])
+          : [];
+        setConsentBlockers(blockers);
+        setRememberDowngrade(false);
+        setConsentDialogOpen(true);
+      } else if (error instanceof ApiError && error.status === 409) {
         setAnalysisNotice("后端返回已有活动分析任务，已刷新当前任务状态。");
         await refreshAnalysis();
       } else {
@@ -428,14 +479,43 @@ export function ProjectWorkbench({
     );
   }
 
+  const snapshot = bundle.analysis_job?.pipeline_snapshot ?? null;
+  const badgePresetId = snapshot?.preset_id ?? matchingPresetId(pipelineConfig);
+  const pipelineBadge = badgePresetId ? (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-5 ${PIPELINE_PRESET_META[badgePresetId].badgeClass}`}
+      title={PIPELINE_PRESET_META[badgePresetId].hint}
+    >
+      {PIPELINE_PRESET_META[badgePresetId].label}
+      {snapshot && snapshot.downgrades.length > 0 ? " · 已自动降档" : ""}
+    </span>
+  ) : snapshot ? (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-warn/35 bg-warn/10 px-2.5 py-1 text-xs font-medium leading-5 text-warn">
+      自定义档位
+      {snapshot.downgrades.length > 0 ? " · 已自动降档" : ""}
+    </span>
+  ) : null;
+  const documentNameById = new Map(bundle.documents.map((doc) => [doc.id, doc.file_name]));
+
   return (
-    <Workbench
-      bundle={bundle}
-      mode={mode}
-      onReview={mode === "api" ? handleReview : undefined}
-      onUpdateTask={mode === "api" ? handleUpdateTask : undefined}
-      onUpdateRisk={mode === "api" ? handleUpdateRisk : undefined}
-      analysisSlot={
+    <>
+      <Workbench
+        bundle={bundle}
+        mode={mode}
+        onReview={mode === "api" ? handleReview : undefined}
+        onUpdateTask={mode === "api" ? handleUpdateTask : undefined}
+        onUpdateRisk={mode === "api" ? handleUpdateRisk : undefined}
+        pipelineBadge={pipelineBadge}
+        pipelineProfileSlot={
+          <PipelineProfilePanel
+            mode={mode}
+            config={pipelineConfig}
+            documents={bundle.documents}
+            active={isActiveAnalysisStatus(bundle.analysis_job?.status)}
+            onSave={mode === "api" ? handleSavePipelineConfig : undefined}
+          />
+        }
+        analysisSlot={
         <AnalysisPanel
           mode={mode}
           job={bundle.analysis_job}
@@ -460,7 +540,56 @@ export function ProjectWorkbench({
           onDelete={mode === "api" ? handleDeleteDocument : undefined}
           onUpdateMaterialType={mode === "api" ? handleUpdateMaterialType : undefined}
         />
-      }
-    />
+        }
+      />
+      <Modal
+        open={consentDialogOpen}
+        onOpenChange={setConsentDialogOpen}
+        title="外发许可冲突"
+        description="当前档位需要的外发目标未被全部文档授权，分析尚未启动，也未发送任何远程请求。"
+        size="md"
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setConsentDialogOpen(false)}>
+              取消
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                setConsentDialogOpen(false);
+                void handleStartAnalysis("auto_downgrade", rememberDowngrade);
+              }}
+            >
+              自动降档运行
+            </Button>
+          </>
+        }
+      >
+        <ul className="space-y-2 text-xs leading-relaxed">
+          {consentBlockers.map((blocker, index) => (
+            <li
+              key={`${blocker.module}-${blocker.document_id ?? "none"}-${index}`}
+              className="rounded-lg border border-warn/35 bg-warn/10 px-3 py-2 text-warn"
+            >
+              {blocker.document_id
+                ? `${documentNameById.get(blocker.document_id) ?? blocker.document_id}：`
+                : ""}
+              {blocker.target
+                ? `缺少${EXTERNAL_TARGET_LABELS[blocker.target as ExternalTarget] ?? blocker.target}许可`
+                : blocker.message}
+            </li>
+          ))}
+        </ul>
+        <label className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-ink-muted">
+          <input
+            type="checkbox"
+            checked={rememberDowngrade}
+            onChange={(event) => setRememberDowngrade(event.target.checked)}
+            className="mt-0.5 accent-[#8b8cf8]"
+          />
+          记住为项目默认处理方式（下次许可冲突时自动降档，不再拦截）。
+        </label>
+      </Modal>
+    </>
   );
 }

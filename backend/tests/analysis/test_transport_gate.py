@@ -47,9 +47,9 @@ def test_engine_unauthorized_tender_makes_zero_network_calls() -> None:
     transport = TransportScript(
         {
             "select_requirement_candidates_v1": lambda payload: {"block_ids": ["t1"]},
-            "extract_requirements_v1": lambda payload: {"requirements": []},
+            "extract_requirements_v2": lambda payload: {"requirements": []},
             "extract_material_facts_v2": lambda payload: {"document_id": "mat_1"},
-            "match_evidence_v1": lambda payload: {
+            "match_evidence_v3": lambda payload: {
                 "status": "missing",
                 "reasoning": "no",
                 "evidence": [],

@@ -59,6 +59,7 @@ from app.services.analysis.matching import (
     FilteredEvidence,
     attach_grounded_bbox,
     filter_candidate_evidence,
+    has_explicit_counterparty_restriction,
     missing_reasoning,
     normalize_match_status,
 )
@@ -232,6 +233,171 @@ def _chunk_entries(
 
 
 _SCORING_TEXT_RE = re.compile(r"得\s*\d+(?:\.\d+)?\s*分|扣\s*\d+(?:\.\d+)?\s*分|加分|评分|分值")
+# Deontic cues: a genuine bidder obligation in the source text. Presence of any
+# cue keeps a piece even when it starts with an informational field label.
+_DEONTIC_CUE_RE = re.compile(
+    r"应|须|必须|不得|禁止|提供|提交|具备|具有|满足|符合|承诺|缴纳|交纳|上传|附上|出具|加盖|盖章|签字|填写|填报"
+)
+# Front-table / front-matter field labels that merely state project background
+# (who the current purchaser is, its contact, funding source, ...). A short
+# "label：value" piece with no deontic cue is a context fact, not a requirement
+# to be matched against enterprise materials. Longer labels first for the
+# alternation.
+_INFORMATIONAL_FIELD_LABELS = (
+    "采购代理机构",
+    "招标代理机构",
+    "采购人信息",
+    "项目联系人",
+    "联系电话",
+    "联系方式",
+    "资金来源",
+    "项目编号",
+    "采购方式",
+    "通讯地址",
+    "通信地址",
+    "采购人",
+    "招标人",
+    "代理机构",
+    "联系人",
+    "电话",
+    "传真",
+    "地址",
+    "邮编",
+)
+_INFORMATIONAL_FIELD_RE = re.compile(
+    r"^(?:[\d\s|、.．\-]*)"
+    r"(?:" + "|".join(_INFORMATIONAL_FIELD_LABELS) + r")(?:[\s|：:，,、]|$)"
+)
+# Pure format placeholders such as "（格式自拟）" / "（格式见附件）", optionally
+# preceded by a short template heading with no deontic cue, e.g.
+# "承诺函（格式自拟）". These are bid-file format items, not checkable
+# qualifications against enterprise materials.
+_FORMAT_PLACEHOLDER_RE = re.compile(
+    r"^[（(\[]?(?:格式自拟|自拟格式|格式见附件|格式见附表|格式|见附件|详见附件)[）)\]]?。?$"
+)
+_FORMAT_PLACEHOLDER_HEADING_RE = re.compile(
+    r"^[^。；\s]{1,30}[（(](?:格式自拟|自拟格式|格式见附件|格式见附表)[）)]。?$"
+)
+
+
+def is_informational_field_piece(piece: str) -> bool:
+    """True for short front-table ``label：value`` pieces with no bidder duty.
+
+    Deliberately conservative: any deontic cue in the piece, or a long piece,
+    keeps it as a requirement candidate.
+    """
+
+    normalized = normalize_whitespace(piece)
+    if not normalized or len(normalized) > 80:
+        return False
+    if _DEONTIC_CUE_RE.search(normalized):
+        return False
+    return bool(_INFORMATIONAL_FIELD_RE.match(normalized))
+
+
+# Strong duty verbs for template-heading detection. A bare heading such as
+# "履行合同所必须的设备和专业技术能力承诺函" contains "必须/承诺" only as part of
+# a noun phrase, so duty detection here requires an actual duty verb phrase.
+_STRONG_DUTY_RE = re.compile(
+    r"须提供|须提交|须具备|须满足|须符合|应提供|应提交|应具备|应满足|应符合|"
+    r"必须提供|必须提交|提供|提交|具备|缴纳|交纳|上传|加盖|盖章|出具|附上|附后|填写|填报"
+)
+_TEMPLATE_NOUN_RE = re.compile(r"承诺函|声明函|承诺书")
+
+
+def _has_strong_duty(text: str) -> bool:
+    probe = _TEMPLATE_NOUN_RE.sub("", text)
+    return bool(_STRONG_DUTY_RE.search(probe))
+
+
+def is_format_placeholder_piece(piece: str) -> bool:
+    """True when a piece is only a bid-format placeholder (no bidder duty)."""
+
+    normalized = normalize_whitespace(piece)
+    if not normalized or len(normalized) > 40:
+        return False
+    if _has_strong_duty(normalized):
+        return False
+    return bool(
+        _FORMAT_PLACEHOLDER_RE.match(normalized) or _FORMAT_PLACEHOLDER_HEADING_RE.match(normalized)
+    )
+
+
+# --- P1-lite condition metadata -------------------------------------------------
+# Deterministically derived (never trusted from the extraction LLM) and stored
+# in the existing free-form ``condition`` dict, so no schema/DB migration is
+# needed. Unknown means "no deterministic signal"; consumers must fall back to
+# textual analysis rather than treating unknown as unrestricted.
+_ENTITY_ROLES = {"current_purchaser", "performance_buyer", "unknown"}
+_SOURCE_SECTIONS = {"front_table", "format_template", "unknown"}
+_PERFORMANCE_CUE_RE = re.compile(
+    r"业绩|类似项目|项目案例|合同协议|中标通知|项目经验|验收证明|验收报告"
+)
+_FRONT_TABLE_HEADING_RE = re.compile(r"前附表|前简表")
+_CHAPTER_HEADING_RE = re.compile(r"^第[一二三四五六七八九十\d]+[章节篇]")
+
+
+def _derive_entity_role(piece: str) -> str:
+    """Entity role of the counterparty a requirement piece talks about.
+
+    ``current_purchaser``: the piece explicitly restricts the counterparty
+    (e.g. "与采购人签订的合同"); the matched evidence buyer must be the
+    current purchaser. ``performance_buyer``: the piece seeks past
+    performance, whose buyer is a historical counterparty and is unrestricted
+    unless explicitly restricted. Otherwise ``unknown``.
+    """
+
+    if has_explicit_counterparty_restriction(piece):
+        return "current_purchaser"
+    if _PERFORMANCE_CUE_RE.search(piece):
+        return "performance_buyer"
+    return "unknown"
+
+
+def _is_section_heading_block(block: Any) -> bool:
+    text = normalize_whitespace(block.text)
+    if not text or len(text) > 40:
+        return False
+    if block.block_type == "heading":
+        return True
+    if _CHAPTER_HEADING_RE.match(text):
+        return True
+    # Local pdfplumber parsing emits no heading blocks; a short duty-free
+    # block naming the front table is still a reliable section marker.
+    return bool(_FRONT_TABLE_HEADING_RE.search(text)) and not _has_strong_duty(text)
+
+
+def _derive_source_section(document: ParsedDocument, block_ids: Sequence[str]) -> str:
+    """Section the cited blocks sit in, from preceding heading blocks."""
+
+    wanted = set(block_ids)
+    current = "unknown"
+    for page in document.pages:
+        for block in page.blocks:
+            if block.block_id in wanted:
+                return current
+            if _is_section_heading_block(block):
+                current = (
+                    "front_table"
+                    if _FRONT_TABLE_HEADING_RE.search(normalize_whitespace(block.text))
+                    else "unknown"
+                )
+    return current
+
+
+def requirement_condition_metadata(condition: Any) -> tuple[str, str]:
+    """Read (entity_role, source_section) from a condition dict, whitelisted."""
+
+    if not isinstance(condition, dict):
+        return "unknown", "unknown"
+    role = condition.get("entity_role")
+    section = condition.get("source_section")
+    return (
+        role if isinstance(role, str) and role in _ENTITY_ROLES else "unknown",
+        section if isinstance(section, str) and section in _SOURCE_SECTIONS else "unknown",
+    )
+
+
 _COMPOUND_SPLIT_RE = re.compile(
     r"[。；;\n]+|[，,]\s*(?:并|且|同时)?(?=应?提供|具备|具有|提交|附上|承诺|满足)"
 )
@@ -618,8 +784,38 @@ class AnalysisEngine:
         if len(pieces) > 1:
             diagnostics.requirement_split_count += len(pieces) - 1
             warnings.append("compound_requirement_split")
+        placeholder_flags = [is_format_placeholder_piece(piece) for piece in pieces]
+        has_placeholder = any(placeholder_flags)
         requirements: list[Requirement] = []
         for index, piece in enumerate(pieces, start=1):
+            # Front-table identity/contact/project-admin field values are
+            # project context facts, not bidder obligations (e.g. the current
+            # purchaser or its contact in the tender front table). Dropping
+            # them here prevents false "mismatch" verdicts when the same field
+            # label carries a different entity role in past-performance proof.
+            if is_informational_field_piece(piece):
+                diagnostics.requirement_drafts_rejected.append(
+                    f"{draft.name}: informational_front_table_field piece={piece!r}"
+                )
+                continue
+            piece_category = category
+            piece_mandatory = mandatory
+            piece_warnings = warnings
+            is_format_piece = placeholder_flags[index - 1] or (
+                has_placeholder
+                and not _has_strong_duty(piece)
+                and len(normalize_whitespace(piece)) <= 60
+            )
+            if is_format_piece:
+                # Bid-format template fragments (heading and/or placeholder)
+                # belong to submission handling, not qualification checks
+                # against enterprise materials.
+                piece_category = RequirementCategory.submission
+                piece_mandatory = False
+                piece_warnings = [
+                    *warnings,
+                    "format_placeholder_routed_to_submission",
+                ]
             piece_source = EvidenceRef(
                 document_id=source.document_id,
                 page_number=source.page_number,
@@ -647,17 +843,30 @@ class AnalysisEngine:
                 str(piece_source.page_number),
                 normalize_whitespace(piece),
             )
+            # P1-lite: deterministic role/section metadata in the existing
+            # condition dict. LLM-provided entity_role/source_section values
+            # are overwritten; unrelated condition keys are preserved. Each
+            # piece gets its own dict (no shared mutable condition).
+            piece_condition = {
+                **(draft.condition or {}),
+                "entity_role": _derive_entity_role(piece),
+                "source_section": (
+                    "format_template"
+                    if is_format_piece
+                    else _derive_source_section(request.tender, piece_source.block_ids)
+                ),
+            }
             requirements.append(
                 Requirement(
                     id=requirement_id,
                     project_id=request.project.id,
-                    category=category,
+                    category=piece_category,
                     name=name,
                     description=description,
-                    mandatory=mandatory,
-                    condition=draft.condition,
+                    mandatory=piece_mandatory,
+                    condition=piece_condition,
                     source=piece_source,
-                    extraction_warnings=sorted(set(warnings)),
+                    extraction_warnings=sorted(set(piece_warnings)),
                 )
             )
         return requirements
@@ -922,6 +1131,7 @@ class AnalysisEngine:
             unique_doc_ids = list(dict.fromkeys(candidate.document_id for candidate in candidates))
             source_documents: list[Document | DataPolicy] = [tender_policy]
             source_documents.extend(policy_cache[doc_id] for doc_id in unique_doc_ids)
+            entity_role, source_section = requirement_condition_metadata(requirement.condition)
             payload = {
                 "requirement": {
                     "requirement_id": requirement.id,
@@ -932,6 +1142,9 @@ class AnalysisEngine:
                     "source_text": requirement.source.source_text,
                     "page_number": requirement.source.page_number,
                     "extraction_warnings": list(requirement.extraction_warnings),
+                    "condition": requirement.condition,
+                    "entity_role": entity_role,
+                    "source_section": source_section,
                 },
                 "candidates": [candidate.to_prompt_dict() for candidate in candidates],
             }

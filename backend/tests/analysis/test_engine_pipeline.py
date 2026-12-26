@@ -366,9 +366,9 @@ def _handlers(calls: dict[str, int]):
 
     return {
         "select_requirement_candidates_v1": select,
-        "extract_requirements_v1": extract,
+        "extract_requirements_v2": extract,
         "extract_material_facts_v2": material,
-        "match_evidence_v1": match,
+        "match_evidence_v3": match,
     }
 
 
@@ -489,12 +489,12 @@ def test_matching_provider_failure_routes_requirement_to_pending_review() -> Non
     def failing_match(payload: dict):
         if payload["requirement"]["name"] == "营业执照副本":
             return chat_response('{"not": "matching schema"}')
-        return handlers["match_evidence_v1"](payload)
+        return handlers["match_evidence_v3"](payload)
 
     transport = TransportScript(
         {
             **handlers,
-            "match_evidence_v1": failing_match,
+            "match_evidence_v3": failing_match,
         }
     )
     provider = OpenAICompatibleProvider(make_settings(max_retries=1), transport=transport)

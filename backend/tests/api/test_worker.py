@@ -479,7 +479,7 @@ def test_real_parser_and_analysis_engine_complete_through_worker(
     transport = TransportScript(
         {
             "select_requirement_candidates_v1": select_requirements,
-            "extract_requirements_v1": extract_requirements,
+            "extract_requirements_v2": extract_requirements,
         }
     )
     real_provider_class = OpenAICompatibleProvider

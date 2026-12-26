@@ -161,6 +161,63 @@ def test_table_source_warning_downgrades_matched_to_manual_review() -> None:
     assert "表格/版面 warning" in reasoning
 
 
+def test_mismatch_on_counterparty_name_only_downgrades_to_pending_review() -> None:
+    # Past-performance buyer differs from the current purchaser; the
+    # requirement does not restrict the buyer, so this is role variance.
+    status, reasoning, review = normalize_match_status(
+        proposed_status=MatchStatus.mismatch,
+        reasoning="证据采购人与要求不一致：证据采购人为演示媒体集团，要求采购人为河南广播电视台",
+        requirement_text="投标人须提供类似项目业绩合同",
+        evidence=[_evidence("mat_perf", "采购人 演示媒体集团（虚构）")],
+        rule_results=[],
+    )
+    assert status == MatchStatus.pending_review
+    assert review is True
+    assert "未明示限定" in reasoning
+
+
+def test_mismatch_on_contact_role_downgrades_and_explicit_restriction_keeps_mismatch() -> None:
+    contact_status, contact_reasoning, contact_review = normalize_match_status(
+        proposed_status=MatchStatus.mismatch,
+        reasoning="联系人不一致：要求联系人为张老师，证据项目联系人为演示联系人",
+        requirement_text="采购人信息 联系人：张老师",
+        evidence=[_evidence("mat_perf", "项目联系人 演示联系人（虚构）")],
+        rule_results=[],
+    )
+    assert contact_status == MatchStatus.pending_review
+    assert contact_review is True
+    assert "实体角色不同" in contact_reasoning
+
+    # Explicitly restricted buyer: name difference really is non-responsiveness.
+    restricted_status, _, restricted_review = normalize_match_status(
+        proposed_status=MatchStatus.mismatch,
+        reasoning="证据采购人为演示媒体集团，与采购人签订的合同要求不符",
+        requirement_text="投标人须提供与采购人签订的类似项目业绩合同",
+        evidence=[_evidence("mat_perf", "采购人 演示媒体集团（虚构）")],
+        rule_results=[],
+    )
+    assert restricted_status == MatchStatus.mismatch
+    assert restricted_review is True
+
+
+def test_counterparty_guard_does_not_override_failed_deterministic_rule() -> None:
+    failed_rule = RuleResult(
+        rule_type="amount_threshold",
+        result=RuleResultStatus.fail,
+        reason="证据中合同金额合计 10 万元，低于要求阈值 100 万元",
+        inputs={},
+    )
+    status, _, review = normalize_match_status(
+        proposed_status=MatchStatus.mismatch,
+        reasoning="采购人不一致且金额不达标",
+        requirement_text="投标人须提供类似项目业绩合同，金额不低于100万元",
+        evidence=[_evidence("mat_perf", "采购人 演示媒体集团 100000元")],
+        rule_results=[failed_rule],
+    )
+    assert status == MatchStatus.mismatch
+    assert review is True
+
+
 def test_match_construction_contract_checked_with_schema() -> None:
     evidence = _evidence("mat", "营业执照副本")
     match = MatchResult(

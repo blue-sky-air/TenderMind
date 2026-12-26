@@ -247,6 +247,32 @@ def detect_negated_elements(requirement_text: str, evidence_text: str) -> list[s
     return unique
 
 
+# Explicit requirement wording that restricts the counterparty entity, e.g.
+# "与采购人签订的合同" or "采购人须为……". Only then may a name difference in
+# that entity support a mismatch verdict.
+_EXPLICIT_COUNTERPARTY_RESTRICTION_RE = re.compile(
+    r"与(?:本项目)?(?:采购人|招标人)(?:签订|签约|签署|订立)"
+    r"|(?:须|必须|应|限于|限定为)[^。；，,]{0,12}(?:采购人|招标人)"
+    r"|(?:采购人|招标人)(?:须为|必须为|应为|限于)"
+    r"|(?:同一|相同)(?:个)?(?:采购人|招标人)"
+    r"|(?:业绩|合同|项目)[^。；]{0,24}(?:须为|必须是|限定为|限于)[^。；，,]{0,12}(?:采购人|招标人)"
+    r"|(?:采购人|招标人)为[^。；，,]{1,24}的(?:业绩|合同|项目)"
+    r"|与[^。；，,]{1,20}(?:签订|签约)的(?:合同|业绩|项目)"
+    r"|(?:须|必须|应)[^。；，,]{0,12}联系人"
+    r"|联系人(?:须为|必须为|应为)"
+)
+# Counterparty-role entities whose mere name difference is expected to vary by
+# role (current purchaser vs. past-performance buyer, purchaser contact vs.
+# project contact) and therefore cannot alone prove non-responsiveness.
+_COUNTERPARTY_ROLE_RE = re.compile(r"采购人|招标人|联系人|买方|甲方|采购方")
+
+
+def has_explicit_counterparty_restriction(text: str) -> bool:
+    """True when requirement text explicitly restricts the counterparty entity."""
+
+    return bool(_EXPLICIT_COUNTERPARTY_RESTRICTION_RE.search(text))
+
+
 def failed_rules(rule_results: list[RuleResult]) -> list[RuleResult]:
     return [rule for rule in rule_results if rule.result == RuleResultStatus.fail]
 
@@ -307,6 +333,25 @@ def normalize_match_status(
         status = MatchStatus.pending_review
         final_reasoning = (
             f"{final_reasoning}（没有失败的证书有效期规则支撑 expired，降级为待人工复核）"
+        )
+
+    if (
+        status == MatchStatus.mismatch
+        and not failed
+        and _COUNTERPARTY_ROLE_RE.search(final_reasoning)
+        and not has_explicit_counterparty_restriction(requirement_text)
+    ):
+        # Same field label, different entity role: the current purchaser (or
+        # its contact) in the tender front table is not the buyer/contact of a
+        # past-performance contract. Unless the requirement explicitly
+        # restricts that entity, a name difference alone is expected variance,
+        # not non-responsiveness. Deterministic rule failures (handled above)
+        # still prevail.
+        status = MatchStatus.pending_review
+        final_reasoning = (
+            f"{final_reasoning}（该不一致仅涉及采购人/联系人等对方实体名称，"
+            "要求原文未明示限定其须与本项目采购人一致；实体角色不同不构成不响应，"
+            "转人工复核）"
         )
 
     if status == MatchStatus.matched:

@@ -188,9 +188,9 @@ def _handlers(calls: dict[str, int]):
 
     return {
         "select_requirement_candidates_v1": select,
-        "extract_requirements_v1": extract,
+        "extract_requirements_v2": extract,
         "extract_material_facts_v2": material,
-        "match_evidence_v1": match,
+        "match_evidence_v3": match,
     }
 
 

@@ -4,10 +4,11 @@ from datetime import date
 
 from app.ports import AnalysisInput
 from app.providers.llm.provider import OpenAICompatibleProvider
-from app.schemas.enums import DocumentRole, RequirementCategory
+from app.schemas.enums import DocumentRole, MaterialType, RequirementCategory
 from app.schemas.parsing import WarningItem
 from app.schemas.validation import verify_evidence_ref
-from app.services.analysis.engine import AnalysisEngine
+from app.services.analysis.engine import AnalysisEngine, requirement_condition_metadata
+from app.services.analysis.prompts import load_prompt
 from tests.analysis.helpers import (
     TransportScript,
     make_document,
@@ -182,9 +183,9 @@ def test_two_stage_extraction_validates_citations_splits_compounds_and_scoring()
     transport = TransportScript(
         {
             "select_requirement_candidates_v1": select,
-            "extract_requirements_v1": extract,
+            "extract_requirements_v2": extract,
             "extract_material_facts_v2": lambda payload: {"document_id": payload["document_id"]},
-            "match_evidence_v1": lambda payload: {
+            "match_evidence_v3": lambda payload: {
                 "status": "missing",
                 "reasoning": "not used",
                 "evidence": [],
@@ -300,7 +301,7 @@ def test_duplicate_stable_requirement_ids_from_different_block_spans_are_skipped
     transport = TransportScript(
         {
             "select_requirement_candidates_v1": select,
-            "extract_requirements_v1": extract,
+            "extract_requirements_v2": extract,
         }
     )
     engine = AnalysisEngine(
@@ -332,9 +333,9 @@ def test_invalid_selection_only_falls_back_to_chunk_blocks() -> None:
     transport = TransportScript(
         {
             "select_requirement_candidates_v1": select,
-            "extract_requirements_v1": extract,
+            "extract_requirements_v2": extract,
             "extract_material_facts_v2": lambda payload: {"document_id": payload["document_id"]},
-            "match_evidence_v1": lambda payload: {
+            "match_evidence_v3": lambda payload: {
                 "status": "missing",
                 "reasoning": "not used",
                 "evidence": [],
@@ -356,3 +357,314 @@ def test_invalid_selection_only_falls_back_to_chunk_blocks() -> None:
     assert extraction_blocks == [["b1", "b2", "b3", "b4", "b5"]]
     assert diagnostics.requirement_drafts_rejected
     assert result.requirements == []
+
+
+def test_informational_front_fields_dropped_and_format_placeholder_routed_to_submission() -> None:
+    # Mirrors the manual-review findings: front-table purchaser/contact values
+    # must not become requirements, while a bidder duty that merely starts
+    # with an informational label must be kept.
+    tender = make_parsed_document(
+        "tender_1",
+        role=DocumentRole.tender,
+        pages=[
+            [
+                ("f1", "1|采购人|采购人：河南广播电视台"),
+                ("f2", "联系人：张老师。地址：郑州市金水区。"),
+                ("f3", "投标人须缴纳投标保证金。"),
+                ("f5", "联系人：投标人须填写项目联系人并提供联系电话。"),
+                ("f6", "履行合同所必须的设备和专业技术能力承诺函。（格式自拟）"),
+            ]
+        ],
+        table_blocks={"f1", "f2"},
+    )
+
+    def select(payload: dict) -> dict:
+        return {"block_ids": ["f1", "f2", "f3", "f5", "f6"]}
+
+    def draft(name: str, description: str, block_id: str, source_text: str, **overrides):
+        base = {
+            "name": name,
+            "description": description,
+            "category": "qualification",
+            "mandatory": True,
+            "document_id": "tender_1",
+            "page_number": 1,
+            "block_ids": [block_id],
+            "source_text": source_text,
+            "condition": None,
+            "extraction_warnings": [],
+        }
+        return {**base, **overrides}
+
+    def extract(payload: dict) -> dict:
+        return {
+            "requirements": [
+                draft(
+                    "采购人信息", "采购人：河南广播电视台", "f1", "1|采购人|采购人：河南广播电视台"
+                ),
+                draft(
+                    "采购人信息",
+                    "联系人：张老师。地址：郑州市金水区。",
+                    "f2",
+                    "联系人：张老师。地址：郑州市金水区。",
+                ),
+                draft("投标保证金", "投标人须缴纳投标保证金", "f3", "投标人须缴纳投标保证金。"),
+                draft(
+                    "项目联系人填写",
+                    "投标人须填写项目联系人并提供联系电话",
+                    "f5",
+                    "联系人：投标人须填写项目联系人并提供联系电话。",
+                ),
+                draft(
+                    "履行合同所必须的设备和专业技术能力承诺函",
+                    "履行合同所必须的设备和专业技术能力承诺函。（格式自拟）",
+                    "f6",
+                    "履行合同所必须的设备和专业技术能力承诺函。（格式自拟）",
+                ),
+            ]
+        }
+
+    transport = TransportScript(
+        {
+            "select_requirement_candidates_v1": select,
+            "extract_requirements_v2": extract,
+        }
+    )
+    engine = AnalysisEngine(
+        OpenAICompatibleProvider(make_settings(), transport=transport),
+        document_policies={"tender_1": make_document("tender_1", allowed=True)},
+    )
+    requirements, _runs, diagnostics = engine.extract_requirements(
+        AnalysisInput(
+            project=make_project(),
+            tender=tender,
+            enterprise_materials=[],
+            base_date=date(2025, 8, 28),
+        )
+    )
+
+    informational = [
+        item for item in diagnostics.requirement_drafts_rejected if "informational_" in item
+    ]
+    # f1 single piece + both split pieces of f2 are context facts, not duties.
+    assert len(informational) == 3
+
+    by_name = {item.name: item for item in requirements}
+    assert set(by_name) == {
+        "投标保证金",
+        "项目联系人填写",
+        "履行合同所必须的设备和专业技术能力承诺函（拆分1）",
+        "履行合同所必须的设备和专业技术能力承诺函（拆分2）",
+    }
+    # Duty starting with an informational label is kept (deontic cue wins).
+    assert by_name["项目联系人填写"].category == RequirementCategory.qualification
+    assert by_name["投标保证金"].mandatory is True
+
+    # Heading + format placeholder template pieces route to submission, so the
+    # matcher never reports them as high-risk missing qualifications.
+    for split_name in (
+        "履行合同所必须的设备和专业技术能力承诺函（拆分1）",
+        "履行合同所必须的设备和专业技术能力承诺函（拆分2）",
+    ):
+        item = by_name[split_name]
+        assert item.category == RequirementCategory.submission
+        assert item.mandatory is False
+        assert "format_placeholder_routed_to_submission" in item.extraction_warnings
+
+
+def _p1_draft(
+    name: str, block_id: str, source_text: str, condition=None, page_number: int = 1
+) -> dict:
+    return {
+        "name": name,
+        "description": source_text,
+        "category": "qualification",
+        "mandatory": True,
+        "document_id": "tender_1",
+        "page_number": page_number,
+        "block_ids": [block_id],
+        "source_text": source_text,
+        "condition": condition,
+        "extraction_warnings": [],
+    }
+
+
+def test_p1_lite_condition_metadata_is_deterministically_derived() -> None:
+    tender = make_parsed_document(
+        "tender_1",
+        role=DocumentRole.tender,
+        pages=[
+            [
+                ("h1", "第一章 投标人须知前附表"),
+                ("p1", "投标人须提供类似项目业绩合同。"),
+                ("p2", "投标人须提供与采购人签订的类似项目业绩合同。"),
+            ],
+            [
+                ("h2", "第二章 资格要求"),
+                ("p3", "投标人须提交近三个月社保缴纳证明。"),
+                ("p4", "履行合同所必须的设备和专业技术能力承诺函。（格式自拟）"),
+            ],
+        ],
+        block_types={"h1": "heading", "h2": "heading"},
+    )
+
+    def extract(payload: dict) -> dict:
+        return {
+            "requirements": [
+                # LLM self-reported entity_role must be overwritten; unrelated
+                # condition keys must be preserved.
+                _p1_draft(
+                    "类似项目业绩",
+                    "p1",
+                    "投标人须提供类似项目业绩合同。",
+                    condition={"type": "period", "entity_role": "current_purchaser"},
+                ),
+                _p1_draft(
+                    "与采购人签订的业绩合同",
+                    "p2",
+                    "投标人须提供与采购人签订的类似项目业绩合同。",
+                ),
+                _p1_draft(
+                    "社保缴纳证明", "p3", "投标人须提交近三个月社保缴纳证明。", page_number=2
+                ),
+                _p1_draft(
+                    "履行合同所必须的设备和专业技术能力承诺函",
+                    "p4",
+                    "履行合同所必须的设备和专业技术能力承诺函。（格式自拟）",
+                    page_number=2,
+                ),
+            ]
+        }
+
+    transport = TransportScript(
+        {
+            "select_requirement_candidates_v1": lambda payload: {
+                "block_ids": ["p1", "p2", "p3", "p4"]
+            },
+            "extract_requirements_v2": extract,
+        }
+    )
+    engine = AnalysisEngine(
+        OpenAICompatibleProvider(make_settings(), transport=transport),
+        document_policies={"tender_1": make_document("tender_1", allowed=True)},
+    )
+    requirements, _runs, _diagnostics = engine.extract_requirements(
+        AnalysisInput(
+            project=make_project(),
+            tender=tender,
+            enterprise_materials=[],
+            base_date=date(2025, 8, 28),
+        )
+    )
+    by_name = {item.name: item for item in requirements}
+
+    performance = by_name["类似项目业绩"]
+    assert performance.condition is not None
+    assert performance.condition["entity_role"] == "performance_buyer"
+    assert performance.condition["source_section"] == "front_table"
+    assert performance.condition["type"] == "period"
+
+    restricted = by_name["与采购人签订的业绩合同"]
+    assert restricted.condition is not None
+    assert restricted.condition["entity_role"] == "current_purchaser"
+    assert restricted.condition["source_section"] == "front_table"
+
+    social = by_name["社保缴纳证明"]
+    assert social.condition is not None
+    assert social.condition["entity_role"] == "unknown"
+    assert social.condition["source_section"] == "unknown"
+
+    for split_name in (
+        "履行合同所必须的设备和专业技术能力承诺函（拆分1）",
+        "履行合同所必须的设备和专业技术能力承诺函（拆分2）",
+    ):
+        item = by_name[split_name]
+        assert item.condition is not None
+        assert item.condition["source_section"] == "format_template"
+        assert item.condition["entity_role"] == "unknown"
+
+    # Whitelisted reader used for the match payload.
+    assert requirement_condition_metadata(None) == ("unknown", "unknown")
+    assert requirement_condition_metadata({"entity_role": "bogus", "source_section": 123}) == (
+        "unknown",
+        "unknown",
+    )
+    assert requirement_condition_metadata(
+        {"entity_role": "performance_buyer", "source_section": "front_table"}
+    ) == ("performance_buyer", "front_table")
+
+    # Match prompt v3 documents the structured fields and unknown fallback.
+    prompt = load_prompt("match_evidence")
+    assert prompt.version == "match_evidence_v3"
+    assert "performance_buyer" in prompt.text
+    assert "entity_role=unknown" in prompt.text
+
+
+def test_p1_lite_metadata_reaches_match_payload() -> None:
+    tender = make_parsed_document(
+        "tender_1",
+        role=DocumentRole.tender,
+        pages=[[("p1", "投标人须提供类似项目业绩合同。")]],
+    )
+    material_text = "类似项目业绩合同 采购人 演示媒体集团（虚构） 2024年签订"
+    material = make_parsed_document(
+        "mat_1",
+        role=DocumentRole.enterprise_material,
+        material_type=MaterialType.project_experience,
+        pages=[[("m1", material_text)]],
+    )
+    captured: list[dict] = []
+
+    def match(payload: dict) -> dict:
+        captured.append(payload)
+        return {
+            "status": "matched",
+            "reasoning": "提供了类似项目业绩合同",
+            "evidence": [
+                {
+                    "document_id": "mat_1",
+                    "page_number": 1,
+                    "block_ids": ["m1"],
+                    "source_text": material_text,
+                }
+            ],
+        }
+
+    transport = TransportScript(
+        {
+            "select_requirement_candidates_v1": lambda payload: {"block_ids": ["p1"]},
+            "extract_requirements_v2": lambda payload: {
+                "requirements": [_p1_draft("类似项目业绩", "p1", "投标人须提供类似项目业绩合同。")]
+            },
+            "extract_material_facts_v2": lambda payload: {"document_id": payload["document_id"]},
+            "match_evidence_v3": match,
+        }
+    )
+    engine = AnalysisEngine(
+        OpenAICompatibleProvider(make_settings(), transport=transport),
+        document_policies={
+            "tender_1": make_document("tender_1", allowed=True),
+            "mat_1": make_document(
+                "mat_1",
+                role=DocumentRole.enterprise_material,
+                material_type=MaterialType.project_experience,
+                allowed=True,
+            ),
+        },
+    )
+    result, _diagnostics = engine.analyze_with_diagnostics(
+        AnalysisInput(
+            project=make_project(),
+            tender=tender,
+            enterprise_materials=[material],
+            base_date=date(2025, 8, 28),
+        )
+    )
+
+    assert len(captured) == 1
+    requirement_payload = captured[0]["requirement"]
+    assert requirement_payload["entity_role"] == "performance_buyer"
+    assert requirement_payload["source_section"] == "unknown"
+    assert requirement_payload["condition"]["entity_role"] == "performance_buyer"
+    assert result.requirements[0].condition is not None
+    assert result.requirements[0].condition["entity_role"] == "performance_buyer"

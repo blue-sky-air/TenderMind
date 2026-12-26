@@ -26,6 +26,12 @@ x-backend-env: &backend-env
   LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
   LLM_ENABLE_THINKING: ${LLM_ENABLE_THINKING:-}
   LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+  # Reserved local LLM route (same-host vLLM/Ollama). From inside containers
+  # use http://host.docker.internal:<port>/v1 (extra_hosts below on Linux).
+  LLM_LOCAL_BASE_URL: ${LLM_LOCAL_BASE_URL:-}
+  LLM_LOCAL_API_KEY: ${LLM_LOCAL_API_KEY:-}
+  LLM_LOCAL_MODEL: ${LLM_LOCAL_MODEL:-}
+  LLM_LOCAL_TESTED: ${LLM_LOCAL_TESTED:-false}
   MINERU_API_URL: ${MINERU_API_URL:-}
   MINERU_API_KEY: ${MINERU_API_KEY:-}
   MINERU_TIMEOUT_SECONDS: ${MINERU_TIMEOUT_SECONDS:-120}
@@ -84,6 +90,8 @@ services:
     build: *backend-build
     image: tendermind-backend:phase1
     environment: *backend-env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "8000:8000"
     volumes:
@@ -115,6 +123,8 @@ services:
     build: *backend-build
     image: tendermind-backend:phase1
     environment: *backend-env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       - ./data/uploads:/app/data/uploads
       - ./data/tmp:/app/data/tmp

@@ -301,6 +301,7 @@ Phase 1 仅支持 PDF，每个项目只支持一份招标文件、多份企业�
 
 
 - [开发者技术指南](docs/DEVELOPER_GUIDE.md)：系统架构、分析流水线、证据契约、确定性规则、任务恢复、配置、API、本地开发、测试与评测。
+- [Docker 部署与运行时说明](docs/DOCKER_DEPLOYMENT.md)：四容器职责与卷、环境变量注入、本地 ML 挂载与 GPU 直通宿主配置、排障速查。
 - [架构与共享契约](docs/architecture/ARCHITECTURE.md)：Phase 1 的架构决策、共享 Schema 和接口契约。
 - [Phase 1 最终验收报告](docs/delivery/phase1/PHASE_1_ACCEPTANCE.md)：真实模型、MinerU、数据库、Worker 和容器的验收结果。
 - [模型评测报告](evaluation/ai_matching/REPORT.md) 与 [解析评测报告](evaluation/parsing/REPORT.md)：真实模型和解析器的指标、方法与限制。

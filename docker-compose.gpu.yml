@@ -1,0 +1,20 @@
+# GPU passthrough override for the worker's local ML subprocess.
+#
+# Usage (host must have NVIDIA Container Toolkit installed and the Docker
+# daemon configured for CDI/nvidia runtime — see docs/DOCKER_DEPLOYMENT.md):
+#
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+#
+# Without this override the worker still runs; local models fall back to CPU.
+services:
+  worker:
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

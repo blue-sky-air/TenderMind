@@ -34,6 +34,27 @@ x-backend-env: &backend-env
   MINERU_POLL_MAX_ATTEMPTS: ${MINERU_POLL_MAX_ATTEMPTS:-60}
   WORKER_HEARTBEAT_TIMEOUT_SECONDS: ${WORKER_HEARTBEAT_TIMEOUT_SECONDS:-600}
   WORKER_MAX_ATTEMPTS: ${WORKER_MAX_ATTEMPTS:-2}
+  # Optional local-ML subprocess interpreter (see volumes below). Leave
+  # empty unless LOCAL_ML_ENV_DIR points at a Python env with torch.
+  LOCAL_ML_PYTHON: ${LOCAL_ML_PYTHON:-}
+  SILICONFLOW_API_KEY: ${SILICONFLOW_API_KEY:-}
+  REMOTE_EMBEDDING_ENABLED: ${REMOTE_EMBEDDING_ENABLED:-false}
+  REMOTE_EMBEDDING_BASE_URL: ${REMOTE_EMBEDDING_BASE_URL:-https://api.siliconflow.cn/v1}
+  REMOTE_EMBEDDING_API_KEY: ${REMOTE_EMBEDDING_API_KEY:-}
+  REMOTE_EMBEDDING_MODEL: ${REMOTE_EMBEDDING_MODEL:-Qwen/Qwen3-Embedding-4B}
+  REMOTE_EMBEDDING_DIMENSIONS: ${REMOTE_EMBEDDING_DIMENSIONS:-}
+  REMOTE_EMBEDDING_TIMEOUT_SECONDS: ${REMOTE_EMBEDDING_TIMEOUT_SECONDS:-30}
+  REMOTE_EMBEDDING_MAX_RETRIES: ${REMOTE_EMBEDDING_MAX_RETRIES:-2}
+  REMOTE_EMBEDDING_BATCH_SIZE: ${REMOTE_EMBEDDING_BATCH_SIZE:-16}
+  REMOTE_EMBEDDING_QUERY_INSTRUCTION: ${REMOTE_EMBEDDING_QUERY_INSTRUCTION:-}
+  REMOTE_RERANKER_ENABLED: ${REMOTE_RERANKER_ENABLED:-false}
+  REMOTE_RERANKER_BASE_URL: ${REMOTE_RERANKER_BASE_URL:-https://api.siliconflow.cn/v1}
+  REMOTE_RERANKER_API_KEY: ${REMOTE_RERANKER_API_KEY:-}
+  REMOTE_RERANKER_MODEL: ${REMOTE_RERANKER_MODEL:-Qwen/Qwen3-Reranker-4B}
+  REMOTE_RERANKER_INSTRUCTION: ${REMOTE_RERANKER_INSTRUCTION:-}
+  REMOTE_RERANKER_TIMEOUT_SECONDS: ${REMOTE_RERANKER_TIMEOUT_SECONDS:-30}
+  REMOTE_RERANKER_MAX_RETRIES: ${REMOTE_RERANKER_MAX_RETRIES:-2}
+  REMOTE_RERANKER_MAX_DOCUMENTS_PER_REQUEST: ${REMOTE_RERANKER_MAX_DOCUMENTS_PER_REQUEST:-64}
 
 x-backend-build: &backend-build
   context: ./backend
@@ -67,6 +88,11 @@ services:
       - "8000:8000"
     volumes:
       - ./data/uploads:/app/data/uploads
+      # Optional local ML: set LOCAL_ML_ENV_DIR to a host Python env with
+      # torch/transformers and LOCAL_ML_PYTHON=/opt/ml-env/bin/python, plus
+      # HF_CACHE_DIR to the host Hugging Face cache dir. Defaults are inert.
+      - ${LOCAL_ML_ENV_DIR:-./data/tmp}:/opt/ml-env:ro
+      - ${HF_CACHE_DIR:-./data/tmp/hf-cache}:/root/.cache/huggingface:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -92,6 +118,8 @@ services:
     volumes:
       - ./data/uploads:/app/data/uploads
       - ./data/tmp:/app/data/tmp
+      - ${LOCAL_ML_ENV_DIR:-./data/tmp}:/opt/ml-env:ro
+      - ${HF_CACHE_DIR:-./data/tmp/hf-cache}:/root/.cache/huggingface:ro
     depends_on:
       postgres:
         condition: service_healthy

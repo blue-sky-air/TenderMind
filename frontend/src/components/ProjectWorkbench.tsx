@@ -545,8 +545,8 @@ export function ProjectWorkbench({
       <Modal
         open={consentDialogOpen}
         onOpenChange={setConsentDialogOpen}
-        title="外发许可冲突"
-        description="当前档位需要的外发目标未被全部文档授权，分析尚未启动，也未发送任何远程请求。"
+        title="配置冲突"
+        description="当前档位所需的文档外发许可或本地模型未就绪，分析尚未启动，也未发送任何远程请求。"
         size="md"
         footer={
           <>

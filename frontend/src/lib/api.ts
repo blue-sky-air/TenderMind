@@ -14,6 +14,7 @@ import type {
   Project,
   ProjectCreateRequest,
   ProjectDetail,
+  ProjectUpdateRequest,
   Requirement,
   Risk,
   RiskStatusUpdateRequest,
@@ -164,6 +165,13 @@ export async function createProject(payload: ProjectCreateRequest): Promise<Proj
     method: "POST",
     json: payload,
   });
+}
+
+export async function updateProject(
+  projectId: string,
+  payload: ProjectUpdateRequest,
+): Promise<Project> {
+  return request<Project>(projectPath(projectId), { method: "PATCH", json: payload });
 }
 
 export async function getProject(projectId: string, signal?: AbortSignal): Promise<ProjectDetail> {

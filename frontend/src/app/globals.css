@@ -5,24 +5,42 @@
     system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  --color-canvas: #121214;
-  --color-surface: #1a1a1e;
-  --color-elevated: #222227;
-  --color-line: #2c2c33;
-  --color-line-strong: #3d3d48;
-  --color-ink: #f0f0f4;
-  --color-ink-muted: #a9a9b4;
-  --color-ink-faint: #777783;
-  --color-accent: #8b8cf8;
-  --color-accent-strong: #a0a1ff;
-  --color-ok: #45c48a;
-  --color-warn: #e6b45a;
-  --color-risk: #ef7b7b;
-  --color-info: #6bb8f5;
+  --color-canvas: #f3f4f0;
+  --color-surface: #ffffff;
+  --color-elevated: #e9ece8;
+  --color-line: #d9ded9;
+  --color-line-strong: #bec7c1;
+  --color-ink: #172322;
+  --color-ink-muted: #53615f;
+  --color-ink-faint: #75817f;
+  --color-accent: #176e69;
+  --color-accent-strong: #0f5752;
+  --color-ok: #237a54;
+  --color-warn: #9a6813;
+  --color-risk: #b3433d;
+  --color-info: #326c9d;
 }
 
 :root {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
   color-scheme: dark;
+  --color-canvas: #151917;
+  --color-surface: #1d2320;
+  --color-elevated: #252d29;
+  --color-line: #343d38;
+  --color-line-strong: #4b5750;
+  --color-ink: #eef2ed;
+  --color-ink-muted: #b1bcb5;
+  --color-ink-faint: #829087;
+  --color-accent: #83c5b7;
+  --color-accent-strong: #a1d9cb;
+  --color-ok: #70c99b;
+  --color-warn: #e0b75e;
+  --color-risk: #eb8981;
+  --color-info: #87b9e3;
 }
 
 html {
@@ -37,17 +55,19 @@ body {
   font-size: 14px;
   line-height: 1.55;
   background-color: var(--color-canvas);
-  background-image:
-    radial-gradient(ellipse 70% 45% at 50% -12%, rgba(139, 140, 248, 0.1), transparent 62%),
-    linear-gradient(180deg, #121214 0%, #111113 100%);
+  background-image: linear-gradient(135deg, rgba(23, 110, 105, 0.035), transparent 42%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: rgba(139, 140, 248, 0.32);
-  color: #ffffff;
+  background: rgba(23, 110, 105, 0.22);
+  color: var(--color-ink);
+}
+
+html[data-theme="dark"] body {
+  background-image: linear-gradient(135deg, rgba(131, 197, 183, 0.055), transparent 46%);
 }
 
 :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {

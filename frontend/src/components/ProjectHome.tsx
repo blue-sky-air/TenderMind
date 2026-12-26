@@ -7,27 +7,19 @@ import type { FormEvent } from "react";
 import {
   ArrowRight,
   ArrowUpDown,
-  Building2,
-  CheckCircle2,
-  ClipboardList,
-  FolderKanban,
   FolderPlus,
   Plus,
   Search,
-  ShieldAlert,
-  Trash2,
   X,
 } from "lucide-react";
-import type { DashboardSummary, Project } from "@/lib/types";
+import type { Project } from "@/lib/types";
 import {
   createProject,
-  deleteProject,
   errorCode,
   errorMessage,
-  getDashboardSummary,
   listProjects,
 } from "@/lib/api";
-import { demoDashboardSummary, demoProjectDescription, isDemoMode, loadDemoAnalysisBundle } from "@/lib/demo";
+import { demoProjectDescription, isDemoMode, loadDemoAnalysisBundle } from "@/lib/demo";
 import { bundleFromAnalysis } from "@/lib/demo";
 import { formatTimestamp } from "@/lib/viewModel";
 import { AppHeader, DemoModeBanner, ErrorPanel, LoadingPanel, SiteFooter } from "./Shell";
@@ -37,7 +29,6 @@ import { Modal } from "./ui/Dialog";
 import { Select } from "./ui/Select";
 import { EmptyState } from "./ui/EmptyState";
 import { Skeleton } from "./ui/Skeleton";
-import { StatCard } from "./ui/StatCard";
 
 interface LoadError {
   code: string;
@@ -63,77 +54,59 @@ function ProjectCard({
   href,
   badge,
   description,
-  onDeleteRequest,
 }: {
   project: Project;
   href: string;
   badge?: string;
   description?: string | null;
-  onDeleteRequest?: (project: Project) => void;
 }) {
   const shownDescription = description === undefined ? project.description : description;
   return (
-    <article className="group flex flex-col rounded-2xl border border-line bg-surface p-5 transition-all hover:border-accent/40 hover:bg-elevated/40">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl border border-line-strong bg-elevated text-ink-muted transition-colors group-hover:border-accent/40 group-hover:text-accent-strong">
-            <FolderKanban className="size-4" aria-hidden="true" />
+    <article className="group relative flex min-h-[240px] flex-col border border-line border-t-[3px] border-t-accent bg-surface transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-line-strong hover:border-t-accent hover:shadow-[0_12px_32px_-24px_rgba(23,110,105,0.45)]">
+      <Link
+        href={href}
+        className="flex flex-1 flex-col px-5 pb-4 pt-4 focus-visible:outline-offset-[-3px] sm:px-6 sm:pt-4"
+      >
+        <div className="flex items-center justify-between gap-3 border-b border-line pb-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint">
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="size-1.5 bg-accent" />
+            项目索引
           </span>
+          <span className="max-w-[55%] truncate font-mono text-xs tracking-normal text-ink-muted">
+            {project.project_code || "编号待补充"}
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col justify-center py-4">
+          <h3 className="max-w-[24ch] text-[25px] font-semibold leading-[1.25] tracking-[-0.045em] text-ink transition-colors group-hover:text-accent-strong sm:text-[28px]">
+            {project.name}
+          </h3>
+          {shownDescription ? (
+            <p className="mt-2.5 line-clamp-2 max-w-[58ch] text-[15px] leading-relaxed text-ink-muted">
+              {shownDescription}
+            </p>
+          ) : null}
+        </div>
+
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 border-t border-line pt-2.5">
           <div className="min-w-0">
-            <h3 className="break-words text-base font-semibold leading-snug text-ink">
-              <Link href={href} className="transition-colors hover:text-accent-strong">
-                {project.name}
-              </Link>
-            </h3>
-            <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-ink-faint">
-              <span className="rounded-md border border-line bg-canvas/60 px-1.5 py-0.5 font-mono text-ink-muted">
-                {project.project_code ?? "未填写编号"}
-              </span>
-              {badge ? (
-                <span className="rounded-full border border-warn/30 bg-warn/10 px-2 py-0.5 text-warn">
-                  {badge}
-                </span>
-              ) : null}
-            </div>
+            <p className="text-xs font-medium tracking-[0.04em] text-ink-faint">采购单位</p>
+            <p className="mt-1 truncate text-sm font-medium text-ink-muted">
+              {project.purchaser || "尚未填写"}
+            </p>
           </div>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-strong">
+            查看档案
+            <ArrowRight
+              className="size-3.5 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
         </div>
-      </div>
-      {shownDescription ? (
-        <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink-muted">
-          {shownDescription}
-        </p>
-      ) : null}
-      <dl className="mt-4 grid gap-2 text-xs sm:grid-cols-2">
-        <div className="flex items-center gap-1.5 text-ink-muted">
-          <Building2 className="size-3.5 shrink-0 text-ink-faint" aria-hidden="true" />
-          <dt className="sr-only">采购单位</dt>
-          <dd className="truncate">{project.purchaser ?? "未填写采购单位"}</dd>
-        </div>
-        <div className="text-ink-faint sm:text-right">
-          更新于 {formatTimestamp(project.updated_at ?? project.created_at)}
-        </div>
-      </dl>
-      <div className="mt-4 flex items-center justify-between border-t border-line pt-3.5">
-        {onDeleteRequest ? (
-          <button
-            type="button"
-            onClick={() => onDeleteRequest(project)}
-            aria-label={`删除项目 ${project.name}`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-transparent px-2.5 py-1.5 text-xs font-medium text-risk transition-colors hover:border-risk/35 hover:bg-risk/10"
-          >
-            <Trash2 className="size-3.5" aria-hidden="true" />
-            删除项目
-          </button>
-        ) : (
-          <span />
-        )}
-        <Link
-          href={href}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent-strong transition-colors hover:bg-accent/20"
-        >
-          进入工作台
-          <ArrowRight className="size-3.5" aria-hidden="true" />
-        </Link>
+      </Link>
+      <div className="flex min-h-10 items-center justify-between gap-3 border-t border-line bg-canvas/35 px-5 text-xs text-ink-faint sm:px-6">
+        {badge ? <span className="truncate text-warn">{badge}</span> : <span />}
+        <span className="shrink-0">更新于 {formatTimestamp(project.updated_at ?? project.created_at)}</span>
       </div>
     </article>
   );
@@ -143,7 +116,6 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
   const mode: "api" | "demo" = (demoMode ?? isDemoMode()) ? "demo" : "api";
   const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
-  const [summary, setSummary] = useState<DashboardSummary | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<LoadError | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -156,9 +128,6 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
   const [description, setDescription] = useState("");
   const [creating, setCreating] = useState(false);
   const [createError, setCreateError] = useState<LoadError | null>(null);
-  const [deleteTarget, setDeleteTarget] = useState<Project | null>(null);
-  const [deletingProject, setDeletingProject] = useState(false);
-  const [deleteProjectError, setDeleteProjectError] = useState<string | null>(null);
   const [demoBadge, setDemoBadge] = useState<string | undefined>(undefined);
 
   useEffect(() => {
@@ -171,7 +140,6 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
           if (cancelled) return;
           const demoBundle = bundleFromAnalysis(bundle);
           setProjects([demoBundle.project]);
-          setSummary(demoDashboardSummary(demoBundle));
           setDemoBadge("演示示例 · 非真实项目");
           setLoading(false);
         })
@@ -191,11 +159,10 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
     const controller = new AbortController();
     setLoading(true);
     setLoadError(null);
-    Promise.all([listProjects(controller.signal), getDashboardSummary(controller.signal)])
-      .then(([items, summaryData]) => {
+    listProjects(controller.signal)
+      .then((items) => {
         if (controller.signal.aborted) return;
         setProjects(items);
-        setSummary(summaryData);
         setLoading(false);
       })
       .catch((error: unknown) => {
@@ -261,65 +228,10 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
     }
   };
 
-  const handleConfirmDeleteProject = async () => {
-    if (!deleteTarget || deletingProject) return;
-    setDeletingProject(true);
-    setDeleteProjectError(null);
-    try {
-      await deleteProject(deleteTarget.id);
-      setProjects((current) =>
-        current.filter((project) => project.id !== deleteTarget.id),
-      );
-      setDeleteTarget(null);
-      setReloadKey((value) => value + 1);
-    } catch (error: unknown) {
-      setDeleteProjectError(errorMessage(error));
-    } finally {
-      setDeletingProject(false);
-    }
-  };
-
-  const summaryCards = summary
-    ? [
-        {
-          label: "项目总数",
-          value: summary.project_count,
-          hint: "全部招投标项目",
-          icon: FolderKanban,
-          tone: "neutral" as const,
-          testId: "stat-projects",
-        },
-        {
-          label: "已完成分析",
-          value: summary.analyzed_project_count,
-          hint: "最新分析任务已完成的项目",
-          icon: CheckCircle2,
-          tone: "ok" as const,
-          testId: "stat-analyzed",
-        },
-        {
-          label: "待复核要求",
-          value: summary.pending_review_count,
-          hint: "尚未人工复核的匹配结果",
-          icon: ClipboardList,
-          tone: "accent" as const,
-          testId: "stat-pending",
-        },
-        {
-          label: "高风险项",
-          value: summary.high_risk_count,
-          hint: "严重与高风险记录",
-          icon: ShieldAlert,
-          tone: "risk" as const,
-          testId: "stat-risk",
-        },
-      ]
-    : [];
-
   return (
     <div className="min-h-screen">
       <AppHeader mode={mode} subtitle="招投标符合性核查 · 项目总览" />
-      <main className="mx-auto max-w-[1320px] px-4 py-6 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[1480px] px-4 py-7 sm:px-6 lg:px-10">
         {mode === "demo" ? <DemoModeBanner /> : null}
 
         <section
@@ -328,13 +240,14 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h1 id="projects-heading" className="text-2xl font-semibold tracking-tight text-ink">
-                项目总览
+              <p className="text-xs font-medium uppercase tracking-[0.2em] text-accent-strong">PROJECT LIBRARY</p>
+              <h1 id="projects-heading" className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+                项目档案
               </h1>
-              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-muted">
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
                 {mode === "demo"
                   ? "当前展示共享契约合成示例项目，不请求后端。"
-                  : "管理招投标项目，上传招标文件与企业材料，跟踪要求、证据与人工复核进度。"}
+                  : "浏览项目档案，继续处理招标要求、材料证据与人工复核。"}
               </p>
             </div>
             {mode === "api" ? (
@@ -346,17 +259,10 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
           </div>
 
           {loading ? (
-            <div className="mt-6 space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-hidden="true">
-                {[0, 1, 2, 3].map((item) => (
-                  <div key={item} className="rounded-2xl border border-line bg-surface px-4 py-4">
-                    <div className="flex items-center justify-between">
-                      <Skeleton className="h-3 w-16" />
-                      <Skeleton className="size-8 rounded-lg" />
-                    </div>
-                    <Skeleton className="mt-3 h-7 w-14" />
-                    <Skeleton className="mt-3 h-3 w-32" />
-                  </div>
+            <div className="mt-6">
+              <div className="grid gap-5 md:grid-cols-2" aria-hidden="true">
+                {[0, 1].map((item) => (
+                  <Skeleton key={item} className="h-[240px] rounded-none" />
                 ))}
               </div>
               <LoadingPanel message="正在加载项目列表…" />
@@ -372,32 +278,12 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
             </div>
           ) : (
             <>
-              <div
-                aria-label="数据概览"
-                className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4"
-              >
-                {summaryCards.map((card) => (
-                  <StatCard
-                    key={card.label}
-                    label={card.label}
-                    value={card.value}
-                    hint={card.hint}
-                    icon={card.icon}
-                    tone={card.tone}
-                    testId={card.testId}
-                  />
-                ))}
-              </div>
-
               <section aria-labelledby="project-list-heading" className="mt-8">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex items-center gap-2">
-                    <h2 id="project-list-heading" className="text-base font-semibold text-ink">
-                      项目列表
+                    <h2 id="project-list-heading" className="text-lg font-semibold tracking-tight text-ink">
+                      全部项目
                     </h2>
-                    <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
-                      {visibleProjects.length} / {projects.length}
-                    </span>
                   </div>
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <div className="relative sm:w-72">
@@ -429,7 +315,7 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
 
                 <div className="mt-4">
                   {demoBadge && projects.length === 1 ? (
-                    <div className="grid gap-4 md:grid-cols-2">
+                    <div className="grid gap-5 md:grid-cols-2">
                       <ProjectCard
                         project={projects[0]}
                         href={`/projects/${projects[0].id}`}
@@ -471,14 +357,6 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
                           project={project}
                           href={`/projects/${project.id}`}
                           badge={mode === "demo" ? "演示示例 · 非真实项目" : undefined}
-                          onDeleteRequest={
-                            mode === "api"
-                              ? (target) => {
-                                  setDeleteProjectError(null);
-                                  setDeleteTarget(target);
-                                }
-                              : undefined
-                          }
                         />
                       ))}
                     </div>
@@ -573,56 +451,6 @@ export function ProjectHome({ demoMode }: { demoMode?: boolean }) {
         </Modal>
       ) : null}
 
-      <Modal
-        open={deleteTarget !== null}
-        onOpenChange={(open) => {
-          if (!open && !deletingProject) {
-            setDeleteTarget(null);
-            setDeleteProjectError(null);
-          }
-        }}
-        title="删除项目？"
-        description={
-          deleteTarget
-            ? `将永久删除项目「${deleteTarget.name}」的全部文档、分析结果与人工复核记录，操作不可恢复。`
-            : undefined
-        }
-        testId="delete-project-dialog"
-        size="md"
-        footer={
-          <>
-            <Button
-              variant="secondary"
-              size="sm"
-              type="button"
-              disabled={deletingProject}
-              onClick={() => {
-                setDeleteTarget(null);
-                setDeleteProjectError(null);
-              }}
-            >
-              取消
-            </Button>
-            <Button
-              variant="danger"
-              size="sm"
-              loading={deletingProject}
-              onClick={() => void handleConfirmDeleteProject()}
-            >
-              {deletingProject ? "正在删除…" : "确认删除项目"}
-            </Button>
-          </>
-        }
-      >
-        {deleteProjectError ? (
-          <p
-            role="alert"
-            className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs text-risk"
-          >
-            删除失败：{deleteProjectError}
-          </p>
-        ) : null}
-      </Modal>
     </div>
   );
 }

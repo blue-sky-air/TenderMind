@@ -37,6 +37,20 @@ class ProjectCreate(BaseModel):
         return value
 
 
+class ProjectUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    project_code: str | None = None
+    purchaser: str | None = None
+
+    @field_validator("project_code", "purchaser", mode="before")
+    @classmethod
+    def _normalize_optional_text(cls, value: object) -> object:
+        if isinstance(value, str):
+            return value.strip() or None
+        return value
+
+
 class ProjectDetail(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

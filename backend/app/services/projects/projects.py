@@ -16,7 +16,7 @@ from app.models.tables import AnalysisJobRow, MatchRow, ProjectRow, RiskRow
 from app.repositories import analysis as analysis_repo
 from app.repositories import documents as document_repo
 from app.repositories import projects as project_repo
-from app.schemas.api import DashboardSummary, ProjectCreate, ProjectDetail
+from app.schemas.api import DashboardSummary, ProjectCreate, ProjectDetail, ProjectUpdate
 from app.schemas.project import Project
 
 logger = logging.getLogger("tendermind.projects")
@@ -50,6 +50,16 @@ def create_project(
 
 def list_projects(session: Session) -> list[Project]:
     return [project_repo.project_to_schema(row) for row in project_repo.list_project_rows(session)]
+
+
+def update_project(session: Session, *, project_id: str, request: ProjectUpdate) -> Project:
+    row = require_project(session, project_id)
+    for field_name in request.model_fields_set:
+        setattr(row, field_name, getattr(request, field_name))
+    row.updated_at = utcnow()
+    session.commit()
+    session.refresh(row)
+    return project_repo.project_to_schema(row)
 
 
 def delete_project(session: Session, *, settings: Settings, project_id: str) -> None:

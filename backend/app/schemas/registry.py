@@ -14,6 +14,7 @@ from app.schemas.api import (
     MatchReviewRequest,
     ProjectCreate,
     ProjectDetail,
+    ProjectUpdate,
     RiskStatusUpdate,
     TaskStatusUpdate,
 )
@@ -44,6 +45,7 @@ SCHEMA_MODELS: dict[str, type[BaseModel]] = {
     "project_analysis_bundle": ProjectAnalysisBundle,
     "project_create": ProjectCreate,
     "project_detail": ProjectDetail,
+    "project_update": ProjectUpdate,
     "provider_run": ProviderRun,
     "requirement": Requirement,
     "risk": Risk,

@@ -10,6 +10,7 @@ from app.schemas.api import (
     PipelineConfigPreviewResponse,
     ProjectCreate,
     ProjectDetail,
+    ProjectUpdate,
 )
 from app.schemas.pipeline import PipelineConfig
 from app.schemas.project import Project
@@ -27,6 +28,11 @@ def create_project(payload: ProjectCreate, session: DbSession) -> Project:
 @router.get("/projects", response_model=list[Project])
 def list_projects(session: DbSession) -> list[Project]:
     return project_service.list_projects(session)
+
+
+@router.patch("/projects/{project_id}", response_model=Project)
+def update_project(project_id: str, payload: ProjectUpdate, session: DbSession) -> Project:
+    return project_service.update_project(session, project_id=project_id, request=payload)
 
 
 @router.delete("/projects/{project_id}", status_code=204)

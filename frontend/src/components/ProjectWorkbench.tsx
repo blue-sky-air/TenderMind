@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import type {
   BundleData,
   ConsentConflictPolicy,
@@ -12,6 +14,8 @@ import type {
   MaterialType,
   PipelineBlocker,
   PipelineConfig,
+  Project,
+  ProjectUpdateRequest,
   Risk,
   RiskStatusUpdateRequest,
   Task,
@@ -20,6 +24,7 @@ import type {
 import {
   ApiError,
   createAnalysis,
+  deleteProject,
   deleteDocument,
   errorCode,
   errorMessage,
@@ -33,6 +38,7 @@ import {
   submitMatchReview,
   updateDocumentMaterialType,
   updatePipelineConfig,
+  updateProject,
   updateRiskStatus,
   updateTaskStatus,
   uploadDocument,
@@ -50,10 +56,72 @@ import { Button } from "./ui/Button";
 import { AppHeader, ErrorPanel, LoadingPanel, SiteFooter } from "./Shell";
 import { Workbench } from "./Workbench";
 import { buttonVariants } from "./ui/Button";
+import { Input, Label } from "./ui/Field";
 
 interface LoadError {
   code: string;
   message: string;
+}
+
+function ProjectSettingsEditor({
+  project,
+  mode,
+  onSave,
+}: {
+  project: Project;
+  mode: "api" | "demo";
+  onSave: (payload: ProjectUpdateRequest) => Promise<Project>;
+}) {
+  const [purchaser, setPurchaser] = useState(project.purchaser ?? "");
+  const [projectCode, setProjectCode] = useState(project.project_code ?? "");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (saving || mode !== "api") return;
+    setSaving(true);
+    setError(null);
+    setSaved(false);
+    try {
+      const updated = await onSave({
+        purchaser: purchaser.trim() || null,
+        project_code: projectCode.trim() || null,
+      });
+      setPurchaser(updated.purchaser ?? "");
+      setProjectCode(updated.project_code ?? "");
+      setSaved(true);
+    } catch (saveError) {
+      setError(errorMessage(saveError));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="border-b border-line pb-5">
+      <div>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-faint">PROJECT DETAILS</p>
+        <h2 className="mt-1 text-sm font-semibold text-ink">项目信息</h2>
+      </div>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div>
+          <Label htmlFor="settings-purchaser">采购单位</Label>
+          <Input id="settings-purchaser" value={purchaser} onChange={(event) => setPurchaser(event.target.value)} disabled={mode !== "api" || saving} placeholder="填写采购单位" className="mt-1.5" />
+        </div>
+        <div>
+          <Label htmlFor="settings-project-code">项目编号</Label>
+          <Input id="settings-project-code" value={projectCode} onChange={(event) => setProjectCode(event.target.value)} disabled={mode !== "api" || saving} placeholder="填写项目编号" className="mt-1.5" />
+        </div>
+      </div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        {mode === "api" ? <Button type="submit" size="sm" loading={saving}>保存项目信息</Button> : <span className="text-xs text-ink-faint">演示项目为只读示例。</span>}
+        {saved ? <span role="status" className="text-xs text-ok">项目信息已保存。</span> : null}
+        {error ? <span role="alert" className="text-xs text-risk">保存失败：{error}</span> : null}
+      </div>
+    </form>
+  );
 }
 
 export function ProjectWorkbench({
@@ -66,6 +134,7 @@ export function ProjectWorkbench({
   pollIntervalMs?: number;
 }) {
   const mode: "api" | "demo" = (demoMode ?? isDemoMode()) ? "demo" : "api";
+  const router = useRouter();
 
   const [bundle, setBundle] = useState<BundleData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -81,6 +150,23 @@ export function ProjectWorkbench({
   const [consentBlockers, setConsentBlockers] = useState<PipelineBlocker[]>([]);
   const [consentDialogOpen, setConsentDialogOpen] = useState(false);
   const [rememberDowngrade, setRememberDowngrade] = useState(false);
+  const [deleteProjectOpen, setDeleteProjectOpen] = useState(false);
+  const [deletingProject, setDeletingProject] = useState(false);
+  const [deleteProjectError, setDeleteProjectError] = useState<string | null>(null);
+
+  const handleDeleteProject = async () => {
+    if (mode !== "api" || deletingProject) return;
+    setDeletingProject(true);
+    setDeleteProjectError(null);
+    try {
+      await deleteProject(projectId);
+      router.replace("/");
+    } catch (error: unknown) {
+      setDeleteProjectError(errorMessage(error));
+    } finally {
+      setDeletingProject(false);
+    }
+  };
 
   useEffect(() => {
     if (mode !== "api") return;
@@ -102,6 +188,15 @@ export function ProjectWorkbench({
       const saved = await updatePipelineConfig(projectId, next);
       setPipelineConfig(saved);
       return saved;
+    },
+    [projectId],
+  );
+
+  const handleUpdateProject = useCallback(
+    async (payload: ProjectUpdateRequest) => {
+      const updated = await updateProject(projectId, payload);
+      setBundle((current) => current ? { ...current, project: updated } : current);
+      return updated;
     },
     [projectId],
   );
@@ -514,6 +609,49 @@ export function ProjectWorkbench({
             active={isActiveAnalysisStatus(bundle.analysis_job?.status)}
             onSave={mode === "api" ? handleSavePipelineConfig : undefined}
           />
+        }
+        projectSettingsSlot={
+          <div className="space-y-5">
+            <ProjectSettingsEditor project={bundle.project} mode={mode} onSave={handleUpdateProject} />
+            <section aria-labelledby="project-settings-heading">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-faint">PROJECT SETTINGS</p>
+              <h2 id="project-settings-heading" className="mt-1 text-sm font-semibold text-ink">项目管理</h2>
+              {mode === "api" ? (
+              <div className="mt-3 flex flex-col gap-3 border border-risk/25 bg-risk/[0.035] p-3 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-medium text-ink">删除项目</p>
+                  <p className="mt-1 text-xs leading-relaxed text-ink-faint">项目及其文档、分析结果和复核记录将一并删除。</p>
+                </div>
+                <Button variant="danger" size="sm" onClick={() => setDeleteProjectOpen(true)}>删除项目</Button>
+              </div>
+              ) : (
+                <p className="mt-2 text-xs text-ink-faint">演示项目为只读示例。</p>
+              )}
+              <Modal
+              open={deleteProjectOpen}
+              onOpenChange={(open) => {
+                if (!deletingProject) {
+                  setDeleteProjectOpen(open);
+                  if (!open) setDeleteProjectError(null);
+                }
+              }}
+              title="删除项目？"
+              description={`将永久删除「${bundle?.project.name ?? "此项目"}」的全部文档、分析结果与人工复核记录。`}
+              testId="delete-project-dialog"
+              size="md"
+              footer={
+                <>
+                  <Button variant="secondary" size="sm" disabled={deletingProject} onClick={() => setDeleteProjectOpen(false)}>取消</Button>
+                  <Button variant="danger" size="sm" loading={deletingProject} onClick={() => void handleDeleteProject()}>
+                    {deletingProject ? "正在删除…" : "确认删除项目"}
+                  </Button>
+                </>
+              }
+            >
+              {deleteProjectError ? <p role="alert" className="rounded-lg border border-risk/35 bg-risk/10 px-3 py-2 text-xs text-risk">删除失败：{deleteProjectError}</p> : null}
+              </Modal>
+            </section>
+          </div>
         }
         analysisSlot={
         <AnalysisPanel

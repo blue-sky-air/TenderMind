@@ -16,6 +16,7 @@ from app.schemas.api import (
     MatchReviewRequest,
     ProjectCreate,
     ProjectDetail,
+    ProjectUpdate,
 )
 from app.schemas.bundle import ProjectAnalysisBundle
 from app.schemas.document import DataPolicy, Document
@@ -92,6 +93,7 @@ __all__ = [
     "ProjectAnalysisBundle",
     "ProjectCreate",
     "ProjectDetail",
+    "ProjectUpdate",
     "ProviderRun",
     "ProviderRunMeta",
     "Requirement",

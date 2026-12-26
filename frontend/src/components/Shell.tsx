@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AlertTriangle, Info, Loader2, RefreshCw } from "lucide-react";
+import { AlertTriangle, Info, Loader2, Monitor, Moon, RefreshCw, Sun } from "lucide-react";
 import { Button } from "./ui/Button";
+import { useTheme } from "./ThemeProvider";
 
 export function AppHeader({
   mode,
@@ -12,6 +13,7 @@ export function AppHeader({
   subtitle?: string;
   right?: ReactNode;
 }) {
+  const { theme, setTheme } = useTheme();
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-canvas/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
@@ -34,6 +36,26 @@ export function AppHeader({
         </div>
         <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
           {right}
+          <label className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs text-ink-muted">
+            {theme === "light" ? (
+              <Sun className="size-3.5" aria-hidden="true" />
+            ) : theme === "dark" ? (
+              <Moon className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Monitor className="size-3.5" aria-hidden="true" />
+            )}
+            <span className="sr-only">颜色主题</span>
+            <select
+              aria-label="颜色主题"
+              value={theme}
+              onChange={(event) => setTheme(event.target.value as "light" | "dark" | "system")}
+              className="max-w-[76px] cursor-pointer bg-transparent text-xs text-ink outline-none"
+            >
+              <option value="system">跟随系统</option>
+              <option value="light">浅色模式</option>
+              <option value="dark">深色模式</option>
+            </select>
+          </label>
           {mode === "demo" ? (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-warn/35 bg-warn/10 px-2.5 py-1 text-xs font-medium text-warn">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-warn" />

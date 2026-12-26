@@ -182,7 +182,7 @@ function RiskCard({
     <div
       data-testid={`risk-card-${risk.id}`}
       className={cn(
-        "rounded-xl border border-line bg-canvas/45 p-3",
+        "min-w-0 rounded-xl border border-line bg-canvas/45 p-3",
         status === "dismissed" && "opacity-75",
       )}
     >
@@ -190,21 +190,21 @@ function RiskCard({
         type="button"
         data-testid={`risk-${risk.id}`}
         onClick={() => onOpen(risk.requirement_id)}
-        className="block w-full rounded-lg text-left transition-colors hover:text-accent-strong"
+        className="block w-full min-w-0 rounded-lg text-left transition-colors hover:text-accent-strong"
       >
         <div className="flex flex-wrap items-center gap-1.5">
           <RiskBadge severity={risk.severity} />
-          <span className="rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
+          <span className="max-w-full break-all rounded-full border border-line bg-elevated px-2 py-0.5 text-xs text-ink-muted">
             {riskTypeLabel(risk.risk_type)}
           </span>
           <RiskStatusBadge status={status} />
         </div>
-        <p className="mt-2 text-sm leading-relaxed text-ink-muted">{risk.description}</p>
-        <p className="mt-1.5 text-xs leading-relaxed text-ink-faint">
+        <p className="mt-2 break-words text-sm leading-relaxed text-ink-muted">{risk.description}</p>
+        <p className="mt-1.5 break-words text-xs leading-relaxed text-ink-faint">
           建议：{risk.suggestion}
         </p>
         {linkedRequirementName ? (
-          <p className="mt-2 text-xs text-accent-strong">关联要求：{linkedRequirementName} →</p>
+          <p className="mt-2 break-words text-xs text-accent-strong">关联要求：{linkedRequirementName} →</p>
         ) : null}
       </button>
       <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2.5">
@@ -356,6 +356,7 @@ export function Workbench({
   documentsSlot,
   pipelineProfileSlot,
   pipelineBadge,
+  projectSettingsSlot,
 }: {
   bundle: BundleData;
   mode: "api" | "demo";
@@ -366,6 +367,7 @@ export function Workbench({
   documentsSlot?: ReactNode;
   pipelineProfileSlot?: ReactNode;
   pipelineBadge?: ReactNode;
+  projectSettingsSlot?: ReactNode;
 }) {
   const { project, documents, provider_runs } = bundle;
   const { toast } = useToast();
@@ -377,6 +379,7 @@ export function Workbench({
   const [riskStatusFilter, setRiskStatusFilter] = useState<RiskStatus | "all">("all");
   const [rightTab, setRightTab] = useState<"risks" | "tasks">("risks");
   const [docsOpen, setDocsOpen] = useState(false);
+  const [docsSection, setDocsSection] = useState<"documents" | "settings">("documents");
 
   useEffect(() => {
     setMatches(bundle.matches);
@@ -709,7 +712,7 @@ export function Workbench({
     <div className="min-h-screen">
       <AppHeader mode={mode} right={null} />
 
-      <main className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-[1480px] overflow-x-clip px-4 py-5 sm:px-6 lg:px-8">
         {mode === "demo" ? (
           <div className="mb-4">
             <DemoModeBanner />
@@ -718,29 +721,23 @@ export function Workbench({
 
         <section
           aria-labelledby="project-summary-heading"
-          className="rounded-2xl border border-line bg-surface p-5 sm:p-6"
+          className="relative overflow-hidden border border-line bg-surface p-5 sm:p-7"
         >
           <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
             <div className="min-w-0">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1 text-xs text-ink-faint transition-colors hover:text-ink"
+                className="inline-flex items-center gap-1 border border-line bg-canvas px-2.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
               >
                 <ChevronLeft className="size-3.5" aria-hidden="true" />
-                全部项目
+                退出项目
               </Link>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-faint">
                 <span>项目工作台</span>
-                {project.project_code ? (
-                  <>
-                    <span aria-hidden="true">/</span>
-                    <span className="font-mono text-ink-muted">{project.project_code}</span>
-                  </>
-                ) : null}
               </div>
               <h1
                 id="project-summary-heading"
-                className="mt-1.5 max-w-3xl text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-[28px]"
+                className="mt-1.5 max-w-3xl text-3xl font-semibold leading-[1.16] tracking-[-0.045em] text-ink sm:text-[38px]"
               >
                 {project.name}
               </h1>
@@ -750,14 +747,6 @@ export function Workbench({
                   : project.description) ?? "暂无项目描述。"}
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-ink-faint">
-                <span className="inline-flex items-center gap-1.5">
-                  <Building2 className="size-3.5 shrink-0" aria-hidden="true" />
-                  {project.purchaser ?? "未填写采购单位"}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Hash className="size-3.5 shrink-0" aria-hidden="true" />
-                  {project.project_code ?? "未填写项目编号"}
-                </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="size-3.5 shrink-0" aria-hidden="true" />
                   更新于 {formatTimestamp(project.updated_at)}
@@ -802,6 +791,9 @@ export function Workbench({
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2">
+              <Button variant="secondary" onClick={() => { setDocsSection("settings"); setDocsOpen(true); }}>
+                项目设置
+              </Button>
               <Link
                 href={`/projects/${project.id}/report`}
                 className={buttonVariants({ variant: "outline" })}
@@ -809,7 +801,7 @@ export function Workbench({
                 <FileText className="size-4" aria-hidden="true" />
                 查看报告
               </Link>
-              <Button variant="secondary" onClick={() => setDocsOpen(true)}>
+              <Button variant="secondary" onClick={() => { setDocsSection("documents"); setDocsOpen(true); }}>
                 <Files className="size-4" aria-hidden="true" />
                 文档与分析
               </Button>
@@ -817,7 +809,7 @@ export function Workbench({
           </div>
         </section>
 
-        <section aria-label="分析概况" className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <section aria-label="项目进度与待办概览" className="mt-6 grid gap-x-5 sm:grid-cols-2 xl:grid-cols-4">
           <StatCard
             label="要求总数"
             value={rows.length}
@@ -861,13 +853,13 @@ export function Workbench({
         </section>
 
         {rows.length === 0 ? (
-          <section className="mt-5 rounded-2xl border border-line bg-surface px-5 py-10 sm:px-8">
+          <section id="matrix-heading" aria-labelledby="empty-matrix-heading" className="mt-5 rounded-2xl border border-line bg-surface px-5 py-10 sm:px-8">
             {analysisActive && job ? (
               <div className="mx-auto max-w-2xl text-center">
                 <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-info/35 bg-info/10 text-info">
                   <Loader2 className="size-5 animate-spin" aria-hidden="true" />
                 </span>
-                <h2 className="mt-4 text-lg font-semibold text-ink">正在分析项目…</h2>
+                <h2 id="empty-matrix-heading" className="mt-4 text-lg font-semibold text-ink">正在分析项目…</h2>
                 <p className="mt-1.5 text-sm text-ink-muted">
                   当前状态：{ANALYSIS_STATUS_META[job.status].label}
                   {job.current_step ? ` · ${ANALYSIS_STEP_LABELS[job.current_step]}` : ""}
@@ -1005,7 +997,7 @@ export function Workbench({
             )}
           </section>
         ) : (
-          <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
+          <div className="mt-5 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
             <section
               aria-labelledby="matrix-heading"
               className="overflow-hidden rounded-2xl border border-line bg-surface"
@@ -1252,22 +1244,22 @@ export function Workbench({
                 />
               ) : isDesktop ? (
                 <div className="overflow-x-auto">
-                  <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+                  <table className="w-full table-fixed border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-line bg-canvas/40 text-xs font-medium text-ink-faint">
-                        <th scope="col" className="px-5 py-3 font-medium">
+                        <th scope="col" className="w-[28%] px-5 py-3 font-medium">
                           要求
                         </th>
-                        <th scope="col" className="px-3 py-3 font-medium">
+                        <th scope="col" className="w-[34%] px-3 py-3 font-medium">
                           材料证据
                         </th>
-                        <th scope="col" className="px-3 py-3 font-medium">
+                        <th scope="col" className="w-[14%] px-3 py-3 font-medium">
                           匹配状态
                         </th>
-                        <th scope="col" className="px-3 py-3 font-medium">
+                        <th scope="col" className="w-[10%] px-3 py-3 font-medium">
                           风险
                         </th>
-                        <th scope="col" className="px-5 py-3 font-medium">
+                        <th scope="col" className="w-[14%] px-5 py-3 font-medium">
                           人工复核
                         </th>
                       </tr>
@@ -1472,7 +1464,7 @@ export function Workbench({
               </footer>
             </section>
 
-            <aside className="lg:sticky lg:top-[76px] lg:self-start">
+            <aside className="min-w-0 lg:sticky lg:top-[76px] lg:self-start">
               <section className="overflow-hidden rounded-2xl border border-line bg-surface">
                 <Tabs
                   value={rightTab}
@@ -1510,7 +1502,7 @@ export function Workbench({
 
                   <TabsContent
                     value="risks"
-                    className="max-h-[520px] space-y-2 overflow-y-auto p-3"
+                    className="min-w-0 max-h-[520px] space-y-2 overflow-x-hidden overflow-y-auto p-3"
                   >
                     <div
                       role="group"
@@ -1572,7 +1564,7 @@ export function Workbench({
 
                   <TabsContent
                     value="tasks"
-                    className="max-h-[520px] space-y-2 overflow-y-auto p-3"
+                    className="min-w-0 max-h-[520px] space-y-2 overflow-x-hidden overflow-y-auto p-3"
                   >
                     {tasks.length === 0 ? (
                       <p className="rounded-xl border border-dashed border-line-strong bg-canvas/40 px-3 py-3 text-xs text-ink-faint">
@@ -1641,13 +1633,13 @@ export function Workbench({
       <Sheet
         open={docsOpen}
         onOpenChange={setDocsOpen}
-        title="文档与分析"
-        description="上传并管理文档、查看解析状态，启动或重新运行分析任务。"
+        title={docsSection === "settings" ? "项目设置" : "文件材料与分析"}
+        description={docsSection === "settings" ? "查看项目资料并管理项目生命周期。" : "上传并管理文档、查看解析状态，启动或重新运行分析任务。"}
         testId="docs-sheet"
         widthClassName="max-w-[720px]"
       >
         <div className="space-y-5 p-5 sm:p-6">
-          <section
+          {docsSection === "settings" ? <section
             aria-labelledby="project-info-heading"
             className="rounded-2xl border border-line bg-canvas/45 p-4"
           >
@@ -1721,16 +1713,20 @@ export function Workbench({
                 ) : null}
               </div>
             </div>
-          </section>
+          </section> : null}
 
-          {pipelineProfileSlot}
-          {analysisSlot}
-          {documentsSlot ?? <DefaultDocumentList documents={documents} />}
-
-          <p className="text-xs leading-relaxed text-ink-faint">
-            证据引用统一使用 PDF 物理页码（从 1 开始）与已持久化的 block
-            标识；当前仅展示原文、页码与定位标识，不提供页面高亮。
-          </p>
+          {docsSection === "settings" ? (
+            projectSettingsSlot
+          ) : (
+            <>
+              {pipelineProfileSlot}
+              {analysisSlot}
+              {documentsSlot ?? <DefaultDocumentList documents={documents} />}
+              <p className="text-xs leading-relaxed text-ink-faint">
+                证据引用统一使用 PDF 物理页码（从 1 开始）与已持久化的 block 标识；当前仅展示原文、页码与定位标识，不提供页面高亮。
+              </p>
+            </>
+          )}
         </div>
       </Sheet>
 

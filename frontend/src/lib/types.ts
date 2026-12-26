@@ -408,6 +408,11 @@ export interface ProjectCreateRequest {
   description?: string | null;
 }
 
+export interface ProjectUpdateRequest {
+  project_code: string | null;
+  purchaser: string | null;
+}
+
 export interface AnalysisCreateRequest {
   base_date?: string | null;
   consent_resolution?: ConsentConflictPolicy | null;

@@ -36,16 +36,11 @@ export function StatCard({
     <>
       <div className="flex items-center justify-between gap-3">
         <span className="text-xs font-medium text-ink-muted">{label}</span>
-        <span
-          className={cn(
-            "grid size-8 shrink-0 place-items-center rounded-lg border",
-            tones.icon,
-          )}
-        >
+        <span className={cn("grid size-7 shrink-0 place-items-center", tones.value)}>
           <Icon className="size-4" aria-hidden="true" />
         </span>
       </div>
-      <div className={cn("mt-2 text-[28px] font-semibold leading-none tabular-nums tracking-tight", tones.value)}>
+      <div className={cn("mt-3 text-3xl font-semibold leading-none tabular-nums tracking-[-0.05em]", tones.value)}>
         {value}
       </div>
       {hint ? <p className="mt-2.5 text-xs leading-relaxed text-ink-faint">{hint}</p> : null}
@@ -60,10 +55,10 @@ export function StatCard({
         aria-pressed={active}
         data-testid={testId}
         className={cn(
-          "group rounded-2xl border px-4 py-4 text-left transition-all",
+          "group border-t-2 px-2 py-4 text-left transition-colors",
           active
-            ? "border-accent/55 bg-accent/[0.07]"
-            : "border-line bg-surface hover:border-line-strong hover:bg-elevated/60",
+            ? "border-accent bg-accent/[0.035]"
+            : "border-line bg-transparent hover:border-line-strong hover:bg-surface/70",
         )}
       >
         {content}
@@ -72,7 +67,7 @@ export function StatCard({
   }
 
   return (
-    <div data-testid={testId} className="rounded-2xl border border-line bg-surface px-4 py-4">
+    <div data-testid={testId} className="border-t-2 border-line px-2 py-4">
       {content}
     </div>
   );

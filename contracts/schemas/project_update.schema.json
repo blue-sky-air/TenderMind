@@ -1,0 +1,31 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "project_code": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Project Code"
+    },
+    "purchaser": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Purchaser"
+    }
+  },
+  "title": "ProjectUpdate",
+  "type": "object"
+}

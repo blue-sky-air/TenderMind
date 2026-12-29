@@ -1,6 +1,6 @@
 # T2 本地增强档任务说明（负责人 B）
 
-> 先读 [../COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)（分支/PR/禁止提交清单）。
+> 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档验证「全本地 + 本地向量检索」相比 T1 的增量收益。产出只进 `tasks/t2_local_enhanced/`。
 
 ## 1. 档位定义
@@ -19,14 +19,16 @@
 - [ ] 本地 8B 服务与 T1 相同：在 `evaluation/benchmark_v2/` 下执行 `./serve_local_llm.sh`
       （两档共用同一台机器时串行执行，
       先等 T1 的负责人释放服务，或本档全程独占机器）。
-- [ ] **ml-python**（关键依赖）：指向能 import torch+transformers 的解释器，
-      先验证并记下实际路径：
-      ```bash
-      <ML_PYTHON> -c "import torch, transformers; print(torch.__version__)"
-      ```
-      候选：云端主环境 python3、`/opt/ml-env/bin/python`。首次运行会下载
-      `Qwen/Qwen3-Embedding-0.6B`、`Qwen/Qwen3-Reranker-0.6B` 到 HF 缓存
-      （**缓存和模型不要提交**）。
+- [ ] **runner 解释器**：同 T1，先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
+      （缺失时 `uv sync --frozen` 自建，3.11 的系统 python 不能直接跑 runner）。
+- [ ] **ml-python**（关键依赖）：按 ENV_SETUP 第 4 节探测脚本确认并记下实际路径
+      （不要照抄 `/opt/ml-env/bin/python`，实测该路径不存在；3.11 的 ML 环境可用，
+      与 runner 的 3.12 `.venv` 分工不冲突）。
+      **0.6B 模型不会自动下载**（worker 默认只读 HF 缓存，旧「首次运行自动下载」表述废止）：
+      先按 ENV_SETUP 第 3 节预下载 `Qwen/Qwen3-Embedding-0.6B`、`Qwen/Qwen3-Reranker-0.6B`
+      并确认缓存中有 safetensors（**缓存和模型不要提交**）。
+      若冒烟报 `skipped: local ML unavailable: OSError: We couldn't connect...`，
+      先查 HF 缓存是否预下载完整，再怀疑 ml-python 路径。
 - [ ] 同机串行提醒：本档与 T1 不能同时在同一张 V100 上运行（8B 服务占约 29GB 显存）。
 
 ## 3. 执行步骤
@@ -50,8 +52,10 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 ```
 
 通过标准：`t2_local_enhanced::p001` 为 `completed` 且抽取/判定正常。
-若结果为 `skipped: local ML unavailable: ...`，说明 ml-python 不对 —
-先按第 2 节排查路径与依赖；超过 2 次仍不通，执行第 5 节兜底并在 RESULT.md 注明，
+若结果为 `skipped: local ML unavailable: ...`，先按报错原文分流：
+`We couldn't connect to huggingface.co` 多半是 0.6B 模型未预下载（ENV_SETUP 第 3 节），
+补预下载后重试；确认缓存完整仍失败再按第 2 节排查 ml-python 路径与依赖。
+超过 2 次仍不通，执行第 5 节兜底并在 RESULT.md 注明，
 不要自行改 runner。
 
 ### 第 3 步：全量三项目

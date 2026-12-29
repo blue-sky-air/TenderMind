@@ -1,6 +1,6 @@
 # T4 全远程档任务说明（负责人 D）
 
-> 先读 [../COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)（分支/PR/禁止提交清单）。
+> 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档是质量上限锚点：全部模块远程。你额外负责先行完成 Stage A/B（全员要用其结论）。
 > 产出只进 `tasks/t4_remote/`。
 
@@ -19,9 +19,13 @@
 
 ## 2. 前置条件
 
+- [ ] **runner 解释器**：先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
+      （缺失时 `cd backend && uv sync --frozen` 自建；系统 3.11 python 不能直接跑 runner）。
 - [ ] 远程 key 就位（只核对键存在）：`.env` 含 `MINERU_API_KEY`、`SILICONFLOW_API_KEY`
       （或 `REMOTE_EMBEDDING_API_KEY`/`REMOTE_RERANKER_API_KEY`）、`LLM_*`。
       任何文档/截图/PR 里不得出现 key 值。
+      验证 SiliconFlow 时不要用 `GET /v1/models` 探活（会误报 401），以 Stage B 的真实
+      embedding/rerank 调用结果为准（ENV_SETUP 第 5 节）。
 - [ ] 不需要本地模型服务与 ml-python（Stage B 的本地混合变体会 skipped，属正常，
       在 RESULT.md 注明「本地混合变体由云端全量时补」或留待整合）。
 - [ ] 先读 tasks/README.md 第 1 条：Stage A/B 由你先行完成，其余三人引用结论数字。
@@ -40,6 +44,8 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 
 - 本地解析分钟级；MinerU 逐文档顺序解析并按文档缓存到
   `work/parsed_cache/mineru/`（中断后同命令续跑不重复请求已缓存文档）。
+  排期参考（实测）：单份 92 页 tender 约 50s，p001 全 11 份约 4 分钟；
+  也可先用 `--projects p001` 分批推进本步再跑全量。
 - Stage B 产出 BM25 / 远程混合两变体（本地混合变体无 ml-python 时 skipped，正常）。
 - 检查 Stage A：本地通道扫描件证据应为 0/14 左右（p002/p003 人员证书为扫描件），
   MinerU 通道扫描件证据落地率是本阶段关键看点，记进 RESULT.md。

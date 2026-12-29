@@ -1,6 +1,6 @@
 # T1 全本地档任务说明（负责人 A）
 
-> 先读 [../COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)（分支/PR/禁止提交清单）。
+> 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档是隐私上限档：全部模块不出网。产出只进 `tasks/t1_local/`。
 
 ## 1. 你的档位定义
@@ -16,11 +16,11 @@
 
 ## 2. 前置条件（动手前逐项确认，打勾的写进 RESULT.md）
 
-- [ ] 云端 V100 32GB 可用；`evaluation/benchmark_v2/_v100_probe/venv_vllm/` 与
-      `models/Qwen3-8B` 存在（缺失时按 `V100_INFERENCE_AGENT_BRIEF.md` 第 6.2 节重建，
-      模型只从 HF 官方 `Qwen/Qwen3-8B` 下载，**模型文件不要提交进仓库**）。
-- [ ] backend 侧运行环境可用：`backend/.venv/bin/python -c "import app"`（在 `backend/` 下）
-      或按 CLOUD_RUNBOOK 第 0 节确认的 runner 解释器。
+- [ ] 云端 V100 32GB 可用。先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1、2 节：
+      runner 解释器缺失时 `cd backend && uv sync --frozen` 自建，并用
+      `Settings` 导入校验（不要只验 `import app`）；`_v100_probe/` 默认不存在，
+      按第 2 节重建 venv 与下载官方 `Qwen/Qwen3-8B`（**模型不要提交进仓库**）。
+      启动脚本已带可执行位；个别环境可用 `bash ./serve_local_llm.sh` 等价调用。
 - [ ] 无需任何远程 key（本档不调用远程服务；命令仍带 `--allow-external` 仅作流程确认）。
 
 ## 3. 执行步骤

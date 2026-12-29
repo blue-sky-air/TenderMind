@@ -12,6 +12,7 @@ PROBE_DIR="${PROBE_DIR:-$HERE/_v100_probe}"
 PYTHON="${VLLM_PYTHON:-$PROBE_DIR/venv_vllm/bin/python}"
 MODEL_PATH="${MODEL_PATH:-$PROBE_DIR/models/Qwen3-8B}"
 SERVED_NAME="${SERVED_NAME:-Qwen3-8B}"
+HOST="${HOST:-127.0.0.1}"
 PORT="${PORT:-8000}"
 MAX_MODEL_LEN="${MAX_MODEL_LEN:-32768}"
 GPU_MEM_UTIL="${GPU_MEM_UTIL:-}"   # 一般留空（用 vLLM 默认 0.9）；14B 极限配置才设 0.98
@@ -31,6 +32,7 @@ echo "启动 vLLM: model=$MODEL_PATH served=$SERVED_NAME port=$PORT max_len=$MAX
 
 ARGS=(
   -m vllm.entrypoints.openai.api_server
+  --host "$HOST"
   --model "$MODEL_PATH"
   --dtype half
   --max-model-len "$MAX_MODEL_LEN"

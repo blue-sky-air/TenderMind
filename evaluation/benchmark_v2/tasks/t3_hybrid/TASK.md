@@ -1,6 +1,6 @@
 # T3 混合性价比档任务说明（负责人 C）
 
-> 先读 [../COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)（分支/PR/禁止提交清单）。
+> 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档是比赛主推档：材料检索留本地、LLM 用远程便宜档——验证「只花远程 LLM 的钱能买回多少质量」。产出只进 `tasks/t3_hybrid/`。
 
 ## 1. 档位定义
@@ -18,12 +18,18 @@
 
 ## 2. 前置条件
 
+- [ ] **runner 解释器**：同 T1，先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
+      （缺失时 `uv sync --frozen` 自建）。
 - [ ] **ml-python** 可用（本地向量/重排子进程，与 T2 同一要求）：
-      `<ML_PYTHON> -c "import torch, transformers"` 能通过，并记下实际路径。
-      HF 缓存/模型不要提交。
+      按 ENV_SETUP 第 4 节探测确认并记下实际路径。
+      **0.6B 模型必须先预下载**（ENV_SETUP 第 3 节；worker 默认只读缓存、不会自动下载）。
+      若冒烟 `skipped: local ML unavailable` 先查缓存是否完整，确认缓存无误后再怀疑依赖，
+      **不要立刻切兜底档 `t3_hybrid_bm25`**。HF 缓存/模型不要提交。
 - [ ] 远程 LLM key 就位：仓库根 `.env` 含 `LLM_BASE_URL/API_KEY/MODEL`
       （只核对键存在，不要把值写进任何文档）。本任务数据为合成数据，
       使用 `--allow-external` 确认远程调用范围。
+      远程 LLM **一律经 runner 调用**（已注入会话头与 `reasoning_effort=none`），
+      不要自己写裸 POST 探活（网关会 400 或空内容，详见 ENV_SETUP 第 5 节）。
 - [ ] 不需要本地 8B 服务、不要起 vLLM（本档省机时：远程调用以网络等待为主，
       本地只跑 0.6B 向量组件）。与 T1/T2、T4 同机时仍建议串行使用 GPU，
       避免本地 ML 子进程与他人 8B 服务抢显存。

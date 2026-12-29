@@ -63,8 +63,8 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
   --stages C --tiers t3_hybrid_bm25 --projects p001 --allow-external
 ```
 
-云端 V100 全量运行步骤见 [CLOUD_RUNBOOK.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/CLOUD_RUNBOOK.md)，
-本地推理栈实测结论见 [V100_INFERENCE_AGENT_BRIEF.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/V100_INFERENCE_AGENT_BRIEF.md)。
+云端 V100 全量运行步骤见 [CLOUD_RUNBOOK.md](./CLOUD_RUNBOOK.md)，
+本地推理栈实测结论见 [V100_INFERENCE_AGENT_BRIEF.md](./V100_INFERENCE_AGENT_BRIEF.md)。
 
 ## 成本口径
 
@@ -75,8 +75,9 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 
 ## 四人任务分工（P0）
 
-云端全量按档拆给四人：[tasks/README.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/README.md:1)
-为分工总览，[tasks/COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)
+云端全量按档拆给四人：[tasks/README.md](./tasks/README.md)
+为分工总览，开工前先完成 [tasks/ENV_SETUP.md](./tasks/ENV_SETUP.md)（runner 解释器自举、
+模型预下载、ml-python 探测，依据云端实测修订），[tasks/COMMON.md](./tasks/COMMON.md)
 为公共规范（分支/PR 命名、禁止提交模型/缓存/密钥的清单）。每档一个独立文件夹
 （`tasks/t1_local/`、`t2_local_enhanced/`、`t3_hybrid/`、`t4_remote/`），含各自的
 TASK.md 详细任务说明、outputs/ 产出目录与 .gitignore；dataset/generator/runner 为

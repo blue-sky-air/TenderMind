@@ -1,13 +1,13 @@
 # benchmark_v2 四档任务分工总览
 
-P0 四档拆给四人并行准备、串行执行（同一台 V100 时）。公共规范见 [COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)。
+P0 四档拆给四人并行准备、串行执行（同一台 V100 时）。公共规范见 [COMMON.md](./COMMON.md)。
 
 | 任务 | 文件夹 | 配置 | 负责人 | 机时估算 | 关键依赖 |
 |---|---|---|---|---|---|
-| T1 全本地 | [t1_local/TASK.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/t1_local/TASK.md:1) | pdfplumber + BM25 + 本地 Qwen3-8B | A | 2.5–4h | 本地 8B 服务 |
-| T2 本地增强 | [t2_local_enhanced/TASK.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/t2_local_enhanced/TASK.md:1) | pdfplumber + 本地向量/reranker + 本地 8B | B | 3–4.5h | 本地 8B 服务 + ml-python |
-| T3 混合性价比 | [t3_hybrid/TASK.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/t3_hybrid/TASK.md:1) | pdfplumber + 本地向量/reranker + 远程 LLM | C | 1.5–2.5h | ml-python + 远程 LLM key |
-| T4 全远程 | [t4_remote/TASK.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/t4_remote/TASK.md:1) | MinerU + 远程 4B 向量/reranker + 远程 LLM | D | 3–4h（含 Stage A/B） | MinerU + SiliconFlow + 远程 LLM key |
+| T1 全本地 | [t1_local/TASK.md](./t1_local/TASK.md) | pdfplumber + BM25 + 本地 Qwen3-8B | A | 2.5–4h | 本地 8B 服务 |
+| T2 本地增强 | [t2_local_enhanced/TASK.md](./t2_local_enhanced/TASK.md) | pdfplumber + 本地向量/reranker + 本地 8B | B | 3–4.5h | 本地 8B 服务 + ml-python |
+| T3 混合性价比 | [t3_hybrid/TASK.md](./t3_hybrid/TASK.md) | pdfplumber + 本地向量/reranker + 远程 LLM | C | 1.5–2.5h | ml-python + 远程 LLM key |
+| T4 全远程 | [t4_remote/TASK.md](./t4_remote/TASK.md) | MinerU + 远程 4B 向量/reranker + 远程 LLM | D | 3–4h（含 Stage A/B） | MinerU + SiliconFlow + 远程 LLM key |
 
 ## 执行顺序与依赖
 

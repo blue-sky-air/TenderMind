@@ -3,26 +3,31 @@
 > 目标：在云端跑完四档端到端对比（25h+ 机时预算内），把报告 JSON 带回本地汇总成单份报告。
 > 数据集已随仓库同步：`evaluation/benchmark_v2/dataset/`（3 项目 / 646 页 / 213 条需求金标）。
 
-## 0. 前置检查（5 分钟）
+## 0. 前置检查与环境自举（先做，约 10–20 分钟）
+
+> 详细自举步骤见 [tasks/ENV_SETUP.md](./tasks/ENV_SETUP.md)（依据 2026-12-29 云端实测修订，
+> 本节只列检查命令）。关键坑：`backend/.venv` 与 `_v100_probe/` 默认**不存在**，
+> 0.6B 本地模型**不会自动下载**（worker 只读 HF 缓存）。
 
 ```bash
 nvidia-smi                                     # 应为 Tesla V100-SXM2-32GB
-ls evaluation/benchmark_v2/_v100_probe/venv_vllm/bin/python   # 按说明书 6.2 节应已存在
-ls evaluation/benchmark_v2/_v100_probe/models/                # 应有 Qwen3-8B（14B-GPTQ 可后下载）
-ls backend/.venv/bin/python 2>/dev/null || which python3      # runner 用它：需能 import backend 包
-backend/.venv/bin/python -c "import app; print('backend ok')" # 在 backend/ 目录下执行更稳妥
+# runner 解释器缺失时自建（需 Python 3.12 + uv）：
+[ -x backend/.venv/bin/python ] || (cd backend && uv sync --frozen)
+backend/.venv/bin/python -c "from app.core.config import Settings; print(Settings().llm_model)"
+# 本地服务栈缺失时按 ENV_SETUP 第 2 节重建 venv_vllm 与下载 Qwen3-8B：
+ls evaluation/benchmark_v2/_v100_probe/venv_vllm/bin/python evaluation/benchmark_v2/_v100_probe/models/
 grep -E "^LLM_MODEL=|^MINERU_API_KEY=" .env | sed 's/=.*/=***/'  # 远程 key 就位（只看键名）
 ```
 
-本地向量/重排的 `--ml-python`：指向带 torch+transformers 的环境（如主环境
-python3 或 `/opt/ml-env/bin/python`，以 `python -c "import torch"` 验证为准）。
-首次会从 HF 下载 Qwen3-Embedding-0.6B / Qwen3-Reranker-0.6B（约 1.5GB）。
+本地向量/重排的 `--ml-python`：按 ENV_SETUP 第 4 节探测脚本确认（不要写死
+`/opt/ml-env/bin/python`，实测不存在）；运行前先按第 3 节预下载
+Qwen3-Embedding-0.6B / Qwen3-Reranker-0.6B 到 HF 缓存（约 1.5GB），否则本地混合变体会 skipped。
 
 ## 1. 启动本地 LLM（终端 A，tmux 前台运行保持不关闭）
 
 ```bash
 cd evaluation/benchmark_v2
-./serve_local_llm.sh        # 默认 Qwen3-8B FP16，端口 8000，max-model-len 32768
+./serve_local_llm.sh        # 默认 Qwen3-8B FP16，127.0.0.1:8000，max-model-len 32768（无执行位时用 bash 调用）
 ```
 
 另开终端验证 thinking 已关、JSON 合法：

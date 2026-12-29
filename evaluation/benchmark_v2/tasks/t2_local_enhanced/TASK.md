@@ -1,0 +1,107 @@
+# T2 本地增强档任务说明（负责人 B）
+
+> 先读 [../COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)（分支/PR/禁止提交清单）。
+> 本档验证「全本地 + 本地向量检索」相比 T1 的增量收益。产出只进 `tasks/t2_local_enhanced/`。
+
+## 1. 档位定义
+
+| 模块 | 配置 |
+|---|---|
+| 解析 | 本地 pdfplumber |
+| 检索 | 本地混合检索（`local_enhanced_v1` 预设：Qwen3-Embedding-0.6B + Qwen3-Reranker-0.6B，本地运行） |
+| LLM | 本地 Qwen3-8B（vLLM 服务，与 T1 同一服务配置） |
+| 出网 | 无（向量与重排都在本地进程/子进程） |
+
+对应 runner tier：`t2_local_enhanced`。金标：p001 72 / p002 70 / p003 71 条。
+
+## 2. 前置条件
+
+- [ ] 本地 8B 服务与 T1 相同：在 `evaluation/benchmark_v2/` 下执行 `./serve_local_llm.sh`
+      （两档共用同一台机器时串行执行，
+      先等 T1 的负责人释放服务，或本档全程独占机器）。
+- [ ] **ml-python**（关键依赖）：指向能 import torch+transformers 的解释器，
+      先验证并记下实际路径：
+      ```bash
+      <ML_PYTHON> -c "import torch, transformers; print(torch.__version__)"
+      ```
+      候选：云端主环境 python3、`/opt/ml-env/bin/python`。首次运行会下载
+      `Qwen/Qwen3-Embedding-0.6B`、`Qwen/Qwen3-Reranker-0.6B` 到 HF 缓存
+      （**缓存和模型不要提交**）。
+- [ ] 同机串行提醒：本档与 T1 不能同时在同一张 V100 上运行（8B 服务占约 29GB 显存）。
+
+## 3. 执行步骤
+
+### 第 1 步：起本地 8B 服务（终端 A）+ 验证 ml-python（终端 B）
+
+```bash
+cd evaluation/benchmark_v2 && ./serve_local_llm.sh
+<ML_PYTHON> -c "import torch; print(torch.cuda.is_available())"   # 应为 True
+```
+
+### 第 2 步：F2 冒烟（含检索组件加载，必过）
+
+```bash
+cd <仓库根目录>
+backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
+  --stages C --tiers t2_local_enhanced --projects p001 --allow-external \
+  --ml-python <ML_PYTHON> \
+  --report-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/outputs/reports/smoke \
+  --parse-cache-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/work/parsed_cache
+```
+
+通过标准：`t2_local_enhanced::p001` 为 `completed` 且抽取/判定正常。
+若结果为 `skipped: local ML unavailable: ...`，说明 ml-python 不对 —
+先按第 2 节排查路径与依赖；超过 2 次仍不通，执行第 5 节兜底并在 RESULT.md 注明，
+不要自行改 runner。
+
+### 第 3 步：全量三项目
+
+```bash
+backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
+  --stages C --tiers t2_local_enhanced --allow-external --llm-runs 1 --resume \
+  --ml-python <ML_PYTHON> \
+  --report-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/outputs/reports \
+  --parse-cache-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/work/parsed_cache
+```
+
+预计 3–4.5h（含首次向量索引构建）。runner 按项目顺序执行。
+**断点续跑**：中断后恢复本地服务、原样重跑同一条命令（自带 `--resume`，规则见
+COMMON.md 第 8 节），已完成项目跳过、只丢当前一个项目；`work/` 缓存完成前不要删。
+LLM 抽取调用与 T1 同模型同解析通道时**不会跨人共享缓存**
+（缓存只在单次进程内），如机时紧可与 T1 负责人协调先后顺序。本档完成后的
+14B 变体（`t2_local_14b`）不在你任务内，除非整合人另行指派。
+
+## 4. 验收标准
+
+- [ ] JSON 中三项目均 `completed`，`per_requirement` 条数 72/70/71，
+      含召回、两种状态准确率、耗时、token。
+- [ ] smoke 报告在 `outputs/reports/smoke/`。
+- [ ] RESULT.md 已填：写明 ml-python 实际路径、本地模型/索引耗时中的异常（如有）、
+      与 T1 的差异点（整合人会对比两档，数字必须可核）。
+- [ ] `git status --short` 只有 `tasks/t2_local_enhanced/`；HF 缓存、模型、
+      `work/` 均未提交。
+
+## 5. 兜底
+
+- ml-python 始终不可用：记录错误原文，用 `t2_local_enhanced` 命令改跑
+  `--tiers t1_local` 不算你的档——直接在 RESULT.md 标注「本地 ML 不可用，未跑成，
+  待整合人处置」并提交已有 smoke/失败证据，不要拿 BM25 结果冒充本地增强。
+
+## 6. RESULT.md 模板（复制到 outputs/RESULT.md 填写）
+
+```markdown
+# T2 本地增强档结果
+- 执行机器/GPU：
+- 本地 LLM 服务：模型=/端口=
+- ml-python 路径与 torch 版本：
+- 冒烟结论（F2）：
+- 最终报告 JSON：
+- 关键结果表：
+  | 项目 | 抽取数 | 抽取召回 | 状态准确率(matched子集) | 状态准确率(全量) | 耗时(s) |
+  | p001 | | | | | |
+  | p002 | | | | | |
+  | p003 | | | | | |
+- 观察要点（检索增强是否减少 missing/误判，与 T1 对比的初步印象）：
+- 阻塞与偏差：
+- 自查：git status 仅本文件夹；无模型/HF缓存/work/密钥文件
+```

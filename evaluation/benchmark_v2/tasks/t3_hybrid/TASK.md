@@ -1,0 +1,104 @@
+# T3 混合性价比档任务说明（负责人 C）
+
+> 先读 [../COMMON.md](/home/blue/code/TenderMind/evaluation/benchmark_v2/tasks/COMMON.md:1)（分支/PR/禁止提交清单）。
+> 本档是比赛主推档：材料检索留本地、LLM 用远程便宜档——验证「只花远程 LLM 的钱能买回多少质量」。产出只进 `tasks/t3_hybrid/`。
+
+## 1. 档位定义
+
+| 模块 | 配置 |
+|---|---|
+| 解析 | 本地 pdfplumber |
+| 检索 | 本地混合检索（`local_enhanced_v1`：本地 Embedding-0.6B + Reranker-0.6B） |
+| LLM | 远程默认（`.env` 的 `LLM_MODEL`，当前为 deepseek-v4.1-flash，temperature=0） |
+| 出网 | 仅 LLM 调用（材料候选文本送远程 LLM；解析与向量不出网） |
+
+对应 runner tier：`t3_hybrid`；兜底档 `t3_hybrid_bm25`（见第 5 节）。
+金标：p001 72 / p002 70 / p003 71 条。远程费用按本档 `token_usage_run` 折算，
+你只需把 token 数如实带回（价格由整合人按公开单价统一口径计算，四人不要各算各的）。
+
+## 2. 前置条件
+
+- [ ] **ml-python** 可用（本地向量/重排子进程，与 T2 同一要求）：
+      `<ML_PYTHON> -c "import torch, transformers"` 能通过，并记下实际路径。
+      HF 缓存/模型不要提交。
+- [ ] 远程 LLM key 就位：仓库根 `.env` 含 `LLM_BASE_URL/API_KEY/MODEL`
+      （只核对键存在，不要把值写进任何文档）。本任务数据为合成数据，
+      使用 `--allow-external` 确认远程调用范围。
+- [ ] 不需要本地 8B 服务、不要起 vLLM（本档省机时：远程调用以网络等待为主，
+      本地只跑 0.6B 向量组件）。与 T1/T2、T4 同机时仍建议串行使用 GPU，
+      避免本地 ML 子进程与他人 8B 服务抢显存。
+
+## 3. 执行步骤
+
+### 第 1 步：冒烟（p001，验证远程 LLM + 本地检索双通道）
+
+```bash
+cd <仓库根目录>
+backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
+  --stages C --tiers t3_hybrid --projects p001 --allow-external \
+  --ml-python <ML_PYTHON> \
+  --report-dir evaluation/benchmark_v2/tasks/t3_hybrid/outputs/reports/smoke \
+  --parse-cache-dir evaluation/benchmark_v2/tasks/t3_hybrid/work/parsed_cache
+```
+
+通过标准：`t3_hybrid::p001` 为 `completed`，`requirements_extracted` 数百条属正常
+（生产管线抽取量大，本地冒烟同配置单项目曾为 886 条/806 次调用/221 万 tokens，
+约 37 分钟——你的混合档应与此量级相当），含非零 token 用量。
+若为 `skipped: local ML unavailable`，转第 5 节兜底流程。
+
+### 第 2 步：全量三项目
+
+```bash
+backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
+  --stages C --tiers t3_hybrid --allow-external --llm-runs 1 --resume \
+  --ml-python <ML_PYTHON> \
+  --report-dir evaluation/benchmark_v2/tasks/t3_hybrid/outputs/reports \
+  --parse-cache-dir evaluation/benchmark_v2/tasks/t3_hybrid/work/parsed_cache
+```
+
+预计 1.5–2.5h。本地解析缓存落在 `work/parsed_cache/local/`。
+**断点续跑**：中断后原样重跑同一条命令（自带 `--resume`，规则见 COMMON.md 第 8 节），
+已完成项目跳过不重复消耗远程 token；只有当前正在跑的一个项目可能需要重跑。
+
+## 4. 验收标准
+
+- [ ] JSON 三项目均 `completed`，`per_requirement` 条数 72/70/71。
+- [ ] 每条结果含 `token_usage_run`（prompt/completion/total）——整合人靠它算钱，
+      缺失即不验收。
+- [ ] RESULT.md 注明远程模型名（以 `.env` 的 `LLM_MODEL` 为准，如 deepseek-v4.1-flash）、
+      ml-python 路径、实际使用的档位 id（`t3_hybrid` 或兜底的 `t3_hybrid_bm25`）。
+- [ ] smoke 报告在 `outputs/reports/smoke/`；`git status` 只有 `tasks/t3_hybrid/`；
+      无 key、无模型、无缓存文件提交。
+
+## 5. 兜底（ml-python 始终不可用时）
+
+改用 BM25 检索版混合档跑全量（远程 LLM 不变），并在 PR/RESULT 中显著注明
+「实际运行 t3_hybrid_bm25，本地向量组件不可用」：
+
+```bash
+backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
+  --stages C --tiers t3_hybrid_bm25 --allow-external --llm-runs 1 --resume \
+  --report-dir evaluation/benchmark_v2/tasks/t3_hybrid/outputs/reports \
+  --parse-cache-dir evaluation/benchmark_v2/tasks/t3_hybrid/work/parsed_cache
+```
+
+不要为了跑通改 runner 或预设配置。
+
+## 6. RESULT.md 模板（复制到 outputs/RESULT.md 填写）
+
+```markdown
+# T3 混合性价比档结果
+- 执行机器/GPU：
+- ml-python 路径与 torch 版本：
+- 远程模型（.env LLM_MODEL）：
+- 实际档位（t3_hybrid / t3_hybrid_bm25 兜底）：
+- 冒烟结论：
+- 最终报告 JSON：
+- 关键结果表（token 总数必填，供整合人折算费用）：
+  | 项目 | 抽取数 | 抽取召回 | 状态准确率(全量) | 耗时(s) | prompt_tokens | completion_tokens |
+  | p001 | | | | | |
+  | p002 | | | | | |
+  | p003 | | | | | |
+- 阻塞与偏差：
+- 自查：git status 仅本文件夹；无密钥/模型/缓存文件
+```

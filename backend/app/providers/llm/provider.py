@@ -207,6 +207,10 @@ class OpenAICompatibleProvider:
             # similar gateways). Unset by default so generic providers that
             # reject unknown fields are unaffected.
             request_body["enable_thinking"] = self._settings.llm_enable_thinking
+            # vLLM-hosted Qwen3 reads the same switch from chat_template_kwargs.
+            request_body["chat_template_kwargs"] = {
+                "enable_thinking": self._settings.llm_enable_thinking
+            }
         if self._settings.llm_reasoning_effort is not None:
             request_body["reasoning_effort"] = self._settings.llm_reasoning_effort
         input_hash = _sha256(

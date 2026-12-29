@@ -1,0 +1,17 @@
+{
+  "dataset": "benchmark_v2_synthetic_v1",
+  "base_date": "2026-08-28",
+  "projects": [
+    "p001",
+    "p002",
+    "p003"
+  ],
+  "status_distribution": {
+    "matched": 112,
+    "expired": 17,
+    "mismatch": 25,
+    "partial": 18,
+    "missing": 29,
+    "pending_review": 12
+  }
+}

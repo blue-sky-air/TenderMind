@@ -47,6 +47,9 @@ evaluation/retrieval/reports/*_trace.jsonl
 !evaluation/retrieval/reports/retrieval_pilot_v0_p2_06_scheme_a_trace.jsonl
 !evaluation/retrieval/reports/real_case_diagnostic_v0_p2_scheme_a_sanitized_trace.jsonl
 
+# V100 local inference stack probe artifacts (models/venv/logs, ~73G; keep locally, do not commit)
+evaluation/benchmark_v2/_v100_probe/
+
 # OS / editor
 .DS_Store
 .idea/

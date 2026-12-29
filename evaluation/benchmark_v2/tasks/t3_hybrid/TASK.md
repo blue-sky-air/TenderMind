@@ -50,7 +50,8 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 通过标准：`t3_hybrid::p001` 为 `completed`，`requirements_extracted` 数百条属正常
 （生产管线抽取量大，本地冒烟同配置单项目曾为 886 条/806 次调用/221 万 tokens，
 约 37 分钟——你的混合档应与此量级相当），含非零 token 用量。
-若为 `skipped: local ML unavailable`，转第 5 节兜底流程。
+若为 `skipped: local ML unavailable`，先按 ENV_SETUP 第 3 节补预下载 0.6B 模型并确认
+缓存完整；确认缓存无误仍失败再按第 2 节排查 ml-python，只有本地 ML 确实不可用才转第 5 节兜底流程。
 
 ### 第 2 步：全量三项目
 

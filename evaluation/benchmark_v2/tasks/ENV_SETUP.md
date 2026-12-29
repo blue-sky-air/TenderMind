@@ -50,7 +50,7 @@ cd ../../..   # 回仓库根目录
 
 ```bash
 cd evaluation/benchmark_v2 && ./serve_local_llm.sh   # 或 bash ./serve_local_llm.sh
-# 约 1.5 分钟后 curl http://127.0.0.1:8000/v1/models 应返回 Qwen3-8B、max_model_len=32768
+# 约 1.5–2.5 分钟后 curl http://127.0.0.1:8000/v1/models 应返回 Qwen3-8B、max_model_len=32768
 ```
 
 脚本监听回环地址 `127.0.0.1`（`HOST` 环境变量可改），不要对外暴露。

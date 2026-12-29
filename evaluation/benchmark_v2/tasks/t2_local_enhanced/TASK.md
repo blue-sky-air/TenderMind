@@ -18,7 +18,9 @@
 
 - [ ] 本地 8B 服务与 T1 相同：在 `evaluation/benchmark_v2/` 下执行 `./serve_local_llm.sh`
       （两档共用同一台机器时串行执行，
-      先等 T1 的负责人释放服务，或本档全程独占机器）。
+      先等 T1 的负责人释放服务，或本档全程独占机器）。若 `_v100_probe/` 缺失，
+      先按 [ENV_SETUP.md](../ENV_SETUP.md) 第 2 节重建 venv 与下载 Qwen3-8B，
+      不要直接跑启动脚本。
 - [ ] **runner 解释器**：同 T1，先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
       （缺失时 `uv sync --frozen` 自建，3.11 的系统 python 不能直接跑 runner）。
 - [ ] **ml-python**（关键依赖）：按 ENV_SETUP 第 4 节探测脚本确认并记下实际路径

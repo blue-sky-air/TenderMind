@@ -13,7 +13,8 @@ evaluation/benchmark_v2/
 ├─ run_benchmark.py    ← 共享 runner。只读（发现 bug 写进 RESULT.md，不要直接改）
 ├─ serve_local_llm.sh / CLOUD_RUNBOOK.md / V100_INFERENCE_AGENT_BRIEF.md / README.md  ← 只读参考
 └─ tasks/
-   ├─ COMMON.md（本文件）/ README.md（分工总览）
+   ├─ COMMON.md（本文件）/ README.md（分工总览）/ ENV_SETUP.md（开工前必做，环境自举）
+   │  └─ TEST_FINDINGS.md（云端实测踩坑记录，文档修订依据）
    ├─ t1_local/            ← 负责人 A 的全部产出只能进这里
    ├─ t2_local_enhanced/   ← 负责人 B
    ├─ t3_hybrid/           ← 负责人 C

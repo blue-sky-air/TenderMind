@@ -50,6 +50,8 @@ python3 generator/build_dataset.py    # 系统 python，需 reportlab + PyMuPDF 
   无证据误检（金标需求为查询，本地解析通道）。
 - Stage C 端到端：生产 `AnalysisEngine` 按档运行，抽取召回、最终状态准确率
   （matched 子集与全量两种口径）、耗时、token 用量逐条落盘。
+- chunk 口径：四档统一 `--max-prompt-block-chars=6000`（runner 默认并纳入 checkpoint 指纹）；
+  12000 时本地 8B 抽取长输出尾部超时/枚举违规已在 T1 冒烟实测（tasks/t1_local/outputs/RESULT.md）。
 - 断点续跑：解析逐文档缓存（原子写、按 PDF 哈希命名）；Stage C 每完成一个
   「档×项目」即落一条 checkpoint，LLM 调用另有磁盘缓存；命令加 `--resume`
   后重跑同命令跳过已完成条目（指纹不一致自动失效），长跑中断不丢已完成结果。

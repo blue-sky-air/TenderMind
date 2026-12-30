@@ -6,7 +6,8 @@ Stages:
      结果缓存于 --mineru-cache-dir，后续运行免重复解析）
   B  检索组件（金标需求为查询：BM25 / 本地混合 / 远程混合，本地解析通道）
   C  端到端（生产 AnalysisEngine 按档运行；LLM 支持远程与本地 vLLM 两种端点，
-     抽取调用跨档缓存；--llm-runs >1 时各轮独立重跑不走缓存）
+     抽取调用跨档缓存；--llm-runs >1 时各轮独立重跑不走缓存；
+     --max-prompt-block-chars 默认 6000，四档统一，避免本地 8B 长输出尾部崩坏）
 
 报告 JSON+MD 写入 --report-dir（默认 data/tmp/benchmark_v2/reports）。
 结论口径：合成金标（label_provenance=synthetic_generator）。
@@ -537,6 +538,7 @@ def _stage_c_fingerprint(args, tiers: list[str]) -> str:
         "requirements_jsonl_sha256": sha256_file(DATASET_DIR / "requirements.jsonl"),
         "tiers": sorted(tiers),
         "llm_runs": args.llm_runs,
+        "max_prompt_block_chars": args.max_prompt_block_chars,
         "ml_python": args.ml_python or "",
         "llm_endpoints": {},
     }
@@ -659,7 +661,8 @@ def stage_c(documents, requirements, parsed_by_channel, *, args, tiers, project_
                         provider.disk_enabled = True
                     usage_before = provider.usage_snapshot()
                     engine = AnalysisEngine(provider, document_policies=project_policies,
-                                            retriever_factory=factory)
+                                            retriever_factory=factory,
+                                            max_prompt_block_chars=args.max_prompt_block_chars)
                     request = AnalysisInput(
                         project=project, tender=parsed_docs[f"{pid}_tender"],
                         enterprise_materials=[parsed_docs[d["document_id"]]
@@ -758,6 +761,8 @@ def main() -> int:
     ap.add_argument("--local-model", default="Qwen3-8B")
     ap.add_argument("--local14-model", default="Qwen3-14B-GPTQ")
     ap.add_argument("--llm-runs", type=int, default=1)
+    ap.add_argument("--max-prompt-block-chars", type=int, default=6000,
+                    help="Stage C 引擎 prompt chunk 大小（四档统一默认 6000；12000 时本地 8B 长输出尾部易超时/枚举违规，见 t1 RESULT）")
     ap.add_argument("--resume", action="store_true",
                     help="Stage C 跳过 checkpoint 中指纹匹配的已完成条目（断点续跑）")
     ap.add_argument("--checkpoint-dir", type=Path, default=None,

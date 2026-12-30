@@ -64,6 +64,8 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 ```
 
 预计 1.5–2.5h。本地解析缓存落在 `work/parsed_cache/local/`。
+chunk 口径：runner 默认 `--max-prompt-block-chars=6000`（四档统一，源于 T1 的 12000 长输出失败实测），
+本档远程 LLM 无需改命令；token 用量以实际运行记录为准。
 **断点续跑**：中断后原样重跑同一条命令（自带 `--resume`，规则见 COMMON.md 第 8 节），
 已完成项目跳过不重复消耗远程 token；只有当前正在跑的一个项目可能需要重跑。
 

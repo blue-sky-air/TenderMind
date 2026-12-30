@@ -76,6 +76,13 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 
 ## 5. 阻塞与兜底
 
+- **已发生的阻塞与整合修复（2026-12-30）**：首轮 F2 在 12000 chunk 下因本地 8B 长输出
+  超时/枚举违规失败（详见持有人已提交的 RESULT.md 试错记录）。整合人已将 runner 默认
+  chunk 统一改为 6000（四档一致，本地超时保持 600s 不变）。**续跑方式**：保留 `work/`
+  下解析缓存不动，原样重跑第 2 步冒烟命令即可——解析缓存复用；抽取类 LLM 缓存因
+  payload 变更会部分失效（预期内，重新调用）；checkpoint 指纹已含 chunk 参数，
+  旧失败记录不会被误当完成。若 6000 下仍有个别 chunk 失败，停跑并在 RESULT.md
+  记录具体 chunk 与错误原文，不要改服务端 generation_config 硬凑。
 - vLLM 起不来：按说明书结论固定版本（vllm 0.8.5.post1 + transformers 4.51.3），不要升级试错。
 - 单项目耗时远超预期（>3h/项目）：先完成已跑项目，在 RESULT.md 注明实际进度后提交部分结果。
 - 任何 runner 报错：记录错误原文与命令进 RESULT.md，不要改 `run_benchmark.py`。

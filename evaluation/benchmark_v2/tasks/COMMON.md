@@ -131,7 +131,7 @@ git status --short                                                          # �
 2. 已完成的「档×项目」条目会从 `work/stage_c_checkpoints/` 读回跳过（日志打印
    `resume: skip completed ...`），解析缓存、LLM 磁盘缓存同样复用，
    中断最多损失当前正在跑的那一个项目。
-3. 指纹保护：数据集、LLM 端点/模型、档位列表、ml-python 若与上次不同，
+3. 指纹保护：数据集、LLM 端点/模型、档位列表、chunk 参数、ml-python 若与上次不同，
    checkpoint 自动失效、从头跑——这是正常保护，不是 bug，不要删缓存硬凑一致。
 4. 失败的条目不落 checkpoint，重跑会重试，这是预期的。
 5. 一直跑到全部项目完成后，`outputs/reports/` 下最后那份完整 JSON 才是最终交付依据，

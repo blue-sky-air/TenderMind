@@ -516,7 +516,7 @@ def _settings_for_tag(tag: str, args) -> Any:
             "llm_api_key": SecretStr("local-vllm"),
             "llm_reasoning_effort": None,
             "llm_enable_thinking": False,
-            "llm_timeout_seconds": 600.0,
+            "llm_timeout_seconds": 1800.0,
             "llm_max_retries": 1,
         })
     if tag == "local14b":

@@ -1,6 +1,6 @@
 # benchmark_v2 环境自举说明（四人开工前必做）
 
-> 来源：`TEST_FINDINGS.md`（2026-12-29 云端 V100 全流程实测）中 P0/P1 问题的整合版。
+> 来源：`../docs/archive/TEST_FINDINGS.md`（2026-12-29 云端 V100 全流程实测）中 P0/P1 问题的整合版。
 > 原则：**照 TASK.md 原样执行之前先完成本页**。所有自举产物（`.venv`、`_v100_probe/`、
 > 模型缓存）均被 .gitignore 忽略，不提交（见 [COMMON.md](./COMMON.md) 第 3 节）。
 
@@ -27,7 +27,7 @@ backend/.venv/bin/python -c "from app.core.config import Settings; print(Setting
 ## 2. 本地推理栈 `_v100_probe/` 缺失时重建（仅 T1/T2 需要）
 
 `evaluation/benchmark_v2/_v100_probe/` 是之前实测机器的本地产物，**未进仓库、不随仓库分发**。
-缺失时按 `../V100_INFERENCE_AGENT_BRIEF.md` 第 6.2 节重建（版本已在 V100 上实测）：
+缺失时按 `../docs/V100_INFERENCE_AGENT_BRIEF.md` 第 6.2 节重建（版本已在 V100 上实测）：
 
 ```bash
 cd evaluation/benchmark_v2/_v100_probe
@@ -44,7 +44,7 @@ cd ../../..   # 回仓库根目录
 ```
 
 `transformers==4.51.3` 必须固版（5.x 与 vLLM 0.8.5 冲突，brief 已实测）。
-14B-GPTQ 变体需要时按 CLOUD_RUNBOOK 第 5 节另行下载，不在此预置。
+14B-GPTQ 变体需要时按 `../docs/CLOUD_RUNBOOK.md` 第 5 节另行下载，不在此预置。
 
 启动服务（脚本已带可执行位；无执行位环境可用 `bash` 调用，效果一致）：
 

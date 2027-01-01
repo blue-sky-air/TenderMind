@@ -2,7 +2,7 @@
 
 所有档位任务先读本文件，再读自己文件夹的 `TASK.md`，动手前先完成
 [ENV_SETUP.md](./ENV_SETUP.md)（runner 解释器自举、本地模型预下载、ml-python 探测；
-依据 `TEST_FINDINGS.md` 云端实测修订）。本文件是合并时审查的依据。
+依据 `../docs/archive/TEST_FINDINGS.md` 云端实测修订）。本文件是合并时审查的依据。
 
 ## 1. 目录与权限边界
 
@@ -11,10 +11,11 @@ evaluation/benchmark_v2/
 ├─ dataset/            ← 共享输入（生成物，14MB）。只读，禁止在本任务中修改/重生成
 ├─ generator/          ← 共享生成器。只读
 ├─ run_benchmark.py    ← 共享 runner。只读（发现 bug 写进 RESULT.md，不要直接改）
-├─ serve_local_llm.sh / CLOUD_RUNBOOK.md / V100_INFERENCE_AGENT_BRIEF.md / README.md  ← 只读参考
+├─ serve_local_llm.sh / README.md  ← 只读参考
+├─ docs/              ← 运行手册 V100_INFERENCE_AGENT_BRIEF.md + CLOUD_RUNBOOK.md（只读）；
+│                        其 archive/ 为已完成计划/测试/验证记录（历史，非现行任务）
 └─ tasks/
    ├─ COMMON.md（本文件）/ README.md（分工总览）/ ENV_SETUP.md（开工前必做，环境自举）
-   │  └─ TEST_FINDINGS.md（云端实测踩坑记录，文档修订依据）
    ├─ t1_local/            ← 负责人 A 的全部产出只能进这里
    ├─ t2_local_enhanced/   ← 负责人 B
    ├─ t3_hybrid/           ← 负责人 C

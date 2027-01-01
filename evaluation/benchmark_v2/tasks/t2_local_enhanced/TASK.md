@@ -3,6 +3,27 @@
 > 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档验证「全本地 + 本地向量检索」相比 T1 的增量收益。产出只进 `tasks/t2_local_enhanced/`。
 
+## 给执行 agent 的硬性注意事项（全量版，动手前通读）
+
+**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 完成第 1 节（runner 解释器）、第 2 节（本地服务栈）、第 3 节（0.6B 预下载）、第 4 节（ml-python 探测，记下实际路径）→ ③ 第 2 步冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md` → ⑥ git 自查 → ⑦ 推分支提 PR。
+
+**本档专属注意**：
+1. 你有三套环境别混：runner 解释器（backend `.venv`，3.12）、ml-python（跑 torch 子进程，可用 3.11 系统环境）、vLLM venv（`_v100_probe/venv_vllm`）。命令里 `backend/.venv/bin/python` 与 `--ml-python <你探测到的路径>` 必须各用各的，不要互相代填。
+2. **加载冒烟前先验本地 ML 真能加载**：除第 2 步 F2 冒烟外，建议先跑一次限时 Stage B 确认 `hybrid_local` 不是 skipped：
+   `backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py --stages B --projects p001 --ml-python <ML_PYTHON> --report-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/outputs/reports/stage_b_check --parse-cache-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/work/parsed_cache`
+   该报告里 `hybrid_local` 为 completed 数值（非 skipped）才进入第 2 步；若为 skipped，先按 ENV_SETUP 第 3 节查 HF 缓存 safetensors 是否齐备（`local_files_only` 下不会自动下载），再排查 ml-python——不要直接走兜底停工。
+3. 本地 8B 服务与 T1 共用同一规则：官方 `generation_config.json`、127.0.0.1:8000、served name `Qwen3-8B`；`.env` 中不要设置 `LLM_TEMPERATURE`/`LLM_MAX_TOKENS`（runner 按档注入 temp=0、max_tokens=4096）。
+4. 引擎拆分兜底对本档同样生效：个别长输出调用失败会被拆分/跳过继续推进（约 2 分钟的长调用属正常）；`work/`（解析缓存+LLM 缓存+checkpoint）任务完成前不要删。
+5. 与 T1 的可比性靠同参：不要改 chunk（runner 默认 6000）、temperature、max_tokens、超时；不要改服务端采样参数。
+6. 时间预期：本地 LLM 仍是主耗时（单项目约 2.5–3h、三项目约 8–9h，另加首次向量索引）；与 T1/T3/T4 共用同一台 V100 时必须串行（8B 服务占约 29GB 显存），各自独立机器才可并行。
+
+| 症状 | 判定与处置 |
+|---|---|
+| `skipped: local ML unavailable: OSError: We couldn't connect...` | 0.6B 未预下载到 HF 缓存：按 ENV_SETUP 第 3 节补 `snapshot_download` 后重跑；不要反复换 ml-python 路径 |
+| `skipped: local ML unavailable: ModuleNotFoundError: torch` | `--ml-python` 指错了解释器：按第 4 节探测脚本重找并记录路径 |
+| 冒烟/全量 `status=failed`（超时/非 JSON/枚举） | 先确认服务模型配置为官方原版、代码为最新修复版；仍失败保留原文停步回填 RESULT，不要调服务端参数硬凑 |
+| 进程中断 | 恢复本地服务后原样重跑同一条全量命令（自带 `--resume`），已完成项目跳过；解析与 LLM 缓存都在 `work/` |
+
 ## 1. 档位定义
 
 | 模块 | 配置 |

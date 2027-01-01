@@ -199,7 +199,7 @@ class OpenAICompatibleProvider:
         request_body: dict[str, Any] = {
             "model": model,
             "messages": messages,
-            "temperature": 0,
+            "temperature": 0.6,
             "stream": False,
         }
         if self._settings.llm_enable_thinking is not None:

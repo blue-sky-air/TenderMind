@@ -1,0 +1,75 @@
+{
+  "benchmark": "benchmark_v2_synthetic_v1",
+  "quality_conclusion_allowed": false,
+  "label_provenance": "synthetic_generator",
+  "stages": [
+    "C"
+  ],
+  "generated_at": "2026-12-31T07:30:09Z",
+  "projects": [
+    "p001"
+  ],
+  "tiers": [
+    "t1_local"
+  ],
+  "parse_local_meta": {
+    "p001_tender": {
+      "seconds": 7.945
+    },
+    "p001_license": {
+      "seconds": 0.863
+    },
+    "p001_certs": {
+      "seconds": 1.007
+    },
+    "p001_contracts": {
+      "seconds": 1.025
+    },
+    "p001_personnel": {
+      "seconds": 0.685
+    },
+    "p001_finance": {
+      "seconds": 0.609
+    },
+    "p001_credit": {
+      "seconds": 0.516
+    },
+    "p001_ip": {
+      "seconds": 0.544
+    },
+    "p001_tech": {
+      "seconds": 0.798
+    },
+    "p001_bank": {
+      "seconds": 0.288
+    },
+    "p001_neighbor": {
+      "seconds": 0.711
+    }
+  },
+  "stage_c": {
+    "t1_local::p001": {
+      "status": "failed",
+      "error": "LLMRequestError: LLM response content is not a JSON object",
+      "seconds": 2766.709
+    },
+    "_provider_usage::local8b": {
+      "prompt_tokens": 250252,
+      "completion_tokens": 34722,
+      "total_tokens": 284974,
+      "cache_hits": 0,
+      "disk_cache_hits": 0,
+      "cache_misses": 84
+    },
+    "_resume": {
+      "enabled": false,
+      "checkpoint_dir": "evaluation/benchmark_v2/tasks/t1_local/work/stage_c_checkpoints",
+      "fingerprint": "0ec6dbb7414af2e0d9652677156f58e3fe0aaadc743ded2cdd31e27bdd9ecd41",
+      "loaded": 0,
+      "fingerprint_mismatch_files": 0,
+      "corrupt_files": 0,
+      "skipped_completed_keys": [],
+      "note": "provider_usage 只累计本次进程实际调用；checkpoint 命中的条目 token 已计入各自 token_usage_run"
+    }
+  }
+}

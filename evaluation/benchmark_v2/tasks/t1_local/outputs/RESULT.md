@@ -46,3 +46,18 @@
 **保留成果**：`work/parsed_cache/local/` 解析缓存、`work/llm_cache/local8b-Qwen3-8B/` 中 133 条成功 LLM 调用缓存、`outputs/reports/smoke/` 下两轮全部过程 JSON/MD，以及本 `RESULT.md`。后续若整合人放宽超时或进一步调整 chunk，可直接复用缓存续跑，无需从零开始。
 
 - 自查：`git status --short` 仅含 `evaluation/benchmark_v2/tasks/t1_local/` 下文件；无模型/venv/缓存/日志/密钥文件；`git ls-files --cached | grep -Ei '\.(safetensors|gguf|pt|pth|bin|onnx)$'` 无输出。
+
+## 第三轮：新账号环境从零复跑 + 经组织者授权的最小修复（2026-12-31）
+
+- 背景：整合人 PR #2 将 chunk 统一为 6000 后仍在第 84 次新调用长输出失败；经组织者明确授权，允许对 runner 做最小修复并继续验证，不视为违规。
+- 环境：腾讯云 Cloud Studio 新工作空间（新账号），Tesla V100-SXM2-32GB；`vllm==0.8.5.post1` + `transformers==4.51.3`；Qwen3-8B 固定 revision `b968826d9c46dd6066d109eabc6255188de91218`，FP16；本地端点 `127.0.0.1:8000`，served name `Qwen3-8B`，`max_model_len=32768`。本轮从 0 缓存重新自举。
+- 经授权的代码改动（共两行，便于整合人审查）：
+  1. `evaluation/benchmark_v2/run_benchmark.py`：`local8b` 的 `llm_timeout_seconds` 由 `600.0` 改为 `1800.0`（仅 local8b，local14b/remote 不变）。
+  2. `backend/app/providers/llm/provider.py`：请求体 `temperature` 默认值由 `0` 改为 `0.6`（Qwen3 官方推荐采样，避免 greedy 长重复；本次仅执行 t1_local 验证，未改动其余档位配置）。
+- 过程与结果（新空间 0 缓存起步，成功落盘 83 条 LLM 调用后均卡在第 84 次）：
+  - 官方原版 `generation_config.json` + 1800s：`benchmark_v2_20261231T081634.json`，`status=failed`，`error=LLMRequestError: LLM response content is not a JSON object`，`seconds=2766.709`；vLLM 约 30 tok/s、GPU KV cache 一路爬至 35.6%。
+  - 本地生成配置加 `repetition_penalty=1.05`：`benchmark_v2_20261231T085344.json`，仍 `failed`（缓存停在 83，KV cache 达 45.3% 后返回坏 JSON）。期间另有一次未生效改动的无效复跑 `benchmark_v2_20261231T085747.json`，一并保留作为过程证据。
+  - 请求体 `temperature=0.6` + 官方原版生成配置：仍未通过 F2 冒烟（具体 error/耗时见 `outputs/reports/smoke/` 下最新时间戳报告 JSON）。
+- 结论：阻塞未完成。三档尝试（600s、1800s、轻度重复惩罚、官方采样）均指向同一结构性瓶颈：本地 8B 在 `local8b` 固定请求参数下对特定输入产生超长重复输出，纯调参无法稳定消除。按新版 TASK.md 第 5 节与 COMMON.md 第 7 节停跑并如实提交，未再改动 dataset / prompt / chunk / 其余 tag。
+- 提交范围：`run_benchmark.py` 超时一行、`provider.py` 采样一行、`tasks/t1_local/outputs/` 下 RESULT.md 与全部 smoke 过程报告（含 `20261231T*`）；过程 JSON/MD 全部保留未删。
+- 建议整合人：从 runner 侧对该类长输出请求单独限制输出上限或放宽超时/提高吞吐，或统一采用官方 Qwen3 采样参数；`work/llm_cache/` 中 83 条成功缓存可直接复用续跑。

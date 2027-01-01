@@ -509,6 +509,7 @@ def _settings_for_tag(tag: str, args) -> Any:
             "llm_timeout_seconds": 180.0,
             "llm_max_retries": 1,
             "llm_temperature": 0.0,
+            "llm_max_tokens": None,   # 显式隔离：防止 .env 的 LLM_MAX_TOKENS 泄漏到远程档
         })
     if tag == "local8b":
         return real.model_copy(update={

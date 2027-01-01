@@ -65,8 +65,8 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
   --stages C --tiers t3_hybrid_bm25 --projects p001 --allow-external
 ```
 
-云端 V100 全量运行步骤见 [CLOUD_RUNBOOK.md](./CLOUD_RUNBOOK.md)，
-本地推理栈实测结论见 [V100_INFERENCE_AGENT_BRIEF.md](./V100_INFERENCE_AGENT_BRIEF.md)。
+云端 V100 全量运行步骤见 [CLOUD_RUNBOOK.md](./docs/CLOUD_RUNBOOK.md)，
+本地推理栈实测结论见 [V100_INFERENCE_AGENT_BRIEF.md](./docs/V100_INFERENCE_AGENT_BRIEF.md)。
 
 ## 成本口径
 
@@ -92,5 +92,6 @@ TASK.md 详细任务说明、outputs/ 产出目录与 .gitignore；dataset/gener
 - `generator/` — 数据集生成器（facts.py 事实源 + textlib.py 版式引擎 + build_dataset.py）
 - `run_benchmark.py` — 三阶段 runner（解析缓存避免重复 MinerU 解析）
 - `serve_local_llm.sh` — 云端 vLLM 启动脚本
-- `CLOUD_RUNBOOK.md` — 云端运行手册
-- `V100_INFERENCE_AGENT_BRIEF.md` — 云端推理栈实测回填
+- `docs/` — 参考文档区：`CLOUD_RUNBOOK.md`（云端运行手册）、
+  `V100_INFERENCE_AGENT_BRIEF.md`（推理栈实测回填）、`archive/`（已完成的测试发现、
+  修复计划与验证报告，见 archive/README.md 索引，非现行任务）

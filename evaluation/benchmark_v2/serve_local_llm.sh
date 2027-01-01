@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 在云端 V100 上启动本地 LLM 的 OpenAI 兼容服务（vLLM 0.8.5.post1 / V0 引擎）。
-# 参数依据 V100_INFERENCE_AGENT_BRIEF.md 实测结论：--dtype half、max-model-len 32768。
+# 参数依据 docs/V100_INFERENCE_AGENT_BRIEF.md 实测结论：--dtype half、max-model-len 32768。
 #
 # 用法（在 tmux 或独立终端内前台运行，Ctrl-C 停止）：
 #   ./serve_local_llm.sh                      # 默认 Qwen3-8B（FP16）
@@ -19,7 +19,7 @@ GPU_MEM_UTIL="${GPU_MEM_UTIL:-}"   # 一般留空（用 vLLM 默认 0.9）；14B
 
 if [ ! -x "$PYTHON" ]; then
   echo "找不到 vLLM venv 的 python: $PYTHON" >&2
-  echo "按 V100_INFERENCE_AGENT_BRIEF.md 第 6.2 节在 _v100_probe/ 下重建隔离 venv。" >&2
+  echo "按 docs/V100_INFERENCE_AGENT_BRIEF.md 第 6.2 节在 _v100_probe/ 下重建隔离 venv。" >&2
   exit 1
 fi
 if [ ! -d "$MODEL_PATH" ]; then

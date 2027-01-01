@@ -3,6 +3,27 @@
 > 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档是比赛主推档：材料检索留本地、LLM 用远程便宜档——验证「只花远程 LLM 的钱能买回多少质量」。产出只进 `tasks/t3_hybrid/`。
 
+## 给执行 agent 的硬性注意事项（全量版，动手前通读）
+
+**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`，尤其 temperature 已回滚为设置驱动默认 0）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1 节自举 runner + 第 3 节预下载 0.6B + 第 4 节探测 ml-python → ③ 第 2 步先验本地 ML 加载（见下）再冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md`（token 数必填）→ ⑥ git 自查 → ⑦ 推分支提 PR。
+
+**本档专属注意**：
+1. 本档不需要起本地 8B 服务（省机时）；但本地向量/重排子进程仍需 GPU 与 ml-python，机器上若有他人 8B 服务在跑（占约 29GB），先协调串行，不要硬挤显存。
+2. **先 Stage B 验加载再冒烟**（避免把缓存缺失误判成 ml 不可用而切兜底）：
+   `backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py --stages B --projects p001 --ml-python <ML_PYTHON> --report-dir evaluation/benchmark_v2/tasks/t3_hybrid/outputs/reports/stage_b_check --parse-cache-dir evaluation/benchmark_v2/tasks/t3_hybrid/work/parsed_cache`
+   `hybrid_local` 显示数值指标（非 skipped）才进入冒烟；报 `We couldn't connect...` 先补 0.6B 预下载（ENV_SETUP 第 3 节）。
+3. 远程 LLM 一律走 runner 命令，**禁止自己裸调端点探活**（网关缺会话头/推理参数会 400 或空内容）；也不要在 `.env` 里设置 `LLM_TEMPERATURE`/`LLM_MAX_TOKENS`（runner 已按档注入 temp=0、远程不传 max_tokens；若 `.env` 有这两项先删行——远程档已显式隔离为不传上限，但 temperature 以 runner 注入为准仍不要自设）。
+4. 引擎拆分兜底对远程档同样生效但正常路径不应触发；若报告里出现大面积 pending，优先怀疑网络/限流中断，恢复后带 `--resume` 重跑（已完成项目不重复消耗 token）。
+5. token 用量是本档交付核心：每条结果的 `token_usage_run` 必须保留进 RESULT.md 汇总表（价格由整合人统一折算，你不要自行估算费用口径）。
+6. 时间预期：远程端到端约 37 分钟/项目量级（6000 chunk 下调用数更多、略长），三项目约 2–3h；本地索引构建只在首个项目发生一次。
+
+| 症状 | 判定与处置 |
+|---|---|
+| `skipped: local ML unavailable` | 先查 0.6B HF 缓存是否齐备（ENV_SETUP 第 3 节），再查 ml-python；确认缓存无误仍失败才用第 5 节兜底 `t3_hybrid_bm25` 并在 RESULT/PR 注明 |
+| 远程调用 400/空内容 | 多半是绕过了 runner 自己裸调：停用裸调用方式，改走 TASK.md 命令 |
+| 进程中断/网络断 | 原样重跑同一条全量命令（自带 `--resume`）；checkpoint 只认 completed 条目，失败项目重跑，已完成项目不重复花 token |
+| 大面积 pending_review | 看是否本地服务/网络中途掉线（匹配失败会记 pending 不整单失败）；恢复后对该项目带 `--resume` 重跑整项目（该条目未 completed 不会被跳过） |
+
 ## 1. 档位定义
 
 | 模块 | 配置 |

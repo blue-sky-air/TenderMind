@@ -4,6 +4,26 @@
 > 本档是质量上限锚点：全部模块远程。你额外负责先行完成 Stage A/B（全员要用其结论）。
 > 产出只进 `tasks/t4_remote/`。
 
+## 给执行 agent 的硬性注意事项（全量版，动手前通读）
+
+**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1 节自举 runner 并核对远程 key（只看键名）→ ③ 第 1 步 Stage A+B（含 MinerU 全量解析，先落缓存）→ ④ 第 2 步 Stage C 全远程三项目 → ⑤ 回填 `outputs/RESULT.md`（含 Stage A/B 结论数字）→ ⑥ git 自查 → ⑦ 推分支提 PR。
+
+**本档专属注意**：
+1. 不需要本地 8B 服务、不需要 ml-python（Stage B 的 `hybrid_local` 变体会 skipped，属正常，在 RESULT 写明即可）；本档耗时主要在远程等待与 MinerU 排队。
+2. MinerU 按文档逐份缓存：中途断了重跑第 1 步命令即可，已解析文档不重复提交、不重复占额度。单份 92 页 tender 实测约 50s，全量 33 份约 15 分钟量级（含排队缓冲预留）；出现 429/queued 是额度内排队，等待后同命令续跑，不要改并发硬刷。
+3. 验证 SiliconFlow 时**不要用 `GET /v1/models` 探活**（误报 401）；以 Stage B 里 `hybrid_remote` 的真实指标为准。
+4. 远程 LLM 一律走 runner（已注入会话头、`temperature=0`、不传 max_tokens）；不要自设 `.env` 的 `LLM_TEMPERATURE`/`LLM_MAX_TOKENS`（开跑前 `grep -E "^LLM_(TEMPERATURE|MAX_TOKENS)=" .env` 应无输出）。
+5. Stage C 复用第 1 步 MinerU 缓存：两步必须使用**同一** `--parse-cache-dir`（本文件给出的 `tasks/t4_remote/work/parsed_cache`），换目录等于重复解析全量、白烧排队时间。
+6. `work/`（解析缓存、LLM 缓存、checkpoint）任务完成前不要删、不要提交（已在 .gitignore）；远程 token 用量按报告 JSON 的 `token_usage_run` 如实回填 RESULT（统一口径折算由整合人做）。
+7. 时间预期：Stage A/B 约 0.5–1h + Stage C 三项目约 2h；与他人共用同一台机器时本档主要耗远程等待，可与本地档错峰但不要在同一 GPU 上与 8B 服务抢显存跑本地 ML。
+
+| 症状 | 判定与处置 |
+|---|---|
+| MinerU 429 / 长时间 queued | 额度内排队：等待后原命令续跑（已缓存文档不重复提交）；超过 2h 不动则先记录已完成部分提交 Stage B 结果并标注阻塞 |
+| Stage B `hybrid_remote` skipped | 多半 SiliconFlow 未启用/未授权：核对 `.env` 键名与 `REMOTE_*_ENABLED`，不要用 GET 探活下结论 |
+| tender MinerU 解析失败导致该项目无法开跑 | 记录文档 id 与错误原文停步联系整合人，不要改 runner 绕过、不要用本地解析冒充远程通道 |
+| 进程中断 | 第 1 步原命令续跑解析缓存；第 2 步原命令续跑（自带 `--resume`，已完成项目不重复消耗远程 token） |
+
 ## 1. 档位定义
 
 | 模块 | 配置 |

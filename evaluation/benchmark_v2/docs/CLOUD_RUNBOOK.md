@@ -5,7 +5,7 @@
 
 ## 0. 前置检查与环境自举（先做，约 10–20 分钟）
 
-> 详细自举步骤见 [tasks/ENV_SETUP.md](./tasks/ENV_SETUP.md)（依据 2026-12-29 云端实测修订，
+> 详细自举步骤见 [tasks/ENV_SETUP.md](../tasks/ENV_SETUP.md)（依据 2026-12-29 云端实测修订，
 > 本节只列检查命令）。关键坑：`backend/.venv` 与 `_v100_probe/` 默认**不存在**，
 > 0.6B 本地模型**不会自动下载**（worker 只读 HF 缓存）。
 

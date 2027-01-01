@@ -24,7 +24,7 @@ P0 四档拆给四人并行准备、串行执行（同一台 V100 时）。公�
 - `evaluation/benchmark_v2/dataset/`：3 项目合成数据集（646 页、213 条金标）。
 - `evaluation/benchmark_v2/run_benchmark.py`：三阶段 runner。
 - `evaluation/benchmark_v2/serve_local_llm.sh`：本地 vLLM 启动脚本。
-- `evaluation/benchmark_v2/V100_INFERENCE_AGENT_BRIEF.md`：推理栈实测（vLLM 版本、显存、
+- `evaluation/benchmark_v2/docs/V100_INFERENCE_AGENT_BRIEF.md`：推理栈实测（vLLM 版本、显存、
   吞吐、14B 风险说明——T1/T2 的冒烟关卡依据它）。
 
 ## 每人交付物（统一）

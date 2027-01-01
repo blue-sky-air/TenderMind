@@ -3,6 +3,25 @@
 > 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档是隐私上限档：全部模块不出网。产出只进 `tasks/t1_local/`。
 
+## 给执行 agent 的硬性注意事项（全量版，动手前通读）
+
+**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`，`git log --oneline -3` 确认）并开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1、2 节自举（runner 解释器 + `_v100_probe`，缺失才重建）→ ③ 起本地服务并做第 2 步 F2 冒烟 → ④ 冒烟 completed 后原样跑第 3 步全量三项目（命令自带 `--resume`）→ ⑤ 回填 `outputs/RESULT.md` → ⑥ `git status` 自查只含本文件夹 → ⑦ 推分支提 PR。
+
+**本档专属注意**：
+1. 服务必须先起再冒烟：`cd evaluation/benchmark_v2 && bash ./serve_local_llm.sh`（监听 127.0.0.1:8000），另开终端 `curl http://127.0.0.1:8000/v1/models` 确认返回 `Qwen3-8B` 再跑命令。
+2. 模型目录 `generation_config.json` 必须是 HF 官方原版：不要用上一轮试错遗留的自定义参数（`max_new_tokens`/重复惩罚）；发现被改过按 ENV_SETUP 第 2 节从官方 revision 重新下载该单文件。
+3. 不要在 `.env` 里设置 `LLM_TEMPERATURE` / `LLM_MAX_TOKENS`（runner 已按档写死 temp=0、本地 max_tokens=4096）；开跑前 `grep -E "^LLM_(TEMPERATURE|MAX_TOKENS)=" .env` 应无输出，有则删行（本地未跟踪文件，不进 git）。
+4. `work/` 目录是续跑命脉（解析缓存 + LLM 磁盘缓存 + checkpoint）：中途不要删；注意 LLM 缓存命名空间已含温度/上限，历史上 temp=0.6 的条目不会命中、重算属预期，不是故障。
+5. 引擎已内置拆分兜底：个别长输出调用失败会被自动对半拆分、单块失败会跳过记诊断——日志里看到长调用（约 2 分钟，4096 上限截断）后随后继续推进是**正常形态**，不要因单次慢就杀进程；但整单超过约 3.5 小时无新增 `llm_cache` 文件则截图记录停步。
+6. 全量时间预期：单项目约 2.5–3h、三项目约 8–9h（30 tok/s 量级）；四人各自机器可并行，共用一台 V100 必须与 T2/T3/T4 串行排期（见 tasks/README）。
+
+| 症状 | 判定与处置 |
+|---|---|
+| 冒烟 `status=failed` 且 error 为超时/非 JSON/枚举违规 | 先确认服务与模型配置（官方原版）无误、且代码已是最新修复版；仍失败则原样保留报告与错误原文停步回填 RESULT，**不要再调服务端参数硬凑**（前三轮试错已证明无效） |
+| `LLM transport error` 秒级失败 | 本地服务没起或端口/模型名不对：先 curl `/v1/models`，不要反复重跑命令 |
+| 某项目跑到一半进程被杀 | 服务恢复后原样重跑同一条全量命令（自带 `--resume`），已完成项目自动跳过 |
+| 抽取召回异常低 | 先看是否大面积 pending：多半本地服务中途掉线导致调用失败记 pending，恢复后带 `--resume` 重跑该项目（checkpoint 只认 completed 条目，失败/pending 的整项目会被重跑） |
+
 ## 1. 你的档位定义
 
 | 模块 | 配置 |

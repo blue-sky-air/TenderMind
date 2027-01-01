@@ -199,9 +199,11 @@ class OpenAICompatibleProvider:
         request_body: dict[str, Any] = {
             "model": model,
             "messages": messages,
-            "temperature": 0.6,
+            "temperature": self._settings.llm_temperature,
             "stream": False,
         }
+        if self._settings.llm_max_tokens is not None:
+            request_body["max_tokens"] = self._settings.llm_max_tokens
         if self._settings.llm_enable_thinking is not None:
             # Optional compatible extension (supported by SiliconFlow and
             # similar gateways). Unset by default so generic providers that

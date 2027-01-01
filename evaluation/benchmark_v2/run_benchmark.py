@@ -508,6 +508,7 @@ def _settings_for_tag(tag: str, args) -> Any:
             "llm_enable_thinking": None,
             "llm_timeout_seconds": 180.0,
             "llm_max_retries": 1,
+            "llm_temperature": 0.0,
         })
     if tag == "local8b":
         return real.model_copy(update={
@@ -516,8 +517,10 @@ def _settings_for_tag(tag: str, args) -> Any:
             "llm_api_key": SecretStr("local-vllm"),
             "llm_reasoning_effort": None,
             "llm_enable_thinking": False,
-            "llm_timeout_seconds": 1800.0,
+            "llm_timeout_seconds": 600.0,
             "llm_max_retries": 1,
+            "llm_temperature": 0.0,
+            "llm_max_tokens": 4096,
         })
     if tag == "local14b":
         return real.model_copy(update={
@@ -528,6 +531,8 @@ def _settings_for_tag(tag: str, args) -> Any:
             "llm_enable_thinking": False,
             "llm_timeout_seconds": 600.0,
             "llm_max_retries": 1,
+            "llm_temperature": 0.0,
+            "llm_max_tokens": 4096,
         })
     raise ValueError(tag)
 
@@ -549,6 +554,8 @@ def _stage_c_fingerprint(args, tiers: list[str]) -> str:
             "model": settings.llm_model,
             "enable_thinking": settings.llm_enable_thinking,
             "reasoning_effort": settings.llm_reasoning_effort,
+            "temperature": settings.llm_temperature,
+            "max_tokens": settings.llm_max_tokens,
         }
     canonical = json.dumps(components, ensure_ascii=False, sort_keys=True, default=str)
     return hashlib.sha256(canonical.encode()).hexdigest()
@@ -606,7 +613,9 @@ def stage_c(documents, requirements, parsed_by_channel, *, args, tiers, project_
         tag_settings = _settings_for_tag(tag, args)
         providers[tag] = TaggingCachingProvider(
             OpenAICompatibleProvider(tag_settings), tag,
-            namespace=f"{tag}-{tag_settings.llm_model}",
+            namespace=(f"{tag}-{tag_settings.llm_model}"
+                       f"-t{tag_settings.llm_temperature}"
+                       f"-m{tag_settings.llm_max_tokens}"),
             disk_cache_dir=args.parse_cache_dir.parent / "llm_cache",
         )
 

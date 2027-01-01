@@ -51,6 +51,9 @@ class Settings(BaseSettings):
     llm_backup_model: str | None = None
     llm_timeout_seconds: float = Field(default=60.0, gt=0)
     llm_max_retries: int = Field(default=2, ge=0, le=10)
+    llm_temperature: float = Field(default=0.0, ge=0.0, le=2.0)
+    # Optional output cap sent as max_tokens; unset keeps provider/server default.
+    llm_max_tokens: int | None = Field(default=None, gt=0)
     # Optional OpenAI-compatible extension (e.g. SiliconFlow): unset keeps the
     # provider default; false disables chain-of-thought for structured output.
     llm_enable_thinking: bool | None = None
@@ -104,6 +107,7 @@ class Settings(BaseSettings):
         "llm_backup_model",
         "llm_enable_thinking",
         "llm_reasoning_effort",
+        "llm_max_tokens",
         "llm_local_base_url",
         "llm_local_api_key",
         "llm_local_model",

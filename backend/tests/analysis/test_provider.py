@@ -93,6 +93,51 @@ def test_optional_enable_thinking_flag_is_forwarded_only_when_configured() -> No
     assert transport.requests[0]["body"]["enable_thinking"] is False
 
 
+def test_default_temperature_is_zero_and_max_tokens_is_not_sent() -> None:
+    transport = TransportScript({"test_prompt_v1": lambda payload: {"answer": "ok"}})
+    provider = OpenAICompatibleProvider(make_settings(), transport=transport)
+    _call(provider)
+    body = transport.requests[0]["body"]
+    assert body["temperature"] == 0
+    assert "max_tokens" not in body
+
+
+def test_temperature_and_max_tokens_are_forwarded_when_configured() -> None:
+    from pydantic import SecretStr
+
+    from app.core.config import Settings
+
+    transport = TransportScript({"test_prompt_v1": lambda payload: {"answer": "ok"}})
+    settings = Settings(
+        _env_file=None,
+        llm_base_url="https://llm.test.invalid/v1",
+        llm_api_key=SecretStr("sk-test-secret-value"),
+        llm_model="test-model",
+        llm_temperature=0.7,
+        llm_max_tokens=123,
+    )
+    provider = OpenAICompatibleProvider(settings, transport=transport)
+    _call(provider)
+    body = transport.requests[0]["body"]
+    assert body["temperature"] == 0.7
+    assert body["max_tokens"] == 123
+
+
+def test_blank_optional_max_tokens_env_stays_unset() -> None:
+    from pydantic import SecretStr
+
+    from app.core.config import Settings
+
+    settings = Settings(
+        _env_file=None,
+        llm_base_url="https://llm.test.invalid/v1",
+        llm_api_key=SecretStr("sk-test-secret-value"),
+        llm_model="test-model",
+        llm_max_tokens="",  # type: ignore[arg-type] - blank env value in .env templates
+    )
+    assert settings.llm_max_tokens is None
+
+
 def test_optional_reasoning_effort_is_forwarded_only_when_configured() -> None:
     from pydantic import SecretStr
 

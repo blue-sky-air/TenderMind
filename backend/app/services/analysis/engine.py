@@ -130,6 +130,8 @@ class AnalysisDiagnostics:
     material_evidence_dropped: int = 0
     match_citations_dropped: int = 0
     matching_call_failures: int = 0
+    chunk_split_count: int = 0
+    chunk_skipped: list[str] = field(default_factory=list)
     retrieval_diagnostics: list[RequirementRetrievalDiagnostic] = field(default_factory=list)
 
 
@@ -147,6 +149,16 @@ class _BlockEntry:
             "text": self.block.text,
             "warnings": self.block_warnings,
         }
+
+
+def _chunk_digest(chunk: Sequence[_BlockEntry]) -> str:
+    """Compact, traceable summary of a skipped chunk (pages + block ids)."""
+
+    pages = sorted({entry.page_number for entry in chunk})
+    return (
+        f"pages={','.join(str(page) for page in pages[:5])}"
+        f":blocks={','.join(entry.block.block_id for entry in chunk[:5])}"
+    )
 
 
 def _stable_id(prefix: str, *parts: str) -> str:
@@ -461,6 +473,41 @@ class AnalysisEngine:
         except Exception:  # noqa: BLE001 - progress is best-effort only
             pass
 
+    def _run_chunks_with_split(
+        self,
+        chunks: Sequence[list[_BlockEntry]],
+        process: Callable[[list[_BlockEntry]], None],
+        *,
+        stage: str,
+        provider_runs: list[Any],
+        diagnostics: AnalysisDiagnostics,
+    ) -> None:
+        """Call ``process`` per chunk; split failing chunks, skip failing single blocks.
+
+        Only provider failures (``LLMRequestError``) are isolated: application
+        errors still propagate so real bugs are not swallowed. Failed attempts
+        keep their run metadata for observability.
+        """
+
+        def run_chunk(chunk: list[_BlockEntry]) -> None:
+            try:
+                process(chunk)
+            except LLMRequestError as exc:
+                if getattr(exc, "run", None) is not None:
+                    provider_runs.append(exc.run)
+                if len(chunk) <= 1:
+                    diagnostics.chunk_skipped.append(
+                        f"chunk_skipped:{stage}:{_chunk_digest(chunk)}"
+                    )
+                    return
+                diagnostics.chunk_split_count += 1
+                mid = len(chunk) // 2
+                run_chunk(chunk[:mid])
+                run_chunk(chunk[mid:])
+
+        for chunk in chunks:
+            run_chunk(chunk)
+
     def _policy_for(self, document_id: str) -> Document | DataPolicy:
         policy = self._document_policies.get(document_id)
         if policy is None:
@@ -639,7 +686,8 @@ class AnalysisEngine:
         selection_prompt = load_prompt("select_requirements")
         extraction_prompt = load_prompt("extract_requirements")
         selected_entries: list[_BlockEntry] = []
-        for chunk in _chunk_entries(entries, self._max_prompt_chars):
+
+        def process_selection(chunk: list[_BlockEntry]) -> None:
             self._progress(AnalysisStep.extracting_requirements.value)
             call = self.provider.complete_json(
                 system_prompt=selection_prompt.text,
@@ -663,10 +711,18 @@ class AnalysisEngine:
                 )
                 selected_entries.extend(chunk)
             elif not call.value.block_ids:
-                continue
+                return
             else:
                 wanted = set(valid_ids)
                 selected_entries.extend(entry for entry in chunk if entry.block.block_id in wanted)
+
+        self._run_chunks_with_split(
+            _chunk_entries(entries, self._max_prompt_chars),
+            process_selection,
+            stage="select_requirements",
+            provider_runs=provider_runs,
+            diagnostics=diagnostics,
+        )
 
         # Deduplicate selected blocks while preserving document order.
         selected_entries = list(
@@ -678,7 +734,8 @@ class AnalysisEngine:
 
         requirements: list[Requirement] = []
         seen_ids: set[str] = set()
-        for chunk in _chunk_entries(selected_entries, self._max_prompt_chars):
+
+        def process_extraction(chunk: list[_BlockEntry]) -> None:
             self._progress(AnalysisStep.extracting_requirements.value)
             call = self.provider.complete_json(
                 system_prompt=extraction_prompt.text,
@@ -711,6 +768,14 @@ class AnalysisEngine:
                         continue
                     seen_ids.add(requirement.id)
                     requirements.append(requirement)
+
+        self._run_chunks_with_split(
+            _chunk_entries(selected_entries, self._max_prompt_chars),
+            process_extraction,
+            stage="extract_requirements",
+            provider_runs=provider_runs,
+            diagnostics=diagnostics,
+        )
         return requirements
 
     def _requirement_warning_codes(
@@ -889,7 +954,9 @@ class AnalysisEngine:
                 continue
             policy = self._policy_for(material.document_id)
             merged = MaterialExtractionResponse(document_id=material.document_id)
-            for chunk in _chunk_entries(entries, self._max_prompt_chars):
+
+            def process_material_chunk(chunk: list[_BlockEntry]) -> None:
+                nonlocal merged
                 self._progress(AnalysisStep.extracting_materials.value)
                 diagnostics.material_chunks += 1
                 call = self.provider.complete_json(
@@ -912,6 +979,14 @@ class AnalysisEngine:
                 )
                 if chunk_value is not None:
                     merged = self._merge_material_extractions(merged, chunk_value)
+
+            self._run_chunks_with_split(
+                _chunk_entries(entries, self._max_prompt_chars),
+                process_material_chunk,
+                stage="extract_materials",
+                provider_runs=provider_runs,
+                diagnostics=diagnostics,
+            )
             extractions[material.document_id] = merged
         return extractions
 

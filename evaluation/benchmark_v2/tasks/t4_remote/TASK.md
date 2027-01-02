@@ -81,7 +81,7 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 
 预计：第 1 步实测约 15 分钟（全量 33 份按单份约 50s 推算；含 MinerU 排队缓冲，排期仍预留 1–2h）
 + 第 2 步约 2h（远程端到端约 37min/项目量级）。
-chunk 口径：runner 默认 `--max-prompt-block-chars=6000`（四档统一，源于本地档 12000 长输出失败实测），无需改命令。
+chunk 口径：runner 默认 `--max-prompt-block-chars=6000`（现行三档统一，源于本地档 12000 长输出失败实测），无需改命令。
 **断点续跑**：第 1 步靠逐文档解析缓存续跑（原样重跑第 1 步命令即可）；
 第 2 步命令自带 `--resume`（规则见 COMMON.md 第 8 节），已完成项目不重复消耗
 远程 token，最多重跑当前一个项目；`work/` 缓存完成前不要删。

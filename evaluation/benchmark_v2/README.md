@@ -1,16 +1,16 @@
-# benchmark_v2 — 四档配置对比 benchmark（比赛版）
+# benchmark_v2 — 三档配置对比 benchmark（比赛版，原四档 T2 已取消）
 
 定位：面向比赛的简化评测。论证主线是 **企业材料外发接受度与成本预算决定配置档位**：
 同一套 TenderMind 管线，按模块开关拼出四种配置，在同一把尺子（质量 / 成本 / 耗时 /
 隐私）下对比，给不同类型的企业一个可选择的决策依据。
 
-## 四档配置
+## 配置档位（原四档，T2 已取消）
 
 | 档 | 解析 | 检索 | LLM | 隐私（出网模块） | 目标企业 |
 |---|---|---|---|---|---|
 | t1_local 全本地 | pdfplumber | BM25 Scheme A | 本地 Qwen3-8B | 0（全不出网） | 涉密/保守型 |
-| t2_local_enhanced 本地增强 | pdfplumber | 本地向量+reranker | 本地 Qwen3-8B | 0 | 有自备算力、要隐私的企业 |
-| t2_local_14b（P1 变体） | pdfplumber | 本地向量+reranker | 本地 Qwen3-14B-GPTQ | 0 | 测大模型量化档性价比 |
+| ~~t2_local_enhanced 本地增强~~ | pdfplumber | 本地向量+reranker | 本地 Qwen3-8B | 0（已取消：机时不足，检索增量由 Stage B 量测） | —— |
+| ~~t2_local_14b（P1 变体）~~ | pdfplumber | 本地向量+reranker | 本地 Qwen3-14B-GPTQ | 0（已取消，同上） | —— |
 | t3_hybrid 混合性价比 | pdfplumber | 本地向量+reranker | 远程 deepseek | 仅 LLM | 成本敏感型中小企业 |
 | t4_remote 全远程 | MinerU | 远程 4B 向量+reranker | 远程 deepseek | 解析/向量/LLM 全出网 | 质量优先、预算充足 |
 
@@ -50,7 +50,7 @@ python3 generator/build_dataset.py    # 系统 python，需 reportlab + PyMuPDF 
   无证据误检（金标需求为查询，本地解析通道）。
 - Stage C 端到端：生产 `AnalysisEngine` 按档运行，抽取召回、最终状态准确率
   （matched 子集与全量两种口径）、耗时、token 用量逐条落盘。
-- chunk 口径：四档统一 `--max-prompt-block-chars=6000`（runner 默认并纳入 checkpoint 指纹）；
+- chunk 口径：现行三档统一 `--max-prompt-block-chars=6000`（runner 默认并纳入 checkpoint 指纹）；
   12000 时本地 8B 抽取长输出尾部超时/枚举违规已在 T1 冒烟实测（tasks/t1_local/outputs/RESULT.md）。
 - 断点续跑：解析逐文档缓存（原子写、按 PDF 哈希命名）；Stage C 每完成一个
   「档×项目」即落一条 checkpoint，LLM 调用另有磁盘缓存；命令加 `--resume`
@@ -75,19 +75,19 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
   本数据集约 36 份/650 页，在额度内；超额官方为降优先级不限解析，政策以当日官方为准）。
 - 远程 LLM / SiliconFlow 向量与重排：按实际 token 用量 × 服务商公开单价估算（汇总报告时计算）。
 
-## 四人任务分工（P0）
+## 三人任务分工（P0，原四人 T2 已取消）
 
-云端全量按档拆给四人：[tasks/README.md](./tasks/README.md)
+云端全量按档拆给三人（原四档，T2 已取消）：[tasks/README.md](./tasks/README.md)
 为分工总览，开工前先完成 [tasks/ENV_SETUP.md](./tasks/ENV_SETUP.md)（runner 解释器自举、
 模型预下载、ml-python 探测，依据云端实测修订），[tasks/COMMON.md](./tasks/COMMON.md)
 为公共规范（分支/PR 命名、禁止提交模型/缓存/密钥的清单）。每档一个独立文件夹
-（`tasks/t1_local/`、`t2_local_enhanced/`、`t3_hybrid/`、`t4_remote/`），含各自的
+（`tasks/t1_local/`、`t3_hybrid/`、`t4_remote/`，T2 已移入 `tasks/archive/`），含各自的
 TASK.md 详细任务说明、outputs/ 产出目录与 .gitignore；dataset/generator/runner 为
-共享只读输入，任务产出不写到自己文件夹之外，便于逐人开 PR、按 t1→t2→t3→t4 顺序合并。
+共享只读输入，任务产出不写到自己文件夹之外，便于逐人开 PR、按 t1→t3→t4 顺序合并。
 
 ## 目录
 
-- `tasks/` — 四人分工任务区（每档 TASK.md + outputs/，公共规范 COMMON.md）
+- `tasks/` — 三人分工任务区（含已取消 T2 的 archive/）（每档 TASK.md + outputs/，公共规范 COMMON.md）
 - `dataset/` — 生成的 PDF、documents.jsonl、requirements.jsonl、manifest.json
 - `generator/` — 数据集生成器（facts.py 事实源 + textlib.py 版式引擎 + build_dataset.py）
 - `run_benchmark.py` — 三阶段 runner（解析缓存避免重复 MinerU 解析）

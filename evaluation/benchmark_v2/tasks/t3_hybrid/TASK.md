@@ -11,7 +11,7 @@
 1. 本档不需要起本地 8B 服务（省机时）；但本地向量/重排子进程仍需 GPU 与 ml-python，机器上若有他人 8B 服务在跑（占约 29GB），先协调串行，不要硬挤显存。
 2. **先 Stage B 验加载再冒烟**（避免把缓存缺失误判成 ml 不可用而切兜底）：
    `backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py --stages B --projects p001 --ml-python <ML_PYTHON> --report-dir evaluation/benchmark_v2/tasks/t3_hybrid/outputs/reports/stage_b_check --parse-cache-dir evaluation/benchmark_v2/tasks/t3_hybrid/work/parsed_cache`
-   `hybrid_local` 显示数值指标（非 skipped）才进入冒烟；报 `We couldn't connect...` 先补 0.6B 预下载（ENV_SETUP 第 3 节）。
+   `hybrid_local` 显示数值指标（非 skipped）才进入冒烟；报 `We couldn't connect...` 先补 0.6B 预下载（ENV_SETUP 第 3 节）。**该 Stage B 的 `hybrid_local` 数同时是已取消 T2 的唯一检索增量证据**，请把三变体数值如实抄进 RESULT.md（整合人写报告时引用，不用你额外测）。
 3. 远程 LLM 一律走 runner 命令，**禁止自己裸调端点探活**（网关缺会话头/推理参数会 400 或空内容）；也不要在 `.env` 里设置 `LLM_TEMPERATURE`/`LLM_MAX_TOKENS`（runner 已按档注入 temp=0、远程不传 max_tokens；若 `.env` 有这两项先删行——远程档已显式隔离为不传上限，但 temperature 以 runner 注入为准仍不要自设）。
 4. 引擎拆分兜底对远程档同样生效但正常路径不应触发；若报告里出现大面积 pending，优先怀疑网络/限流中断，恢复后带 `--resume` 重跑（已完成项目不重复消耗 token）。
 5. token 用量是本档交付核心：每条结果的 `token_usage_run` 必须保留进 RESULT.md 汇总表（价格由整合人统一折算，你不要自行估算费用口径）。
@@ -35,13 +35,13 @@
 
 对应 runner tier：`t3_hybrid`；兜底档 `t3_hybrid_bm25`（见第 5 节）。
 金标：p001 72 / p002 70 / p003 71 条。远程费用按本档 `token_usage_run` 折算，
-你只需把 token 数如实带回（价格由整合人按公开单价统一口径计算，四人不要各算各的）。
+你只需把 token 数如实带回（价格由整合人按公开单价统一口径计算，三人不要各算各的）。
 
 ## 2. 前置条件
 
-- [ ] **runner 解释器**：同 T1，先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
+- [ ] **runner 解释器**：先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
       （缺失时 `uv sync --frozen` 自建）。
-- [ ] **ml-python** 可用（本地向量/重排子进程，与 T2 同一要求）：
+- [ ] **ml-python** 可用（本地向量/重排子进程；原 T2 已取消，本档是现行唯一需要本地向量组件的档位）：
       按 ENV_SETUP 第 4 节探测确认并记下实际路径。
       **0.6B 模型必须先预下载**（ENV_SETUP 第 3 节；worker 默认只读缓存、不会自动下载）。
       若冒烟 `skipped: local ML unavailable` 先查缓存是否完整，确认缓存无误后再怀疑依赖，
@@ -52,7 +52,7 @@
       远程 LLM **一律经 runner 调用**（已注入会话头与 `reasoning_effort=none`），
       不要自己写裸 POST 探活（网关会 400 或空内容，详见 ENV_SETUP 第 5 节）。
 - [ ] 不需要本地 8B 服务、不要起 vLLM（本档省机时：远程调用以网络等待为主，
-      本地只跑 0.6B 向量组件）。与 T1/T2、T4 同机时仍建议串行使用 GPU，
+      本地只跑 0.6B 向量组件）。与 T1、T4 同机时仍建议串行使用 GPU，
       避免本地 ML 子进程与他人 8B 服务抢显存。
 
 ## 3. 执行步骤
@@ -85,7 +85,7 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
 ```
 
 预计 1.5–2.5h。本地解析缓存落在 `work/parsed_cache/local/`。
-chunk 口径：runner 默认 `--max-prompt-block-chars=6000`（四档统一，源于 T1 的 12000 长输出失败实测），
+chunk 口径：runner 默认 `--max-prompt-block-chars=6000`（现行三档统一，源于 T1 的 12000 长输出失败实测），
 本档远程 LLM 无需改命令；token 用量以实际运行记录为准。
 **断点续跑**：中断后原样重跑同一条命令（自带 `--resume`，规则见 COMMON.md 第 8 节），
 已完成项目跳过不重复消耗远程 token；只有当前正在跑的一个项目可能需要重跑。

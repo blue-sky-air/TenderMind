@@ -1,11 +1,16 @@
-# T2 本地增强档任务说明（负责人 B）
+# T2 本地增强档任务说明（负责人 B）【已取消】
 
-> 先读 [../COMMON.md](../COMMON.md)（分支/PR/禁止提交清单）。
+> **本档已整档取消（2027-01-02，机时不足）**：其唯一增量「本地向量检索」已在 Stage B 三变体中量测，
+> 且 Stage B 的 `hybrid_local` 变体由 T3 负责人的 Stage B 顺带产出，无需 T2 端到端再跑一遍
+> （T2 全量约 13–17h 机时，边际信息不足以支撑）。本文件夹为归档备查，**不要按本文执行**；
+> 现行三档见 [../../README.md](../../README.md)（T1 全本地、T3 混合、T4 全远程）。
+
+> 先读 [../../COMMON.md](../../COMMON.md)（分支/PR/禁止提交清单）。
 > 本档验证「全本地 + 本地向量检索」相比 T1 的增量收益。产出只进 `tasks/t2_local_enhanced/`。
 
 ## 给执行 agent 的硬性注意事项（全量版，动手前通读）
 
-**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 完成第 1 节（runner 解释器）、第 2 节（本地服务栈）、第 3 节（0.6B 预下载）、第 4 节（ml-python 探测，记下实际路径）→ ③ 第 2 步冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md` → ⑥ git 自查 → ⑦ 推分支提 PR。
+**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`）开个人分支 → ② 按 [../../ENV_SETUP.md](../../ENV_SETUP.md) 完成第 1 节（runner 解释器）、第 2 节（本地服务栈）、第 3 节（0.6B 预下载）、第 4 节（ml-python 探测，记下实际路径）→ ③ 第 2 步冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md` → ⑥ git 自查 → ⑦ 推分支提 PR。
 
 **本档专属注意**：
 1. 你有三套环境别混：runner 解释器（backend `.venv`，3.12）、ml-python（跑 torch 子进程，可用 3.11 系统环境）、vLLM venv（`_v100_probe/venv_vllm`）。命令里 `backend/.venv/bin/python` 与 `--ml-python <你探测到的路径>` 必须各用各的，不要互相代填。
@@ -40,9 +45,9 @@
 - [ ] 本地 8B 服务与 T1 相同：在 `evaluation/benchmark_v2/` 下执行 `./serve_local_llm.sh`
       （两档共用同一台机器时串行执行，
       先等 T1 的负责人释放服务，或本档全程独占机器）。若 `_v100_probe/` 缺失，
-      先按 [ENV_SETUP.md](../ENV_SETUP.md) 第 2 节重建 venv 与下载 Qwen3-8B，
+      先按 [ENV_SETUP.md](../../ENV_SETUP.md) 第 2 节重建 venv 与下载 Qwen3-8B，
       不要直接跑启动脚本。
-- [ ] **runner 解释器**：同 T1，先完成 [ENV_SETUP.md](../ENV_SETUP.md) 第 1 节
+- [ ] **runner 解释器**：同 T1，先完成 [ENV_SETUP.md](../../ENV_SETUP.md) 第 1 节
       （缺失时 `uv sync --frozen` 自建，3.11 的系统 python 不能直接跑 runner）。
 - [ ] **ml-python**（关键依赖）：按 ENV_SETUP 第 4 节探测脚本确认并记下实际路径
       （不要照抄 `/opt/ml-env/bin/python`，实测该路径不存在；3.11 的 ML 环境可用，

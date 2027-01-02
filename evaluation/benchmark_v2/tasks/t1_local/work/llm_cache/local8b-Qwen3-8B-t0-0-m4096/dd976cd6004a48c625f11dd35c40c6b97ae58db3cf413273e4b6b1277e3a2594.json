@@ -1,0 +1,59 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "保证财务报表真实、完整，不存在重大遗漏",
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0027",
+              "block_0006_0032",
+              "block_0007_0005",
+              "block_0007_0007",
+              "block_0007_0008"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。期后事项检查至审计报告日，未发现对财务报表产生重大影响的期后事项。本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等"
+    ]
+  },
+  "run": {
+    "id": "250dadd5-9c3f-40d3-95be-9aa5387ec320",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "9ce9a3f46a1ae0c42da492b2cdb36e750410edfab83314279c3b3b292b8eeb7d",
+    "output_hash": "2df443b77772583e2a16fbbdf5c2f2ace22b681871d418139f6f7cd4170b1681",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2232,
+      "completion_tokens": 385,
+      "total_tokens": 2617
+    },
+    "latency_ms": 10616,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

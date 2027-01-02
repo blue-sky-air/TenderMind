@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提到'竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续'，与要求中'条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据'相匹配。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0023",
+          "block_0002_0024",
+          "block_0002_0025"
+        ],
+        "source_text": "款的支付进度与节点成果完成情况挂钩，预付款比例在专用条款中约定。工程或服务内容如发生变更，双\n方应签署书面变更单，口头约定不作为结算依据。竣工验收合格后，承包方应提交完整的验收资料并配合\n办理结算手续。双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "2ed02962-4a0b-4f58-91cc-496de2c3ad6e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "28052bee3ce562fb5d64b1eb6224de7c4d6f2b6befa89d222666a427cac4234c",
+    "output_hash": "6c308de5a7dcee144ae0f4be4fd67943c75cac460772b4d3d79c4b9de0426ad0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 229,
+      "total_tokens": 2237
+    },
+    "latency_ms": 6410,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

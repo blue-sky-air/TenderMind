@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与小微企业价格扣除相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "3c2494ee-427d-491f-9ba2-4c047a3b855f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2ff79e4a3f2845d272a6f2a31c7e3d15eeed185d68fa879c1b702f7297e3f728",
+    "output_hash": "8cedf8897c19550922441f27e934e882b373cad0ad53f6bf34a6fa242c316595",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1955,
+      "completion_tokens": 32,
+      "total_tokens": 1987
+    },
+    "latency_ms": 1274,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

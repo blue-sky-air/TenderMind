@@ -1,0 +1,55 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "财务报表真实、完整，不存在重大遗漏",
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 7,
+            "block_ids": [
+              "block_0007_0018"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等"
+    ]
+  },
+  "run": {
+    "id": "5840f70a-bf4b-4d76-b9c9-a459f5423f02",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "8bede40f45b8c3f087ed249c56ba5cf2fd65af4ac15c1f61a44577aec1bf835b",
+    "output_hash": "3855e9f62918f63190235ecb4b7cc73dbf693a354a1c6a4dbf4352c1f6a29e1b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2332,
+      "completion_tokens": 251,
+      "total_tokens": 2583
+    },
+    "latency_ms": 7096,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

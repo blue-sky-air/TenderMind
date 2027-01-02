@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与服务范围限制相关的直接证据，且未提及附件清单或服务范围的约束条款。",
+    "evidence": []
+  },
+  "run": {
+    "id": "f733bd53-0ec9-4764-b65c-457d0fc7501a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "c6f1ba152016bdedded98fb9a62afb0edfbdb4ba091c04f3b8644cdb67126616",
+    "output_hash": "b4b35c2b028ebabf69a89624ff24b8981f32a0e821759e93a2566c6b38b52048",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2040,
+      "completion_tokens": 44,
+      "total_tokens": 2084
+    },
+    "latency_ms": 1591,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

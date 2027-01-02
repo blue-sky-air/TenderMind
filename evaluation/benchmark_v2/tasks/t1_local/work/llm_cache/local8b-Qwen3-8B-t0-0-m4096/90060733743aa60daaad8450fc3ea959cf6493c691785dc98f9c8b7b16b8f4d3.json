@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到任何证据表明投标人持有省级以上科技奖励。",
+    "evidence": []
+  },
+  "run": {
+    "id": "682f8467-2811-4945-b2a1-39256c275e9d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5dfa2bfe8096ba7b2299061c03c0b3c6d7363436598ff3d5732d5e830dbea8e6",
+    "output_hash": "0ecd1451aadfc471a064372e9e3234724b78e2da606916fc8c59bc92788fa0d5",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1865,
+      "completion_tokens": 34,
+      "total_tokens": 1899
+    },
+    "latency_ms": 1285,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

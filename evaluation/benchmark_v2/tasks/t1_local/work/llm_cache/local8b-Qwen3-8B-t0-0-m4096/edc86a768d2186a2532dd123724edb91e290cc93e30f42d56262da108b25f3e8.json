@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容为电子化评审和投标文件解密时长不足视为放弃投标，但候选证据中未提供任何与电子化评审、解密时长或投标文件相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "4cec4b0f-9d86-49b7-ad58-0c938fb6031c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "42fce74c0117c7d0ccfd52a7d1e9c1155cb44f7a302d863d88ef5941928c2027",
+    "output_hash": "6a87e6724ac440c235fbd43bfd7d6ea8084a61cedc18efd574368d12a62f9133",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2023,
+      "completion_tokens": 62,
+      "total_tokens": 2085
+    },
+    "latency_ms": 2061,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

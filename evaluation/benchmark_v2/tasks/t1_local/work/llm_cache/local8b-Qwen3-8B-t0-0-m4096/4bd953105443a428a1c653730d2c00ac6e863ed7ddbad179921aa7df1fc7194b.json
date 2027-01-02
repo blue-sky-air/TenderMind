@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到任何证据块提及增值税税额的列示或相关要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "63a7bc43-cc5d-4d06-a952-e4206cd4cf56",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "688cdf85a5d6a198221fdbbd1c2079a5e359a3177d381db4908c9f01e275dffc",
+    "output_hash": "88eb37163aa740d907d048e473641e713af6539dd00a8bab86d4a32fe676a2a6",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1933,
+      "completion_tokens": 38,
+      "total_tokens": 1971
+    },
+    "latency_ms": 1427,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

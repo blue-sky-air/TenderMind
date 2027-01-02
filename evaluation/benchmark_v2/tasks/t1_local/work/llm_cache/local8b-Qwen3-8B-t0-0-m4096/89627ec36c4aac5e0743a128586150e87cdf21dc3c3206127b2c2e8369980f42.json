@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容为评审期间禁止打听评审情况，但未在候选证据块中找到相关证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "fe9d57cc-851f-45f3-a7f5-58519ca0bea8",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "02b0062ffa6a3f3a1dda781a81a46cae1dad78edef2db61c3c3b5ee21457ffba",
+    "output_hash": "5f761f0b9ccf7b813672b1984adc70b22c9726929b739e0330177345c9af1439",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1900,
+      "completion_tokens": 43,
+      "total_tokens": 1943
+    },
+    "latency_ms": 1529,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

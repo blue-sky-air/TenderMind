@@ -1,0 +1,123 @@
+{
+  "value": {
+    "document_id": "p001_tech",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0029"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 12 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "系统接口",
+        "requirement": "预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构",
+        "response": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0025"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构，本方案采用成熟稳定的",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_tech",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0027"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "技术路线",
+        "requirement": "采用成熟稳定的",
+        "response": "本方案采用成熟稳定的",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0025"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构，本方案采用成熟稳定的",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "运维界面",
+        "requirement": "提供图形化运维界面，支持告警分级推送、工",
+        "response": "平台提供图形化运维界面，支持告警分级推送、工",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0026"
+            ],
+            "source_text": "技术路线，关键组件均选用通过行业认证的主流产品。平台提供图形化运维界面，支持告警分级推送、工",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "单流转与处理过程",
+        "requirement": "单流转与处理过程全程留痕",
+        "response": "单流转与处理过程全程留痕",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0026"
+            ],
+            "source_text": "技术路线，关键组件均选用通过行业认证的主流产品。平台提供图形化运维界面，支持告警分级推送、工",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  "run": {
+    "id": "4e0c128b-2462-4fd4-8f18-a0a79a8e7031",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "4cde6aed54dcb3231ae8ca495dbecb09e8def07f2ad7bed5f576b0edb94e928a",
+    "output_hash": "e6c1125b39f336d2a3efd4348570024369624eeaf71b2ab18705fb33779434c3",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1240,
+      "completion_tokens": 729,
+      "total_tokens": 1969
+    },
+    "latency_ms": 20015,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

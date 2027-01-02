@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及投标文件解密时长不足的处理方式，但候选证据块中未提供任何与解密时长或电子化评审相关的信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "0826affe-1ec9-4e98-b4ba-84f91dde38e6",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "ea96e32075f2a83e0e0a5ffe0d2c11f8cfe353ed4ca15f611482ade6d482eed7",
+    "output_hash": "a3ae5bae3440c59c831f6bf6adec2d53cfd0fbfec42fbc640cc15279bbf7c78b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2038,
+      "completion_tokens": 55,
+      "total_tokens": 2093
+    },
+    "latency_ms": 1877,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

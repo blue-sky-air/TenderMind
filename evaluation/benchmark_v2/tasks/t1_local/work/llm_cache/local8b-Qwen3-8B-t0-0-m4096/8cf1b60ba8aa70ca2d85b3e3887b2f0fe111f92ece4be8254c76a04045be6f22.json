@@ -1,0 +1,176 @@
+{
+  "value": {
+    "document_id": "p001_ip",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_ip",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000"
+        ],
+        "source_text": "星澜智算科技有限公司 · 知识产权证书汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "发明专利",
+        "standard": null,
+        "certificate_no": "ZL2021 1 1044822.6",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": null,
+        "scope": null,
+        "valid_from": null,
+        "valid_until": null,
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0002",
+              "block_0001_0003"
+            ],
+            "source_text": "公司持有发明专利《一种多云资源统一调度方法》，专利号为ZL2021 1 1044822.6，授权公告日为2 023-05-16，权利人为星澜智算科技有限公司。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "技术路线",
+        "requirement": "成熟稳定",
+        "response": "采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0004",
+              "block_0001_0005",
+              "block_0001_0009",
+              "block_0001_0010",
+              "block_0001_0011",
+              "block_0001_0012",
+              "block_0001_0015",
+              "block_0001_0016",
+              "block_0001_0017",
+              "block_0001_0018",
+              "block_0001_0019",
+              "block_0001_0020"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。本方案采用成熟稳定的 技术路线，关键组件均选用通过行业认证的主流产品。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。本方案采用成熟稳定的 技术路线，关键组件均选用通过行业认证的主流产品。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。交付文档包括部署手册、操作手册与测试报告，纸",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "数据存储",
+        "requirement": "数据不出域",
+        "response": "全部数据存储于客户自有环境",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0005",
+              "block_0001_0006",
+              "block_0001_0014"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "运维界面",
+        "requirement": "图形化界面",
+        "response": "平台提供图形化运维界面",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0007",
+              "block_0001_0008",
+              "block_0001_0017",
+              "block_0001_0019",
+              "block_0001_0020"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "交付文档",
+        "requirement": "部署手册、操作手册、测试报告",
+        "response": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0012",
+              "block_0001_0020"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸 质与电子版各一套。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "服务响应",
+        "requirement": "属地响应",
+        "response": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置",
+        "evidence": [
+          {
+            "document_id": "p0001_ip",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0013",
+              "block_0001_0016",
+              "block_0001_0018",
+              "block_0001_0019",
+              "block_0001_0020"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  "run": {
+    "id": "8ac9c6e5-5607-47b1-aa31-61574b4f6135",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "2a8d9326e7eb9674e94c402f7b72c70f14003cdae2c50115741998046ffc7fa9",
+    "output_hash": "795d98a986aff8cb8f283d7a5046a22b4ce9242e19337fb25e380c3783858868",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2272,
+      "completion_tokens": 1713,
+      "total_tokens": 3985
+    },
+    "latency_ms": 45400,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

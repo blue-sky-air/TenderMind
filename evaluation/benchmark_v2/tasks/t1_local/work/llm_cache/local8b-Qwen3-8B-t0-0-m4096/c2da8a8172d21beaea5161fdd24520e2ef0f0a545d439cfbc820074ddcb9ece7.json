@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确提到项目经理李峻峰承诺：本项目实施期间本人全程驻场，未经采购人书面同意不离开项目现场，与要求完全一致。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0003",
+          "block_0001_0004",
+          "block_0001_0005"
+        ],
+        "source_text": "项目经理李峻峰承诺：本项目实施期间本人全程驻场，未经采购人书面同意不离开项目现场。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "e489dd2c-e73a-448a-944c-d6f621511f04",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6ee93534e3f99e71f9683e9b0c8c62657d2c722be61ab82d2c7e6b1b3e0cf293",
+    "output_hash": "7446c5d6c00854f75847771d50d79462f19610ea2f561cf1ef1495caec5126e9",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1938,
+      "completion_tokens": 152,
+      "total_tokens": 2090
+    },
+    "latency_ms": 4396,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

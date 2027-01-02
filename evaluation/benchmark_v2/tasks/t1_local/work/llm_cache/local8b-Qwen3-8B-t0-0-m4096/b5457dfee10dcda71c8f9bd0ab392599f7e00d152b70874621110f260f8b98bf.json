@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与中小企业扶持政策相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "67c3fcce-d33a-4ec9-ac21-dd2d51bbca5d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "117d00a699bf620127bc6558a9d0b553de7477fa935a5d2a651e3810e43dff94",
+    "output_hash": "ed2938c56a8fcd9d194e9cd1a3710fc768f8d43db28bbc5be300c4e8982845a0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1954,
+      "completion_tokens": 32,
+      "total_tokens": 1986
+    },
+    "latency_ms": 1275,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

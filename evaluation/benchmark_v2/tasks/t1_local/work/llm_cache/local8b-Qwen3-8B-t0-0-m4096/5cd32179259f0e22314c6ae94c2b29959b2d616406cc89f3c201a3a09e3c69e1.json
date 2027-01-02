@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求相关的有效证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "119d5298-2303-44b6-96e9-f454b27c776e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "136562ed32bf8aa830d54a4f36289e9a913bab1b49c9cea64dba56cd10c37080",
+    "output_hash": "35cfbf2ae6fd37e67e105003f80d70c2578295fdf017bd0786cbbc27f1f8fa89",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1774,
+      "completion_tokens": 31,
+      "total_tokens": 1805
+    },
+    "latency_ms": 1203,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

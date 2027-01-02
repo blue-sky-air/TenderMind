@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中提及的仲裁方式或诉讼方式未在任何候选证据块中找到相关描述。",
+    "evidence": []
+  },
+  "run": {
+    "id": "7dde7285-5a95-4c5a-8dc3-3b110395ac87",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f42ca226bfcf3839a5c58ec0b196eca4d6ee92e3e901a383fcd3b6895eac9bdb",
+    "output_hash": "c010160fb9feebaf2c1607e4c55b08e914134b3ff9929610fcdd4539cc320891",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2040,
+      "completion_tokens": 42,
+      "total_tokens": 2082
+    },
+    "latency_ms": 1547,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

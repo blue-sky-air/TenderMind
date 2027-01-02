@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'数据备份恢复时间 恢复时间不超过30分钟'，满足要求中'恢复时间不超过60分钟'的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0001",
+          "block_0003_0002",
+          "block_0003_0003"
+        ],
+        "source_text": "数据备份恢复时间\n所投产品数据备份恢复时间方面的指标为：恢复时间不超过30分钟。\n本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。系统部署支持私有化交",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0034",
+          "block_0003_0035"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 3 页\n检测项 指标值\n数据备份恢复时间 恢复时间不超过30分钟\n检测依据 第三方检测机构出具报告，报告随投标文件附后",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "4ac7d6e7-4bbe-4ade-89ac-df48df153d4b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5d53291578e90f231ea6d50f62ac43578f338aa5b04d0b9a7be7f171f3302f4c",
+    "output_hash": "b8678874ccace7b4940ae121a4383da60c84580e7ff81d08a583cff6d12fe579",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1926,
+      "completion_tokens": 295,
+      "total_tokens": 2221
+    },
+    "latency_ms": 8133,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

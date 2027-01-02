@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与法定代表人身份证明相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "242f27b9-9b4f-42b8-84cf-209cf84693c1",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "83ec796eae53113e107cb4b2291c6ca7045c4eaf7d8fed4d53ab683709fbe837",
+    "output_hash": "02fa1130495a572f16dc3f8a733aceb8799e5cdca43d8fc3f5fb27561476b5b4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1977,
+      "completion_tokens": 32,
+      "total_tokens": 2009
+    },
+    "latency_ms": 1269,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

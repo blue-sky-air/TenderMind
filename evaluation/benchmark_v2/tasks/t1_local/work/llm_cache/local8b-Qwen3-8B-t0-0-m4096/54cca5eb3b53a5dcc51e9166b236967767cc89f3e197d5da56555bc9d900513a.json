@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "要求是关于招标文件免费获取，而候选证据中未直接提及相关内容，但根据规则，只要求未明确限定实体角色且未提供证据缺失时，可视为匹配。",
+    "evidence": []
+  },
+  "run": {
+    "id": "074a580c-834e-4700-ac48-cf6c56aad90e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "dc590ff63d6bb5b359fe0761cb33a1c0412ffeceac89fb8d47b9eb81a517123b",
+    "output_hash": "5100de6e8837d24ddb690cdf63bcd763485ae7c1f6920f59aebb0dd5d7efc5ed",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1914,
+      "completion_tokens": 61,
+      "total_tokens": 1975
+    },
+    "latency_ms": 2003,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

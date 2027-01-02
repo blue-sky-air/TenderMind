@@ -1,0 +1,67 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0003"
+        ],
+        "source_text": "持证单位为星澜智算科技有限公司，所持CMMI3级认证证书编号为CMMI-2023-6641，由ISACA授权",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "CMMI3级认证",
+        "standard": null,
+        "certificate_no": "CMMI-2023-6641",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "ISACA授权评估机构",
+        "scope": "软件研发能力成熟度三级",
+        "valid_from": null,
+        "valid_until": "2028-01-30",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0003"
+            ],
+            "source_text": "持证单位为星澜智算科技有限公司，所持CMMI3级认证证书编号为CMMI-2023-6641，由ISACA授权评估机构颁发，覆盖范围为软件研发能力成熟度三级，有效期至2028-01-30。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "a2d352e7-dd38-4523-a64b-2112753d2349",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "90c85279290293da0b6a52e6ff671a121cb7efecfb88c6f300c040f628edecc5",
+    "output_hash": "005a3a0f7e142ea33e72f5cf35ee0e07c09be0f8f16d059d9b04951295acac4b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3773,
+      "completion_tokens": 396,
+      "total_tokens": 4169
+    },
+    "latency_ms": 11281,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "value": {
+    "document_id": "p001_license",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": "91330106MA28XK4P2Q",
+    "legal_representative": "周明远",
+    "identity_evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0032"
+        ],
+        "source_text": "登记事项 内容\n统一社会信用代码 91330106MA28XK4P2Q\n法定代表人 周明远\n注册资本 8000万元\n成立日期 2014-03-18\n经营范围 信息系统集成、云平台运维、软件开发与技术服务",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整财务报告附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "1e0878ee-2a16-4e08-9d68-36ff641a397f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "399fb9e1aa4006995ee2bc1d66611317875de329b9662482b53fbf325effdd5d",
+    "output_hash": "d531ca64f8dbbc17f3445226ad66844cd9c57b18e0fa3b9aca03257e74eaded3",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2341,
+      "completion_tokens": 249,
+      "total_tokens": 2590
+    },
+    "latency_ms": 7010,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及电子文档归档的具体系统或甲方指定的系统，无法满足要求中关于通过甲方指定系统归档留存的条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "4d4c830f-c33b-4b10-92c9-c814c0991517",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a2c5fc260abf9f5be0bdffe2f1b5c88ae6126b06aab97a5b58e3f3db73ef75ee",
+    "output_hash": "43710d26e91c7d4779622349f96c0631d394517890697e9b9a45e535e89bfdf9",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1978,
+      "completion_tokens": 55,
+      "total_tokens": 2033
+    },
+    "latency_ms": 1874,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

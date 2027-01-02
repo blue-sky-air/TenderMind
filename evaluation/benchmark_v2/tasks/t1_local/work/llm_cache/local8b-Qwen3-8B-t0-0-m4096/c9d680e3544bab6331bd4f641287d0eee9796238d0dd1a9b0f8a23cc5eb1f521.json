@@ -1,0 +1,67 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0029"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 14 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "职业健康安全管理体系认证",
+        "standard": null,
+        "certificate_no": "ZJ-2022-OHS-3017",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "方圆标志认证集团有限公司",
+        "scope": "信息系统集成与运维服务",
+        "valid_from": null,
+        "valid_until": "2025-08-19",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 14,
+            "block_ids": [
+              "block_0014_0030"
+            ],
+            "source_text": "项目 内容\n证书名称 职业健康安全管理体系认证\n证书编号 ZJ-2022-OHS-3017\n发证机构 方圆标志认证集团有限公司\n有效期至 2025-08-19\n覆盖范围 信息系统集成与运维服务",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "972deb44-c6d1-44a8-93d3-a7be8035698c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "bbafda59ee4d3f9e94ed702bbef34f5ab1cbbf40b80f5963d7201c7512fd8f89",
+    "output_hash": "d5f33f15043edd659d0f3a08bfc2b0a8298c6b191b3d706ff2c109fa13b3a565",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3788,
+      "completion_tokens": 377,
+      "total_tokens": 4165
+    },
+    "latency_ms": 12144,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

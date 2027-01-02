@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与费用包含要求相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "8a8201a2-4fa3-4887-b83b-5a8f42f3cd59",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "fde9da69e4cca87534a107f8754a4501cabe3390d4af9b67d922ad62f210cdeb",
+    "output_hash": "0f19fec7f19827c57ed513f8d4557c637d579c90eab67229d939349f7637f6ec",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1959,
+      "completion_tokens": 32,
+      "total_tokens": 1991
+    },
+    "latency_ms": 1273,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

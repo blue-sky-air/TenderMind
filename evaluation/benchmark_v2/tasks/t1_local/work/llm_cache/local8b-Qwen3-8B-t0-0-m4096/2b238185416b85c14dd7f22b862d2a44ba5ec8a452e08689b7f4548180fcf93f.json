@@ -1,0 +1,192 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "提交工作进展报告",
+        "description": "月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0021"
+        ],
+        "source_text": "月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "整改要求",
+        "description": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0022"
+        ],
+        "source_text": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "小微企业价格扣除",
+        "description": "进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0024"
+        ],
+        "source_text": "进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0025"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价要求",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0026"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用记录核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0027"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "签订合同要求",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0028"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0029"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "标书费要求",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0030"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审期间行为要求",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0031"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "报价含税价要求",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0032"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止转包要求",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0032"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "5557014b-79cc-46eb-830d-2fa9818ff471",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "823a64ad2fae58330cc231e328ed9d5237ccf1acead647d87ee78d0383d8218a",
+    "output_hash": "439cbf35d4d8eeb685bf22022eb436e47b374fe4b92962e1524766242e99aa32",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3023,
+      "completion_tokens": 1609,
+      "total_tokens": 4632
+    },
+    "latency_ms": 43085,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

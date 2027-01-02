@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未找到与增值税税额、含税价与不含税价相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "9a2db4ed-ed72-4c15-9d09-a92dbc7d4af6",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f1a7099bafcb9094fc0edd56f012794f76d642e0058ba89f6f0a19d963131db7",
+    "output_hash": "81c3b97350f8706a20d1806163e366bc0d37026e48ad500cb74a664159f8ef4b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1979,
+      "completion_tokens": 43,
+      "total_tokens": 2022
+    },
+    "latency_ms": 1571,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,222 @@
+{
+  "value": {
+    "document_id": "p001_ip",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_ip",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0000",
+          "block_0005_0001",
+          "block_0005_0002",
+          "block_0005_0003"
+        ],
+        "source_text": "星澜智算科技有限公司 · 知识产权证书汇编 · 第 4 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "发明专利",
+        "standard": null,
+        "certificate_no": "ZL2023 1 0877451.8",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": null,
+        "scope": null,
+        "valid_from": null,
+        "valid_until": null,
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0001",
+              "block_0005_0002",
+              "block_0005_0003"
+            ],
+            "source_text": "一种日志异常检测与告警方法",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "系统部署",
+        "requirement": "私有化交付",
+        "response": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0026",
+              "block_0004_0027"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0004",
+              "block_0005_0005",
+              "block_0005_0006"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "服务响应",
+        "requirement": "属地响应",
+        "response": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0028",
+              "block_0004_0029"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0007",
+              "block_0005_0008"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "技术路线",
+        "requirement": "成熟稳定",
+        "response": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0028",
+              "block_0004_0029"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0005",
+              "block_0005_0006"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "交付文档",
+        "requirement": "部署手册、操作手册与测试报告",
+        "response": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0030",
+              "block_0004_0031"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0004",
+              "block_0005_0005",
+              "block_0005_0006"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "告警与工单",
+        "requirement": "告警分级推送、工单流转与处理过程全程留痕",
+        "response": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0024",
+              "block_0004_0025"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0008",
+              "block_0005_0009"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注、签章页等"
+    ]
+  },
+  "run": {
+    "id": "460d473e-8c97-4c8b-9ea2-7d897576cfa6",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "0e7e8918b0f7bf4d04ce79b53ffb4f16b447b6a35f654db790522ed23ff937f0",
+    "output_hash": "adf603ed6009d990a8f6b889e4b72fb2678d63fa1532edbeb22b0f07db8e8681",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3744,
+      "completion_tokens": 1459,
+      "total_tokens": 5203
+    },
+    "latency_ms": 40390,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与签订补充协议及变更金额限制相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "ec5056a9-597f-4de3-9b05-4988ce86991b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6337b7c1aba1ef036cef8fc0c69e16c096b4a3f4de55f520382a6423cd528c26",
+    "output_hash": "602f3c75938f9df484b6773c5990ac0382d2b3507d5f6f01001ccda94aead8d8",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1918,
+      "completion_tokens": 35,
+      "total_tokens": 1953
+    },
+    "latency_ms": 1325,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

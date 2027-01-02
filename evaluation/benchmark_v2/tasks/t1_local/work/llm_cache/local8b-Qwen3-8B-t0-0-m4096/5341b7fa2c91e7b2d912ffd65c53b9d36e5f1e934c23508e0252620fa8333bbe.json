@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及增值税税额的列示要求，也未提供含税价与不含税价的相关信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "5f6b7e72-d9c4-474e-86c6-5a915b3c3986",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f7f7cd37f98160dd5a397253d2ee089c326875a788ef266ae945cf76f3089c86",
+    "output_hash": "9de143a0c14941e348ad5b6a7502f53fe69eaf3d685e00401a95026bf9c9e321",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1925,
+      "completion_tokens": 49,
+      "total_tokens": 1974
+    },
+    "latency_ms": 1712,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

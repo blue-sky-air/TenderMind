@@ -1,0 +1,352 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0011"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工作台账与报告",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0012"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0016"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "增值税税额列示",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0017",
+          "block_0081_0026"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0018",
+          "block_0082_0002",
+          "block_0082_0006"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0019"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "标书费",
+        "description": "本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0021"
+        ],
+        "source_text": "本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止转包",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0022",
+          "block_0081_0032",
+          "block_0081_0034",
+          "block_0081_0035",
+          "block_0081_0036",
+          "block_0081_0037"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0024"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0025",
+          "block_0081_0027",
+          "block_0082_0004",
+          "block_0082_0005",
+          "block_0082_0022"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子化评审",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0028",
+          "block_0082_0007",
+          "block_0082_0008"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "报价包含全部费用",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0029",
+          "block_0081_0034",
+          "block_0082_0014"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中小企业政策",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0031",
+          "block_0081_0033",
+          "block_0082_0008",
+          "block_0082_0009"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 81,
+        "block_ids": [
+          "block_0081_0035"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标后签订合同",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0003"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0004",
+          "block_0082_0013"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0014"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更",
+        "description": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0015"
+        ],
+        "source_text": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0016"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "标书费",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0020"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "采购人信息",
+        "description": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施，投标人应当认真阅读招标文件全部内容。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0021"
+        ],
+        "source_text": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施，投标人应当认真阅读招标文件全部内容。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 82,
+        "block_ids": [
+          "block_0082_0027"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "39345993-e3a9-4302-bbb4-9ef7a468f934",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "78dd32806fa3ce4ae5b32dadef72c4117dd82d5f9aecf7d7adf8ae3e1edf5d3c",
+    "output_hash": "90f979b3daa6fcc83fda299b46de37cf1bacb2effe9dd963277186a019415da4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5104,
+      "completion_tokens": 3277,
+      "total_tokens": 8381
+    },
+    "latency_ms": 95281,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "value": {
+    "document_id": "p001_tech",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 2 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "并发会话处理能力",
+        "requirement": null,
+        "response": "单节点支持8000并发会话",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0035"
+            ],
+            "source_text": "检测项 指标值\n并发会话处理能力 单节点支持8000并发会话\n检测依据 第三方检测机构出具报告，报告随投标文件附后",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "数据备份恢复时间",
+        "requirement": null,
+        "response": "恢复时间不超过30分钟",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0002"
+            ],
+            "source_text": "所投产品数据备份恢复时间方面的指标为：恢复时间不超过30分钟。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "材料仅提供摘要页，缺少完整技术参数说明"
+    ]
+  },
+  "run": {
+    "id": "b6001dd1-fc72-45be-acd9-b1e6ef8faa7e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "1d016ed77bfdd855e4c49a4ffe913addfdfd5248e87a6412d1aea99c02aef1ac",
+    "output_hash": "c975f433b0a128b4718f2928c07cf7879b8f3e01063e829a8a0925eee8ad6835",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3703,
+      "completion_tokens": 401,
+      "total_tokens": 4104
+    },
+    "latency_ms": 11390,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与变更金额限制相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "a4532a05-22e1-432e-9cb8-099719545fa5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9d5fbe2181250fa6d5783bb8d358467262dda88253fe5866163265c9f40bf3da",
+    "output_hash": "b7c07974bdbd9ee96216505cb53491c0fa7dce2131348bfb8dd8acd0174bc917",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1938,
+      "completion_tokens": 31,
+      "total_tokens": 1969
+    },
+    "latency_ms": 1243,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到任何证据块明确提及电子文档需通过甲方指定系统归档留存。",
+    "evidence": []
+  },
+  "run": {
+    "id": "4ae59130-973e-4073-a043-66bab78b9717",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "75089cc37650430a3e4f9905df89def0f39a67e4ded3769fbf70af2975963091",
+    "output_hash": "117ba97ef86f0bac914e2b8d69e67237c774b4526d2bfd2141bb6033ffc6d8c8",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1967,
+      "completion_tokens": 40,
+      "total_tokens": 2007
+    },
+    "latency_ms": 1479,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及投标报价评分，但未在候选证据中找到与报价或评分相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "519ff2c5-68d9-4347-9779-ce76d9f0bb02",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a06b3fc896e3545b2067f4bade3250d6b6fcc5531dcb216980917bb75b23162d",
+    "output_hash": "b8475718be78272ad288a61287a88f7a9d244a5db28df2676580f1cb3d349bdf",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1868,
+      "completion_tokens": 43,
+      "total_tokens": 1911
+    },
+    "latency_ms": 1521,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

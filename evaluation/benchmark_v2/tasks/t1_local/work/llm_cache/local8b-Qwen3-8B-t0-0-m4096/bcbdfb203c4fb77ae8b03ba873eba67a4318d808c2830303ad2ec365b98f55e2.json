@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未找到与工作量确认相关的具体内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "6b400284-d2bb-4184-8ce3-3c409746d7e0",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2d7dfc3ba3878a39e5c923170a4349564a7b708e04a32fc0615ee3ac645766db",
+    "output_hash": "6004d15fd3a390976bf39e26b739188a4e5ca4ac097790ea63772838881cb4a1",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2043,
+      "completion_tokens": 35,
+      "total_tokens": 2078
+    },
+    "latency_ms": 1366,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "value": {
+    "document_id": "p001_personnel",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [
+      {
+        "person_name": null,
+        "role": null,
+        "certificate_name": null,
+        "certificate_no": null,
+        "issuer": null,
+        "issue_date": null,
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 8,
+            "block_ids": [
+              "block_0008_0014",
+              "block_0008_0015",
+              "block_0008_0016",
+              "block_0008_0017",
+              "block_0008_0018",
+              "block_0008_0019",
+              "block_0008_0020",
+              "block_0008_0021",
+              "block_0008_0022",
+              "block_0008_0023",
+              "block_0008_0024",
+              "block_0008_0025",
+              "block_0008_0026",
+              "block_0008_0027",
+              "block_0008_0028",
+              "block_0008_0029",
+              "block_0008_0030",
+              "block_0008_0031",
+              "block_0008_0032",
+              "block_0008_0033",
+              "block_0008_0034",
+              "block_0008_0035",
+              "block_0008_0036",
+              "block_0008_0037",
+              "block_0009_0001",
+              "block_0009_0002",
+              "block_0009_0003",
+              "block_0009_0004",
+              "block_0009_0005",
+              "block_0009_0006",
+              "block_0009_0007",
+              "block_0009_0008",
+              "block_0009_0009",
+              "block_0009_0010",
+              "block_0009_0011",
+              "block_0009_0012",
+              "block_0009_0013",
+              "block_0009_0014",
+              "block_0009_0015",
+              "block_0009_0016",
+              "block_0009_0017",
+              "block_0009_0018"
+            ],
+            "source_text": "持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。该人员在本公司社保缴纳记录连续，劳动关系稳定。项目组对其进行了内部评审，认为其专业背景与本项目要求相匹配。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。项目组对其进行了内部评审，认为其专业背景与本项目要求相匹配。该人员在本公司社保缴纳记录连续，劳动关系稳定。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。项目组对其进行了内部评审，认为其专业背景与本项目要求相匹配。该人员在本公司社保缴纳记录连续，劳动关系稳定。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，未包含完整人员资格证书信息"
+    ]
+  },
+  "run": {
+    "id": "0ddf8b92-56b2-407c-8b9b-bade129d411a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "00241663855420ea694c2f1a58cceeb7fe3226ef85b20cf7493712e18a3969c0",
+    "output_hash": "d2565f7d2a1583fc3e9ce34f55b7f692970bf1f496185f7865001691e5f568aa",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3681,
+      "completion_tokens": 928,
+      "total_tokens": 4609
+    },
+    "latency_ms": 25328,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

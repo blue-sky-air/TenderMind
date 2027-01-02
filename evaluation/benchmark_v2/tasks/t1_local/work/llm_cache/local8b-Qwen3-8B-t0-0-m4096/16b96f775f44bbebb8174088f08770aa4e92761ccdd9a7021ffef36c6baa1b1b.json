@@ -1,0 +1,61 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块显示投标人持有有效的信息安全管理体系认证证书，证书编号为ZJ-2024-ISMS-0419，有效期至2027-11-08，符合要求中关于证书有效性的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 6,
+        "block_ids": [
+          "block_0006_0002",
+          "block_0006_0003",
+          "block_0006_0004"
+        ],
+        "source_text": "信息安全管理体系认证\n持证单位为星澜智算科技有限公司，所持信息安全管理体系认证证书编号为ZJ-2024-ISMS-0419，由",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 6,
+        "block_ids": [
+          "block_0006_0031",
+          "block_0006_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 6 页\n项目 内容\n证书名称 信息安全管理体系认证\n证书编号 ZJ-2024-ISMS-0419\n发证机构 中国网络安全审查技术与认证中心\n有效期至 2027-11-08\n覆盖范围 信息系统运维与数据处理服务",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 6,
+        "block_ids": [
+          "block_0006_0003",
+          "block_0006_0004",
+          "block_0006_0005"
+        ],
+        "source_text": "信息安全管理体系认证\n持证单位为星澜智算科技有限公司，所持信息安全管理体系认证证书编号为ZJ-2024-ISMS-0419，由\n中国网络安全审查技术与认证中心颁发，覆盖范围为信息系统运维与数据处理服务，有效期至2027-11-0",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "a28bec2a-c564-4666-b1ff-4dfbf2f5b7dc",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "55d35087fd8a7fe727f29dade0a95f6e923d97e0bfea3791e1856ed92808f8fd",
+    "output_hash": "355008639af159d168aedac53ccadf7d2df5af837c946b3b67cbcd09737b7221",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1955,
+      "completion_tokens": 467,
+      "total_tokens": 2422
+    },
+    "latency_ms": 12611,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中未提供任何具体的证据材料内容，无法在候选证据块中找到对应信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "88b0250a-b966-4a78-b80c-8ad2baa1f0fa",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9df0bbbad17fa377173a0d59e90269f1571635e2b6ed55f24b1be63a1f2d4070",
+    "output_hash": "fa49e6f9e1cb9c770d0af0b629807fa8c91c7e8c1f1dac15b13a607688d1c3f7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1897,
+      "completion_tokens": 42,
+      "total_tokens": 1939
+    },
+    "latency_ms": 1502,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

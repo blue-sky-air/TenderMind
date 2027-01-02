@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据块中未提及争议解决方式为提交甲方所在地仲裁委员会仲裁或依法向人民法院提起诉讼。",
+    "evidence": []
+  },
+  "run": {
+    "id": "0d8b6cab-4d0a-4286-aec5-f4ced31f5fda",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "19e01e8d7dbe3fcbf5dc7ffab97f7f792435240bc1eb2f9e12bd168df6d8af7c",
+    "output_hash": "907f37941c3f8e663f8f5b042ac9c6230aaeb654ce04a4e20346b67ba42ec9f9",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1976,
+      "completion_tokens": 46,
+      "total_tokens": 2022
+    },
+    "latency_ms": 1639,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

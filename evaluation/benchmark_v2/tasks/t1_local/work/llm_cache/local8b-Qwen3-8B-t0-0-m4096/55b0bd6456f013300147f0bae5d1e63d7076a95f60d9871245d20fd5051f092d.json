@@ -1,0 +1,81 @@
+{
+  "value": {
+    "document_id": "p001_personnel",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [
+      {
+        "certificate_type": "PMP项目管理专业人士资格证书",
+        "standard": null,
+        "certificate_no": "PMP-2210563",
+        "holder_name": "陈嘉树",
+        "issuer": "美国项目管理协会",
+        "scope": null,
+        "valid_from": null,
+        "valid_until": "2025-12-31",
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 10,
+            "block_ids": [
+              "block_0010_0002",
+              "block_0010_0003",
+              "block_0010_0004"
+            ],
+            "source_text": "项目经理由陈嘉树担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-2210563，由美国项目管理协会颁发，有效期至2025-12-31。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [
+      {
+        "person_name": "陈嘉树",
+        "role": "项目经理",
+        "certificate_name": "PMP项目管理专业人士资格证书",
+        "certificate_no": "PMP-2210563",
+        "issuer": "美国项目管理协会",
+        "issue_date": null,
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 10,
+            "block_ids": [
+              "block_0010_0002",
+              "block_0010_0003",
+              "block_0010_0004"
+            ],
+            "source_text": "项目经理由陈嘉树担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-2210563，由美国项目管理协会颁发，有效期至2025-12-31。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "f6223c02-7498-4200-b703-c8452f79e81d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "48c504d779814480fb75f3395f2764a5f3333661fb181d5f263c8d203f373f45",
+    "output_hash": "771bc735a04637379b434d3fa475776e5d9dd0bb42924cdfd53a299689df95a0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3702,
+      "completion_tokens": 516,
+      "total_tokens": 4218
+    },
+    "latency_ms": 14448,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

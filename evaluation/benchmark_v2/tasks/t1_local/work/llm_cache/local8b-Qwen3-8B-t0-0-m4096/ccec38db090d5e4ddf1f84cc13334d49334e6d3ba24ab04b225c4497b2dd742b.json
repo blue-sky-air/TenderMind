@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中显示合同金额为4600万元，满足单个同类业绩合同金额不低于3600万元的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0032",
+          "block_0007_0033"
+        ],
+        "source_text": "合同金额 4600万元",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0002",
+          "block_0007_0003",
+          "block_0007_0004"
+        ],
+        "source_text": "合同金额为4600万元",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "31606a4e-84bc-40d9-880b-ec693a551e20",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "30a800d32286d0d5aac44b6382f177920aa78a67bbb56a9303fbb9c419042577",
+    "output_hash": "bc0e7860d3bb67cc4d3ab78f17132226d896af05c03ba72fd14c4accae78480f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1902,
+      "completion_tokens": 194,
+      "total_tokens": 2096
+    },
+    "latency_ms": 5455,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

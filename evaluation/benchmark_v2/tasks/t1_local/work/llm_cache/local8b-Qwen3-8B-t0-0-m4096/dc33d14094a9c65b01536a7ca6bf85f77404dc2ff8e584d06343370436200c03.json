@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与项目负责人要求相关的证据，材料中未提及项目负责人及其配合监督检查的相关记录。",
+    "evidence": []
+  },
+  "run": {
+    "id": "4343a529-e7c2-4a05-865c-fa33234ab2b9",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "910ac9ab7979d848b4502030a60969df08a2227658bba42570c914686aad0459",
+    "output_hash": "a89b0a956226ec515bbba4f850f675615e70793aa5ca98f022b6b1add0948e09",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1858,
+      "completion_tokens": 43,
+      "total_tokens": 1901
+    },
+    "latency_ms": 1524,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

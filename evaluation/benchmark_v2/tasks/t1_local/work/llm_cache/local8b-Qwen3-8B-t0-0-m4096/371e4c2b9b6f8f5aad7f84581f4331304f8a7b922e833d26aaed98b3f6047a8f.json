@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求是关于投标人报价，但提供的候选证据块中未包含任何与报价相关的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "7bef2019-8564-42af-9ab5-3b45220323ce",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "31d7dd21789628386a1fa9741f4c823f90f44d4e50deb7bbd2b048cb7b5b6358",
+    "output_hash": "d1ff36ac825bcaa58fb536482408cd8525ca1a763702790e6b7e1da7ed514c04",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1727,
+      "completion_tokens": 42,
+      "total_tokens": 1769
+    },
+    "latency_ms": 1474,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

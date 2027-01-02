@@ -1,0 +1,71 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 6,
+        "block_ids": [
+          "block_0006_0003",
+          "block_0006_0004",
+          "block_0006_0005"
+        ],
+        "source_text": "信息安全管理体系认证 持证单位为星澜智算科技有限公司，所持信息安全管理体系认证证书编号为ZJ-2024-ISMS-0419，由 中国网络安全审查技术与认证中心颁发，覆盖范围为信息系统运维与数据处理服务，有效期至2027-11-0 8。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "信息安全管理体系认证",
+        "standard": null,
+        "certificate_no": "ZJ-2024-ISMS-0419",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "中国网络安全审查技术与认证中心",
+        "scope": "信息系统运维与数据处理服务",
+        "valid_from": null,
+        "valid_until": "2027-11-08",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0003",
+              "block_0006_0004",
+              "block_0006_0005"
+            ],
+            "source_text": "信息安全管理体系认证 持证单位为星澜智算科技有限公司，所持信息安全管理体系认证证书编号为ZJ-2024-ISMS-0419，由 中国网络安全审查技术与认证中心颁发，覆盖范围为信息系统运维与数据处理服务，有效期至2027-11-0 8。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "e1b843b7-44c1-4690-95f7-fe90a5640437",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "b62692c1423cb31307c1acfe1dc92b6b6628d0bcb03ce58ea79cccb194ddcb30",
+    "output_hash": "85669c4d07308cfc6bf16110ebdaaf7356ae4fec153a384f7587af1b4cc97318",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3722,
+      "completion_tokens": 487,
+      "total_tokens": 4209
+    },
+    "latency_ms": 13696,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

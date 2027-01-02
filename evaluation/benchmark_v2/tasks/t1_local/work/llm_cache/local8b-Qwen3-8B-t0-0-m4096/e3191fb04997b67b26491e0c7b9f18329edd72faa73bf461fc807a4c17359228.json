@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求是关于招标文件免费下载的说明，但提供的候选证据块中没有涉及招标文件售价或下载方式的相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "ef0c312a-77f4-47a5-a680-8de6ca51d23e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2344e082d3997f24c2196fac39f2ef4e5fba43b7a38967add434eab793832429",
+    "output_hash": "4ab1cf4de55d29cc3dc6892f4f14f2a88622c256ce2b4e57693f44e8e4219cfa",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1910,
+      "completion_tokens": 49,
+      "total_tokens": 1959
+    },
+    "latency_ms": 1686,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

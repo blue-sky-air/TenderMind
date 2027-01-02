@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及合同签订后支付30%、验收合格后支付至90%、质保期满后付清余款的具体付款条件，无法满足要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "3c365545-de15-4d5c-a060-42084422064c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e6bf312beef195b0ca7f2bebf55659cb6c8db788ccf7e45a275021dae1fc6461",
+    "output_hash": "3dbbd8e0279be6b437699fed971558c4f4e08c2c795ceae06a455b112ef52da1",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1990,
+      "completion_tokens": 62,
+      "total_tokens": 2052
+    },
+    "latency_ms": 2064,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

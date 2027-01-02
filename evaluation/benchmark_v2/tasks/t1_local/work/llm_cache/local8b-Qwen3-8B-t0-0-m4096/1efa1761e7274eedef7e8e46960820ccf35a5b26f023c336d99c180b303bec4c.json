@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与投标人不得串通投标、围标及不得以不正当手段谋取中标相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "5e3b9700-8ea4-4686-9c89-80bec9f029c7",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "1f0555dd12cd955d81184f8a379e5e65a317ed10c7df46d134fc73cb386e871b",
+    "output_hash": "44b3fdcf679f0bf8c381435554647712d77cf7cf7933574b118a4e3e4fa90f87",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1980,
+      "completion_tokens": 45,
+      "total_tokens": 2025
+    },
+    "latency_ms": 1614,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

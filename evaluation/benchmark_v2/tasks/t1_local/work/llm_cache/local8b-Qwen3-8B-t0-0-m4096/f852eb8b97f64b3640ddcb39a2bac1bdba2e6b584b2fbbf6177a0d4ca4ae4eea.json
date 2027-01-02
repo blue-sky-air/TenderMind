@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "要求中明确指出中标人需在中标通知书发出之日起十日内与采购人签订合同，但候选证据中未提及任何关于合同签订时间或与采购人签订合同的相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "00aa1902-de93-4ba5-94bc-6f1a28e31ffe",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a99a4ef5f716de2e15632871d675601cfb6daf59d7587a6744991de3e02dc208",
+    "output_hash": "57c1ab74bd1fc6f339ebc89859eae5fd97dec1105d380c38c4d6bd1210c3c6c7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1966,
+      "completion_tokens": 63,
+      "total_tokens": 2029
+    },
+    "latency_ms": 2076,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

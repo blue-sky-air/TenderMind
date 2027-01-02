@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'合同约定质量保证期为3年，保修范围覆盖全部交付内容'，满足要求中'质量保证期须不少于2年，保修范围覆盖全部交付内容'的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0002",
+          "block_0001_0003",
+          "block_0001_0004"
+        ],
+        "source_text": "合同约定质量保证期为3年，保修范围覆盖全部交付内容。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "6ded4f25-1e1f-4423-80a3-72b0af78c076",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "7a719ec4045ef11e7575b987391c1fe9ad04887de882c5b82043fa09a0dc6c3b",
+    "output_hash": "cacefd94508fa46a55d45c59c0cd8413812cee51efcee598644adf560e48c14a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1969,
+      "completion_tokens": 154,
+      "total_tokens": 2123
+    },
+    "latency_ms": 4447,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容为禁止串通投标等不正当行为，但提供的候选证据块中未包含任何与该要求相关的声明或承诺。",
+    "evidence": []
+  },
+  "run": {
+    "id": "7d80f51b-b686-41a2-a83e-8eb725fd242c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9ffb888de70e116cc953a66cd590047524fb3dbb203c1c00fb5988dfc7e5e5bb",
+    "output_hash": "7cb024ad9a672c0fffd4725596e9992ab83eedd8093089238158166f300317da",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1960,
+      "completion_tokens": 51,
+      "total_tokens": 2011
+    },
+    "latency_ms": 1766,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

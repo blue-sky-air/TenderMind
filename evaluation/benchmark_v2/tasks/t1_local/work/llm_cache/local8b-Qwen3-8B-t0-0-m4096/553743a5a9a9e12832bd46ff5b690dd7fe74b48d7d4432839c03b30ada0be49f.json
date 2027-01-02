@@ -1,0 +1,205 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标保证金账户要求",
+        "description": "投标保证金应当从投标人基本账户转出。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0007",
+          "block_0026_0024",
+          "block_0026_0027"
+        ],
+        "source_text": "投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0008",
+          "block_0026_0009",
+          "block_0026_0017",
+          "block_0026_0023"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "全流程电子化评审",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0009"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件售价",
+        "description": "招标文件售价为零，本项目不收取标书费。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0010",
+          "block_0026_0025"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0011",
+          "block_0026_0026"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "成果知识产权",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0014",
+          "block_0026_0015"
+        ],
+        "source_text": "行中形成的全部电子文档应当通过甲方指定的系统归档留存。本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用记录核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0016"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0018",
+          "block_0026_0021",
+          "block_0026_0022"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中小企业价格扣除",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0020"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止打听评审情况",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0021",
+          "block_0026_0022",
+          "block_0026_0023"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0017",
+          "block_0026_0029"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0026"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "249a3fdd-26da-4617-a17b-c8d04a741657",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "2c4fc035e59477ace0bc398a1fff6ccc531e1dd83148aca209809108f94cd1d2",
+    "output_hash": "bb85c52b85111fc098ca8ea8ab36141c3dae403e6b2a4757404284b84560b919",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3745,
+      "completion_tokens": 2113,
+      "total_tokens": 5858
+    },
+    "latency_ms": 57202,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

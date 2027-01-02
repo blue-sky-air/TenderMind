@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "证据显示2025年度净利润为2410万元，低于要求的4820万元。",
+    "evidence": [
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "财务审计报告汇编\n经审计，星澜智算科技有限公司2025年度营业收入为28600万元，净利润为2410万元，资产负债率为42%，审计机构为天健会计师事务所（特殊普通合伙）。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "6bb08669-7f6a-4cc2-bbd1-00e2654659eb",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "0ee560af7c6df0ea3079b1bcb13192b4a0bcd9123cb58b849f1ed28f2b1b4457",
+    "output_hash": "0425e65eeb67086955a08aebfafb1af19536aa72305f526fad5cd1bf93419b44",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1923,
+      "completion_tokens": 173,
+      "total_tokens": 2096
+    },
+    "latency_ms": 4932,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

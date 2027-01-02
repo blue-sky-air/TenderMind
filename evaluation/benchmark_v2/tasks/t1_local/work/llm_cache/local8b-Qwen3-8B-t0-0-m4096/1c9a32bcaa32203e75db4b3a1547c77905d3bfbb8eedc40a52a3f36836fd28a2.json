@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确显示星澜智算科技有限公司在信用中国网站无失信被执行人记录，近三年无重大税收违法记录，与要求完全一致。",
+    "evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "经核查，星澜智算科技有限公司在信用中国网站无失信被执行人记录，近三年无重大税收违法记录。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "5817f2ba-b5b1-4441-828f-11b2ab8d7e6a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "c411c07bb0d1e4765df8998068ae2d3ab4b34eea42e2a296715c40764d7eb0ca",
+    "output_hash": "3873c1d00920e2fe4277f3824e3e0858096909e865fc02dcc2161cf3a0958eae",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1796,
+      "completion_tokens": 148,
+      "total_tokens": 1944
+    },
+    "latency_ms": 4249,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

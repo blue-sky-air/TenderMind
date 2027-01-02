@@ -1,0 +1,37 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确显示安全生产标准化三级证书的持证单位为星澜智算科技有限公司，证书编号为AQBZH-2022-0918，有效期至2025-11-02，符合要求中关于证书有效性的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 16,
+        "block_ids": [
+          "block_0016_0031",
+          "block_0016_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 16 页\n项目 内容\n证书名称 安全生产标准化三级证书\n证书编号 AQBZH-2022-0918\n发证机构 浙江省应急管理厅\n有效期至 2025-11-02\n覆盖范围 安全生产标准化三级",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "17609330-e3e8-4de2-a57b-0c956e34f072",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e9f3fb9183816b4a562e4f2271fa4b66265d89de52455bafe105d90b3f2fc892",
+    "output_hash": "aed1809c02af84e9b50e841d841996ed61409afd20af60bfa5081c109fee3100",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1909,
+      "completion_tokens": 228,
+      "total_tokens": 2137
+    },
+    "latency_ms": 6347,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

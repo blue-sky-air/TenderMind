@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求中'行中形成的全部电子文档应当通过甲方指定的系统归档留存'直接相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "c704f5e2-74af-4f6d-9432-a91a201f685b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2832250f2d05ed746cd3647c71c410cb260a7e000a0f29016b22402ab09ad4eb",
+    "output_hash": "08670292ac206615654b48e17936d5171640858de59f73214dc833978992f92e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1925,
+      "completion_tokens": 48,
+      "total_tokens": 1973
+    },
+    "latency_ms": 1703,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

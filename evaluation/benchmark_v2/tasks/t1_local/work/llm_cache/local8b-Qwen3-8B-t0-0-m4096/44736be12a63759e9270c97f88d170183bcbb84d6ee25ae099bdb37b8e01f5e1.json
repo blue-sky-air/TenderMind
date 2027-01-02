@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到提供原厂售后服务承诺函的证据",
+    "evidence": []
+  },
+  "run": {
+    "id": "4fed1fb5-5ce8-4564-87b2-dacc98941bea",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9fe434c3b7eaca9bbfac5b3834c026afcabd2a524df1b40bd1bdf7076cf55f60",
+    "output_hash": "864743fdceb2338ee878564b3445b0566c640ce0754912dc2e9a01626643c627",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1891,
+      "completion_tokens": 33,
+      "total_tokens": 1924
+    },
+    "latency_ms": 1267,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

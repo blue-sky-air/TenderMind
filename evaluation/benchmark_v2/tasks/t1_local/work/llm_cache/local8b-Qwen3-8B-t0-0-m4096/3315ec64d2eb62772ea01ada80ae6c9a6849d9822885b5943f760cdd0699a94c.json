@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及合同履行中形成的电子文档需通过甲方指定系统归档留存，与要求不符。",
+    "evidence": []
+  },
+  "run": {
+    "id": "18ccc9a8-f50d-47fb-856b-be638cc5f1e9",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "d6ac021352cebb845a6d6c764797caf64def9a291f4002e61a5364b26370fdc6",
+    "output_hash": "39b16ab59fa2cf6259bd8441c56b43158228c4f6d22ef83565b5a0776b5c70ae",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1980,
+      "completion_tokens": 47,
+      "total_tokens": 2027
+    },
+    "latency_ms": 1663,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

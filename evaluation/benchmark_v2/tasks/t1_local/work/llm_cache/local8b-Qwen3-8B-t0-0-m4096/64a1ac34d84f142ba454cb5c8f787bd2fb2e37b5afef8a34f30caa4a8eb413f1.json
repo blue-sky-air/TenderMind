@@ -1,0 +1,76 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": null,
+        "opinion": null,
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0000",
+              "block_0005_0001",
+              "block_0005_0002",
+              "block_0005_0003",
+              "block_0005_0004",
+              "block_0005_0005",
+              "block_0005_0006",
+              "block_0005_0007",
+              "block_0005_0008",
+              "block_0005_0009",
+              "block_0005_0010",
+              "block_0005_0011",
+              "block_0005_0012",
+              "block_0005_0013",
+              "block_0005_0014",
+              "block_0005_0015",
+              "block_0005_0016",
+              "block_0005_0017",
+              "block_0005_0018",
+              "block_0005_0019",
+              "block_0005_0020",
+              "block_0005_0021"
+            ],
+            "source_text": "星澜智算科技有限公司 · 财务审计报告汇编\n管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。公司货币资金充裕，未\n使用银行借款以外的有息负债，短期偿债能力较强。公司货币资金充裕，未使用银行借款以外的有息负债\n，短期偿债能力较强。\n报告期内公司收入结构保持多元，最大单一客户收入占比未超过年度营业收入的百分之三十。管理层\n对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。公司货币资金充裕，未使用银行借\n款以外的有息负债，短期偿债能力较强。\n本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。公司应收账款主要来自\n政府与国有企事业单位客户，历史回款情况良好。管理层对财务报告的编制负责，保证财务报表真实、完\n整，不存在重大遗漏。\n公司应收账款主要来自政府与国有企事业单位客户，历史回款情况良好。公司货币资金充裕，未使用\n银行借款以外的有息负债，短期偿债能力较强。管理层对财务报告的编制负责，保证财务报表真实、完整\n，不存在重大遗漏。报告期内公司收入结构保持多元，最大单一客户收入占比未超过年度营业收入的百分\n之三十。本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。\n管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。公司货币资金充裕，未\n使用银行借款以外的有息负债，短期偿债能力较强。报告期内公司收入结构保持多元，最大单一客户收入\n占比未超过年度营业收入的百分之三十。本报告由具有证券期货相关业务资格的会计师事务所依据企业会\n计准则审计。\n公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。报告期内公司收入结构保\n持多元，最大单一客户收入占比未超过年度营业收入的百分之三十。本报告由具有证券期货相关业务资格\n的会计师事务所依据企业会计准则审计。公司应收账款主要来自政府与国有企事业单位客户，历史回款情\n况良好。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等"
+    ]
+  },
+  "run": {
+    "id": "f738a6ac-ffab-4fe3-9653-794b6dab44f2",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "e2dd42b2c60f28b7e55bcf82c2d284506f995f32ac39351fb46bc8ebed4b523c",
+    "output_hash": "4ca6daccd45f3bd5451d20ccea89d7cbe7bbafa1b8b30f49d6bae079dad291c0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2275,
+      "completion_tokens": 963,
+      "total_tokens": 3238
+    },
+    "latency_ms": 25661,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

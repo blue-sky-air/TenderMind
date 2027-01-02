@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与联合体投标要求相关的证据，即未提交联合体共同投标协议并明确牵头单位与分工的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "b6a0ab96-cb52-4103-8c0b-eac9e649ef7c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "7581a9d56b64e318c565f36ca5b53bbd2816ac2d5518e72012cdd007f775058f",
+    "output_hash": "d7291429a7f03c62f63ad58ecb6456d450f148ae7d6a86ac3fee8fb07ea728a7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1957,
+      "completion_tokens": 49,
+      "total_tokens": 2006
+    },
+    "latency_ms": 1721,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

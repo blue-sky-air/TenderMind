@@ -1,0 +1,83 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "独立法人身份",
+        "description": "投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0016"
+        ],
+        "source_text": "除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0016",
+          "block_0014_0017"
+        ],
+        "source_text": "除外），投标人应当以独立法人身份参加。本项目合同履行期限自合同生效之日起计算，具体工作量以采",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0018",
+          "block_0014_0019",
+          "block_0014_0020"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。双方确认",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子文档归档",
+        "description": "合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0019"
+        ],
+        "source_text": "合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "e29a2471-d725-4ce4-a3ab-f5d3ddae4ddb",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "eda0b532922b6e33070750785547e4f971e71baa725da239fadaee6e698d820e",
+    "output_hash": "3aee6e5cc1f42db8b5a8a7821ec41d20c6037207ad68e656c489c97c281c6585",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2629,
+      "completion_tokens": 559,
+      "total_tokens": 3188
+    },
+    "latency_ms": 15189,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中显示材料为关联企业资质材料，且明确说明材料为近名比对件，未发现虚假材料的声明，符合要求中关于材料真实性的规定。",
+    "evidence": [
+      {
+        "document_id": "p001_neighbor",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0034",
+          "block_0001_0035"
+        ],
+        "source_text": "星澜智算科技有限公司 · 关联企业资质材料（近名比对件） · 第 1 页\n项目 内容\n企业名称 星澜智算服务有限公司\n统一社会信用代码 91330000MA2H8K3Q7X\n说明 本材料为关联企业（近名比对件），非投标人本身材料",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_neighbor",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001",
+          "block_0001_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 关联企业资质材料（近名比对件）\n关联企业资质材料（近名比对件）\n持证单位为星澜智算服务有限公司，所持广播电视节目制作经营许可证证书编号为（京）字第08417",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "c7416ae1-a32e-47b6-90fb-48b3f059aea3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "eba99337ad5db48c4ad68251833c0e9c9859233ce43b2ac5632ffd36a5e0c65e",
+    "output_hash": "1503b8344c5fc949f26dd17a388106cd05205d51d36de27d434dec2618371c36",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1969,
+      "completion_tokens": 332,
+      "total_tokens": 2301
+    },
+    "latency_ms": 9096,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

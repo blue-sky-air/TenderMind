@@ -1,0 +1,60 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "真实、完整，不存在重大遗漏",
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0018",
+              "block_0003_0019",
+              "block_0003_0023",
+              "block_0003_0024",
+              "block_0003_0030",
+              "block_0003_0031"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。公司应收账款主要来自政府与国有企事业单位客户，历史回款情况良好。本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等"
+    ]
+  },
+  "run": {
+    "id": "d8fd5187-3ea2-43c0-8311-ea7bb36fe6ee",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "86d71f90c15a0610ddeaf29cdacedc3377c4805007ee0053599c48932f0e63a8",
+    "output_hash": "7bec3a67670934e8d6541f8365e743c43823252d6a103ee474b50949695876f6",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2230,
+      "completion_tokens": 369,
+      "total_tokens": 2599
+    },
+    "latency_ms": 10109,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

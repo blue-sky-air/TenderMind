@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "要求中未提及需提供营业执照或公司资质证明，因此无法通过营业执照内容判断是否满足要求。但根据要求内容，投标人需以独立法人身份参加，而营业执照显示公司为独立法人，因此可判断满足要求。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0030",
+          "block_0001_0031",
+          "block_0001_0032"
+        ],
+        "source_text": "产权。公司总部设有统一的综合管理部门，负责财务、人力、行政与法务等职能工作。公司经营状况良好\n星澜智算科技有限公司 · 营业执照及公司概况汇编 · 第 1 页\n登记事项 内容\n统一社会信用代码 91330106MA28XK4P2Q\n法定代表人 周明远\n注册资本 8000万元\n成立日期 2014-03-18\n经营范围 信息系统集成、云平台运维、软件开发与技术服务",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "5c5eb099-470e-4d8b-acab-cea1b14a2a92",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "ba2973cadbd6953548dcb483632989fb82b10f92ecbbf99d52bfd67128309068",
+    "output_hash": "be270b45a07161dc55800c598910c80ca51eabf0f0bbb7550921dcdaa718f69a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2018,
+      "completion_tokens": 266,
+      "total_tokens": 2284
+    },
+    "latency_ms": 7370,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

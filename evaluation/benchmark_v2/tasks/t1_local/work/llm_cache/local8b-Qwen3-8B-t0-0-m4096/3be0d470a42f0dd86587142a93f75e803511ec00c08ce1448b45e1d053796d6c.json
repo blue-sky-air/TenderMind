@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未发现任何关于投标文件格式编制、内容完整性、签章齐全、字迹清晰可辨及不得涂改的直接描述，无法满足要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "5df68322-5e81-4c57-8f1d-f22b2cb2b883",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "43735838c12e6b3304b1aa32b19d2b4811d62f7c4c6a90953e340de2c3d162c0",
+    "output_hash": "b65e224b1a5e45761b9279dff14f87b42a63bd1c6ea1806312a4bdeb31a24942",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1945,
+      "completion_tokens": 59,
+      "total_tokens": 2004
+    },
+    "latency_ms": 1999,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

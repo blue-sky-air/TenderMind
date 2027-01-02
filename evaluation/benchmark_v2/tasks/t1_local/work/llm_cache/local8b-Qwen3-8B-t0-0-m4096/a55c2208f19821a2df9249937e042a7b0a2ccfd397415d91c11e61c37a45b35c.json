@@ -1,0 +1,116 @@
+{
+  "value": {
+    "document_id": "p001_credit",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0038"
+        ],
+        "source_text": "星澜智算科技有限公司 · 信用、纳税与社保记录汇编 · 第 4 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "保证财务报表真实、完整，不存在重大遗漏",
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等",
+        "evidence": [
+          {
+            "document_id": "p001_credit",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0020"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_credit",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0024"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_credit",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0028"
+            ],
+            "source_text": "公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_credit",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0034"
+            ],
+            "source_text": "公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_credit",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0007"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_credit",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0017"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等"
+    ]
+  },
+  "run": {
+    "id": "9f452fce-2e87-4c0f-aa5d-83be31cad231",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "a2d00869449392437a5eb596d3e5b89c1845a1bfef9bf391b34b730a7f984d15",
+    "output_hash": "b0977399dbe67286c3bf83005b28c6390daf3999e0f6d9cec7e86183c0da51c6",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3654,
+      "completion_tokens": 631,
+      "total_tokens": 4285
+    },
+    "latency_ms": 17469,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

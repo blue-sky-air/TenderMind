@@ -1,0 +1,35 @@
+{
+  "value": {
+    "document_id": "p001_ip",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅包含技术方案描述，未提供企业主体信息、证书、项目、人员、财务报告或技术参数等可核对事实。"
+    ]
+  },
+  "run": {
+    "id": "7500d338-4ab5-4d7b-971f-973bea5e0191",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "cda380c2b883511aad2966c50bc735f5281a5036558f39b2eb9668f143bb3577",
+    "output_hash": "3077f0c1f9e6a0be217a9f744d86eddc0b2ef8b1ccba3619f4c0e5205b07c49f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2804,
+      "completion_tokens": 110,
+      "total_tokens": 2914
+    },
+    "latency_ms": 3491,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

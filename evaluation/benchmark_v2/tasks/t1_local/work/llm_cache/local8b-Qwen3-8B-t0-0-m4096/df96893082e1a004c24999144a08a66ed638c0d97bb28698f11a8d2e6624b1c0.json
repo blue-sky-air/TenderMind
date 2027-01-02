@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未找到与'保密义务（拆分2）'相关的任何内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "dcba403f-2153-48a1-9fd6-befc6723bb7e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "ceb64709789a09595b4fcb0e08720fde361ab7ad63683cb9dc541e9d3d85c2db",
+    "output_hash": "c54a49f83bf77ca2f20b91158b0ffdfad8a68e24611c264d6f4af0bd257f5710",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1764,
+      "completion_tokens": 42,
+      "total_tokens": 1806
+    },
+    "latency_ms": 1475,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

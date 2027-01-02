@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求相关的证据块，无法判断是否满足交付成果不符合要求的条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "a934581c-8854-4a69-a606-e2ba01fc1f52",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "b974cc3cfd30e485a1c65123ade674809ecd79ada34a1d3c6b71013b9b273fe6",
+    "output_hash": "4228541ef63c9481ec0451fcbabd4e81bb1d304ea2e7487df80f6d867d841868",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1989,
+      "completion_tokens": 41,
+      "total_tokens": 2030
+    },
+    "latency_ms": 1506,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

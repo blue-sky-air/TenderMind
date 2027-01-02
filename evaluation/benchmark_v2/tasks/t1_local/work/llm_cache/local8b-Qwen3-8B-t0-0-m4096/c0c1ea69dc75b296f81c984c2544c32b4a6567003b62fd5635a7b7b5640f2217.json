@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及投标报价限制，但候选证据中未提供任何与报价或限价相关的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "80a6b4be-d43f-47b0-939f-f3710b072756",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "35f4dd9b27703d6af42221aca462a27bd5a8f2318e8b44ecc8d91b708690d2a5",
+    "output_hash": "0d8e48f72262cd7c035b40f73c7287cb317a9745ac715bc37282408450825b18",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1965,
+      "completion_tokens": 43,
+      "total_tokens": 2008
+    },
+    "latency_ms": 1564,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

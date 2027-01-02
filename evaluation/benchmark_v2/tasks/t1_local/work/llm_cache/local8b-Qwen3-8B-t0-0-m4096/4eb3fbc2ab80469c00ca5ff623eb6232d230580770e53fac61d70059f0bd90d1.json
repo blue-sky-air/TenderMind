@@ -1,0 +1,164 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "不可抗力处理",
+        "description": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0006"
+        ],
+        "source_text": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子文档归档",
+        "description": "合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0007"
+        ],
+        "source_text": "合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工期延误违约金",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0008"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0009"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0010"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0011"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0012"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件获取",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0013"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0014"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件获取重复",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 84,
+        "block_ids": [
+          "block_0084_0015"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "4c05549c-0aa2-4aa2-a23a-9f417ef3a4b9",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "1b0452b0c4b45bcbb392d2850a4bbf36b8bbdca0c7f3ebb5434cd1963eda5d88",
+    "output_hash": "f2f1296f089b920a08a26d11e6c2a5d2dd024c4050ff650fc010df1555f27d49",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2958,
+      "completion_tokens": 1361,
+      "total_tokens": 4319
+    },
+    "latency_ms": 36554,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

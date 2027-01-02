@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求中提及的货物或服务范围相关的证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "70b2e01f-b075-48dc-9826-ac1bdc61733e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "ecbfbbfe9e45cbecd07202c3a6ca128313cd53da26dea009cf8e79a6b27a1058",
+    "output_hash": "9a3a745144d5db11ffc6d880ffbcbec270d40bcdf3cba842be408479b83f45d7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2025,
+      "completion_tokens": 37,
+      "total_tokens": 2062
+    },
+    "latency_ms": 1408,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

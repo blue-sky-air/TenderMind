@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与禁止串通投标相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "93494f22-4bfa-486e-9d26-ece0d35189d8",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "0548972fbcce704d02eb9f61a7173b79988a473abb31d88c96150faa53026804",
+    "output_hash": "b8dcc1591ee78c2262fa972e41aad18ee62f5838fbca0409ae4e3892cbbd4624",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1983,
+      "completion_tokens": 32,
+      "total_tokens": 2015
+    },
+    "latency_ms": 1279,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

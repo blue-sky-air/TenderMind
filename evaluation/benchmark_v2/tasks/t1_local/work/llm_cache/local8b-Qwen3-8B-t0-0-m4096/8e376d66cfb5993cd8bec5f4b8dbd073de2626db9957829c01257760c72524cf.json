@@ -1,0 +1,46 @@
+{
+  "value": {
+    "document_id": "p001_neighbor",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_neighbor",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0038"
+        ],
+        "source_text": "星澜智算科技有限公司 · 关联企业资质材料（近名比对件） · 第 5 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "61ecef33-2744-4e19-98b2-dbb5e782e8f5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "880eedf89ade1fb16cdf88428dd4be424ad727467c7df1bb9149787f7576646e",
+    "output_hash": "dd64707c3012e7c9f25ccb4e348fa223ecfc273739301d60f9667ab4fe4e5838",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3627,
+      "completion_tokens": 178,
+      "total_tokens": 3805
+    },
+    "latency_ms": 5508,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

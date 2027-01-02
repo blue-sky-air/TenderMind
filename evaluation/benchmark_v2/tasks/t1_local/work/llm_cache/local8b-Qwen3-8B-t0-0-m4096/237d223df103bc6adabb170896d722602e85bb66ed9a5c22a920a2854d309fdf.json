@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与乙方建立项目工作台账、按月提交工作进展报告及配合阶段性检查验收相关的直接证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "bcf4f803-3ca1-413e-a7b5-757824a3288e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "3ae8631a8515d56ac2811510d6dba03431d72a2b61a9fd2886d150e0a1840896",
+    "output_hash": "87feff56e99000efdd684c050a471a2104b6a0485f82cecc68c581165827b387",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1926,
+      "completion_tokens": 46,
+      "total_tokens": 1972
+    },
+    "latency_ms": 1636,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

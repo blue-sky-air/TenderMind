@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确显示2025年度资产负债率为42%，符合要求中资产负债率不高于70%的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "资产负债率为42%",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "0ed4c459-a8fc-4b71-aa33-319c4443eddb",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "46643b2331c8454950cb77be6dc8f6c72073ab0569216c9e5e039681496b2a82",
+    "output_hash": "39d0e8a74c3935a601539b58a31a1bae2b232a27bd4a17641800dcd0ad12dfd2",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1966,
+      "completion_tokens": 126,
+      "total_tokens": 2092
+    },
+    "latency_ms": 3725,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

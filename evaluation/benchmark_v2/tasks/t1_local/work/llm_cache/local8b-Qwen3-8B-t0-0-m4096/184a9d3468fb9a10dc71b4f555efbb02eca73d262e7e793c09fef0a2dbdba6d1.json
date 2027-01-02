@@ -1,0 +1,269 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0007",
+          "block_0069_0015",
+          "block_0069_0016",
+          "block_0069_0034",
+          "block_0070_0006",
+          "block_0070_0008"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "增值税税额单独列示",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0008",
+          "block_0069_0013",
+          "block_0069_0035",
+          "block_0070_0011"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "付款条件",
+        "description": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0009",
+          "block_0069_0020",
+          "block_0070_0018"
+        ],
+        "source_text": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0012",
+          "block_0070_0016",
+          "block_0070_0017"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价包含全部费用",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0013",
+          "block_0070_0003",
+          "block_0070_0004"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "提交材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0014",
+          "block_0069_0035",
+          "block_0070_0011"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 69,
+        "block_ids": [
+          "block_0069_0036"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0002"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中小企业价格扣除",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0003"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人签订合同",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0007",
+          "block_0070_0015"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人不得转包",
+        "description": "中标人不得将本项目转包给他人。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0012"
+        ],
+        "source_text": "中标人不得将本项目转包给他人。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0015"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工期延误违约金",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0018"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "商业秘密保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0018",
+          "block_0070_0019",
+          "block_0070_0023"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目工作台账",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0020",
+          "block_0070_0022"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "甲方监督检查",
+        "description": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 70,
+        "block_ids": [
+          "block_0070_0019",
+          "block_0070_0021"
+        ],
+        "source_text": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "df11110d-e14f-4cd5-8a10-ab7a1e3ca17d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "b00f3b3587cf4bab22ab77472e8ad19b6e909ff8dfaccaf7413f8685e327e72b",
+    "output_hash": "101e5dd1f53921db9cd793c4b6867f8c1035aae80a5f2b953f62785671a1a405",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5111,
+      "completion_tokens": 2720,
+      "total_tokens": 7831
+    },
+    "latency_ms": 76499,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

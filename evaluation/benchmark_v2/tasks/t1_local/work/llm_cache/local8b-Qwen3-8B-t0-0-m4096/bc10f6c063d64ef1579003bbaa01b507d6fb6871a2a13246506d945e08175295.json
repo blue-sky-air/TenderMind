@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确提到公司已投保相应责任保险，保单号为BD-2026-3301-8842，保险金额5000万元，保单在有效期内，满足保险金额不低于3000万元且保单在有效期内的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0000",
+          "block_0003_0001",
+          "block_0003_0002"
+        ],
+        "source_text": "公司已投保相应责任保险，保单号为BD-2026-3301-8842，保险金额5000万元，保单在有效期内。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "3f02f11c-f158-4a02-8e77-003041d0bc13",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "8a7e81a091f00cdff87d507ec7ed2421c3f2058f363e5ad82bfb60aae7189c05",
+    "output_hash": "121adbfcb5f9f7e10c3fa99653b1a49928377bd3d76b4dea01cfcf77ba127e4d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1953,
+      "completion_tokens": 197,
+      "total_tokens": 2150
+    },
+    "latency_ms": 5572,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

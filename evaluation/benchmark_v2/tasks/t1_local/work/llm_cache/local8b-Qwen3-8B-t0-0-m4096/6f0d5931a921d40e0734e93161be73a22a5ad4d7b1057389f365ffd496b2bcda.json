@@ -1,0 +1,66 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "不得打听评审情况",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0005"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "提交材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0009"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0010"
+        ],
+        "source_text": "投标保证金应当从投标人基",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "7dd37688-d5bc-4a89-987e-fa8cfcd74275",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "37dafb062947951bf80e5b2c2979a452aa30f4ff55b061f261358b6f200e19da",
+    "output_hash": "880d695f71c2c62f797c2da5f6e446b0abd83ac9113ae6c4a53fe9e3c12cb300",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2506,
+      "completion_tokens": 381,
+      "total_tokens": 2887
+    },
+    "latency_ms": 10488,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

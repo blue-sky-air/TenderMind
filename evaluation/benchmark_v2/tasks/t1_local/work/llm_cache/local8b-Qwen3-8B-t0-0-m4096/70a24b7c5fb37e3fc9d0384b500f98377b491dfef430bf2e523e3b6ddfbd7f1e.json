@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中提及的标书费相关内容未在候选证据块中找到对应信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "5ed34a00-e014-41b2-bd64-b8e3496fbb99",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "325a02527a464ef4d66aee3ae935d3afd687342a1179ef212502517c4e2bb027",
+    "output_hash": "b9dff6c2551a18429e811c59696786fcb98faaee8b5dcbdee0463c90655e86d2",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1908,
+      "completion_tokens": 40,
+      "total_tokens": 1948
+    },
+    "latency_ms": 1446,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

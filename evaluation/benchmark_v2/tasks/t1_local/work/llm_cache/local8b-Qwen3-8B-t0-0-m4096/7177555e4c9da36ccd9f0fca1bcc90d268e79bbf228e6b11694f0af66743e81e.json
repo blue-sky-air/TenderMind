@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与小微企业价格扣除相关的有效证据，材料中未提及企业是否为小微企业或是否符合价格扣除条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "eee2460b-d425-4055-84fd-f0e34cacd50b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "02beda5b68bc82077faf8afc4a02f3cc8ab0ab42b998b932b5b60a0acc6a8c69",
+    "output_hash": "cfe1a6cacb0f3b9600cecd468bd37eefe427190b3ff1bb628d5e09972ed6b9e1",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1956,
+      "completion_tokens": 47,
+      "total_tokens": 2003
+    },
+    "latency_ms": 1657,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

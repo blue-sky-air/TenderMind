@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'单节点支持8000并发会话'，满足要求中'单节点并发会话不低于5000'的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0001",
+          "block_0002_0002",
+          "block_0002_0003"
+        ],
+        "source_text": "并发会话处理能力\n所投产品并发会话处理能力方面的指标为：单节点支持8000并发会话。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0034",
+          "block_0002_0035"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 2 页\n检测项 指标值\n并发会话处理能力 单节点支持8000并发会话",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "23f367e2-3cb2-40e2-8363-cf0ea3748d9c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "70cd7338ba3f13164e65634ae044e98ef8e49b79ce34e3f9add6985356494a80",
+    "output_hash": "5befa7531d8fe15ce95927de9179cbd833aa153430f246d98bc2fc2b7d01184b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1939,
+      "completion_tokens": 260,
+      "total_tokens": 2199
+    },
+    "latency_ms": 7208,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

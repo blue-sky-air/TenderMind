@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与合同交付成果要求直接相关的证据块，无法确认是否满足要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "a4e6cf0d-823f-4bcd-b589-e139dfb94da7",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "c065521125c7082ed5d81c889adcb0669c282fbe13dcd7dbafa4ed662e2c7fe0",
+    "output_hash": "778c673cf562d75fd900b0c8ae8b700f3472b729725abadddb12fc68fd293dee",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2021,
+      "completion_tokens": 40,
+      "total_tokens": 2061
+    },
+    "latency_ms": 1491,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

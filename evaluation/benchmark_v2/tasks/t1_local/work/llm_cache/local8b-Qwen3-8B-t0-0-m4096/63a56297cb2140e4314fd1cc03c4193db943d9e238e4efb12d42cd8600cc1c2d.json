@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确提到'近三年内未发生重大质量事故与安全生产事故'，与要求一致。",
+    "evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0002",
+          "block_0002_0003",
+          "block_0002_0004"
+        ],
+        "source_text": "公司声明并承诺：近三年内未发生重大质量事故与安全生产事故。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "5de7ce74-7bbf-43f1-9913-e0b397f2121a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "18cb8feb0bad9f6a4699af548539664d13c5c2b0ed2910640b3da7bb35228556",
+    "output_hash": "5cd97180703d99b9fbec500c3fdce3e916e50e4e47c230d014c458f5e2868f00",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1923,
+      "completion_tokens": 129,
+      "total_tokens": 2052
+    },
+    "latency_ms": 3796,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

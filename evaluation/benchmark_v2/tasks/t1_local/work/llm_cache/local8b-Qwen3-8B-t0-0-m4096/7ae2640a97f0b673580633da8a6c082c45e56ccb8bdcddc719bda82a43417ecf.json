@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与政府采购促进中小企业发展政策相关的具体证据材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "76579e91-bff8-4f05-9dab-c44cd23ad080",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e318c9fed5fad7d9341aec82a7048716c54a2397734dd7ccb98f28debd6bad3b",
+    "output_hash": "f86f42c9520894f6c77ba90f51d15e65fdf4de0b15e11f1e04fdaed52ee79834",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1928,
+      "completion_tokens": 35,
+      "total_tokens": 1963
+    },
+    "latency_ms": 1349,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

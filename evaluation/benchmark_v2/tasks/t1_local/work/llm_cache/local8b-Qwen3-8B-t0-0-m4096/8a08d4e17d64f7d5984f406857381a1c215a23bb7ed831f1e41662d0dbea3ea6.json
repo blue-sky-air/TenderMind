@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与合同签订时限相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "6a82b8a6-380f-4661-a37d-111721c8dfc0",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "63971a335b555823284267e8155f272c1244d0e970cb532dd6b2a7cb452fab6b",
+    "output_hash": "ad87a71d2e3efbd24a8661a2fb06f3a4a44e4164bc28807c417078f75cc2006d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2006,
+      "completion_tokens": 31,
+      "total_tokens": 2037
+    },
+    "latency_ms": 1248,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

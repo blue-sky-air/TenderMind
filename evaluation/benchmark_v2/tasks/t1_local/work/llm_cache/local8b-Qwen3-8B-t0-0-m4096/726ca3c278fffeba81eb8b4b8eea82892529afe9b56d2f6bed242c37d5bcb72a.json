@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提供了CMMI3级认证证书的复印件，并明确标注了证书编号、发证机构、有效期至2028-01-30，满足提供证书复印件并核验有效期的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0002",
+          "block_0012_0003",
+          "block_0012_0004"
+        ],
+        "source_text": "CMMI3级认证\n持证单位为星澜智算科技有限公司，所持CMMI3级认证证书编号为CMMI-2023-6641，由ISACA授权\n评估机构颁发，覆盖范围为软件研发能力成熟度三级，有效期至2028-01-30。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "dad84811-c919-4b80-9ab8-f4ab91c8cba3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "452914fa4bcd03754c27b066751ee9dac31fe594ccb530d3a66f093a655b1034",
+    "output_hash": "0528d72f224783b06be0c8c86266c6fd5c17e282972992768b005d4b92e66b4f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1958,
+      "completion_tokens": 216,
+      "total_tokens": 2174
+    },
+    "latency_ms": 6070,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

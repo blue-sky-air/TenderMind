@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与'合同履行中'直接相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "ef8cdf1c-04e8-4a01-abfc-757c6330c110",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e226ccf3b3548ba2244e9279479ebe51277bf2cabd6739e20587a8b9dd035523",
+    "output_hash": "5ed0592842be5b53b799e7e2358c3ebd7f9e491173eddd9cb6aa88d1424fd646",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1762,
+      "completion_tokens": 35,
+      "total_tokens": 1797
+    },
+    "latency_ms": 1302,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

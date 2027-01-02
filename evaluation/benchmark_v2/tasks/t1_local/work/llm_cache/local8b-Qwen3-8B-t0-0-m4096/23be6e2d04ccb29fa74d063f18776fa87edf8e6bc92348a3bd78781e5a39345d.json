@@ -1,0 +1,80 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "报价含税价处理",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0027"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密时长",
+        "description": "投标文件解密时长不足的视为放弃投标。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0028"
+        ],
+        "source_text": "投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0029"
+        ],
+        "source_text": "超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0030"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "f3d5558f-c55a-4ec1-8fac-bc62b67538de",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "1c800bfb5e2b15b3be3ca130c659594984a613fbc042c2d41184d791a03f1543",
+    "output_hash": "8b58335f61a2ff34a501dd8776eec0d21404ee5da26300980a07cbbb61eba156",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2621,
+      "completion_tokens": 536,
+      "total_tokens": 3157
+    },
+    "latency_ms": 15033,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

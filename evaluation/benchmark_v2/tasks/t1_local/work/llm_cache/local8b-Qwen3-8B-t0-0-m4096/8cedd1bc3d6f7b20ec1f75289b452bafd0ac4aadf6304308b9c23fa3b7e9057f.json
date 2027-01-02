@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及与投标文件解密时长相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "4abfba14-0988-4853-b10d-e1bfed02046f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a8efe8d012c346a1a1a331c23d624cf37030c198d78a619c1a74d56f692d64b8",
+    "output_hash": "3f723998cd8b2d1cc82da7d9adc20f72214189b49bbbd18233fce6d0efc0d208",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1875,
+      "completion_tokens": 38,
+      "total_tokens": 1913
+    },
+    "latency_ms": 1401,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

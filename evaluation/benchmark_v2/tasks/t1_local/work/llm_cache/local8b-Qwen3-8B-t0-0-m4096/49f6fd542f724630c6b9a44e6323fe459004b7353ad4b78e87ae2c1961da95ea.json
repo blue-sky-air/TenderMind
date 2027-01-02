@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未找到任何关于合同变更金额限制的明确说明，无法满足要求中关于变更金额不得超过原合同金额的百分之十的条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "39ddef1c-74fa-4ae6-b690-1a7448b925fd",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6abbfc30cee87d07528f2bbbddfeb209ad887ae71884dfbecfebf6795cf8d6d3",
+    "output_hash": "e711623e94e7ecfd4a8a93f4538e8702c948bb85cc470d1a4377b815a7eed609",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1943,
+      "completion_tokens": 55,
+      "total_tokens": 1998
+    },
+    "latency_ms": 1878,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

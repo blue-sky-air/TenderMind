@@ -1,0 +1,329 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "禁止转包与分包限制",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 27,
+        "block_ids": [
+          "block_0027_0036"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 27,
+        "block_ids": [
+          "block_0027_0037"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价的说明",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0001",
+          "block_0028_0005",
+          "block_0028_0006",
+          "block_0028_0019",
+          "block_0028_0023"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0005",
+          "block_0028_0006"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0024",
+          "block_0028_0026"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标与不正当手段",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0013",
+          "block_0028_0027"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审期间禁止打听评审情况",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0025",
+          "block_0028_0028"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人业绩评分",
+        "description": "投标人近三年同类业绩数量，每增加1个得2分，最高10分。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 29,
+        "block_ids": [
+          "block_0029_0001"
+        ],
+        "source_text": "投标人近三年同类业绩数量，每增加1个得2分，最高10分。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "技术方案评分",
+        "description": "技术方案评分：方案完整性、先进性与可实施性。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0030"
+        ],
+        "source_text": "技术方案 30 方案完整性、先进性与可实施性",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目团队评分",
+        "description": "项目团队评分：人员配置、职称与同类项目经验。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0030"
+        ],
+        "source_text": "项目团队 20 人员配置、职称与同类项目经验",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "财务状况评分",
+        "description": "财务状况评分：最近一期审计报告营业收入与资产负债率。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0030"
+        ],
+        "source_text": "财务状况 10 最近一期审计报告营业收入与资产\n负债率",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "服务能力评分",
+        "description": "服务能力评分：服务网点、响应时间与售后体系。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0030"
+        ],
+        "source_text": "服务能力 15 服务网点、响应时间与售后体系",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价评分",
+        "description": "投标报价评分：以满足要求的最低价为基准计算得分。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0030"
+        ],
+        "source_text": "投标报价 15 以满足要求的最低价为基准计算得\n分",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "增值税税额要求",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0021"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人签订合同时间",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 29,
+        "block_ids": [
+          "block_0029_0002"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价包含全部费用",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 29,
+        "block_ids": [
+          "block_0029_0003"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0012",
+          "block_0028_0015",
+          "block_0029_0005"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人信用核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0016"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更金额限制",
+        "description": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 28,
+        "block_ids": [
+          "block_0028_0017",
+          "block_0028_0022"
+        ],
+        "source_text": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件免费获取",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 29,
+        "block_ids": [
+          "block_0029_0009"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 29,
+        "block_ids": [
+          "block_0029_0006"
+        ],
+        "source_text": "本项目评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "306fd96b-00f7-4923-ad76-5db6d1880692",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "b9f48cec0017818e184e9096b43067973e5ce938192b5e8e43c28f4f75845a32",
+    "output_hash": "9f67fbdfb7d7168d4518bb75f030f1642c530a1e22fd2e19ed1666fe2237dfbf",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5146,
+      "completion_tokens": 2950,
+      "total_tokens": 8096
+    },
+    "latency_ms": 84790,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

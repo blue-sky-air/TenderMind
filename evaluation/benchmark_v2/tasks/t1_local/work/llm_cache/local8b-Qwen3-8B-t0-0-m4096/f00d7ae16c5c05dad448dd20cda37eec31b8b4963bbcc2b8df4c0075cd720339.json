@@ -1,0 +1,327 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "职业健康安全管理体系认证",
+        "description": "投标人须持有有效的职业健康安全管理体系认证证书，且证书在投标截止日仍处于有效期内。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0002"
+        ],
+        "source_text": "投标人须持有有效的职业健康安全管理体系认证证书，且证书在投标截止日仍处于有效期内。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "安全生产标准化三级证书",
+        "description": "投标人须持有有效的安全生产标准化三级证书，且证书在投标截止日仍处于有效期内。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0003"
+        ],
+        "source_text": "投标人须持有有效的安全生产标准化三级证书，且证书在投标截止日仍处于有效期内。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0004"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "签订合同时间",
+        "description": "中标人应在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0005"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0006",
+          "block_0012_0007"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0008"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价包含全部费用",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0009",
+          "block_0012_0012"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止转包",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0013",
+          "block_0012_0026"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "增值税税额单独列示",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0014",
+          "block_0013_0008"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用记录核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0015",
+          "block_0012_0023",
+          "block_0013_0024"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用中国网站记录",
+        "description": "投标人在信用中国网站不得有失信被执行人记录，近三年无重大税收违法记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0003"
+        ],
+        "source_text": "投标人在信用中国网站不得有失信被执行人记录，近三年无重大税收违法记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "纳税信用等级",
+        "description": "投标人纳税信用等级须为A级，投标截止日前一个年度无欠税记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0004"
+        ],
+        "source_text": "投标人纳税信用等级须为A级，投标截止日前一个年度无欠税记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行检查",
+        "description": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0005"
+        ],
+        "source_text": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工期延误违约金",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0006"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价包含全部费用",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0009",
+          "block_0013_0012"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件售价",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0010",
+          "block_0013_0015",
+          "block_0013_0016"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "小微企业价格扣除",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0015"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0020"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0022"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "银行资信证明",
+        "description": "投标人须提供银行资信证明，综合授信额度不低于16000万元且证明在有效期内。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0002"
+        ],
+        "source_text": "投标人须提供银行资信证明，综合授信额度不低于16000万元且证明在有效期内。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密时长",
+        "description": "投标文件解密时长不足的视为放弃投标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0011"
+        ],
+        "source_text": "投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "d40e422e-8274-4549-a7ec-6f1ff8d3eac3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "9d3629920da9638fca3d394438ded578e8b10e6e4c0d6b16dbf062678f0e2125",
+    "output_hash": "b374842d9ca301f3af1424d7b23d446bdc66e8d323352e8e227e7055a77e2d08",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5123,
+      "completion_tokens": 3116,
+      "total_tokens": 8239
+    },
+    "latency_ms": 89730,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

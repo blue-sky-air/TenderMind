@@ -1,0 +1,88 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001"
+        ],
+        "source_text": "星澜智算科技有限公司 · 财务审计报告汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": 2025,
+        "report_no": null,
+        "auditor": "天健会计师事务所（特殊普通合伙）",
+        "opinion": null,
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0002",
+              "block_0001_0003"
+            ],
+            "source_text": "经审计，星澜智算科技有限公司2025年度营业收入为28600万元，净利润为2410万元，资产负债率为42%，审计机构为天健会计师事务所（特殊普通合伙）。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "fiscal_year": 2024,
+        "report_no": null,
+        "auditor": "天健会计师事务所（特殊普通合伙）",
+        "opinion": null,
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0003",
+              "block_0002_0004"
+            ],
+            "source_text": "经审计，星澜智算科技有限公司2024年度营业收入为25400万元，净利润为1980万元，资产负债率为45%，审计机构为天健会计师事务所（特殊普通合伙）。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "e5389854-7c0b-4c54-8c50-e62537e77297",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "18b40ed61db89d249d3d429fdf4cb7448230598444e20e485911f4880edd2a72",
+    "output_hash": "76eea182295cc0894799e6b873fc837746b9cddffdf8c4edbc2ec560b58cecb0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3690,
+      "completion_tokens": 559,
+      "total_tokens": 4249
+    },
+    "latency_ms": 15574,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

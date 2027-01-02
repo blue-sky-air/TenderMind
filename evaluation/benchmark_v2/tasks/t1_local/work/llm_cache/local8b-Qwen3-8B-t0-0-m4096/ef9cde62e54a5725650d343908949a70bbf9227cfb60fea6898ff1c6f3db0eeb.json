@@ -1,0 +1,62 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'公司在三十余个城市设有服务网点'，满足'不少于3个城市'的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 6,
+        "block_ids": [
+          "block_0006_0015",
+          "block_0006_0016",
+          "block_0006_0017"
+        ],
+        "source_text": "公司在三十余个城市设有服务网点，可为客户就近提供现场技术支持与售后服务。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_neighbor",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0023",
+          "block_0005_0024",
+          "block_0005_0025"
+        ],
+        "source_text": "公司在三十余个城市设有服务网点，可为客户就近提供现场技术支持与售后服务。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0000",
+          "block_0007_0001",
+          "block_0007_0002"
+        ],
+        "source_text": "公司在杭州、宁波、温州、嘉兴等4个城市设有常驻服务网点，可保障2小时内到达现场。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "212bc7a7-b612-4672-9326-04f6a2649000",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "89e111842af43fd727a6f9b487d27231e1446bfd70657edb234ccf8d56eb9ee7",
+    "output_hash": "2ae769ae8715b3e44e593b2d47da6f2eff32fc32a7b7298bc5bb763b885d993b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1872,
+      "completion_tokens": 310,
+      "total_tokens": 2182
+    },
+    "latency_ms": 8469,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

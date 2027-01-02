@@ -1,0 +1,37 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提到公司拥有知识产权证书，并且明确说明证书覆盖范围以证书载明的业务领域为准，符合知识产权归属要求。",
+    "evidence": [
+      {
+        "document_id": "p001_ip",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001"
+        ],
+        "source_text": "星澜智算科技有限公司 · 知识产权证书汇编\n一种多云资源统一调度方法",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "0df09e9e-90e8-44b4-89c8-85bc245bcb9e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "123f28d3d3aa6a1968f21937b73f56b47c633c72d1de51d24fccffd8dc315b2c",
+    "output_hash": "ebf8705c5ff6e4ae05382d9c5304c1effd35debac8f6fa9d33cdc448435b2c54",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1874,
+      "completion_tokens": 130,
+      "total_tokens": 2004
+    },
+    "latency_ms": 3791,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

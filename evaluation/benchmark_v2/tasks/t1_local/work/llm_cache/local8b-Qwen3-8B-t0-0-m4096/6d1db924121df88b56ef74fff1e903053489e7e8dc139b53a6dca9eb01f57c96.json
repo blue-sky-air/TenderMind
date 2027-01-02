@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中提及的评审委员会组成信息在提供的候选证据中未找到相关材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "866eacc0-c091-47c7-968b-cc1117c78785",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "90bf39f8db6a05083fd2529bd63ef3f3bd63076f2c7ccc40f3081a3dc43e8c02",
+    "output_hash": "8f547958d289cb3929daf78ffb57c2b39008441de8214738d10fc9a23fba338a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2016,
+      "completion_tokens": 40,
+      "total_tokens": 2056
+    },
+    "latency_ms": 1489,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": "JX-2022-3307",
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0002"
+        ],
+        "source_text": "持证单位为星澜智算科技有限公司，所持信息系统集成三级资质证书编号为JX-2022-3307，由中国电",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "信息系统集成三级资质",
+        "standard": null,
+        "certificate_no": "JX-2022-3307",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "中国电",
+        "scope": "信息系统集成三级",
+        "valid_from": null,
+        "valid_until": "2026-03-15",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 10,
+            "block_ids": [
+              "block_0010_0002"
+            ],
+            "source_text": "持证单位为星澜智算科技有限公司，所持信息系统集成三级资质证书编号为JX-2022-3307，由中国电",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "b30de5cf-7683-4243-be5e-5a27c83e29e3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "5fc4f0d65b3216b12d2d574ee3c3acd54ab4226fe8613928878e61eb761c4b10",
+    "output_hash": "13acd12e6c46741300f476cb47382a1350a8042ffdf25e9730ce63fc08d5cd68",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3792,
+      "completion_tokens": 362,
+      "total_tokens": 4154
+    },
+    "latency_ms": 10407,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中明确提到'管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏'，表明投标人保证所提交材料的真实性。",
+    "evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0004",
+          "block_0001_0005",
+          "block_0001_0006"
+        ],
+        "source_text": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。管理层对财务报告的编\n制负责，保证财务报表真实、完整，不存在重大遗漏。期后事项检查至审计报告日，未发现对财务报表产\n生重大影响的期后事项。公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。报告",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_finance",
+        "page_number": 9,
+        "block_ids": [
+          "block_0009_0013",
+          "block_0009_0014",
+          "block_0009_0015"
+        ],
+        "source_text": "公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。管理层对财务报告的编制\n负责，保证财务报表真实、完整，不存在重大遗漏。期后事项检查至审计报告日，未发现对财务报表产生\n重大影响的期后事项。公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。期后事",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_bank",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0018",
+          "block_0004_0019",
+          "block_0004_0020"
+        ],
+        "source_text": "公司应收账款主要来自政府与国有企事业单位客户，历史回款情况良好。管理层对财务报告的编制负\n责，保证财务报表真实、完整，不存在重大遗漏。期后事项检查至审计报告日，未发现对财务报表产生重\n大影响的期后事项。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "5d616cb7-e2e4-436b-afa2-7624b36b9fdf",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "be1f68f5e93f0c75ff1326e811ed1c94e649972639bf2ed91c7b4901451cab0c",
+    "output_hash": "ade04deb661f29002d514115665b5ff4eb32cd9e724e5e8040508ce54b321c6b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1956,
+      "completion_tokens": 500,
+      "total_tokens": 2456
+    },
+    "latency_ms": 13500,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

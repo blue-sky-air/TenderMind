@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与知识产权归属相关的直接证据，材料中未提及合同成果的知识产权归属情况。",
+    "evidence": []
+  },
+  "run": {
+    "id": "76583d6f-0b9a-4cbf-a8e4-2d709e126897",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "1cde7794a453c40987c207df78d434f2d2aaafcb4ab8185353dc5b7b28b9ee21",
+    "output_hash": "0c7a411f69903c6d5369f2368795a541a8bd17f43ff3407cb6b6bcffef1bedc9",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1869,
+      "completion_tokens": 42,
+      "total_tokens": 1911
+    },
+    "latency_ms": 1497,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

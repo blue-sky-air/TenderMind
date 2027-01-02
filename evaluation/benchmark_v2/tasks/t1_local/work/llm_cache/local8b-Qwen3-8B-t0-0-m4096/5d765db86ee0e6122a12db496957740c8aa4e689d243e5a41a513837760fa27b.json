@@ -1,0 +1,70 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0002"
+        ],
+        "source_text": "省交通厅路网监测平台集成合同",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [
+      {
+        "project_name": "省交通厅路网监测平台集成合同",
+        "contract_no": null,
+        "supplier_name": "星澜智算科技有限公司",
+        "supplier_credit_code": null,
+        "buyer": "浙江省交通运输厅",
+        "signed_date": "2024-06-11",
+        "acceptance_date": null,
+        "amount_cny": 46000000.0,
+        "service_summary": "路网监测平台集成与数据治理",
+        "evidence": [
+          {
+            "document_id": "p001_contracts",
+            "page_number": 7,
+            "block_ids": [
+              "block_0007_0003"
+            ],
+            "source_text": "星澜智算科技有限公司与浙江省交通运输厅签订省交通厅路网监测平台集成合同，合同金额为4600万元，签订日期为2024-06-11，合同范围为路网监测平台集成与数据治理。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "6b98a1e3-f003-48b2-a548-443d2c573ed5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "1aed1f6d931b657ea316364f42df575c5217aeede6652184bd1e7afc816c30eb",
+    "output_hash": "cc7b7642fd01f3479d15f8df627fedaa1c622d6e2fe206548830ba29319a7fdb",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3762,
+      "completion_tokens": 382,
+      "total_tokens": 4144
+    },
+    "latency_ms": 10939,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

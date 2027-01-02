@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及合同变更金额不得超过原合同金额的百分之十的相关内容，无法满足要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "c275a41b-c090-49ca-8f59-69f28d655318",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "b6fdb5df9fac5a35392f95944e5f953937d5ad910d87039d4863ca0ef33d5e18",
+    "output_hash": "4bfc5ab7979581b1994dcfba7437d499d00e1f78a2322f520f6a742f27f14bc2",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1951,
+      "completion_tokens": 45,
+      "total_tokens": 1996
+    },
+    "latency_ms": 1604,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

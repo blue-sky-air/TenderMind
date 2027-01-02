@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到关于项目负责人变更的明确证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "19796cf8-94c6-4586-8fdb-735092eeeaed",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "951d9b0e6032e904c47fbee1a42f467377685f492eaab09ca9a09e46104aa263",
+    "output_hash": "623e269dd3a63ba0501a90b9a728cb0bedbcccbbc839a2ab21bc68127be724b9",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1961,
+      "completion_tokens": 32,
+      "total_tokens": 1993
+    },
+    "latency_ms": 1269,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

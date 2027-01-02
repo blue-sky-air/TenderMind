@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确显示信息系统集成三级资质证书编号为JX-2022-3307，有效期至2026-03-15，且持证单位为星澜智算科技有限公司，符合要求中关于资质证书有效性的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0001",
+          "block_0010_0002",
+          "block_0010_0003"
+        ],
+        "source_text": "信息系统集成三级资质\n持证单位为星澜智算科技有限公司，所持信息系统集成三级资质证书编号为JX-2022-3307，由中国电\n子信息行业联合会颁发，覆盖范围为信息系统集成三级，有效期至2026-03-15。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0031",
+          "block_0010_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 10 页\n项目 内容\n证书名称 信息系统集成三级资质\n证书编号 JX-2022-3307\n发证机构 中国电子信息行业联合会\n有效期至 2026-03-15\n覆盖范围 信息系统集成三级",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "a2411a03-2f95-4736-8a6e-89642571358b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "81cfde2323a68de1f217a7ad5282bec0244b62d30623c3238fa4d9e9f5bdd3a1",
+    "output_hash": "31c54c7cd26b894f889419d5e32c82e301ac89a62512035e68c7a79e512cd470",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1977,
+      "completion_tokens": 359,
+      "total_tokens": 2336
+    },
+    "latency_ms": 9809,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

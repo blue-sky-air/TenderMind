@@ -1,0 +1,239 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标文件解密时长",
+        "description": "投标文件解密时长不足的视为放弃投标。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0031",
+          "block_0014_0008",
+          "block_0014_0011"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价含税价",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0031",
+          "block_0014_0008",
+          "block_0014_0011"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "小微企业价格扣除",
+        "description": "符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0031",
+          "block_0014_0008",
+          "block_0014_0011"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0031",
+          "block_0014_0008",
+          "block_0014_0011"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0035",
+          "block_0014_0005"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。投标报价应当包含完成本项目所需全部费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "标书费",
+        "description": "本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0035",
+          "block_0014_0005"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。投标报价应当包含完成本项目所需全部费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价包含全部费用",
+        "description": "投标报价应当包含完成本项目所需全部费用。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0035",
+          "block_0014_0005"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。投标报价应当包含完成本项目所需全部费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "员工社保缴纳",
+        "description": "投标人须为全部在册员工正常缴纳社会保险，近12个月无断缴记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0003"
+        ],
+        "source_text": "投标人须为全部在册员工正常缴纳社会保险，近12个月无断缴记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "重大质量与安全事故",
+        "description": "投标人近三年内不得发生重大质量事故与安全生产事故。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0004"
+        ],
+        "source_text": "投标人近三年内不得发生重大质量事故与安全生产事故。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "串通投标与不正当手段",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0006",
+          "block_0014_0007"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审期间行为限制",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0008",
+          "block_0014_0009",
+          "block_0014_0012",
+          "block_0014_0014",
+          "block_0014_0015"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "联合体投标限制",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0009",
+          "block_0014_0012",
+          "block_0014_0015"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0012",
+          "block_0014_0013"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0014"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "847eb145-5f1e-4065-bdfe-a5ec7b97ed5f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "db3d0b8966a52a6e596de21a5234d6b54425d9ccff69e763dd18985522c60dc7",
+    "output_hash": "782b6db944993f0c3f3efecd9819522711adf4456c2c2648bc8c20149878834f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3663,
+      "completion_tokens": 2533,
+      "total_tokens": 6196
+    },
+    "latency_ms": 68489,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

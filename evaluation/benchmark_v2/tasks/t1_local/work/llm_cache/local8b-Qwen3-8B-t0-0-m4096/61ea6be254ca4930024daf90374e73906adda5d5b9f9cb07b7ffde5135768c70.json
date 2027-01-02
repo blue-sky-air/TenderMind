@@ -1,0 +1,61 @@
+{
+  "value": {
+    "status": "partially_matched",
+    "reasoning": "候选证据中包含验收报告和合同信息，但未明确显示合同与验收文件相互对应的具体关联，且未提供完整的合同及验收报告内容。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001",
+          "block_0001_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编\n业绩合同与验收报告汇编\n本汇编收录公司近三年承接的同类项目合同与验收报告，以下逐项列示合同关键信息与验收结论。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0033",
+          "block_0003_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 3 页\n项目 内容\n验收日期 2026-02-20\n验收结论 合格\n报告编号 YS-2026-0117",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "业绩合同与验收报告汇编\n本汇编收录公司近三年承接的同类项目合同与验收报告，以下逐项列示合同关键信息与验收结论。\n合同约定质量保证期为3年，保修范围覆盖全部交付内容。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "8012a185-8344-4e62-8938-04c79850b792",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5c1a63278ec12762e15491fb0cb30f6208438ccb37e6f8c57ffc11a3fd1469ea",
+    "output_hash": "2ceb1a273b09712d6339da9b624c274f30a38e9565ced2dffdf73a95fb5ff5f3",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1772,
+      "completion_tokens": 417,
+      "total_tokens": 2189
+    },
+    "latency_ms": 11257,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

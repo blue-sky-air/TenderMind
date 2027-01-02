@@ -1,0 +1,90 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0033"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 13 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [
+      {
+        "project_name": "云州市医疗健康数据平台建设",
+        "contract_no": null,
+        "supplier_name": "星澜智算科技有限公司",
+        "supplier_credit_code": null,
+        "buyer": "云州市卫生健康委员会",
+        "signed_date": "2021-04-08",
+        "acceptance_date": "2022-03-25",
+        "amount_cny": 18000000.0,
+        "service_summary": "医疗健康数据平台一期建设",
+        "evidence": [
+          {
+            "document_id": "p001_contracts",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0022"
+            ],
+            "source_text": "项目 内容\n合同对方 云州市卫生健康委员会\n合同金额 1800万元\n签订日期 2021-04-08\n合同范围 医疗健康数据平台一期建设",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_contracts",
+            "page_number": 13,
+            "block_ids": [
+              "block_0013_0002"
+            ],
+            "source_text": "云州市医疗健康数据平台建设合同已于2022-03-25通过云州市卫生健康委员会组织的验收，验收结",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_contracts",
+            "page_number": 13,
+            "block_ids": [
+              "block_0013_0003"
+            ],
+            "source_text": "论为合格，验收报告编号为YS-2022-0456。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "067afe39-a957-4ef3-b48e-deb4c52fb3c0",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "786c32ad9a1e167fea1221699087ff40213885da3f6c4ce18f0e13d24c813f0d",
+    "output_hash": "752f77b061c9bfbab8e5d95d80a048b9b796846e3285c097859f6a2c44e8b610",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3763,
+      "completion_tokens": 532,
+      "total_tokens": 4295
+    },
+    "latency_ms": 14882,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

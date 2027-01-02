@@ -1,0 +1,56 @@
+{
+  "value": {
+    "document_id": "p001_personnel",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [
+      {
+        "person_name": "王雪晴",
+        "role": null,
+        "certificate_name": "高级工程师职称证书",
+        "certificate_no": "GJZ-2021-55231",
+        "issuer": "浙江省人力资源和社会保障厅",
+        "issue_date": null,
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0031"
+            ],
+            "source_text": "项目 内容\n姓名 王雪晴\n证书名称 高级工程师职称证书\n证书编号 GJZ-2021-55231\n发证机构 浙江省人力资源和社会保障厅\n有效期至 2026-01-15",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "e30e6312-a435-4416-8b5d-d0dab073dc73",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "9d099e6f6c7c4691a4d4f3aa2bf12f21609c4e25f9b1bbb4884ac92868928cf7",
+    "output_hash": "c5fa315707dab73f1b838632615f85762e33055e356c5c4e14eeb8f287771695",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3681,
+      "completion_tokens": 293,
+      "total_tokens": 3974
+    },
+    "latency_ms": 8534,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

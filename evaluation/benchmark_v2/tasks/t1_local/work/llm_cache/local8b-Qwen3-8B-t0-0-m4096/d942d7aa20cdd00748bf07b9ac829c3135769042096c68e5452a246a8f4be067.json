@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块显示星澜智算科技有限公司持有有效的环境管理体系认证证书，证书编号为ZJ-2023-EMS-0771，有效期至2027-05-20，符合要求中关于证书有效性的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0004",
+          "block_0004_0005",
+          "block_0004_0006"
+        ],
+        "source_text": "环境管理体系认证\n持证单位为星澜智算科技有限公司，所持环境管理体系认证证书编号为ZJ-2023-EMS-0771，由方圆\n标志认证集团有限公司颁发，覆盖范围为同质量管理体系覆盖范围，有效期至2027-05-20。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "8d351377-38ed-437a-bb39-e9951bff8c65",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2a6a984dc6ee348c1c4a931b6e5f6165021998ed60d8b35a5423692bbca072c6",
+    "output_hash": "8f2494585095232f939008d1a8389681118b6a353196b5b9a3a87911471e3a8e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1898,
+      "completion_tokens": 219,
+      "total_tokens": 2117
+    },
+    "latency_ms": 6110,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

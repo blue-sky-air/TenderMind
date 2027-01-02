@@ -1,0 +1,97 @@
+{
+  "value": {
+    "status": "partially_matched",
+    "reasoning": "候选证据块中提供了项目经理的PMP证书和高级工程师职称证书，但未明确提及同类项目经验，且未提供与采购人相关的业绩信息。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001",
+          "block_0001_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编\n李峻峰 · 项目经理\n项目经理由李峻峰担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-3398120，由美",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0030",
+          "block_0004_0031"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编 · 第 4 页\n项目 内容\n姓名 王雪晴\n证书名称 高级工程师职称证书\n证书编号 GJZ-2021-55231\n发证机构 浙江省人力资源和社会保障厅\n有效期至 2026-01-15",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0001",
+          "block_0010_0002",
+          "block_0010_0003"
+        ],
+        "source_text": "记录连续，劳动关系稳定。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。\n陈嘉树 · 项目经理\n项目经理由陈嘉树担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-2210563，由美",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0003",
+          "block_0004_0004",
+          "block_0004_0005"
+        ],
+        "source_text": "王雪晴 · 技术负责人\n技术负责人由王雪晴担任，其持有高级工程师职称证书证书，证书编号为GJZ-2021-55231，由浙江\n省人力资源和社会保障厅颁发，有效期至2026-01-15。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "李峻峰 · 项目经理\n项目经理由李峻峰担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-3398120，由美\n国项目管理协会颁发，有效期至2027-09-30。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0002",
+          "block_0010_0003",
+          "block_0010_0004"
+        ],
+        "source_text": "陈嘉树 · 项目经理\n项目经理由陈嘉树担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-2210563，由美\n国项目管理协会颁发，有效期至2025-12-31。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "90d6d6aa-d64a-483a-ac44-4d19e488f56d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "db8fd1ce1728f7ed2014a5257254570f66811ed12eab60ada6f2f3954b403641",
+    "output_hash": "7e8e3d9d46d95a7422f7f9b39a38c63b0755884283d37d2427f8743ec8d30a4c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1937,
+      "completion_tokens": 852,
+      "total_tokens": 2789
+    },
+    "latency_ms": 25817,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

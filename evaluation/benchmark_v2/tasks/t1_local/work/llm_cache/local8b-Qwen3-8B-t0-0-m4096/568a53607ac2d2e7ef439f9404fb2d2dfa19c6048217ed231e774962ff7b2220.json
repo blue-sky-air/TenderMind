@@ -1,0 +1,94 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "信用记录核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0023"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0024"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "增值税列示",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0024"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金账户",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函形式提交。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0025"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函形式提交。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "营业收入要求",
+        "description": "投标人2025年度经审计营业收入不低于22880万元。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0001"
+        ],
+        "source_text": "投标人2025年度经审计营业收入不低于22880万元。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "c49f08af-4dd8-4570-867d-532a70aa3419",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "d444218ea43b52e66a3f91bb38f264d981d559033b7180764adb36c56f883831",
+    "output_hash": "6ca4c821837854a3c6fcd07bf1e7ea176bf09f88ca6681095de39707cd062dd4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2691,
+      "completion_tokens": 667,
+      "total_tokens": 3358
+    },
+    "latency_ms": 18047,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

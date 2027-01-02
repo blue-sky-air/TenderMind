@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "证据中仅提供一项发明专利，且权利人名称与投标人名称不一致。",
+    "evidence": [
+      {
+        "document_id": "p001_ip",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0001",
+          "block_0003_0002",
+          "block_0003_0003"
+        ],
+        "source_text": "面向政务系统的细粒度权限控制方法\n公司持有发明专利《面向政务系统的细粒度权限控制方法》，专利号为ZL2022 1 0963310.4，授权公\n告日为2024-01-09，权利人为星澜智算科技有限公司。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "60930f29-27e2-4eca-8e9a-6ee4eaf60fb1",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "cf2013ee664b54f5d29a54badc1ae965efe005625418dcd20aab0223d42b8f8a",
+    "output_hash": "b7393a833db84347523dbda881e6b1c02a4d75717bb70b19599a6ebd3cd6ed06",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1916,
+      "completion_tokens": 182,
+      "total_tokens": 2098
+    },
+    "latency_ms": 5143,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

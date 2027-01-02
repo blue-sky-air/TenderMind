@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'合同约定质量保证期为3年，保修范围覆盖全部交付内容'，且'工程或服务内容如发生变更'需经采购人书面确认，符合要求中'未经采购人书面确认不得增减或替换'的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0003",
+          "block_0001_0004",
+          "block_0001_0005"
+        ],
+        "source_text": "合同约定质量保证期为3年，保修范围覆盖全部交付内容。\n公司承诺本项目不转包、不违法分包；如确需分包，将事先取得采购人书面同意。\n竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。工程或服务内容如发生变更，",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "df6b41ed-c6ab-4cc4-bf30-86e31304f703",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "18f715e9d8b2f1cba3e10750123bd05851c2759d1fd3af332845b25fa4557b10",
+    "output_hash": "c431f6749e63c290f772bfb82076300620122776f22c706cded6eb80a16a80ad",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2026,
+      "completion_tokens": 222,
+      "total_tokens": 2248
+    },
+    "latency_ms": 6221,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

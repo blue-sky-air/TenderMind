@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "提供的银行资信证明综合授信额度为15000万元，低于要求的16000万元。",
+    "evidence": [
+      {
+        "document_id": "p001_bank",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "招商银行云州分行为星澜智算科技有限公司出具资信证明，核定综合授信额度为15000万元，有效期至2027-02-28.",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "cdbeb96c-7e33-4027-8335-2c4a3550f61a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "71b87f79b7a09a5892f929b6a5a5544c7c400f9ba9a045ffe3cfac9b8a21a5e5",
+    "output_hash": "5bff69e153ea560446fd908784b367729cbbede16e138e1c4378e7be8e0b6a90",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1777,
+      "completion_tokens": 161,
+      "total_tokens": 1938
+    },
+    "latency_ms": 4580,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

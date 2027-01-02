@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到符合要求的近三年内验收合格的同类业绩证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "2d7d7d96-c823-4f72-a163-b1325638a55e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "fa8eccff626435f33db42ec85f78d3e2c91fd392524782b77345ba9b790e2a47",
+    "output_hash": "c7f7cd26b3682c6e5866dc09bf93ba6d7e4985e526713438e9e5f1042f9c0084",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1921,
+      "completion_tokens": 36,
+      "total_tokens": 1957
+    },
+    "latency_ms": 1372,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

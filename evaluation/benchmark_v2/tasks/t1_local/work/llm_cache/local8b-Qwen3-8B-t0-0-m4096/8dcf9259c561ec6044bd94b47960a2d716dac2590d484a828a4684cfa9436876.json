@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及项目团队包含外籍技术专家及其有效工作许可的相关信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "b25bbc37-b725-4153-9cf5-f66519feae7d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "26096ce17998bad7b8aa0670ac596dc24a0f1592864a8c89a515df17d7c21e8e",
+    "output_hash": "c2f6255095a9d49be99f57e93cbf5359314ed75d1e115d041f3b135b445f8d37",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1943,
+      "completion_tokens": 41,
+      "total_tokens": 1984
+    },
+    "latency_ms": 1507,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

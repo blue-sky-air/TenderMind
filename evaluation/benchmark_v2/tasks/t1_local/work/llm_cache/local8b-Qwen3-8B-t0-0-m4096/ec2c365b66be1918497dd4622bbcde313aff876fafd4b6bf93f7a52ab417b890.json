@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到符合要求的证据材料，即未提供按照招标文件规定的格式编制、内容完整、签章齐全、字迹清晰可辨且不得涂改的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "f0732ca2-e893-4bfc-9a57-04120b0c928a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "909d778cda55e76c0672e512782a8b27ee34ede3a6b7ed7134f31f9c75bb5aa2",
+    "output_hash": "7690579fbf0f2f0b3c34086b1f03c3e469af3839ead6b2ad7f4dd99f1d4f4742",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1960,
+      "completion_tokens": 59,
+      "total_tokens": 2019
+    },
+    "latency_ms": 1974,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

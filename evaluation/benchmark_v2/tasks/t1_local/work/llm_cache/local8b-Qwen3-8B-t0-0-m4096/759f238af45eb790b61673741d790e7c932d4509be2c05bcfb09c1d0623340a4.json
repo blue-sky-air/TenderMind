@@ -1,0 +1,50 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中提供了两位项目经理的PMP证书信息，且证书有效期均在投标截止日（假设为当前日期）之后，满足要求。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "李峻峰 · 项目经理\n项目经理由李峻峰担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-3398120，由美\n国项目管理协会颁发，有效期至2027-09-30。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0002",
+          "block_0010_0003",
+          "block_0010_0004"
+        ],
+        "source_text": "陈嘉树 · 项目经理\n项目经理由陈嘉树担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-2210563，由美\n国项目管理协会颁发，有效期至2025-12-31。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "956f1c1b-b073-49c2-b03a-2ef377c9d5fa",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "665355405e71f5be3fa4a48c656bdbf8513fde7ff1e9b215cf143d62235537a1",
+    "output_hash": "70957ed91c7a0bb59a34523f29f1fe332cabe428c033510742692e7a0a901d28",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1973,
+      "completion_tokens": 315,
+      "total_tokens": 2288
+    },
+    "latency_ms": 8646,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

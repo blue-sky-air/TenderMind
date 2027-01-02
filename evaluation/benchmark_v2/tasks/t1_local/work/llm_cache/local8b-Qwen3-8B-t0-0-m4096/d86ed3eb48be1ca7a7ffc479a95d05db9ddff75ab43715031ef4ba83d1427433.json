@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确提到'公司承诺本项目不转包、不违法分包；如确需分包，将事先取得采购人书面同意'，与要求中的'本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责'一致。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0003",
+          "block_0001_0004",
+          "block_0001_0005"
+        ],
+        "source_text": "公司承诺本项目不转包、不违法分包；如确需分包，将事先取得采购人书面同意。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "dc8371b7-6183-4117-8c78-fcd03a20a35c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "bf2a437fae1c3a10bc1091f53309481075e5d479f93ed901539c586b337417b4",
+    "output_hash": "81b01a42c65a6e56596e12e1c00355b89b55451a3873b6825ce1e0b1eaf5dfe4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2033,
+      "completion_tokens": 183,
+      "total_tokens": 2216
+    },
+    "latency_ms": 5210,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

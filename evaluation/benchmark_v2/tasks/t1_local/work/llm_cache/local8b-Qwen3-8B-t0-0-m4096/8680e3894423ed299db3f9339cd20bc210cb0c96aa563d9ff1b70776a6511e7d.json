@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与争议解决方式相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "8194409f-2dd1-4042-8140-5cb5f42280d3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "42915fd4e6801ef6588df0a1061fd95a36806086fa07dcdf3c5e7886d5700f42",
+    "output_hash": "37ff86fa3ee57e63fc46f767d5b3a4c9fc084880c7e2958e81003b547da6dbe0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1764,
+      "completion_tokens": 32,
+      "total_tokens": 1796
+    },
+    "latency_ms": 1231,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

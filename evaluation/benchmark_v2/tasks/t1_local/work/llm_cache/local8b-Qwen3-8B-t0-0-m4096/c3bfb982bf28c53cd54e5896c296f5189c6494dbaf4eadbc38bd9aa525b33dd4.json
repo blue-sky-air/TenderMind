@@ -1,0 +1,96 @@
+{
+  "value": {
+    "document_id": "p001_bank",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_bank",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0037"
+        ],
+        "source_text": "星澜智算科技有限公司 · 银行资信证明汇编 · 第 2 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "保证财务报表真实、完整，不存在重大遗漏",
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制",
+        "evidence": [
+          {
+            "document_id": "p001_bank",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0012"
+            ],
+            "source_text": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。报告期",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0034"
+            ],
+            "source_text": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。报告期内公司收入结构",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0002"
+            ],
+            "source_text": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。本报告由具有证券期货相关业务资",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0004"
+            ],
+            "source_text": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "771d0638-a71d-458d-8bb3-e2b9a90b1dac",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "fa70a13251eecec162ff67457f5d641192cfd7a47bc7920d6d3125bcdf6f455f",
+    "output_hash": "281dba976b9030c1aa83184e4e15f31ebc3ea5096357a672333eddf74ed2419e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3681,
+      "completion_tokens": 524,
+      "total_tokens": 4205
+    },
+    "latency_ms": 14727,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

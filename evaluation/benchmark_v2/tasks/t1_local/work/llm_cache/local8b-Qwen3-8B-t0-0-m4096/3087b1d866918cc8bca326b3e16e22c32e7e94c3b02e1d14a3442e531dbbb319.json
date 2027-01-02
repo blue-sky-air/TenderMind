@@ -1,0 +1,46 @@
+{
+  "value": {
+    "document_id": "p001_license",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": "91330106MA28XK4P2Q",
+    "legal_representative": "周明远",
+    "identity_evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0002"
+        ],
+        "source_text": "星澜智算科技有限公司统一社会信用代码为91330106MA28XK4P2Q，法定代表人为",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "955ddafa-0132-4d20-a9bf-ea2a6b148963",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "49f84efff962fbc05682833efb5d24bf04094516a8fb1d3414b41ebc79bb41bf",
+    "output_hash": "01fd842881b63a6cfbc993852cc6e4575521979bb9caf333b65ec5dc57f2c2d5",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2234,
+      "completion_tokens": 200,
+      "total_tokens": 2434
+    },
+    "latency_ms": 5702,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

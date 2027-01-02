@@ -1,0 +1,61 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续'，且'工程或服务内容如发生变更，双方应签署书面变更单，口头约定不作为结算依据'，符合'付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据'的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0033",
+          "block_0003_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 3 页\n项目 内容\n验收日期 2026-02-20\n验收结论 合格\n报告编号 YS-2026-0117",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0019",
+          "block_0005_0020",
+          "block_0005_0021"
+        ],
+        "source_text": "合同价款的支付进度与节点成果完成情况挂钩，预付款比例在专用条款中约定。工程或服务内容如发\n生变更，双方应签署书面变更单，口头约定不作为结算依据。竣工验收合格后，承包方应提交完整的验收\n资料并配合办理结算手续。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0029",
+          "block_0015_0030",
+          "block_0015_0031"
+        ],
+        "source_text": "合同价款的支付进度与节点成果完成情况挂钩，预付款比例在专用条款中约定。工程或服务内容如发\n生变更，双方应签署书面变更单，口头约定不作为结算依据。竣工验收合格后，承包方应提交完整的验收\n资料并配合办理结算手续。合同履行期间，承包方应按进度计划提交阶段成果并接受发包方组织的检查。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "d02cf420-36d9-4bea-a4e9-90de722f119c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5eb530e1d25f70a357e76bd6f305cdcb83944759b987ee040d9083269dc1bbdb",
+    "output_hash": "c6ff8fd09e1660c629ccb4cae0fb42c9d58ac47487648f67b7143f67bed1b8ba",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 506,
+      "total_tokens": 2514
+    },
+    "latency_ms": 14555,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

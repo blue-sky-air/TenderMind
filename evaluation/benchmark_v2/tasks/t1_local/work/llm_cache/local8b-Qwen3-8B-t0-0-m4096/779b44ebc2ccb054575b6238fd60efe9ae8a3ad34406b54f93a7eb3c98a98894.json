@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及项目负责人及其变更通知要求，无法满足要求中关于指定项目负责人及变更通知的条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "8735ac82-b9db-4376-8c7c-d20d71e8ceec",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "0724e0ec5b1dc405031db6f539f74dc010fbb27914625b5bf0568daf7d4f00a6",
+    "output_hash": "b1899f839440b6871b2afcc0d4c541399a0d13f97630638816c152173acd8e79",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1947,
+      "completion_tokens": 49,
+      "total_tokens": 1996
+    },
+    "latency_ms": 1711,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

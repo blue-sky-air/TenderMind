@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求相关的有效证据，要求为阅读招标文件全部内容，但候选证据中未提及相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "f14a9370-48a9-467c-87f9-818f5ee232ec",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "15ff5d586a454b9a0f82a8ab10fa0aed00dafbdcede340afac55c41d60a68136",
+    "output_hash": "f187b04fe8fc7fb0c8f0ec606bc9ee8a57fa0cc287ff7481e5e217d3daea463e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1885,
+      "completion_tokens": 46,
+      "total_tokens": 1931
+    },
+    "latency_ms": 1612,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

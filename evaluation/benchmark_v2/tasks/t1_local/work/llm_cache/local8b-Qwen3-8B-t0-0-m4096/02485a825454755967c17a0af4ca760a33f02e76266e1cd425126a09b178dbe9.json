@@ -1,0 +1,73 @@
+{
+  "value": {
+    "status": "partially_matched",
+    "reasoning": "候选证据中提供了技术方案的相关内容，如数据备份恢复时间、系统部署支持私有化交付等，但未明确提及方案完整性、先进性与可实施性的具体评估内容，因此部分满足要求。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0001",
+          "block_0003_0002",
+          "block_0003_0003"
+        ],
+        "source_text": "数据备份恢复时间\n所投产品数据备份恢复时间方面的指标为：恢复时间不超过30分钟。\n本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。系统部署支持私有化交",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0034",
+          "block_0003_0035"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 3 页\n检测项 指标值\n数据备份恢复时间 恢复时间不超过30分钟\n检测依据 第三方检测机构出具报告，报告随投标文件附后",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0000",
+          "block_0012_0001",
+          "block_0012_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编\n公司接受招标文件规定的付款条件：合同签订后支付30%，验收合格后支付至90%，质保期满后付清\n余款。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0010",
+          "block_0003_0011",
+          "block_0003_0012"
+        ],
+        "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。本方案采用成熟稳\n定的技术路线，关键组件均选用通过行业认证的主流产品。本方案采用成熟稳定的技术路线，关键组件均\n选用通过行业认证的主流产品。本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "a5d53c4d-61b4-4972-b930-a4c5b1fd6270",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "39c3d4ce2c12e2fc450975cee350af08dc0f54a7327eb72b21e674336d4ec2b3",
+    "output_hash": "fc8fc9adc987a60625fc089a21e51fbd856dfd89b317f825c4bb6ec3ff1c7469",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1940,
+      "completion_tokens": 580,
+      "total_tokens": 2520
+    },
+    "latency_ms": 15577,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

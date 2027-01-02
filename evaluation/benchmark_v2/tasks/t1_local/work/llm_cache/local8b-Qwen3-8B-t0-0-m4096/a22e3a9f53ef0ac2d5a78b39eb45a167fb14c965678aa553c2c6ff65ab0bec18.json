@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到系统可用性指标为99.95%，与要求中的指标一致。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "系统可用性\n所投产品系统可用性方面的指标为：99.95%。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0034",
+          "block_0001_0035"
+        ],
+        "source_text": "检测项 指标值\n系统可用性 99.95%",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "b44ae1fc-db3c-4458-b209-917ce1c0b9a5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "90728ba7b152efeaa5cf313ed0e1bd1e24d15d5d0269274dce3bdc4de25bc2aa",
+    "output_hash": "3c53ebe52eefe731700283e37b1c3036d6676b77e4cad36d507e84d35cfead0b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1886,
+      "completion_tokens": 210,
+      "total_tokens": 2096
+    },
+    "latency_ms": 5872,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

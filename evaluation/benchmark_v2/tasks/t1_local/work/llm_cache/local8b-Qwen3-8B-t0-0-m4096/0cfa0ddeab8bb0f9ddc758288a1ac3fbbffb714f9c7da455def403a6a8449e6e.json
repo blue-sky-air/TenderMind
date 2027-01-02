@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与建立项目工作台账相关的直接证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "94f04f50-fec8-4c98-afb7-152e9c7c6d40",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2eec464f89f775e01c86b411231dcae94cf159d27a70f4c16d7a963843605a72",
+    "output_hash": "3429dded20f4913f2f2cc2d10e5eecf17a7010ddba31d5559964ba92f77a86be",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1820,
+      "completion_tokens": 33,
+      "total_tokens": 1853
+    },
+    "latency_ms": 1263,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

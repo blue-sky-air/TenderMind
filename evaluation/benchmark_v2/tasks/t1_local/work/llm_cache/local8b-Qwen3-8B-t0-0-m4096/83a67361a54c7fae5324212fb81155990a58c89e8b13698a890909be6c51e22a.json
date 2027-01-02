@@ -1,0 +1,74 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据块中未提及争议解决方式为提交甲方所在地仲裁委员会仲裁或依法向人民法院提起诉讼，与要求不一致。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0026",
+          "block_0003_0027",
+          "block_0003_0028"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0026",
+          "block_0008_0027",
+          "block_0008_0028"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0015",
+          "block_0010_0016",
+          "block_0010_0017"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0003",
+          "block_0013_0004",
+          "block_0013_0005"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "d562a73c-35a2-425b-8364-b5c55c594a30",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2a85e64cdc22672d9675165048d1e379b84725c36fd16d8ff63dec498dbcfa10",
+    "output_hash": "2b40aa11b5430df022a7e180efb8e9773f6cda81273a7783fbf1369a6e0d319f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1985,
+      "completion_tokens": 423,
+      "total_tokens": 2408
+    },
+    "latency_ms": 11498,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

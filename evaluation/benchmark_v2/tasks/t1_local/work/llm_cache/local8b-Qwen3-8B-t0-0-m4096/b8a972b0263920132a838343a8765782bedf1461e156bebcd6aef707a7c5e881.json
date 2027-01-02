@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到任何证据表明所投产品通过原厂授权代理渠道供货。",
+    "evidence": []
+  },
+  "run": {
+    "id": "2d30fcf2-d653-4e9e-ad44-d430658c9b8a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "787555fdd0dba8cf494b016811592737479f5f2b81719bf0898b76e575e698cf",
+    "output_hash": "3dad17b5c75c2e8a9278c4d80094f1fe7663e268547495eab0577723a9868b90",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1992,
+      "completion_tokens": 38,
+      "total_tokens": 2030
+    },
+    "latency_ms": 1435,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

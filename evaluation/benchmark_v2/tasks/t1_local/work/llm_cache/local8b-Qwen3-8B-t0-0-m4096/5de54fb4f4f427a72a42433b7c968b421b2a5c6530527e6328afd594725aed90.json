@@ -1,0 +1,70 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "质量管理体系认证",
+        "standard": null,
+        "certificate_no": "ZJ-2023-QMS-1188",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "方圆标志认证集团有限公司",
+        "scope": "信息系统集成与运维服务",
+        "valid_from": null,
+        "valid_until": "2027-05-20",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0001",
+              "block_0002_0002",
+              "block_0002_0003"
+            ],
+            "source_text": "质量管理体系认证 持证单位为星澜智算科技有限公司，所持质量管理体系认证证书编号为ZJ-2023-QMS-1188，由方圆标志认证集团有限公司颁发，覆盖范围为信息系统集成与运维服务，有效期至2027-05-20。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "b1d4875e-fa6c-4fe2-a273-19b0e71f93b4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "9382cf4084820648c738414d5e3f9b54cacc97b0715ebbdab4a78dc6901c3dc0",
+    "output_hash": "a99fcf9735356a713772ec6e9f113af1b1d68bceb146447f902c6cd94766a70f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3698,
+      "completion_tokens": 409,
+      "total_tokens": 4107
+    },
+    "latency_ms": 11634,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

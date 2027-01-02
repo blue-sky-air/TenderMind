@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容涉及价格异常处理，但提供的候选证据块中未包含任何与价格、报价或书面说明相关的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "86bdbcde-10af-4267-a77a-3dd15b9b27bb",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a2a1abe86b63db61727daa4a3090f0727460e632e198fd90d2a9d0314a4ab91a",
+    "output_hash": "782eeedec167054997dfb4f03356e9ea129d6dbdf2edbe62c4ced672c10e1370",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1895,
+      "completion_tokens": 48,
+      "total_tokens": 1943
+    },
+    "latency_ms": 1657,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

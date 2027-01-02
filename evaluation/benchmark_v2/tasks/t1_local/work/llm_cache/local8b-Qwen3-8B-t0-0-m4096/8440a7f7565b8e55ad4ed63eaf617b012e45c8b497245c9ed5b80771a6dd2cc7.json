@@ -1,0 +1,69 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0030"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 2 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "质量管理体系认证",
+        "standard": null,
+        "certificate_no": "ZJ-2023-QMS-1188",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "方圆标志认证集团有限公司",
+        "scope": "信息系统集成与运维服务",
+        "valid_from": null,
+        "valid_until": "2027-05-20",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0031"
+            ],
+            "source_text": "项目 内容\n证书名称 质量管理体系认证\n证书编号 ZJ-2023-QMS-1188\n发证机构 方圆标志认证集团有限公司\n有效期至 2027-05-20\n覆盖范围 信息系统集成与运维服务",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "f94722b7-a7d6-422b-b838-58fbfafbfdf4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "9a63cc91f550ae8d8cbd893a60ebb27a34b9145a0b14a86e28083290f2530274",
+    "output_hash": "0a2887c811071b26f5078514407a26fc0236621b88000cff6277e1ca746537e4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3779,
+      "completion_tokens": 390,
+      "total_tokens": 4169
+    },
+    "latency_ms": 11143,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

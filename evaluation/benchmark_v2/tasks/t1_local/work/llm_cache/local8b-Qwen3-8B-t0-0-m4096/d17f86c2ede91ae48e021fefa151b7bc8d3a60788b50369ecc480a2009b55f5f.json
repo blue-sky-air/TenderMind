@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及关于工期延误违约金的具体条款，无法满足要求中关于违约金的约定。",
+    "evidence": []
+  },
+  "run": {
+    "id": "42962776-63ab-4dd9-9578-c0e059a9a9ef",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "d273d8fdd49c038ba1b032622f3a308569a8fdb08a64f6779fd994f6f6c71159",
+    "output_hash": "1fda8e400ad3a5f79087f8fc4bbb14370225d63afad1abe09a9344f49ea65161",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1908,
+      "completion_tokens": 46,
+      "total_tokens": 1954
+    },
+    "latency_ms": 1603,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

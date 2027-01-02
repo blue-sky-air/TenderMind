@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与禁止不正当手段谋取中标相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "7db29351-4953-4b43-8463-6b1e99dd3fec",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a1b924f3b1b2ff7fd8a7d5f7a030516f04884425cb7095524e588d54c73568d4",
+    "output_hash": "dc48e19cbcfcf842b90b537004906d0a96c88991ea25aa79566539a6ed22cc35",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1960,
+      "completion_tokens": 35,
+      "total_tokens": 1995
+    },
+    "latency_ms": 1354,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

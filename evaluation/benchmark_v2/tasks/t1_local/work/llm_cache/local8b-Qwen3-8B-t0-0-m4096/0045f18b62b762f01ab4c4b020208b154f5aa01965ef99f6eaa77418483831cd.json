@@ -1,0 +1,47 @@
+{
+  "value": {
+    "document_id": "p001_credit",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001"
+        ],
+        "source_text": "星澜智算科技有限公司 · 信用、纳税与社保记录汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整财务报告附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "a8758a2e-da9e-4595-b68b-128163edd906",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "3813fc6644f37ed763fc7b74cc973e8fa534811e751974a6f3852b7dd81cbd6d",
+    "output_hash": "e2f1f025ed24a03d775837a85d2be25f1a44a1e91b3600b91a1dbd878943ee8e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3663,
+      "completion_tokens": 179,
+      "total_tokens": 3842
+    },
+    "latency_ms": 5542,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中明确提到公司在三十余个城市设有服务网点，可为客户就近提供现场技术支持与售后服务，且服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置，符合服务能力评分要求。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0016",
+          "block_0002_0017",
+          "block_0002_0018"
+        ],
+        "source_text": "公司在三十余个城市设有服务网点，可为客户就近提供现场技术支持与售后服务。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_neighbor",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0025",
+          "block_0001_0026",
+          "block_0001_0027"
+        ],
+        "source_text": "公司在三十余个城市设有服务网点，可为客户就近提供现场技术支持与售后服务。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0001",
+          "block_0008_0002",
+          "block_0008_0003"
+        ],
+        "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "50960775-487f-410a-b3c5-12c6308a03af",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "89bcf927f21891320c6dfdbc6a26baddea423c91f15811a259dc4564aeaadc03",
+    "output_hash": "86baafc6846ab7f3fcc6b0e392d7ae2f27e2eaa358a6d2157949a8b8e85b7631",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1896,
+      "completion_tokens": 332,
+      "total_tokens": 2228
+    },
+    "latency_ms": 9076,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

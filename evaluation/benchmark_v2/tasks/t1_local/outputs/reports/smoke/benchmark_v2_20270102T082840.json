@@ -1,0 +1,523 @@
+{
+  "benchmark": "benchmark_v2_synthetic_v1",
+  "quality_conclusion_allowed": false,
+  "label_provenance": "synthetic_generator",
+  "stages": [
+    "C"
+  ],
+  "generated_at": "2027-01-02T04:30:53Z",
+  "projects": [
+    "p001"
+  ],
+  "tiers": [
+    "t1_local"
+  ],
+  "parse_local_meta": {
+    "p001_tender": {
+      "cached": true
+    },
+    "p001_license": {
+      "cached": true
+    },
+    "p001_certs": {
+      "cached": true
+    },
+    "p001_contracts": {
+      "cached": true
+    },
+    "p001_personnel": {
+      "cached": true
+    },
+    "p001_finance": {
+      "cached": true
+    },
+    "p001_credit": {
+      "cached": true
+    },
+    "p001_ip": {
+      "cached": true
+    },
+    "p001_tech": {
+      "cached": true
+    },
+    "p001_bank": {
+      "cached": true
+    },
+    "p001_neighbor": {
+      "cached": true
+    }
+  },
+  "stage_c": {
+    "t1_local::p001": {
+      "status": "completed",
+      "seconds": 14266.656,
+      "tier": "t1_local",
+      "parser_channel": "local",
+      "llm_tag": "local8b",
+      "preset": "local_privacy_v1",
+      "requirements_extracted": 585,
+      "gold_matched": 68,
+      "gold_total": 72,
+      "extraction_recall": 0.9444,
+      "status_accuracy_on_matched": 0.4706,
+      "status_accuracy_overall": 0.4444,
+      "token_usage_run": {
+        "prompt_tokens": 1504659,
+        "completion_tokens": 278253,
+        "total_tokens": 1782912
+      },
+      "per_requirement": [
+        {
+          "requirement_id": "p001_r001",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r002",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "mismatch"
+        },
+        {
+          "requirement_id": "p001_r003",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r004",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r005",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r006",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r007",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r008",
+          "expected_status": "expired",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r009",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r010",
+          "expected_status": "expired",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r011",
+          "expected_status": "expired",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r012",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r013",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "partially_matched"
+        },
+        {
+          "requirement_id": "p001_r014",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r015",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r016",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r017",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r018",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "mismatch"
+        },
+        {
+          "requirement_id": "p001_r019",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r020",
+          "expected_status": "matched",
+          "extracted": false,
+          "actual_status": null
+        },
+        {
+          "requirement_id": "p001_r021",
+          "expected_status": "matched",
+          "extracted": false,
+          "actual_status": null
+        },
+        {
+          "requirement_id": "p001_r022",
+          "expected_status": "mismatch",
+          "extracted": false,
+          "actual_status": null
+        },
+        {
+          "requirement_id": "p001_r023",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r024",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "partially_matched"
+        },
+        {
+          "requirement_id": "p001_r025",
+          "expected_status": "partial",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r026",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r027",
+          "expected_status": "expired",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r028",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r029",
+          "expected_status": "expired",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r030",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r031",
+          "expected_status": "partial",
+          "extracted": true,
+          "actual_status": "mismatch"
+        },
+        {
+          "requirement_id": "p001_r032",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r033",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r034",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r035",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r036",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r037",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r038",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r039",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r040",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r041",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r042",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "mismatch"
+        },
+        {
+          "requirement_id": "p001_r043",
+          "expected_status": "partial",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r044",
+          "expected_status": "partial",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r045",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r046",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r047",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r048",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "mismatch"
+        },
+        {
+          "requirement_id": "p001_r049",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r050",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r051",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r052",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r053",
+          "expected_status": "mismatch",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r054",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r055",
+          "expected_status": "partial",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r056",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r057",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r058",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r059",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r060",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r061",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r062",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r063",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r064",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r065",
+          "expected_status": "partial",
+          "extracted": true,
+          "actual_status": "matched"
+        },
+        {
+          "requirement_id": "p001_r066",
+          "expected_status": "matched",
+          "extracted": false,
+          "actual_status": null
+        },
+        {
+          "requirement_id": "p001_r067",
+          "expected_status": "missing",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r068",
+          "expected_status": "matched",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r069",
+          "expected_status": "pending_review",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r070",
+          "expected_status": "pending_review",
+          "extracted": true,
+          "actual_status": "missing"
+        },
+        {
+          "requirement_id": "p001_r071",
+          "expected_status": "pending_review",
+          "extracted": true,
+          "actual_status": "pending_review"
+        },
+        {
+          "requirement_id": "p001_r072",
+          "expected_status": "pending_review",
+          "extracted": true,
+          "actual_status": "missing"
+        }
+      ]
+    },
+    "_provider_usage::local8b": {
+      "prompt_tokens": 1504659,
+      "completion_tokens": 278253,
+      "total_tokens": 1782912,
+      "cache_hits": 110,
+      "disk_cache_hits": 110,
+      "cache_misses": 664
+    },
+    "_resume": {
+      "enabled": false,
+      "checkpoint_dir": "evaluation/benchmark_v2/tasks/t1_local/work/stage_c_checkpoints",
+      "fingerprint": "a3d426700fef8a60a127b221ece0dde745fb058f1f7f35e8f85b9ae35c1fe32f",
+      "loaded": 0,
+      "fingerprint_mismatch_files": 0,
+      "corrupt_files": 0,
+      "skipped_completed_keys": [],
+      "note": "provider_usage 只累计本次进程实际调用；checkpoint 命中的条目 token 已计入各自 token_usage_run"
+    }
+  }
+}

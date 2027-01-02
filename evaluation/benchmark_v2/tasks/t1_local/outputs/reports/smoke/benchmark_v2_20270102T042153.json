@@ -1,0 +1,75 @@
+{
+  "benchmark": "benchmark_v2_synthetic_v1",
+  "quality_conclusion_allowed": false,
+  "label_provenance": "synthetic_generator",
+  "stages": [
+    "C"
+  ],
+  "generated_at": "2027-01-02T03:44:39Z",
+  "projects": [
+    "p001"
+  ],
+  "tiers": [
+    "t1_local"
+  ],
+  "parse_local_meta": {
+    "p001_tender": {
+      "cached": true
+    },
+    "p001_license": {
+      "cached": true
+    },
+    "p001_certs": {
+      "cached": true
+    },
+    "p001_contracts": {
+      "cached": true
+    },
+    "p001_personnel": {
+      "cached": true
+    },
+    "p001_finance": {
+      "cached": true
+    },
+    "p001_credit": {
+      "cached": true
+    },
+    "p001_ip": {
+      "cached": true
+    },
+    "p001_tech": {
+      "cached": true
+    },
+    "p001_bank": {
+      "cached": true
+    },
+    "p001_neighbor": {
+      "cached": true
+    }
+  },
+  "stage_c": {
+    "t1_local::p001": {
+      "status": "failed",
+      "error": "ValidationError: 1 validation error for EvidenceRef\nblock_ids\n  Value error, block_ids must be unique [type=value_error, input_value=['block_0032_0002', 'block_0032_0002'], input_type=list]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error",
+      "seconds": 2232.43
+    },
+    "_provider_usage::local8b": {
+      "prompt_tokens": 70501,
+      "completion_tokens": 39750,
+      "total_tokens": 110251,
+      "cache_hits": 94,
+      "disk_cache_hits": 94,
+      "cache_misses": 23
+    },
+    "_resume": {
+      "enabled": false,
+      "checkpoint_dir": "evaluation/benchmark_v2/tasks/t1_local/work/stage_c_checkpoints",
+      "fingerprint": "a3d426700fef8a60a127b221ece0dde745fb058f1f7f35e8f85b9ae35c1fe32f",
+      "loaded": 0,
+      "fingerprint_mismatch_files": 0,
+      "corrupt_files": 0,
+      "skipped_completed_keys": [],
+      "note": "provider_usage 只累计本次进程实际调用；checkpoint 命中的条目 token 已计入各自 token_usage_run"
+    }
+  }
+}

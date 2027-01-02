@@ -1,0 +1,62 @@
+{
+  "value": {
+    "status": "partially_matched",
+    "reasoning": "候选证据中未直接提及乙方建立项目工作台账、按月提交工作进展报告或配合阶段性检查验收的具体内容，但部分条款涉及承包方需按进度计划提交阶段成果并接受发包方组织的检查，与要求存在部分关联。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0021",
+          "block_0001_0022",
+          "block_0001_0023"
+        ],
+        "source_text": "行期间，承包方应按进度计划提交阶段成果并接受发包方组织的检查。合同履行期间，承包方应按进度计\n划提交阶段成果并接受发包方组织的检查。竣工验收合格后，承包方应提交完整的验收资料并配合办理结\n算手续。合同价款的支付进度与节点成果完成情况挂钩，预付款比例在专用条款中约定。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0022",
+          "block_0004_0023",
+          "block_0004_0024"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。合同履行期间，承包方应按进\n度计划提交阶段成果并接受发包方组织的检查。竣工验收合格后，承包方应提交完整的验收资料并配合办\n理结算手续。合同履行期间，承包方应按进度计划提交阶段成果并接受发包方组织的检查。合同价款的支",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 11,
+        "block_ids": [
+          "block_0011_0002",
+          "block_0011_0003",
+          "block_0011_0004"
+        ],
+        "source_text": "的争议应先行协商，协商不成的按合同约定的争议解决条款处理。合同履行期间，承包方应按进度计划提\n交阶段成果并接受发包方组织的检查。竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手\n续。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "1d92c4d8-0e6c-4acc-b6c1-88e8913b198b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "1d058d2d71e49af52121f889c5568b31185fe51e717359f6296d06187bef0cc4",
+    "output_hash": "a35a9ca64d8fd5133206bde5c02fa19238bbc9c32624547019c11a1e41ded2aa",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1943,
+      "completion_tokens": 526,
+      "total_tokens": 2469
+    },
+    "latency_ms": 14147,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

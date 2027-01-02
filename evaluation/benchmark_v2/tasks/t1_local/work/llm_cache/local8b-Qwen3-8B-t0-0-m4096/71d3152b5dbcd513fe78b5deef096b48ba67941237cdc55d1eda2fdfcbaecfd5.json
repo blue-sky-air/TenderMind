@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与中小企业价格扣除相关的有效证据，材料中未提及符合政府采购促进中小企业发展政策的具体信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "1bb29a6d-f2b6-4863-9460-48935c6775b2",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6a553de19c3913952ec350163330a2a6253db1d70f201eda071a6a2a9f3700f4",
+    "output_hash": "bcd143499b049c5f9185183dea41b55864fe2baf2a9a5ce1e2acfd6143392129",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1950,
+      "completion_tokens": 45,
+      "total_tokens": 1995
+    },
+    "latency_ms": 1609,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提供了安全生产标准化三级证书的详细信息，包括证书名称、编号、发证机构、有效期至2025-11-02，满足要求中提供证书复印件并核验有效期的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 16,
+        "block_ids": [
+          "block_0016_0031",
+          "block_0016_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 16 页\n项目 内容\n证书名称 安全生产标准化三级证书\n证书编号 AQBZH-2022-0918\n发证机构 浙江省应急管理厅\n有效期至 2025-11-02\n覆盖范围 安全生产标准化三级",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "3a738b08-91b8-4d93-ac5a-043438bb638d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "65ed4bf8292b49d9e60ea57de893063ead2579e552e4555050ab12fe5494acf1",
+    "output_hash": "b2021a09d81be7c00ee7b8402010c78b53fe8a1d4535202fe7ceed2579aae1fb",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1890,
+      "completion_tokens": 217,
+      "total_tokens": 2107
+    },
+    "latency_ms": 6053,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

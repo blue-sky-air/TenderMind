@@ -1,0 +1,61 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中明确显示职业健康安全管理体系认证证书编号为ZJ-2022-OHS-3017，有效期至2025-08-19，且持证单位为星澜智算科技有限公司，符合要求中关于有效职业健康安全管理体系认证证书的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0000",
+          "block_0014_0001",
+          "block_0014_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编\n职业健康安全管理体系认证\n持证单位为星澜智算科技有限公司，所持职业健康安全管理体系认证证书编号为ZJ-2022-OHS-3017",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0029",
+          "block_0014_0030"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 14 页\n项目 内容\n证书名称 职业健康安全管理体系认证\n证书编号 ZJ-2022-OHS-3017\n发证机构 方圆标志认证集团有限公司\n有效期至 2025-08-19\n覆盖范围 信息系统集成与运维服务",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0001",
+          "block_0014_0002",
+          "block_0014_0003"
+        ],
+        "source_text": "职业健康安全管理体系认证\n持证单位为星澜智算科技有限公司，所持职业健康安全管理体系认证证书编号为ZJ-2022-OHS-3017\n，由方圆标志认证集团有限公司颁发，覆盖范围为信息系统集成与运维服务，有效期至2025-08-19。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "4d2f353a-f234-4142-a65c-a363fdaf5a32",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "0418b13b3efff0fa3794ef805040dbbb8f0482d4120b48799e6a8845d05a558a",
+    "output_hash": "f5c658d07901037fd14630e7b76d4ffe081250456a20ea98cc04747cb0712248",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1961,
+      "completion_tokens": 511,
+      "total_tokens": 2472
+    },
+    "latency_ms": 15202,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

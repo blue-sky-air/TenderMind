@@ -1,0 +1,109 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应按照规定格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 92,
+        "block_ids": [
+          "block_0092_0021"
+        ],
+        "source_text": "件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 92,
+        "block_ids": [
+          "block_0092_0022",
+          "block_0092_0026"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标限价要求",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 92,
+        "block_ids": [
+          "block_0092_0023"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子化评审要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 92,
+        "block_ids": [
+          "block_0092_0024"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 92,
+        "block_ids": [
+          "block_0092_0025"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用核查要求",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 92,
+        "block_ids": [
+          "block_0092_0027"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "2f7350bf-fc9a-4ecc-877c-dcf5d1c8b0c8",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "0f9832be681db21c3508e3855fb3a839e494fbba1588daecba567c8b75682959",
+    "output_hash": "2aefffe459714dad9561117c27c0a93a4631068ba4f0ce3c299c29cbf15eeb2c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2764,
+      "completion_tokens": 872,
+      "total_tokens": 3636
+    },
+    "latency_ms": 23488,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

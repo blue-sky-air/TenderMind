@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提到'承包方应按进度计划提交阶段成果并接受发包方组织的检查'，与要求中'甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录'相匹配。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0016",
+          "block_0001_0017",
+          "block_0001_0018"
+        ],
+        "source_text": "合同履行期间，承包方应按进度计划提交阶段成果并接受发包方组织的检查。合同履行期间，承包方\n应按进度计划提交阶段成果并接受发包方组织的检查。合同履行期间，承包方应按进度计划提交阶段成果",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "00794df9-7b0a-4f64-86ba-daa58ac58347",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "b86174c9be2f29a9a390f962022b2d0ffb1b43c4b3675e7bcba25326a235e0fd",
+    "output_hash": "464fe2e02160c0264c0190cd40787115fc0dca6ad10f7700f05ca3329706fa11",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1977,
+      "completion_tokens": 199,
+      "total_tokens": 2176
+    },
+    "latency_ms": 5623,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

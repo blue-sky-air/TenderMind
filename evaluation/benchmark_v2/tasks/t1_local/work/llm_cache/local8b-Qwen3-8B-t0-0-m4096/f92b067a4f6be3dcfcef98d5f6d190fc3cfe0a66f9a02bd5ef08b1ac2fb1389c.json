@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及与串通投标、围标或不正当手段相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "39fe4f8b-bad2-43d6-8073-b5b161f1359e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "bc4352a75471247157f5f4564147057e58f08bf5fd078afcd73a65e22858b87c",
+    "output_hash": "bd37eb6b709e812cf0145f10dab0a764d81e17e325dd0b00c1cafb6ab346334b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1985,
+      "completion_tokens": 42,
+      "total_tokens": 2027
+    },
+    "latency_ms": 1532,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

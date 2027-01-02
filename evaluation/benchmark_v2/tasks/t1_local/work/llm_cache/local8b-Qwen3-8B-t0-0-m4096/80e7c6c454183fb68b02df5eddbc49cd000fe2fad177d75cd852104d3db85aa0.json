@@ -1,0 +1,278 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "电子文档归档",
+        "description": "全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0008"
+        ],
+        "source_text": "全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0009",
+          "block_0087_0010"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "采购人信息",
+        "description": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施。",
+        "category": "qualification",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0011"
+        ],
+        "source_text": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价要求",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0012"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0013"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "付款条件",
+        "description": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0014"
+        ],
+        "source_text": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "服务范围",
+        "description": "本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0015"
+        ],
+        "source_text": "本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工期延误违约金",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0016"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不可抗力处理",
+        "description": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0017"
+        ],
+        "source_text": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目转包限制",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0018"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人信用核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0019"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0020"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0021",
+          "block_0087_0022"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中小企业扶持政策",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0023"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同签订时间",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0024"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0026"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "低价报价说明",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0027"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0028"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "b79d50e5-0c1f-4fb7-81f7-9acc8815be34",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "ebf9bdd1b60a206f7864cb0cc6a81e72beacb74b7cce7c1e71cc7cea65e35611",
+    "output_hash": "60d4a1e306598098d97960a3f1fd2cf04d9fa7e145778182bca72615814905c7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3690,
+      "completion_tokens": 2458,
+      "total_tokens": 6148
+    },
+    "latency_ms": 66599,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 18,
+        "block_ids": [
+          "block_0018_0006"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整证书信息"
+    ]
+  },
+  "run": {
+    "id": "f51bfa87-3b1c-4214-93de-52101f8e76bb",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "a3c8c00f2d52e5a40eb5fa364ff7d7b5dd57d4a2d3ee02392d4f0c573520f013",
+    "output_hash": "b0f38e930b44e49e1393fa85b8652ebd5119f69b8c1e5a14b7ccc2d1f0901341",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3190,
+      "completion_tokens": 164,
+      "total_tokens": 3354
+    },
+    "latency_ms": 5004,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

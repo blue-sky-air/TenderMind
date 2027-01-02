@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及乙方交付成果不符合合同约定时的处理方式，如整改或解除合同的相关条款。",
+    "evidence": []
+  },
+  "run": {
+    "id": "2ef4254f-3462-4481-9d0e-87f8f1407c6d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f04bf73ba5359bd256a456656e42f60390fc2b4a8b1de5065800b9fec4de8ba7",
+    "output_hash": "21186240a9bbe51bd3b704b99a4709626023f0030ce247a2f1a2b454821d862a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1991,
+      "completion_tokens": 47,
+      "total_tokens": 2038
+    },
+    "latency_ms": 1663,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

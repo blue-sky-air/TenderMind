@@ -1,0 +1,62 @@
+{
+  "value": {
+    "status": "partially_matched",
+    "reasoning": "候选证据中未直接提及乙方建立项目工作台账并按月提交工作进展报告的内容，但部分条款涉及承包方需按进度计划提交阶段成果并接受检查，与要求存在部分关联。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0021",
+          "block_0001_0022",
+          "block_0001_0023"
+        ],
+        "source_text": "行期间，承包方应按进度计划提交阶段成果并接受发包方组织的检查。合同履行期间，承包方应按进度计\n划提交阶段成果并接受发包方组织的检查。竣工验收合格后，承包方应提交完整的验收资料并配合办理结\n算手续。合同价款的支付进度与节点成果完成情况挂钩，预付款比例在专用条款中约定。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0022",
+          "block_0004_0023",
+          "block_0004_0024"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。合同履行期间，承包方应按进\n度计划提交阶段成果并接受发包方组织的检查。竣工验收合格后，承包方应提交完整的验收资料并配合办\n理结算手续。合同履行期间，承包方应按进度计划提交阶段成果并接受发包方组织的检查。合同价款的支",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 11,
+        "block_ids": [
+          "block_0011_0002",
+          "block_0011_0003",
+          "block_0011_0004"
+        ],
+        "source_text": "的争议应先行协商，协商不成的按合同约定的争议解决条款处理。合同履行期间，承包方应按进度计划提\n交阶段成果并接受发包方组织的检查。竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手\n续。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "02646b74-ff9e-4963-9dba-ecb6d2fcf8a2",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "05c3e8f4dee3de977fd267a8bfc10928f8d616d10e6ee1029e446e7be6217842",
+    "output_hash": "ab838f6de326a688676306ad9ab9db826a8fdfc65b65b1cfcca8176c5ae15e10",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1945,
+      "completion_tokens": 515,
+      "total_tokens": 2460
+    },
+    "latency_ms": 13869,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "营业执照经营范围包含'云平台运维'，与'政务云运维服务所涉业务'存在关联，满足要求。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0002",
+          "block_0001_0003",
+          "block_0001_0004"
+        ],
+        "source_text": "营业执照载明：星澜智算科技有限公司统一社会信用代码为91330106MA28XK4P2Q，法定代表人为\n周明远，注册资本为8000万元，成立日期为2014-03-18，经营范围包含信息系统集成、云平台运维、软\n件开发与技术服务。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0031",
+          "block_0001_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 营业执照及公司概况汇编 · 第 1 页\n登记事项 内容\n统一社会信用代码 91330106MA28XK4P2Q\n法定代表人 周明远\n注册资本 8000万元\n成立日期 2014-03-18\n经营范围 信息系统集成、云平台运维、软件开发与技术服务",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "d919888a-43dc-4c28-abed-c43b605ea849",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f25fe2957627198486b778f98de421bd68527b463f8317b4c80a5767025ae12c",
+    "output_hash": "301a6a87653ac497dd5de545ab49c5dec99b8f814b1cc85eaedc3d86edaf75e4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1839,
+      "completion_tokens": 347,
+      "total_tokens": 2186
+    },
+    "latency_ms": 9452,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提到'承包方应配合办理结算手续'，与要求中的'乙方应当予以配合并提供相关记录'相匹配。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0030",
+          "block_0015_0031",
+          "block_0015_0032"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "a9b1c14d-fa7b-46c7-b989-ae9333f6b9a6",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "dbebac90b8812b27a1008cc28943360a64d3a767ac336225c68fa716e7fa234c",
+    "output_hash": "c73979f62de824e862a4345a99c7db605289af7dec832ac7dc88ffcdd7ac0692",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2004,
+      "completion_tokens": 142,
+      "total_tokens": 2146
+    },
+    "latency_ms": 4148,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

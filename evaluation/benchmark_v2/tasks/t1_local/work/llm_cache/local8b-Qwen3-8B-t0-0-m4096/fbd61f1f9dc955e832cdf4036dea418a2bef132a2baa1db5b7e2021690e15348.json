@@ -1,0 +1,67 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0031"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 8 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "高新技术企业认定",
+        "standard": null,
+        "certificate_no": "GR202331002145",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "浙江省高新技术企业认定管理工作领导小组办公室",
+        "scope": "高新技术企业（软件与信息技术服务）",
+        "valid_from": null,
+        "valid_until": "2026-12-31",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 8,
+            "block_ids": [
+              "block_0008_0032"
+            ],
+            "source_text": "项目 内容\n证书名称 高新技术企业认定\n证书编号 GR202331002145\n发证机构 浙江省高新技术企业认定管理工作领导小组办公室\n有效期至 2026-12-31\n覆盖范围 高新技术企业（软件与信息技术服务）",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "df0f74bf-e43e-42b1-a92e-6e9d2d834057",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "f23506f3e06ef035e28d6e475d6ce914581a96f22abda3158e66f27be2e7e8b4",
+    "output_hash": "171dcd7e43761fad64810e29e9f98812005cdaf04acecc2f57c2dbd061d6bd58",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3810,
+      "completion_tokens": 380,
+      "total_tokens": 4190
+    },
+    "latency_ms": 10882,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

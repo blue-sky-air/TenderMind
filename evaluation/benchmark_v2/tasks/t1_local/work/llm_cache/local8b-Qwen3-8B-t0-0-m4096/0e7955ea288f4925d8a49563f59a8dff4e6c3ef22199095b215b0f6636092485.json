@@ -1,0 +1,182 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "知识产权归属",
+        "description": "项目成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0023",
+          "block_0055_0033"
+        ],
+        "source_text": "识产权归甲方所有，乙方仅享有法律规定的署名权。乙方应当建立项目工作台账，按月向甲方提交工作进...成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工作台账与报告",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0023"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进...",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价要求",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0023",
+          "block_0055_0028"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。...报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用核查要求",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0024"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同签订要求",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0025",
+          "block_0055_0035"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。...中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件获取",
+        "description": "投标人可通过公共资源交易平台免费下载招标文件。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0026"
+        ],
+        "source_text": "投标人可通过公共资源交易...免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价低于其他报价的处理",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0029"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 55,
+        "block_ids": [
+          "block_0055_0030",
+          "block_0056_0007"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。...不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "故障恢复时间要求",
+        "description": "投标人故障恢复时间须不超过4小时。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 56,
+        "block_ids": [
+          "block_0056_0002"
+        ],
+        "source_text": "投标人故障恢复时间须不超过4小时。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 56,
+        "block_ids": [
+          "block_0056_0011"
+        ],
+        "source_text": "标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件内容要求",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 56,
+        "block_ids": [
+          "block_0056_0014"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "585d6c7e-c33b-4e9f-81be-57efe409a6d5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "bbecfcc9836758187951bdeb882836defa6a42d8c478a9b6457a446f43940bc4",
+    "output_hash": "a3f97ad02ba284d2048ba282122ba91605c448652679f179a581f2160c794739",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3653,
+      "completion_tokens": 1562,
+      "total_tokens": 5215
+    },
+    "latency_ms": 43457,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

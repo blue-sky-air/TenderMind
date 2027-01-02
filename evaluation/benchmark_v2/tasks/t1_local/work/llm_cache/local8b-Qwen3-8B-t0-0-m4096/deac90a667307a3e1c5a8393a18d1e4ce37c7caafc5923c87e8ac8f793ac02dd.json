@@ -1,0 +1,262 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "付款条件",
+        "description": "条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0018"
+        ],
+        "source_text": "条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不可抗力处理",
+        "description": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0019"
+        ],
+        "source_text": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "增值税税额列示",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0020"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "报价异常处理",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0021"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工作量确认",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0022"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0024"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视同放弃投标。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0026"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视同放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "货物或服务范围",
+        "description": "本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0028"
+        ],
+        "source_text": "本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目负责人变更",
+        "description": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0030"
+        ],
+        "source_text": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "配合监督检查",
+        "description": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0031"
+        ],
+        "source_text": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0032"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "签订合同时间",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0033"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金账户",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 25,
+        "block_ids": [
+          "block_0025_0034"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "责任保险要求",
+        "description": "投标人须投保相应责任保险，保险金额不低于3000万元且保单在有效期内。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0003"
+        ],
+        "source_text": "投标人须投保相应责任保险，保险金额不低于3000万元且保单在有效期内。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止转包分包",
+        "description": "投标人承诺本项目不转包、不违法分包；如需分包须事先取得采购人书面同意。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0004"
+        ],
+        "source_text": "投标人承诺本项目不转包、不违法分包；如需分包须事先取得采购人书面同意。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金账户",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0005"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "签订合同时间",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 26,
+        "block_ids": [
+          "block_0026_0006"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "85409c3d-2e45-4724-8ac2-c9f41d9ab8c1",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "f6594c6649cd5a9d19fb8ef574743e77a3d69e987228a2885ce052638fcc5b29",
+    "output_hash": "585701af45b6d06350d81d8f10994558f085589d883f7d239e8fb95a9d198bbb",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3721,
+      "completion_tokens": 2319,
+      "total_tokens": 6040
+    },
+    "latency_ms": 62769,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

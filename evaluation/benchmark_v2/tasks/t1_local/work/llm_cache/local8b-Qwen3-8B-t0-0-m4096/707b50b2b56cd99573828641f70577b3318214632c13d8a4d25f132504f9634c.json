@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与合同履行中变更采购内容相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "e226a0c9-4b92-4e32-bf92-e7ecdf2d6880",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "61dedb7533ae66df8e637f3198829deb6300e2b39de676f92fe13caf1f363635",
+    "output_hash": "7f5967e23271d200874e50f8f2722b4e3399ef6d94c8ced8c36a36bdebca8d52",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1949,
+      "completion_tokens": 34,
+      "total_tokens": 1983
+    },
+    "latency_ms": 1342,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

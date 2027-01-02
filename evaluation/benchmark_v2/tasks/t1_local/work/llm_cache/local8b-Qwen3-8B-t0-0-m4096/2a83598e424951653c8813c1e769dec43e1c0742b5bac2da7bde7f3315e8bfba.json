@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及与禁止不正当手段相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "712cab69-fcf7-4b6a-9c49-d646f426700f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "7ac0f39289f36260fb859ecd018bc8ca749178e3b411e1c28426bfee00bf1fa1",
+    "output_hash": "73991642c519d698d99878b3e356bf378281f9cd5c7d0f72fde31a4f83448856",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1981,
+      "completion_tokens": 36,
+      "total_tokens": 2017
+    },
+    "latency_ms": 1378,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

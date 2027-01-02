@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到持证单位为星澜智算服务有限公司，所持广播电视节目制作经营许可证证书编号为（京）字第08417号，由国家广播电视总局颁发，有效期至2028-12-31，符合要求中关于持有有效广播电视节目制作经营许可证的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_neighbor",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "持证单位为星澜智算服务有限公司，所持广播电视节目制作经营许可证证书编号为（京）字第08417\n号，由国家广播电视总局颁发，覆盖范围为广播电视节目制作经营，有效期至2028-12-31。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "f405692a-5c89-44a1-9349-c5a66cb0a9fc",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "c5ccaaf7388ba5a27c607c3299f5e4f2d8ddf4b6fec7d593d3626f01cf9ba53c",
+    "output_hash": "4f7bc19db7db4b721f475ca59823f3a21346a29138ce1a0e2477471580bd18f1",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1959,
+      "completion_tokens": 222,
+      "total_tokens": 2181
+    },
+    "latency_ms": 6223,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

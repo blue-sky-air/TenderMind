@@ -1,0 +1,290 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "合同签订时间",
+        "description": "中标人应在中标之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0009"
+        ],
+        "source_text": "之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "标书费用",
+        "description": "本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0017"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中小企业价格扣除",
+        "description": "符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0018"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工作台账与报告",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0012"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不可抗力处理",
+        "description": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0013"
+        ],
+        "source_text": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同监督与检查",
+        "description": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0013"
+        ],
+        "source_text": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同争议解决",
+        "description": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0014"
+        ],
+        "source_text": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更限制",
+        "description": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0016"
+        ],
+        "source_text": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 42,
+        "block_ids": [
+          "block_0042_0025"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "技术指标要求",
+        "description": "所投产品系统可用性指标须满足：不低于99.95%。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0001"
+        ],
+        "source_text": "所投产品系统可用性指标须满足：不低于99.95%。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目负责人变更",
+        "description": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0002"
+        ],
+        "source_text": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "服务范围限制",
+        "description": "服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0003"
+        ],
+        "source_text": "服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "交付成果要求",
+        "description": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0006"
+        ],
+        "source_text": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0013"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0014"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0015"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0019"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审期间禁止打听",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0019"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用记录核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 43,
+        "block_ids": [
+          "block_0043_0024"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "31aefdca-cae3-4758-9a7a-0f9d9f1d3852",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "6749a40fac4dc0ac88a379e9e5975505b547de6840ebe3bac866a127fbe76659",
+    "output_hash": "e76cbde916b7e4d52cef062cb5393b2e610b060057baacc95abf4795d99ed419",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5106,
+      "completion_tokens": 2508,
+      "total_tokens": 7614
+    },
+    "latency_ms": 69694,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

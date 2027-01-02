@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及与采购人签订合同的相关内容，也未提及中标通知书发出后签订合同的义务。",
+    "evidence": []
+  },
+  "run": {
+    "id": "7f1d6cfc-46e5-4a38-b7e7-cef2d6a977b5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9d998e210d7a86a493ab78b93dd0cf977cfd98b80c0ecb75498c13b364544aa7",
+    "output_hash": "40dcd56d4452fbebab5091812f73efe563e8b57ec3ec01a60ca16fe8c050f400",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2008,
+      "completion_tokens": 48,
+      "total_tokens": 2056
+    },
+    "latency_ms": 1695,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

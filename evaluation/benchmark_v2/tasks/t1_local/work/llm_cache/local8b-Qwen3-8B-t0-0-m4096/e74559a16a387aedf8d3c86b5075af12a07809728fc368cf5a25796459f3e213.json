@@ -1,0 +1,247 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "信用核查义务",
+        "description": "投标前应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0008",
+          "block_0054_0013"
+        ],
+        "source_text": "投标前应自行在中国政府采购网等公开渠道核查自身信用记录。投标前应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0008",
+          "block_0054_0009"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0009",
+          "block_0054_0010"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价要求",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0011"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更限制",
+        "description": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0012",
+          "block_0054_0014"
+        ],
+        "source_text": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子化评审要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0015",
+          "block_0054_0021",
+          "block_0054_0022"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "小微企业价格扣除",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0015",
+          "block_0054_0016"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0017",
+          "block_0054_0018"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工作台账与报告",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0018",
+          "block_0054_0019"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行期限",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0020"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0021"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同争议解决方式",
+        "description": "本项目合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0023"
+        ],
+        "source_text": "本项目合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工期延误违约金",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0024",
+          "block_0054_0026",
+          "block_0054_0027",
+          "block_0054_0028"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同范围限制",
+        "description": "本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0024",
+          "block_0054_0025"
+        ],
+        "source_text": "本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目负责人变更",
+        "description": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 54,
+        "block_ids": [
+          "block_0054_0025"
+        ],
+        "source_text": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "4606a26c-0864-4f2e-ad9b-959643dcde87",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "b4772efbbdd643e0e61c189e95233b656ea33337707c48cdd5369d38f2e9b2a5",
+    "output_hash": "c411ab3dbd3d67dae97f73202234ad7d30d7eb05eb0a77f9368390a80d143a2b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3672,
+      "completion_tokens": 2217,
+      "total_tokens": 5889
+    },
+    "latency_ms": 59954,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

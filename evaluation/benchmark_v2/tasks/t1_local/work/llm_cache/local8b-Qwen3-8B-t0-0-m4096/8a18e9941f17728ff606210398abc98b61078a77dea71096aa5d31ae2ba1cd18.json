@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及乙方对甲方商业秘密的保密义务及保密期限相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "b8208134-6f1f-4fe0-9a1a-f3a416bc827f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "ab1f5f858d04bea2190d9b97c7cceb713d7d1a259f546bdca37187a5a5900451",
+    "output_hash": "766f4d9881985ed7311166caf46115d5f72b9f32fd94ff668b1e875ba4c52e9d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1942,
+      "completion_tokens": 41,
+      "total_tokens": 1983
+    },
+    "latency_ms": 1505,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

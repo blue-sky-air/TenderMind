@@ -1,0 +1,273 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0004",
+          "block_0089_0009",
+          "block_0089_0010"
+        ],
+        "source_text": "标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0005",
+          "block_0089_0019",
+          "block_0089_0020",
+          "block_0089_0024",
+          "block_0089_0025"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价的说明",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0006",
+          "block_0089_0007",
+          "block_0089_0021"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0018",
+          "block_0089_0034",
+          "block_0089_0035"
+        ],
+        "source_text": "投标文件应当按照行招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0017",
+          "block_0089_0023",
+          "block_0090_0011"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "材料真实性要求",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0018",
+          "block_0089_0036",
+          "block_0089_0037"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价含税价要求",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0022"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行与成果要求",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0026"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "成果交付与验收要求",
+        "description": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0031"
+        ],
+        "source_text": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "付款条件要求",
+        "description": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0032",
+          "block_0090_0002",
+          "block_0090_0003"
+        ],
+        "source_text": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同知识产权要求",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0030",
+          "block_0089_0032",
+          "block_0090_0005"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同争议解决方式",
+        "description": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0028",
+          "block_0089_0029"
+        ],
+        "source_text": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行中的工作台账",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0014",
+          "block_0090_0004"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行中的电子文档归档",
+        "description": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0014",
+          "block_0090_0003",
+          "block_0090_0004"
+        ],
+        "source_text": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金来源要求",
+        "description": "投标保证金应当从投标人基本账户转出。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0017",
+          "block_0089_0023",
+          "block_0090_0011"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件售价",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 90,
+        "block_ids": [
+          "block_0090_0012",
+          "block_0090_0013"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "28ba3e85-c8b3-4852-b1d6-416736c6982f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "b73456ddfef97711b285050daf473d70b56ff3af3cf4bf3f1f4bb9e5b91a8dea",
+    "output_hash": "22e3d6cdab687396507088338f77038922bdae3e2b6e5c34d95ade7cd8154953",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5129,
+      "completion_tokens": 2734,
+      "total_tokens": 7863
+    },
+    "latency_ms": 75981,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

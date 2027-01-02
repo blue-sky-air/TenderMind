@@ -1,0 +1,46 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0037"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 15 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整合同内容及具体项目信息"
+    ]
+  },
+  "run": {
+    "id": "363f4de2-37f3-410b-a2f7-a23c32e53e8a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "f012ffec4f93627483aa78d4a1feb48faf0fc90eac1e1d9d18e2f209dbbd404f",
+    "output_hash": "3bb287332e005484ff5c437cb8a0cf69f5ec129a762125c640a2a856f41c780c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3731,
+      "completion_tokens": 173,
+      "total_tokens": 3904
+    },
+    "latency_ms": 5398,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

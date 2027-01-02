@@ -1,0 +1,345 @@
+{
+  "value": {
+    "document_id": "p001_personnel",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 11,
+        "block_ids": [
+          "block_0011_0037"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编 · 第 11 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [
+      {
+        "person_name": null,
+        "role": null,
+        "certificate_name": null,
+        "certificate_no": null,
+        "issuer": null,
+        "issue_date": null,
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 11,
+            "block_ids": [
+              "block_0011_0035"
+            ],
+            "source_text": "持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。该人员在本公司社保缴纳",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 11,
+            "block_ids": [
+              "block_0011_0036"
+            ],
+            "source_text": "记录连续，劳动关系稳定。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0001"
+            ],
+            "source_text": "该人员在本公司社保缴纳记录连续，劳动关系稳定。该人员入职以来先后参与多个同类项目，熟悉项",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0002"
+            ],
+            "source_text": "目实施流程与交付标准。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。项目组",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0003"
+            ],
+            "source_text": "对其进行了内部评审，认为其专业背景与本项目要求相匹配。持证期间持续参加行业继续教育，专业能力",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0004"
+            ],
+            "source_text": "满足岗位胜任要求。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0005"
+            ],
+            "source_text": "该人员在本公司社保缴纳记录连续，劳动关系稳定。该人员入职以来先后参与多个同类项目，熟悉项",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0006"
+            ],
+            "source_text": "目实施流程与交付标准。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。该人员入职以来",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0007"
+            ],
+            "source_text": "先后参与多个同类项目，熟悉项目实施流程与交付标准。该人员在本公司社保缴纳记录连续，劳动关系稳",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0008"
+            ],
+            "source_text": "定。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0009"
+            ],
+            "source_text": "该人员在本公司社保缴纳记录连续，劳动关系稳定。项目组对其进行了内部评审，认为其专业背景与",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0010"
+            ],
+            "source_text": "本项目要求相匹配。该人员在本公司社保缴纳记录连续，劳动关系稳定。该人员在本公司社保缴纳记录连",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0011"
+            ],
+            "source_text": "续，劳动关系稳定。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0012"
+            ],
+            "source_text": "持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。该人员在本公司社保缴纳记录连续，",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0013"
+            ],
+            "source_text": "劳动关系稳定。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。持证期间持续参加行业继",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0014"
+            ],
+            "source_text": "续教育，专业能力满足岗位胜任要求。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0015"
+            ],
+            "source_text": "该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。该人员入职以来先后参与多",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0016"
+            ],
+            "source_text": "个同类项目，熟悉项目实施流程与交付标准。该人员入职以来先后参与多个同类项目，熟悉项目实施流程",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0017"
+            ],
+            "source_text": "与交付标准。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0018"
+            ],
+            "source_text": "该人员在本公司社保缴纳记录连续，劳动关系稳定。持证期间持续参加行业继续教育，专业能力满足",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0019"
+            ],
+            "source_text": "岗位胜任要求。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。该人员在本公司",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0020"
+            ],
+            "source_text": "社保缴纳记录连续，劳动关系稳定。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0021"
+            ],
+            "source_text": "项目组对其进行了内部评审，认为其专业背景与本项目要求相匹配。该人员在本公司社保缴纳记录连",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0022"
+            ],
+            "source_text": "续，劳动关系稳定。该人员在本公司社保缴纳记录连续，劳动关系稳定。持证期间持续参加行业继续教育",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0023"
+            ],
+            "source_text": "，专业能力满足岗位胜任要求。持证期间持续参加行业继续教育，专业能力满足岗位胜任要求。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0024"
+            ],
+            "source_text": "项目组对其进行了内部评审，认为其专业背景与本项目要求相匹配。该人员入职以来先后参与多个同",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0025"
+            ],
+            "source_text": "类项目，熟悉项目实施流程与交付标准。项目组对其进行了内部评审，认为其专业背景与本项目要求相匹",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0026"
+            ],
+            "source_text": "配。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_personnel",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0027"
+            ],
+            "source_text": "星澜智算科技有限公司 · 人员资格证书汇编 · 第 12 页",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "2c94d920-c3b7-4750-a05e-dd24bd04d998",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "a368c4988c9ced827024ce30d6dd8f85b70e6cdc7d07ec97adc1d35e305af0a1",
+    "output_hash": "aa3cd75c4d4a93565fe2f2ce96830844c1cb2f8275ebc493a263cd7c11b5dd36",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2879,
+      "completion_tokens": 2097,
+      "total_tokens": 4976
+    },
+    "latency_ms": 57193,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

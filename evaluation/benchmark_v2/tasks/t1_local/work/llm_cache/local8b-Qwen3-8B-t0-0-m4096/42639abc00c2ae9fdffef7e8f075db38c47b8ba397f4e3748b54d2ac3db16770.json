@@ -1,0 +1,324 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件内容完整性",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件签章要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件字迹要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件不得涂改",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件内容完整性",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件签章要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件字迹要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件不得涂改",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件内容完整性",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件签章要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件字迹要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件不得涂改",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0017",
+          "block_0004_0026"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件内容完整性",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件签章要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件字迹要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件不得涂改",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0008",
+          "block_0005_0017"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "6d07eaa8-1d7b-4cca-a8aa-aeefe4425ec2",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "1c66b5a84d4d625cad0c6d61e8c6429f82b898994956e64525df1f173e867b59",
+    "output_hash": "8039dc346fce028da664c962cd2fb43d743f8cf347780b729bfb4d1c5bdd4283",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5123,
+      "completion_tokens": 3172,
+      "total_tokens": 8295
+    },
+    "latency_ms": 93136,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

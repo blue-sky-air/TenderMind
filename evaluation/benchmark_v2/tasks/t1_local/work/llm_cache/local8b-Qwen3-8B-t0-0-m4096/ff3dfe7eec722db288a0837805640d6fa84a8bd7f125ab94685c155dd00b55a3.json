@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及项目负责人变更的相关要求或内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "82753e8b-80cd-47a6-9a38-eb0d332e14e9",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "994f421bae5fe203ee437ad41bd45d585c24d4f12957d633a3a31a02189661cd",
+    "output_hash": "5b208670426ed2579081fa4ee8a5fcac659b7b8ad3870bdecffa97c360d293a8",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1948,
+      "completion_tokens": 36,
+      "total_tokens": 1984
+    },
+    "latency_ms": 1390,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

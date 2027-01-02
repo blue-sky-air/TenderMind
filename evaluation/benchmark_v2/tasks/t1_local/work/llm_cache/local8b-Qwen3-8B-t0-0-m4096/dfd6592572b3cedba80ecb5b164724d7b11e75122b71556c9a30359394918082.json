@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容涉及投标人报价明显低于其他报价时的书面说明，但提供的候选证据块中未包含任何与报价、价格或书面说明相关的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "87e4db6e-81b8-49b0-a3dc-c3df91a3683c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "86d4b638bd6f4b8a7edbdc34ed5fccba7664b9b35c0eea31915396d23ffc7fc6",
+    "output_hash": "8f2dc3ac9d25fe8d0bd5b1ea94551677619ad83d590677664d58b97346bba06c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1901,
+      "completion_tokens": 55,
+      "total_tokens": 1956
+    },
+    "latency_ms": 1841,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

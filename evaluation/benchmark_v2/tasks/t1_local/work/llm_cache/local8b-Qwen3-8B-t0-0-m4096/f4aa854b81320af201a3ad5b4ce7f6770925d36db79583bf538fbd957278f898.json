@@ -1,0 +1,256 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "虚假材料处理",
+        "description": "现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0012"
+        ],
+        "source_text": "现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价说明",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0012",
+          "block_0085_0032"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价内容",
+        "description": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0013"
+        ],
+        "source_text": "投标报价应当包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目负责人变更",
+        "description": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0015",
+          "block_0085_0019"
+        ],
+        "source_text": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同争议解决",
+        "description": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0016",
+          "block_0085_0021"
+        ],
+        "source_text": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工期延误违约金",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0017"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子文档归档",
+        "description": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0018"
+        ],
+        "source_text": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "付款条件",
+        "description": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0019"
+        ],
+        "source_text": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0020"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0022",
+          "block_0085_0034"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目分包",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0023",
+          "block_0085_0025",
+          "block_0085_0026"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件获取",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0023",
+          "block_0085_0024",
+          "block_0085_0037"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人合同签订",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0024"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0027"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "报价含税价",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0028"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段影响评审结果。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 85,
+        "block_ids": [
+          "block_0085_0030"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段影响评审结果。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "8991795e-fc58-4511-97be-385c2c886d29",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "3d0ce9ecfaef4fced0f0c7fd9cc0ee8ae0b24741ee18338eb4b7a15ff1a1cc08",
+    "output_hash": "d9c8ec1dd4c94f13d5c782bffc0c77aaba4026d5e4ccc23e69435995125bc3e7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3703,
+      "completion_tokens": 2277,
+      "total_tokens": 5980
+    },
+    "latency_ms": 65085,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

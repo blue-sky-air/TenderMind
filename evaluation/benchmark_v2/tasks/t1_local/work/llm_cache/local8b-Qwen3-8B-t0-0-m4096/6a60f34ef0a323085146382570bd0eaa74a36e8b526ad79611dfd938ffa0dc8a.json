@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未找到与投标报价含税价要求相关的任何内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "82c8a57a-e627-4a22-81f2-70d32f15af79",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6c6c039298639b44003dcb890a46ddd6eedfe7d45c65333b9262b64402a26de2",
+    "output_hash": "e298f5a73092015008aa562fca8ec9f3ceba47a29871ce5c4ea348a5cb1197b2",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1911,
+      "completion_tokens": 39,
+      "total_tokens": 1950
+    },
+    "latency_ms": 1427,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

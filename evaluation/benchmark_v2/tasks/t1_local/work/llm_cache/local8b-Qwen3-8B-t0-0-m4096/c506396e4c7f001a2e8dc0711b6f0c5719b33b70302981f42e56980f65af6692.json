@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及最高投标限价，但候选证据中未找到相关限价信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "a44b3fc7-f369-428c-85df-e65a51cf7175",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "12fa1be8176cc6f84cff325eed68cc2ab10d2812db5a7af30e7752df8fa30f72",
+    "output_hash": "17c7ae60d07be5f5c2d8c46ec8ca716f5395e54626ea15d5110de2a432f2f87d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1976,
+      "completion_tokens": 40,
+      "total_tokens": 2016
+    },
+    "latency_ms": 1481,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

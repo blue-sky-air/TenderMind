@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据中未提供关于项目团队高级工程师人数的具体数据，无法判断是否满足不少于12人的要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "a82a6444-d314-49ca-96a0-4cd3e97fd0c4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "d970243bb280760e9e1ef1782e2d24f26ac60c739793181aa5f92d3bbd6f6a0a",
+    "output_hash": "87e64fd6eae39e74537e51f088ca3aed9b1a8dcbc1c0f25d698ac1e4a9c17afc",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1888,
+      "completion_tokens": 46,
+      "total_tokens": 1934
+    },
+    "latency_ms": 1602,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

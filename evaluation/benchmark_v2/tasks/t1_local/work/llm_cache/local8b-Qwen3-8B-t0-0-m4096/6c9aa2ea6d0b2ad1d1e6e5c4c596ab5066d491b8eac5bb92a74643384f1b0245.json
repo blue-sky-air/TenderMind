@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提到技术负责人由王雪晴担任，且未提及变更情况，符合要求中关于指定项目负责人的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0002",
+          "block_0004_0003",
+          "block_0004_0004"
+        ],
+        "source_text": "岗位胜任要求。\n王雪晴 · 技术负责人\n技术负责人由王雪晴担任，其持有高级工程师职称证书证书，证书编号为GJZ-2021-55231，由浙江",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "8b3cead9-d458-454a-b784-f5a4a393c159",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2b1c919a4f9b0a3b820902a868f487a8daf334903bbd64a6c28fb9fcdeca0da8",
+    "output_hash": "5b724185bd667b9f81dda65d7aa3f31189948ffdeaed043608a5a20abe1735fe",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1966,
+      "completion_tokens": 171,
+      "total_tokens": 2137
+    },
+    "latency_ms": 4891,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

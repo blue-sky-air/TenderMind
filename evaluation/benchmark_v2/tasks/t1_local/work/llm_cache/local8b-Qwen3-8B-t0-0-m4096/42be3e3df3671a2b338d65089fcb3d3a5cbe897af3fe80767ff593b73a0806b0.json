@@ -1,0 +1,48 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中包含验收报告和合同关键页信息，且验收结论为合格，满足同类业绩要求。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0033",
+          "block_0003_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 3 页\n项目 内容\n验收日期 2026-02-20\n验收结论 合格\n报告编号 YS-2026-0117",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编\n业绩合同与验收报告汇编\n本汇编收录公司近三年承接的同类项目合同与验收报告，以下逐项列示合同关键信息与验收结论。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "cc3a15cf-01c6-406a-8e90-9deced2326ba",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "d0909e4fe52bc2bad1d6f3b2ff5cc7c28eee1bbd8cd904d2989ddfa7d1b3301e",
+    "output_hash": "6ee97114bfe1e6ed617b44c2e5b203e5fcbd03bedefbbc03db27425a731c833b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1782,
+      "completion_tokens": 271,
+      "total_tokens": 2053
+    },
+    "latency_ms": 7445,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

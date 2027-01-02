@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "要求是所投系统须通过信息系统安全等级保护三级测评并取得测评报告，但候选证据中未提及信息系统安全等级保护三级测评相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "10a0a546-093a-4b56-afba-78b29a4eca23",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "4fb0add385130df99d944e8315396fa49cd321287f10569e0162979aa2e39294",
+    "output_hash": "7320290e43af41ab711d0367f5407ecff052870ed41155b9efe288652ae27484",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1943,
+      "completion_tokens": 55,
+      "total_tokens": 1998
+    },
+    "latency_ms": 1870,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

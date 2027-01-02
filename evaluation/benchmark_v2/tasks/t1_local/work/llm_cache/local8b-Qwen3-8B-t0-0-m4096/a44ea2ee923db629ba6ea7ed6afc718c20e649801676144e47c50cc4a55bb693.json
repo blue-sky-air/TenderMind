@@ -1,0 +1,83 @@
+{
+  "value": {
+    "document_id": "p001_credit",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0037"
+        ],
+        "source_text": "星澜智算科技有限公司 · 信用、纳税与社保记录汇编 · 第 2 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏",
+        "completeness": "期后事项检查至审计报告日，未发现对财务报表产生重大影响的期后事项",
+        "evidence": [
+          {
+            "document_id": "p001_credit",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0026",
+              "block_0002_0027",
+              "block_0002_0028",
+              "block_0002_0029",
+              "block_0002_0030",
+              "block_0002_0031",
+              "block_0002_0032",
+              "block_0002_0033",
+              "block_0002_0034",
+              "block_0002_0035",
+              "block_0002_0036",
+              "block_0003_0002",
+              "block_0003_0003",
+              "block_0003_0005",
+              "block_0003_0006",
+              "block_0003_0007",
+              "block_0003_0008",
+              "block_0003_0009"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。管理层对财务报告的编...未发现对财务报表产生重大影响的期后事项。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整财务报告附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "1aa30e37-7049-4a2b-a2eb-339f6850bee4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "79a5dd5655d0d1b22c4b6a67294778a818ec85041e11ed8a871fa623cfbc1b4c",
+    "output_hash": "4f226278f08e6b6beaad59e4e034f426091ae93dd97785faadcf558bb84ff52c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2345,
+      "completion_tokens": 574,
+      "total_tokens": 2919
+    },
+    "latency_ms": 15514,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

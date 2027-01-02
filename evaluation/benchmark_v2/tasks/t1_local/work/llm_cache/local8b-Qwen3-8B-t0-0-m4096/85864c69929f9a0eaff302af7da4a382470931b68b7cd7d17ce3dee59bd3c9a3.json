@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求未明确具体内容，无法判断是否满足。",
+    "evidence": []
+  },
+  "run": {
+    "id": "6f980133-982e-4834-9f0e-4f17b47026b5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9aac9a9c3bbe546351b61bfd804870e4e1e6822110c5a5bcd2c0c35bc08f4b19",
+    "output_hash": "4fed3695e459ce90f677a67fd1c038f01fe040c4360d0fd139ac42132df92586",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1768,
+      "completion_tokens": 32,
+      "total_tokens": 1800
+    },
+    "latency_ms": 1222,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

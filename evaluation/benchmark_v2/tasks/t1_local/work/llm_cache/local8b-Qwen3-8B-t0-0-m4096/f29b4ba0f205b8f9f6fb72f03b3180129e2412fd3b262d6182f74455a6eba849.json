@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提到合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理，与要求中关于交付成果不符合合同约定的处理方式相关。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0017",
+          "block_0005_0018",
+          "block_0005_0019"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按\n合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "f0b9cf63-632c-4e59-9b9c-f1258939e25c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "00be50818a46f1ce9a299563466630ed310aee4e8b839a0a821f6dea7ad9243c",
+    "output_hash": "6886bafa6c2e30270117c4e5d630bcbccb71138467fd12cabafb2771ad620b79",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1995,
+      "completion_tokens": 156,
+      "total_tokens": 2151
+    },
+    "latency_ms": 4505,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

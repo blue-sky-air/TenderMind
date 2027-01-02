@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与服务范围限制相关的证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "1d7fe19c-445b-4f25-a724-f2410969aa42",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "3273d1d30e1651490f7b32271ec0d975a5e3bb7c67bcbd4d51319f8c6b8cc8b1",
+    "output_hash": "f8d2575daf50821e075e19f2259c73f986b753d41c575d3749dc9f0d8766dd1e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2035,
+      "completion_tokens": 32,
+      "total_tokens": 2067
+    },
+    "latency_ms": 1276,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

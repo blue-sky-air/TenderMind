@@ -1,0 +1,69 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 11,
+        "block_ids": [
+          "block_0011_0000"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "信息系统集成三级资质",
+        "standard": null,
+        "certificate_no": "JX-2022-3307",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "中国电子信息行业联合会",
+        "scope": "信息系统集成三级",
+        "valid_from": null,
+        "valid_until": "2026-03-15",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 10,
+            "block_ids": [
+              "block_0010_0029"
+            ],
+            "source_text": "证书覆盖范围以证书载明的业务领域为准，超出范围的业绩不得引用本证书。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "1b55ecee-b518-4b8c-b2be-1a301bb038c1",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "166f35e9b5ae6426cf5f7d2f67503a33a5b44ebf9054a4dde5313a4e07f489bd",
+    "output_hash": "d659c395ea04b106af4ee5b27fff032bf6dc18057a24505ab08439131be0ff4e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3759,
+      "completion_tokens": 340,
+      "total_tokens": 4099
+    },
+    "latency_ms": 11719,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

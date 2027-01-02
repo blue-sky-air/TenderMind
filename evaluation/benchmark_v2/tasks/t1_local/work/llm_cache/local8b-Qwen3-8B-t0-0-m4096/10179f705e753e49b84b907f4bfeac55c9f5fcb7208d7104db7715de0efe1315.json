@@ -1,0 +1,71 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 14,
+        "block_ids": [
+          "block_0014_0001",
+          "block_0014_0002"
+        ],
+        "source_text": "持证单位为星澜智算科技有限公司，所持职业健康安全管理体系认证证书编号为ZJ-2022-OHS-3017",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "职业健康安全管理体系认证",
+        "standard": null,
+        "certificate_no": "ZJ-2022-OHS-3017",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "方圆标志认证集团有限公司",
+        "scope": "信息系统集成与运维服务",
+        "valid_from": null,
+        "valid_until": "2025-08-19",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 14,
+            "block_ids": [
+              "block_0014_0001",
+              "block_0014_0002"
+            ],
+            "source_text": "持证单位为星澜智算科技有限公司，所持职业健康安全管理体系认证证书编号为ZJ-2022-OHS-3017，由方圆标志认证集团有限公司颁发，覆盖范围为信息系统集成与运维服务，有效期至2025-08-19。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "cb5f338a-3696-4d50-8017-d512e5b55f52",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "a9e280b742505fa5ca5fe65f0e0d8ec8edb071e4d27f56430df44fff0689391a",
+    "output_hash": "3fbbc77eabb3873a6bc7c859334038743eddf84e9bf61c2ad9d906998868aa71",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3798,
+      "completion_tokens": 439,
+      "total_tokens": 4237
+    },
+    "latency_ms": 12447,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

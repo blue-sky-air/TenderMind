@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与虚假材料处理相关的证据材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "eb0bfe35-62e4-4ed9-93fb-da34daa1da30",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f67680035d3ee5b5a93382dcc236939535595644868b112b68b194d381fdd87f",
+    "output_hash": "400847ef87227ecea642dd42313cabc336363d7220231b8c74fda7aa2755fbfb",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1893,
+      "completion_tokens": 32,
+      "total_tokens": 1925
+    },
+    "latency_ms": 1257,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

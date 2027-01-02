@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与工期延误违约金相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "b92ba8a0-422e-40d4-ae58-614005dc173d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9e2de331b86237b073b00957869092ccdb5221c9e9344cfdb7c662ca12f4aa8e",
+    "output_hash": "dd91a8e4f8769e044526b148b07ac403dbcf9f731d10e016eb542ac5a636824e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1919,
+      "completion_tokens": 32,
+      "total_tokens": 1951
+    },
+    "latency_ms": 1242,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

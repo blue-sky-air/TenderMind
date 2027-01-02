@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未包含与保密义务相关的任何内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "1bc0e072-061d-4318-b508-6ce5c1828bc5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a4a8c5063bfe025d2492b57e4c6984bdb67d488fbf5524fca15717f20be4ca21",
+    "output_hash": "25f6bca9676e7b31f6a176a0660e47e4acc3656f59e13009fd7867a567de7f3a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2075,
+      "completion_tokens": 35,
+      "total_tokens": 2110
+    },
+    "latency_ms": 1386,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0005"
+        ],
+        "source_text": "持证单位为星澜智算科技有限公司",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "环境管理体系认证",
+        "standard": "相关国家标准与行业规范",
+        "certificate_no": "ZJ-2023-EMS-0771",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "方圆标志认证集团有限公司",
+        "scope": "同质量管理体系覆盖范围",
+        "valid_from": null,
+        "valid_until": "2027-05-20",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0005",
+              "block_0004_0006"
+            ],
+            "source_text": "持证单位为星澜智算科技有限公司，所持环境管理体系认证证书编号为ZJ-2023-EMS-0771，由方圆标志认证集团有限公司颁发，覆盖范围为同质量管理体系覆盖范围，有效期至2027-05-20。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整证书信息及签章页"
+    ]
+  },
+  "run": {
+    "id": "d5fbfad5-35a1-4041-af0e-7c4b633982a2",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "e8a72bac1408db4d0e9bec43f00de8dd115eb36f00cd03965197d48d5dffb88d",
+    "output_hash": "efadc0f1f7463b39603cad475c6715f3e1ef4f2f44c85e25957eea48cc69538c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3782,
+      "completion_tokens": 395,
+      "total_tokens": 4177
+    },
+    "latency_ms": 11270,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

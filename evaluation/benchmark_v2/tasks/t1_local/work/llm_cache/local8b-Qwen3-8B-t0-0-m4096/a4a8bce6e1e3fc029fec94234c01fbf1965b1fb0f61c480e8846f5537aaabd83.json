@@ -1,0 +1,35 @@
+{
+  "value": {
+    "document_id": "p001_credit",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "5b1713f0-06c3-4829-bfb7-40699e223685",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "ed8de593e01b2f55c119d535bf60970392263d93e0dbe11a1af401368b70c432",
+    "output_hash": "184b29902e946365deb8f5bbb718e5a5a4369639fd8b2d7b29ebb07dbf9e73f8",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2229,
+      "completion_tokens": 103,
+      "total_tokens": 2332
+    },
+    "latency_ms": 3189,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

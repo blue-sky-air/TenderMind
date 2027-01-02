@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与中小企业价格扣除政策相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "6401be44-a561-493b-a1d8-da817f38c351",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "c23ce0a258225419f3aebba75c791e1668938e02480d723a92c795c78ba6a61d",
+    "output_hash": "649cfea9b7d55ad78a6c008d0761297118bedfc2f2331c10f8d426621902b103",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1956,
+      "completion_tokens": 33,
+      "total_tokens": 1989
+    },
+    "latency_ms": 1296,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

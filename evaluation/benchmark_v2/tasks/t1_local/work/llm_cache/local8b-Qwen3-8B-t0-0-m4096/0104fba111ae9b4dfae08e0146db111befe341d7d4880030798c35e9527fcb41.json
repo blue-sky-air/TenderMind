@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据块中明确提到星澜智算科技有限公司近12个月为全部在册员工正常缴纳社会保险，无断缴记录，与要求完全一致。",
+    "evidence": [
+      {
+        "document_id": "p001_credit",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0000",
+          "block_0002_0001",
+          "block_0002_0002"
+        ],
+        "source_text": "社保缴纳证明显示，星澜智算科技有限公司近12个月为全部在册员工正常缴纳社会保险，无断缴记\n录。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "fba6dd27-9396-4983-b9e1-79f6c28a908b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "27dc2c9e9778eff27fbabcdd16971b78a21dff91834666f0017ff9d5b517750a",
+    "output_hash": "52289dc96d03a751aa16873db15d6b11d7ce09a3cf1c37d9db41bfeb2f2e24af",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1861,
+      "completion_tokens": 157,
+      "total_tokens": 2018
+    },
+    "latency_ms": 4492,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

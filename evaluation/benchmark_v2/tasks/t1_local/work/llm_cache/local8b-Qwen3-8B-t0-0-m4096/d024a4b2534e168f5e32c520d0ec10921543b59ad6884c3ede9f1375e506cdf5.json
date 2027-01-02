@@ -1,0 +1,171 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 49,
+        "block_ids": [
+          "block_0049_0008",
+          "block_0049_0013",
+          "block_0050_0008"
+        ],
+        "source_text": "以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 49,
+        "block_ids": [
+          "block_0049_0024",
+          "block_0049_0025"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止虚假材料",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 49,
+        "block_ids": [
+          "block_0049_0032"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 49,
+        "block_ids": [
+          "block_0049_0034",
+          "block_0049_0035"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 50,
+        "block_ids": [
+          "block_0050_0005",
+          "block_0050_0006"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标后不得转包",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 50,
+        "block_ids": [
+          "block_0050_0007"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标后签订合同",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 50,
+        "block_ids": [
+          "block_0050_0008"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 50,
+        "block_ids": [
+          "block_0050_0008",
+          "block_0050_0009"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止打听评审情况",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 50,
+        "block_ids": [
+          "block_0050_0009"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 50,
+        "block_ids": [
+          "block_0050_0010",
+          "block_0050_0011"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "8e72c1eb-3cb0-404f-9173-7013cd34a685",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "f2e2e93350384806d526714d644f6692f2bbeee95d96ed9264214395749bb968",
+    "output_hash": "8891eddf10b7f0e36896f3d6c149b20b79c7bdcc50b1cb61217ba53b444d744d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3727,
+      "completion_tokens": 1576,
+      "total_tokens": 5303
+    },
+    "latency_ms": 42627,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

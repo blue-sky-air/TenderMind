@@ -1,0 +1,61 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块明确显示持证单位为星澜智算科技有限公司，证书名称为CMMI3级认证，证书编号为CMMI-2023-6641，有效期至2028-01-30，符合要求中关于持有有效CMMI3级认证证书且在投标截止日仍处于有效期内的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0001",
+          "block_0012_0002",
+          "block_0012_0003"
+        ],
+        "source_text": "，查询时请注意证书编号与持证单位名称的正确填写。\nCMMI3级认证\n持证单位为星澜智算科技有限公司，所持CMMI3级认证证书编号为CMMI-2023-6641，由ISACA授权",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0031",
+          "block_0012_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 12 页\n项目 内容\n证书名称 CMMI3级认证\n证书编号 CMMI-2023-6641\n发证机构 ISACA授权评估机构\n有效期至 2028-01-30\n覆盖范围 软件研发能力成熟度三级",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_certs",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0002",
+          "block_0012_0003",
+          "block_0012_0004"
+        ],
+        "source_text": "CMMI3级认证\n持证单位为星澜智算科技有限公司，所持CMMI3级认证证书编号为CMMI-2023-6641，由ISACA授权\n评估机构颁发，覆盖范围为软件研发能力成熟度三级，有效期至2028-01-30。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "3bf30f08-2d25-4c30-92c3-f9dfb058b5aa",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6ccda975b54cf49065318a8c4b50de883f6a091583ed50d1c2efbbe5f890f701",
+    "output_hash": "8f81b699a5ca3cc0123c4cf33df846cea4e4fd57fa4286d37ab82a49c657e6b4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1962,
+      "completion_tokens": 529,
+      "total_tokens": 2491
+    },
+    "latency_ms": 14231,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

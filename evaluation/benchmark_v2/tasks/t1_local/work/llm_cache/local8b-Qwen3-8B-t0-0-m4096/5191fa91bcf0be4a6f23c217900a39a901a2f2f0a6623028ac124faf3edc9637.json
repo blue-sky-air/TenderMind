@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与变更采购内容的补充协议相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "de6279e5-556b-4ff6-8e70-ed491adfa1e9",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "cd3a38244b8bdb97a748be92b9a8bcb6813821b91ee8b003915a7b3d896d6799",
+    "output_hash": "ba499bcea398ecbe1661240a21d9e36cce68a401883d45212c3fbee9b6579db7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1944,
+      "completion_tokens": 34,
+      "total_tokens": 1978
+    },
+    "latency_ms": 1327,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

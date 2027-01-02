@@ -1,0 +1,234 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标文件格式要求",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0035"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金来源",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0036"
+        ],
+        "source_text": "投标保证金应当从投标入基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0017"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人独立法人身份",
+        "description": "投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0005"
+        ],
+        "source_text": "投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人信用核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0015"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价要求",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0018"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0003"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "分包要求",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0014"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "质量管理体系认证评分",
+        "description": "评分因素：投标人持有有效的质量管理体系认证证书得2分。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 39,
+        "block_ids": [
+          "block_0039_0002"
+        ],
+        "source_text": "评分因素：投标人持有有效的质量管理体系认证证书得2分。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0007"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人合同签订要求",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0036"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更限制",
+        "description": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 38,
+        "block_ids": [
+          "block_0038_0033"
+        ],
+        "source_text": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人材料真实性",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 39,
+        "block_ids": [
+          "block_0039_0006"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 39,
+        "block_ids": [
+          "block_0039_0030"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标人不得打听评审情况",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按违规处理。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 39,
+        "block_ids": [
+          "block_0039_0009"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按违规处理。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "eda635f8-7cad-4563-9ed8-a85d8f56562d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "60b54df588f35d133f2e99dabb5e4027e4566ff006a39b6d88d98cf069e3d7bd",
+    "output_hash": "c51f1eb9e94da178d09739f69a3163a539d13eda79645f8a7d5b9f5ee50c3919",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5128,
+      "completion_tokens": 2019,
+      "total_tokens": 7147
+    },
+    "latency_ms": 56299,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

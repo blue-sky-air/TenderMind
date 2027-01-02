@@ -1,0 +1,75 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "真实、完整，不存在重大遗漏",
+        "completeness": "未发现对财务报表产生重大影响的期后事项",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0038"
+            ],
+            "source_text": "星澜智算科技有限公司 · 财务审计报告汇编 · 第 3 页",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_finance",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0003"
+            ],
+            "source_text": "管理层对财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_finance",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0012"
+            ],
+            "source_text": "期后事项检查至审计报告日，未发现对财务报表产生重大影响的期后事项。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "5fa39bbc-26a0-4ec5-be72-3deaf48b5c25",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "8d62213d2254ddc688d284caea66a1d161a98c0b540d78c20870bf2fa4171097",
+    "output_hash": "21cc491d2dc6f8f4d715d4bd43d32a0839dcade0d1a5e852117524f7d447e497",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2310,
+      "completion_tokens": 375,
+      "total_tokens": 2685
+    },
+    "latency_ms": 10299,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

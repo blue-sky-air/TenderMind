@@ -1,0 +1,74 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据块中未提及争议解决方式为提交甲方所在地仲裁委员会仲裁或依法向人民法院提起诉讼，仅提到协商不成按合同约定的争议解决条款处理，与要求不一致。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0026",
+          "block_0003_0027",
+          "block_0003_0028"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0026",
+          "block_0008_0027",
+          "block_0008_0028"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0015",
+          "block_0010_0016",
+          "block_0010_0017"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 13,
+        "block_ids": [
+          "block_0013_0003",
+          "block_0013_0004",
+          "block_0013_0005"
+        ],
+        "source_text": "双方对合同履行中产生的争议应先行协商，协商不成的按合同约定的争议解决条款处理。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "222b5994-42be-4ec3-bbea-455f156da2a0",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "806f2eb140408cf5b3fdb30ec65f24d81be4f572805897dee718f99b9120b327",
+    "output_hash": "94fb7618ff08dfbd532ec4e17b4dd8d79d0253032fff23cc9d86a20eda5ebb53",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1977,
+      "completion_tokens": 436,
+      "total_tokens": 2413
+    },
+    "latency_ms": 11792,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

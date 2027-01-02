@@ -1,0 +1,67 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0002"
+        ],
+        "source_text": "持证单位为星澜智算科技有限公司",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "高新技术企业认定",
+        "standard": null,
+        "certificate_no": "GR202331002145",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "浙江省高新技术企业认定管理工作领导小组办公室",
+        "scope": "高新技术企业（软件与信息技术服务）",
+        "valid_from": "2023-01-01",
+        "valid_until": "2026-12-31",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 8,
+            "block_ids": [
+              "block_0008_0002"
+            ],
+            "source_text": "持证单位为星澜智算科技有限公司，所持高新技术企业认定证书编号为GR202331002145，由浙江省高新技术企业认定管理工作领导小组办公室颁发，覆盖范围为高新技术企业（软件与信息技术服务），有效期至2026-12-31。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "46e48e3f-5ef0-4264-ba66-76a549a0ed76",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "23f29f54af9c340f29a06cc0ad18cfbf16d68fbbfe9af0887c201a0ec31dddbe",
+    "output_hash": "22617a7ebbd05f8084cc44ef2c5dc331e6d46efab5311e4adbb71978c349ddf1",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3762,
+      "completion_tokens": 376,
+      "total_tokens": 4138
+    },
+    "latency_ms": 13617,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

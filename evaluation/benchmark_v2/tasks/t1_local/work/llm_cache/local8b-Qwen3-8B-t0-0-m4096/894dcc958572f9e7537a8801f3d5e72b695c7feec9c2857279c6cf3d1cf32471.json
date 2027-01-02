@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确显示星澜智算科技有限公司持有有效的质量管理体系认证证书，证书编号为ZJ-2023-QMS-1188，有效期至2027-05-20，覆盖范围为信息系统集成与运维服务，符合要求中关于持有有效质量管理体系认证证书的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0001",
+          "block_0002_0002",
+          "block_0002_0003"
+        ],
+        "source_text": "质量管理体系认证\n持证单位为星澜智算科技有限公司，所持质量管理体系认证证书编号为ZJ-2023-QMS-1188，由方圆\n标志认证集团有限公司颁发，覆盖范围为信息系统集成与运维服务，有效期至2027-05-20。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "10d6b631-3a77-401d-b70c-ae3d03f8942e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "7051ac9241d4f1de68602fb226ab4bf8b5160f874b61705831f8d962589c2e74",
+    "output_hash": "6905753ead1adb21e6e413e7aabcd29d95501dc106c7208cc668ceb1aee97c86",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1963,
+      "completion_tokens": 233,
+      "total_tokens": 2196
+    },
+    "latency_ms": 6499,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

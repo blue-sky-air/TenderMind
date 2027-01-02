@@ -1,0 +1,69 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 17,
+        "block_ids": [
+          "block_0017_0000"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "安全生产标准化三级证书",
+        "standard": null,
+        "certificate_no": "AQBZH-2022-0918",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "浙江省应急管理厅",
+        "scope": "安全生产标准化三级",
+        "valid_from": null,
+        "valid_until": "2025-11-02",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 16,
+            "block_ids": [
+              "block_0016_0032"
+            ],
+            "source_text": "项目 内容\n证书名称 安全生产标准化三级证书\n证书编号 AQBZH-2022-0918\n发证机构 浙江省应急管理厅\n有效期至 2025-11-02\n覆盖范围 安全生产标准化三级",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "a471600f-7b39-42bf-a6be-ceccf21b5f46",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "8d87431efea8d871401e45fef3c13c05efe03a26fa6f26f72bbc24fc4e591424",
+    "output_hash": "58010016c31bc5ba4a4de2b44e72513caa66ad1edaf25d9d22efe2c0932ef46a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3786,
+      "completion_tokens": 386,
+      "total_tokens": 4172
+    },
+    "latency_ms": 11038,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

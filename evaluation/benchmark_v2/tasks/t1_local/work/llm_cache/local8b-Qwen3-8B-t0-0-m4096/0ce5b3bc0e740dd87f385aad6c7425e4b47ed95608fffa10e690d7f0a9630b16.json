@@ -1,0 +1,82 @@
+{
+  "value": {
+    "document_id": "p001_tech",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 3,
+        "block_ids": [
+          "block_0003_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 3 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "数据备份恢复时间",
+        "requirement": null,
+        "response": "恢复时间不超过30分钟",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0035"
+            ],
+            "source_text": "检测项 指标值\n数据备份恢复时间 恢复时间不超过30分钟\n检测依据 第三方检测机构出具报告，报告随投标文件附后",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "日志留存周期",
+        "requirement": null,
+        "response": "留存180天",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0001",
+              "block_0004_0002"
+            ],
+            "source_text": "日志留存周期\n所投产品日志留存周期方面的指标为：留存180天。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "材料仅提供摘要页，缺少完整技术参数说明"
+    ]
+  },
+  "run": {
+    "id": "787cfd7b-ad8c-4634-af08-b73e8c7e8d2a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "44c401a61ac0599050a76bab752357757797de9c61faef9627f241bf082094e8",
+    "output_hash": "e3ae2c3b63fab86a377bce483b78c0281ec2238f2f5dcb2af1c19e22ddac09c0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3727,
+      "completion_tokens": 409,
+      "total_tokens": 4136
+    },
+    "latency_ms": 11620,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "value": {
+    "document_id": "p001_tech",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 5 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "图形报表生成响应",
+        "requirement": "标准报表生成响应时间为3秒以内",
+        "response": "标准报表生成响应时间为3秒以内",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0035"
+            ],
+            "source_text": "检测项 指标值\n图形报表生成响应 标准报表生成响应时间为3秒以内",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "国产操作系统适配",
+        "requirement": "已通过国产操作系统兼容性认证",
+        "response": "已通过国产操作系统兼容性认证",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0005"
+            ],
+            "source_text": "所投产品国产操作系统适配方面的指标为：已通过国产操作系统兼容性认证。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "dfb2b72e-0ebe-4e0d-a457-fe7824e3993a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "7b14401c0fddf73d50274aa30e837118eae6f168d63b8a45f3833702cba7d814",
+    "output_hash": "21298e273121b46ce726a973cd1d1a01da995f2c40850ac921d88545a5ae492b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3704,
+      "completion_tokens": 401,
+      "total_tokens": 4105
+    },
+    "latency_ms": 11387,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

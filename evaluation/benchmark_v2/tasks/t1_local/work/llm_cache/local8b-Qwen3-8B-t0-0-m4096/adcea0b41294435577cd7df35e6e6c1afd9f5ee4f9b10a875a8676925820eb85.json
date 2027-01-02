@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'公司书面承诺：故障应急响应时间不超过2小时，7×24小时值班'，满足要求中'故障应急响应时间须不超过2小时并有书面服务承诺'。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0001",
+          "block_0008_0002",
+          "block_0008_0003"
+        ],
+        "source_text": "公司书面承诺：故障应急响应时间不超过2小时，7×24小时值班。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "335145b9-5beb-4132-ab79-f644b3aef438",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "8c05d2bb4e24e2b4ff29cb29735017bcb570705e7f9bfe90ad8eb662cbc8875c",
+    "output_hash": "a0fd77a72ea2446a75a64bc6056e8c5e404a346b8f53ff98bf9d26eaaede26ab",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1935,
+      "completion_tokens": 157,
+      "total_tokens": 2092
+    },
+    "latency_ms": 4541,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

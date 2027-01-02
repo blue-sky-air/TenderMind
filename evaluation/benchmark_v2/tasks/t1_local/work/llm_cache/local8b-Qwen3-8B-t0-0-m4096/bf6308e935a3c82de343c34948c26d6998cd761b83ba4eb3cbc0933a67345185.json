@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "营业执照中明确显示公司为独立法人身份，符合要求中'投标人应当以独立法人身份参加'的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "营业执照及公司概况汇编\n营业执照载明：星澜智算科技有限公司统一社会信用代码为91330106MA28XK4P2Q，法定代表人为\n周明远，注册资本为8000万元，成立日期为2014-03-18，经营范围包含信息系统集成、云平台运维、软",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "04ea49aa-a132-4e90-a1b4-441094bdbd42",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "4ceaa7b0516d2d640b73ca8444a944eb5176774f8cd1497540264ad72ac1ebe1",
+    "output_hash": "c2c5040473fcd72e3e7fd92b656e98173f33decfea300e84ef8a56e1da326db6",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1951,
+      "completion_tokens": 196,
+      "total_tokens": 2147
+    },
+    "latency_ms": 5546,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

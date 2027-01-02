@@ -1,0 +1,245 @@
+{
+  "value": {
+    "document_id": "p001_bank",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "真实、完整，不存在重大遗漏",
+        "completeness": "未发现对财务报表产生重大影响的期后事项",
+        "evidence": [
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0016"
+            ],
+            "source_text": "期后事项检查至审计报告日，未发现对财务报表产生重大影响的期后事项。本报告由具有证券期货相",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0017"
+            ],
+            "source_text": "关业务资格的会计师事务所依据企业会计准则审计。期后事项检查至审计报告日，未发现对财务报表产生",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0018"
+            ],
+            "source_text": "重大影响的期后事项。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0019"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。公司应收账款主要来自",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0020"
+            ],
+            "source_text": "政府与国有企事业单位客户，历史回款情况良好。报告期内公司收入结构保持多元，最大单一客户收入占",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0021"
+            ],
+            "source_text": "比未超过年度营业收入的百分之三十。期后事项检查至审计报告日，未发现对财务报表产生重大影响的期",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0022"
+            ],
+            "source_text": "后事项。公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0023"
+            ],
+            "source_text": "公司应收账款主要来自政府与国有企事业单位客户，历史回款情况良好。本报告由具有证券期货相关",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0024"
+            ],
+            "source_text": "业务资格的会计师事务所依据企业会计准则审计。期后事项检查至审计报告日，未发现对财务报表产生重",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0025"
+            ],
+            "source_text": "大影响的期后事项。公司货币资金充裕，未使用银行借款以外的有息负债，短期偿债能力较强。管理层对",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0026"
+            ],
+            "source_text": "财务报告的编制负责，保证财务报表真实、完整，不存在重大遗漏。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0027"
+            ],
+            "source_text": "报告期内公司收入结构保持多元，最大单一客户收入占比未超过年度营业收入的百分之三十。本报告",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0028"
+            ],
+            "source_text": "由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。公司货币资金充裕，未使用银行借",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0029"
+            ],
+            "source_text": "款以外的有息负债，短期偿债能力较强。公司应收账款主要来自政府与国有企事业单位客户，历史回款情",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0030"
+            ],
+            "source_text": "况良好。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0031"
+            ],
+            "source_text": "公司应收账款主要来自政府与国有企事业单位客户，历史回款情况良好。报告期内公司收入结构保持",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0032"
+            ],
+            "source_text": "多元，最大单一客户收入占比未超过年度营业收入的百分之三十。公司货币资金充裕，未使用银行借款以",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0033"
+            ],
+            "source_text": "外的有息负债，短期偿债能力较强。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0034"
+            ],
+            "source_text": "期后事项检查至审计报告日，未发现对财务报表产生重大影响的期后事项。公司货币资金充裕，未使",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_bank",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0035"
+            ],
+            "source_text": "用银行借款以外的有息负债，短期偿债能力较强。管理层对财务报告的编制负责，保证财务报表真实、完",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅摘要页，缺少完整报表附注/签章页等"
+    ]
+  },
+  "run": {
+    "id": "6f06980b-5c6e-4fa5-8dbf-0b801c8c6de5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "8cf6354d78c807eda179ab0d1da7b09f639c0494b3a34fbd56d94519d6b733fb",
+    "output_hash": "830e4366b59407219feacae93b47e428c4ef3f53a9acb73c75628fd84828408f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2320,
+      "completion_tokens": 1478,
+      "total_tokens": 3798
+    },
+    "latency_ms": 39282,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "合同成果知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0032"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行电子文档归档",
+        "description": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0031"
+        ],
+        "source_text": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同付款条件",
+        "description": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0034",
+          "block_0088_0036"
+        ],
+        "source_text": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "联合体投标要求",
+        "description": "以联合体形式投标的，须提交联合体共同投标协议并明确牵头单位与分工。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0001"
+        ],
+        "source_text": "以联合体形式投标的，须提交联合体共同投标协议并明确牵头单位与分工。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "招标文件获取方式",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0002"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中小企业价格扣除政策",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 89,
+        "block_ids": [
+          "block_0089_0003"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "fb1b66ed-bd0e-48f3-b280-2ba408437395",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "16d240ded27c317234ea427a3fa73c24269f0d9097ff551747cc081513fe976c",
+    "output_hash": "36042d049122ef67a280269c2a544b7fc1d45791dad5bb55f6e3648d8138a68d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2993,
+      "completion_tokens": 811,
+      "total_tokens": 3804
+    },
+    "latency_ms": 21933,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001",
+          "block_0001_0037"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 1 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [
+      {
+        "project_name": "云州市不动产登记系统运维服务合同",
+        "contract_no": null,
+        "supplier_name": "星澜智算科技有限公司",
+        "supplier_credit_code": null,
+        "buyer": "云州市自然资源和规划局",
+        "signed_date": "2025-02-14",
+        "acceptance_date": null,
+        "amount_cny": 32000000.0,
+        "service_summary": "不动产登记系统年度运维与升级",
+        "evidence": [
+          {
+            "document_id": "p001_contracts",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0002",
+              "block_0002_0003",
+              "block_0002_0004"
+            ],
+            "source_text": "云州市不动产登记系统运维服务合同 星澜智算科技有限公司与云州市自然资源和规划局签订云州市不动产登记系统运维服务合同，合同金额为3200万元，签订日期为2025-02-14，合同范围为不动产登记系统年度运维与升级。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整项目信息"
+    ]
+  },
+  "run": {
+    "id": "1d9e7d17-f970-49fb-a5cc-a3c38cb80245",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "cb998b020d7ad070860d39c721f9cd0e34d07d59b228bd62f410807ad018287f",
+    "output_hash": "d8d69e30b0d0b3c2da1d6052b8e5df227eaf60c85cd2011ad137f8ad7cdbd672",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3748,
+      "completion_tokens": 452,
+      "total_tokens": 4200
+    },
+    "latency_ms": 13100,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

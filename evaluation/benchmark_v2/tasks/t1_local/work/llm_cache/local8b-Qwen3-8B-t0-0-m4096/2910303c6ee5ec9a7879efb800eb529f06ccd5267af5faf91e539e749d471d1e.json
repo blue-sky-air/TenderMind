@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中未明确具体需要匹配的证据内容，无法判断是否满足资格条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "43b4d4ac-62a9-41b0-8abd-c4c4d4374fd4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e9a50fc113a78a1b94dbc0d157f6a58cb3f93c3f2c57f7b2da3a6bd2af6aa6aa",
+    "output_hash": "00cb505ea8cf1e1a165840b5a742e34fc0a780a5d1909b0ab483df8c8b9788aa",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1973,
+      "completion_tokens": 40,
+      "total_tokens": 2013
+    },
+    "latency_ms": 1486,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

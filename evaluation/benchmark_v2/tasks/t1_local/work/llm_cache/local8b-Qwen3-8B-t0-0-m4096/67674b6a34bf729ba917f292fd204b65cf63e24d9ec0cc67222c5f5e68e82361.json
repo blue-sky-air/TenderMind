@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与'不得打听评审情况'相关的证据材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "fc86448f-9d2c-4cf3-855d-84c70291159c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "3d8307f6697ca31a5e02fed93a59548180a9c3544cf44dfbdcb4d65838c97d27",
+    "output_hash": "b3423444a1b43e859312106817e430040556a2feae0b67cd68cfaab1d3e18b6a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1910,
+      "completion_tokens": 35,
+      "total_tokens": 1945
+    },
+    "latency_ms": 1318,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

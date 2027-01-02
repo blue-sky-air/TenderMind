@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及投标人价格明显低于其他报价时需作出书面说明，但未在提供的证据中找到相关材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "78609e92-18f2-4b18-b787-b64d3657aeec",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a03121c8f3251f120744c7e582c745e63e86eb966458b888888144090579c679",
+    "output_hash": "f31ff6a09d0c17067353e398ac48601b33442bcc583a5fd91c1ae1aed597411e",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1910,
+      "completion_tokens": 46,
+      "total_tokens": 1956
+    },
+    "latency_ms": 1603,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

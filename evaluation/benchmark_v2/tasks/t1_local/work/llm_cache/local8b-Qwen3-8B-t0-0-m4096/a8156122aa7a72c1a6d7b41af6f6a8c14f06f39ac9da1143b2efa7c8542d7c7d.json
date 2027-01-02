@@ -1,0 +1,74 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 12,
+        "block_ids": [
+          "block_0012_0000",
+          "block_0012_0001",
+          "block_0012_0002",
+          "block_0012_0003"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 11 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [
+      {
+        "project_name": "云州市医疗健康数据平台建设合同",
+        "contract_no": null,
+        "supplier_name": "星澜智算科技有限公司",
+        "supplier_credit_code": null,
+        "buyer": "云州市卫生健康委员会",
+        "signed_date": "2021-04-08",
+        "acceptance_date": null,
+        "amount_cny": 18000000.0,
+        "service_summary": "医疗健康数据平台一期建设",
+        "evidence": [
+          {
+            "document_id": "p001_contracts",
+            "page_number": 12,
+            "block_ids": [
+              "block_0012_0002",
+              "block_0012_0003"
+            ],
+            "source_text": "星澜智算科技有限公司与云州市卫生健康委员会签订云州市医疗健康数据平台建设合同，合同金额为 1800万元，签订日期为2021-04-08，合同范围为医疗健康数据平台一期建设。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供合同摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "81719330-8701-4d71-8793-2ae4ecaa1e9e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "b54b07963118b724d377390dd9adc6ebe1ab50e911a361a54a3b9a52061f2906",
+    "output_hash": "31c99acc2007b74de45e56cc010f9e8c47e9051260da61a0245c95a3b5ef4470",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3761,
+      "completion_tokens": 447,
+      "total_tokens": 4208
+    },
+    "latency_ms": 12639,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

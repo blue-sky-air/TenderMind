@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及投标人报价中单独列示增值税税额的相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "6a11002c-4635-4b17-bbec-194b98c45b61",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "19ebb8e2a9fd54c6a21e6ceeda7c75377c36a8078749a8b29ec1365e13172a5d",
+    "output_hash": "9d7d6ad9b1a71a8d6a3cb38ffa16cea2b82a32b8467ead1164b6c4dacf873877",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1930,
+      "completion_tokens": 40,
+      "total_tokens": 1970
+    },
+    "latency_ms": 1479,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容为'投标人所报价格明显低于其他投'，但候选证据块中未提供任何与价格、投标限价相关的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "29d5344f-a65a-407c-bbff-7ad579bdc161",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "85d01a75e004b4fd18d0510e9eb1eaf5b8d72c7f09ed14b453523fe14cea4541",
+    "output_hash": "bf9503cb09c1564107f7b72bb86f9037f426b9caa2326bd16fefdbdb0b28e807",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1769,
+      "completion_tokens": 53,
+      "total_tokens": 1822
+    },
+    "latency_ms": 1766,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

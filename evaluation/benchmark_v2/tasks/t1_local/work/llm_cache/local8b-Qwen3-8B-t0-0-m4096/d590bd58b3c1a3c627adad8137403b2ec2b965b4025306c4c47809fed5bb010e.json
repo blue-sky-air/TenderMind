@@ -1,0 +1,73 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块显示赵天宇持有注册信息安全专业人员证书，证书编号为CISP-7741209，有效期至2027-04-12，且未提及证书已过期或无效，符合要求中关于证书有效性的描述。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0001",
+          "block_0007_0002",
+          "block_0007_0003"
+        ],
+        "source_text": "赵天宇 · 安全工程师\n安全工程师由赵天宇担任，其持有注册信息安全专业人员证书证书，证书编号为CISP-7741209，由\n中国信息安全测评中心颁发，有效期至2027-04-12。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0029",
+          "block_0007_0030"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编 · 第 7 页\n项目 内容\n姓名 赵天宇\n证书名称 注册信息安全专业人员证书\n证书编号 CISP-7741209\n发证机构 中国信息安全测评中心\n有效期至 2027-04-12",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0000",
+          "block_0007_0001",
+          "block_0007_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编\n赵天宇 · 安全工程师\n安全工程师由赵天宇担任，其持有注册信息安全专业人员证书证书，证书编号为CISP-7741209，由",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0002",
+          "block_0007_0003",
+          "block_0007_0004"
+        ],
+        "source_text": "安全工程师由赵天宇担任，其持有注册信息安全专业人员证书证书，证书编号为CISP-7741209，由\n中国信息安全测评中心颁发，有效期至2027-04-12。\n该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。项目组对其进行了内部评审",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "542adcc1-dd16-48ee-a961-f3a2922bbcd5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6e0c6b93b7a50f6b0479ec3867bf3f0fd6eb001f2aeebbafcfefe5d86a851918",
+    "output_hash": "aaec1b71e52c5cb839bb6da3b102d19968c8e46b01d009dfd33db30f03f2eddc",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1956,
+      "completion_tokens": 616,
+      "total_tokens": 2572
+    },
+    "latency_ms": 16485,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

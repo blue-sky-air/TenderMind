@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与不可抗力处理相关的证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "341e6001-c63b-4893-aa4e-c0ef3afe9b72",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "3383f18a0302425a12f6e6f9831ac20c5edc8fd12b0b6fa51ae20e2cf115d919",
+    "output_hash": "58080c524649fce218495c0da5c0ac6ecb60fbc8286fb446b02be259b5fc7428",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1979,
+      "completion_tokens": 33,
+      "total_tokens": 2012
+    },
+    "latency_ms": 1302,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到符合要求的同类业绩数量证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "058a690f-6677-4d64-ab3c-cb9631b13723",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "1448147ad9810c816251d32448450a36c7a203ebb82d2f61ab4f71fde5f0d099",
+    "output_hash": "ccc67ba81a62239a840d47f87324d4105e6938b801f0767692e3dec1eb134a83",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1826,
+      "completion_tokens": 32,
+      "total_tokens": 1858
+    },
+    "latency_ms": 1234,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

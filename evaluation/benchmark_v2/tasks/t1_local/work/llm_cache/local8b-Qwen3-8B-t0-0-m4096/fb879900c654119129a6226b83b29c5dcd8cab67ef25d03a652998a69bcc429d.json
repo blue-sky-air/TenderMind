@@ -1,0 +1,72 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据块中提供了2024年度和2025年度资产负债率数据，分别为45%和42%，满足要求中关于负债率的查询。",
+    "evidence": [
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0034",
+          "block_0001_0035"
+        ],
+        "source_text": "年度 营业收入(万元) 净利润(万元) 资产负债率\n2024 25400 1980 45%",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_finance",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0036",
+          "block_0002_0037"
+        ],
+        "source_text": "力较强。本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。\n星澜智算科技有限公司 · 银行资信证明汇编 · 第 2 页",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "财务审计报告汇编\n经审计，星澜智算科技有限公司2025年度营业收入为28600万元，净利润为2410万元，资产负债率\n为42%，审计机构为天健会计师事务所（特殊普通合伙）。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_finance",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0002",
+          "block_0002_0003",
+          "block_0002_0004"
+        ],
+        "source_text": "上年度审计报告摘要\n经审计，星澜智算科技有限公司2024年度营业收入为25400万元，净利润为1980万元，资产负债率\n为45%，审计机构为天健会计师事务所（特殊普通合伙）。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "494286b8-1771-4674-b587-ae5017beed3d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "cab4cb1fa13c9fc819ea7de19f5a78cbade81b24fd7d1074ed0fbc0ae0b0cec5",
+    "output_hash": "963c5341b69e687558b3ba98346ed5b01bb18d86371b07d1bddfab20c78df789",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1867,
+      "completion_tokens": 511,
+      "total_tokens": 2378
+    },
+    "latency_ms": 13709,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

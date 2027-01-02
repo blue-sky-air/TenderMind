@@ -1,0 +1,165 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "关注资格条件与评审标准",
+        "description": "投标人应当关注本文件中的资格条件、评审标准与合同主要条款，因未按要求编制投标文件而造成不利后果的，由投标人自行承担。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0002",
+          "block_0002_0003"
+        ],
+        "source_text": "投标人应当关注本文件中的资格条件、评审标准与合同主要条款，因未按要求编制投标文件而造成不 利后果的，由投标人自行承担。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "全流程电子化评审",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0004"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "小微企业价格扣除",
+        "description": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0005"
+        ],
+        "source_text": "本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "价格明显低于其他报价的说明",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0006"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0007"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "最高投标限价",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0012"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0013"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "签订合同时间",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0014"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0015"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更金额限制",
+        "description": "合同的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0017"
+        ],
+        "source_text": "合同的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "7dc06f68-0e19-4594-b4b7-eac5690d46d3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "23c1815d38d4d758be52ad7d2dea44bd9119921faa132bd6bed4859ccd8d8eca",
+    "output_hash": "bb472e898e35cbf46c9b7d8bafa615361a8491aca56a5fcd5184e104268820d5",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3010,
+      "completion_tokens": 1395,
+      "total_tokens": 4405
+    },
+    "latency_ms": 40726,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标保证金有效期",
+        "description": "以银行保函方式提交的投标保证金，其保函有效期须覆盖投标有效期。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0011"
+        ],
+        "source_text": "本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "信用记录核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0015"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标报价含税价",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0016"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "成果知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0019"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "成果整改要求",
+        "description": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0020"
+        ],
+        "source_text": "乙方交付成果不符合合，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "db7919ce-e51e-4b30-8ae6-8c4457543449",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "2b4f162ef3b7d78fc7dcd92ef8e4e7ee0a440302f0e6939a5733aa70cce338a4",
+    "output_hash": "5819af6be79ec2bc59fba9cb55c26b6b8e19600391ba39a9aabcdcdc1d7e7e06",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2725,
+      "completion_tokens": 684,
+      "total_tokens": 3409
+    },
+    "latency_ms": 18559,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

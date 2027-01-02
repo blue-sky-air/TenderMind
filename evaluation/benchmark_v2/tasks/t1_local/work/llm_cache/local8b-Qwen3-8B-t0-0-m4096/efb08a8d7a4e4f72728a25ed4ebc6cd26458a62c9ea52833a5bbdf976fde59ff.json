@@ -1,0 +1,89 @@
+{
+  "value": {
+    "document_id": "p001_tech",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "系统可用性",
+        "requirement": null,
+        "response": "99.95%",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0002"
+            ],
+            "source_text": "所投产品系统可用性方面的指标为：99.95%。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_tech",
+            "page_number": 1,
+            "block_ids": [
+              "block_0001_0035"
+            ],
+            "source_text": "系统可用性 99.95%",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "并发会话处理能力",
+        "requirement": null,
+        "response": "单节点支持8000并发会话",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0002"
+            ],
+            "source_text": "所投产品并发会话处理能力方面的指标为：单节点支持8000并发会话。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  "run": {
+    "id": "8d3931c9-9b3a-43dc-9b3e-23dd82f00aa6",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "bd4f647b01e7ee71937aa9d6d3cb8e7a241dc6a7a97cbd5d92f0a519596b036a",
+    "output_hash": "722f8624259a273099908e6c2c9c9aabbbf5b7046d35b8e684b23a02e2749396",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3708,
+      "completion_tokens": 412,
+      "total_tokens": 4120
+    },
+    "latency_ms": 11690,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求中关于货物或服务范围不得增减或替换相关的直接证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "a8e707be-dbba-498d-a303-9edc32e1796c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "feaa82b15a1e5263579f320cd79b983fdceb7dbf59e6410634020fbf3f5a60ba",
+    "output_hash": "10d75cee88831f78f872840f6ba8108304cea8056d5816448ba0765fdaa4269a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2028,
+      "completion_tokens": 41,
+      "total_tokens": 2069
+    },
+    "latency_ms": 1524,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

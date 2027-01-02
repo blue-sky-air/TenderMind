@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与资格审查项要求直接相关的证据块，无法确认是否满足资格审查项要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "5fa45437-7cd3-477f-a8ce-32ba5775b82b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "67ee5196fff8875971e30bfd38f7580d23ece6e8180daa91034a313d27c9edac",
+    "output_hash": "f0f5abad9d6ae2a5d0c1709c37cc17570d5ebd5abdc56e161aaf2303967d3fff",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1971,
+      "completion_tokens": 43,
+      "total_tokens": 2014
+    },
+    "latency_ms": 1561,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

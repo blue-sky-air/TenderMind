@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及与全流程电子化评审相关的内容，未找到满足要求的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "4496e127-88d9-40a4-8197-0984262f0aba",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "2b533f7850e25f748da9d61c4a19002201e14a1b1fee7393383f5ef9f07ff26e",
+    "output_hash": "0830c66f22de9c51831188e67922ea5d714c3d1119f3a263b791e04bd274397b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1950,
+      "completion_tokens": 43,
+      "total_tokens": 1993
+    },
+    "latency_ms": 3278,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

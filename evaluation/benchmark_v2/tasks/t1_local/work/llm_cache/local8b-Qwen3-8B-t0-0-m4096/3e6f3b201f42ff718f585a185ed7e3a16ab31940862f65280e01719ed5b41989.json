@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中显示公司为星澜智算科技有限公司，具有独立法人身份，符合要求中'投标人应当以独立法人身份参加'的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0030",
+          "block_0001_0031",
+          "block_0001_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 营业执照及公司概况汇编 · 第 1 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "12e716be-4672-42c6-906a-08b583597381",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "71b183c3bf094e0193cccc490976d3f637e9f79ac0d873b19e90c85cc0eadfa7",
+    "output_hash": "a0e48b96ada5c4bdca7d77ded6187f9d74a136894a8e486bf733fed243c4b302",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1285,
+      "completion_tokens": 148,
+      "total_tokens": 1433
+    },
+    "latency_ms": 4148,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

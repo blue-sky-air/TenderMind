@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'一般故障 4 小时内恢复'，满足要求中'故障恢复时间须不超过4小时'。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 9,
+        "block_ids": [
+          "block_0009_0000",
+          "block_0009_0001",
+          "block_0009_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编\n公司服务承诺：一般故障 4 小时内恢复，重大故障恢复时间不超过6小时。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "488e325e-4be8-4283-a46f-150e8514572f",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "84cf17d68b69c5c1fabfae125e50e566e20f27689e391fc8401d422e6f3f565d",
+    "output_hash": "b655eff935b6265f1625ab1aed076435cbdaf4f85348bc722fa56acc96ead1e7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1829,
+      "completion_tokens": 161,
+      "total_tokens": 1990
+    },
+    "latency_ms": 4590,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

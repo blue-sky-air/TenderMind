@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容为不得打听评审情况，但候选证据块中未提供任何与该要求相关的材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "9852622f-4ac9-4379-a3fc-6f594a8a0c3a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f13718a30c3a25a21ae0d7be977f9e471411d5cf8253112850572d515488b80b",
+    "output_hash": "c4c341d9b4b498f07e6789ca793abe7db84db4cb0ceab7800b8108f8a7757f97",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1887,
+      "completion_tokens": 44,
+      "total_tokens": 1931
+    },
+    "latency_ms": 1548,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

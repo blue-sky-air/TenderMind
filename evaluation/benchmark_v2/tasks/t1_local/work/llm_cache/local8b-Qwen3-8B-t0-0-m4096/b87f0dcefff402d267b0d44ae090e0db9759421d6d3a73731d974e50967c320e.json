@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与知识产权归属相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "446de21b-f450-4367-9441-a5bdbaf8e9da",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e424552a88152c36409eb41daa6754ef02ed9e92ec943901e6efb4db66b083cc",
+    "output_hash": "638ab25deac2d6881d5fcb5851bbf5df9ad04fd5fa64adf3650dc514fdd40203",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1866,
+      "completion_tokens": 31,
+      "total_tokens": 1897
+    },
+    "latency_ms": 1207,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

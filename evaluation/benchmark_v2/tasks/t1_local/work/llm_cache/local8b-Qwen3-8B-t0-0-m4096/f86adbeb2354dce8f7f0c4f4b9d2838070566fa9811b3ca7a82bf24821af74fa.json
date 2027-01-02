@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中提及的招标文件售价信息在提供的候选证据块中未找到相关证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "73fcd8d6-f074-4d31-bc8a-f45044a7e431",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5da978f1fc6af98186738c4735811eda7480963e3b2e438b95c71f37e2f972c8",
+    "output_hash": "dfb7d0dfc9950f2dadf88b02302c23cb921b29f24677fcdb2275838c28c30c62",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1913,
+      "completion_tokens": 41,
+      "total_tokens": 1954
+    },
+    "latency_ms": 1478,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

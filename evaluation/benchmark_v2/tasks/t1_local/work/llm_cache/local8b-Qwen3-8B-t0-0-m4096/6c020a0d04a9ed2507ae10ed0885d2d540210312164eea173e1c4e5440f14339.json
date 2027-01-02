@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确提到'公司承诺本项目不转包、不违法分包'，直接满足禁止转包的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0003",
+          "block_0001_0004",
+          "block_0001_0005"
+        ],
+        "source_text": "公司承诺本项目不转包、不违法分包；如确需分包，将事先取得采购人书面同意。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "62a583e2-b641-4aa9-9f27-dd96733759ee",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "0ab74c885ab258f796526cde21b5eb14ebe80505300773878ad696e67ca11a8b",
+    "output_hash": "154dc282c32bc996e273936f09913ad22a00121caf828e78715aca56d5999047",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2000,
+      "completion_tokens": 146,
+      "total_tokens": 2146
+    },
+    "latency_ms": 4296,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

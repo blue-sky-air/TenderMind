@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求内容为投标文件不得打听评审情况，但提供的候选证据块中未包含任何与该要求相关的文本内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "e26ffe59-7ec1-4676-b557-92eb2262f9ca",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "4146a50f092a6190e7698783aea48b32acd9d381ff78221f6c1480a7bdb15fd9",
+    "output_hash": "f19ccfd9c63b2d44778f082890e5c178dc0514da1b3b5387da29658f0166ca72",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1929,
+      "completion_tokens": 48,
+      "total_tokens": 1977
+    },
+    "latency_ms": 1696,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

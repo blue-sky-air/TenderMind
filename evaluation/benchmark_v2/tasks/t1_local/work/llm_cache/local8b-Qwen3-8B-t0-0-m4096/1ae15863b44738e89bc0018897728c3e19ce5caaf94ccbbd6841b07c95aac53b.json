@@ -1,0 +1,46 @@
+{
+  "value": {
+    "document_id": "p001_license",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0000"
+        ],
+        "source_text": "星澜智算科技有限公司 · 营业执照及公司概况汇编",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "eb3c49b5-1a0c-4d8d-aac7-c0c04ce4d387",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "2542a477fb74d84169cef6255b36612d8978a75f24641810eb008c0093968c87",
+    "output_hash": "7202e9c7ecdd449fbb1a61a22698b7cf74c674839e4c05aff25796de1c8c3e21",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3117,
+      "completion_tokens": 167,
+      "total_tokens": 3284
+    },
+    "latency_ms": 5072,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

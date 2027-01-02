@@ -1,0 +1,165 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "2025年度营业收入门槛",
+        "description": "投标人2025年度经审计营业收入不低于45760万元。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0002"
+        ],
+        "source_text": "投标人2025年度经审计营业收入不低于45760万元。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "资产负债率限制",
+        "description": "投标人资产负债率不高于70%，以最近一期经审计财务报告为准。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0003"
+        ],
+        "source_text": "投标人资产负债率不高于70%，以最近一期经审计财务报告为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止串通投标",
+        "description": "任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0013"
+        ],
+        "source_text": "任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0014",
+          "block_0015_0015"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更限制",
+        "description": "如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0017"
+        ],
+        "source_text": "如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "低价报价说明要求",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0018"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "采购人与代理机构信息",
+        "description": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施。",
+        "category": "qualification",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0019"
+        ],
+        "source_text": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不可抗力处理",
+        "description": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0020"
+        ],
+        "source_text": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子文档归档要求",
+        "description": "合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0021"
+        ],
+        "source_text": "合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目负责人变更要求",
+        "description": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0022"
+        ],
+        "source_text": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "e173b770-31db-4ca5-b8c2-4fe6aa5ce82b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "feb5cc57b36a6ea3cb4a2ac1492e9af87440e1c4ba48aed7f89f6c346638a88b",
+    "output_hash": "2469205dd04fb9f8e62c0d59eefc67178c1f8507e84cf012fd6232451d1be0d8",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3022,
+      "completion_tokens": 1340,
+      "total_tokens": 4362
+    },
+    "latency_ms": 35861,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

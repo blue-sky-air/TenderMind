@@ -1,0 +1,36 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "营业执照显示公司成立日期为2014-03-18，距今不足10年，未满足成立时间不少于10年的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_license",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0032"
+        ],
+        "source_text": "成立日期 2014-03-18",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "ab534976-0d59-4a03-b5ca-edf2cf77442d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "f4ae4cb6e7ce0ff2589a251ef050d4716cdf4201c78480dfa22125da33e33786",
+    "output_hash": "61d2d657e834166b028252e771e8d2932de9d46427be4ed91d768b5b86679784",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1786,
+      "completion_tokens": 114,
+      "total_tokens": 1900
+    },
+    "latency_ms": 3362,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

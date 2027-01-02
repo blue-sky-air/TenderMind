@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到项目团队共46人，成员平均行业经验8年以上，满足项目团队总人数不少于29人且成员平均行业经验5年以上的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0000",
+          "block_0010_0001",
+          "block_0010_0002"
+        ],
+        "source_text": "项目团队共46人，其中高级工程师9人，成员平均行业经验8年以上，均在本公司参加社保。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "fc19c57b-bdc7-455f-a2bd-23978444392e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "516e91986dfa6f128363d52034b247b5c894c5e64bd48a2f1a9a0ec964656642",
+    "output_hash": "befb4b3f0e0fc227e726cd822a08067b8cc9a6367e7118e27365d20bd8839e87",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1887,
+      "completion_tokens": 158,
+      "total_tokens": 2045
+    },
+    "latency_ms": 4524,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

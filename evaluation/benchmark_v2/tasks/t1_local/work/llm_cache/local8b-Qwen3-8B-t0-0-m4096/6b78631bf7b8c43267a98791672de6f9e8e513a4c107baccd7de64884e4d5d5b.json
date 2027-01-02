@@ -1,0 +1,54 @@
+{
+  "value": {
+    "document_id": "p001_personnel",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [
+      {
+        "person_name": "陈嘉树",
+        "role": null,
+        "certificate_name": "PMP项目管理专业人士资格",
+        "certificate_no": "PMP-2210563",
+        "issuer": "美国项目管理协会",
+        "issue_date": null,
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 10,
+            "block_ids": [
+              "block_0010_0031"
+            ],
+            "source_text": "项目 内容\n姓名 陈嘉树\n证书名称 PMP项目管理专业人士资格\n证书编号 PMP-2210563\n发证机构 美国项目管理协会\n有效期至 2025-12-31",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "fdf970ac-5100-4177-bee5-ad829213c541",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "5e18b5acf523683bfd1483b8912d597cf4696c315714189fd6e5d2dc3b9c98ec",
+    "output_hash": "44201b0fda8e886d0d9a811254f74a897f6c1392348f33903c98b365b0e3e014",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3692,
+      "completion_tokens": 265,
+      "total_tokens": 3957
+    },
+    "latency_ms": 7816,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

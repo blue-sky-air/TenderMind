@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与合同履行中形成的全部电子文档归档留存相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "73fabd5b-be46-414e-8a7d-4f5a90f64286",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "48c694709997ebe8599ba33e071341d5df7c5f17f229742cbabcda0df641e660",
+    "output_hash": "ced7a90a5c18134e193b29e30ff55ff9f0bc92ebdcebce295921b24523d82b67",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1975,
+      "completion_tokens": 38,
+      "total_tokens": 2013
+    },
+    "latency_ms": 1428,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

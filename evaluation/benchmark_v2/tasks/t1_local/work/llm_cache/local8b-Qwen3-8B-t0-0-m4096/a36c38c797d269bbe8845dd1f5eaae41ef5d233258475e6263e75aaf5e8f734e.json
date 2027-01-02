@@ -1,0 +1,52 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "禁止转包和分包",
+        "description": "本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0003"
+        ],
+        "source_text": "本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "电子化评审要求",
+        "description": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 37,
+        "block_ids": [
+          "block_0037_0004"
+        ],
+        "source_text": "本项目通过全流程电子化方式评审，投标文件解密时长不足的视为放弃投标。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "e5dd3635-32ed-4487-987d-d9c53a1ca6c0",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "be36e62f1e9c7bcd8775865743dfa7badb787b258411b67038195af55d1802e0",
+    "output_hash": "de13fbb7560070c004726c940b64fb57b81a07c5fb1d759a724ea7710188a0c0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2437,
+      "completion_tokens": 284,
+      "total_tokens": 2721
+    },
+    "latency_ms": 7946,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

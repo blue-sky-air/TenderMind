@@ -1,3 +1,4 @@
-work/
+# 经仓库负责人确认：T1 多机交接期间 work/ 缓存随 git 流转（COMMON 第 3/8 节的交接例外）
+# work/
 *.log
 __pycache__/

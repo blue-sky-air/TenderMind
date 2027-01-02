@@ -1,0 +1,59 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [
+      {
+        "project_name": null,
+        "contract_no": null,
+        "supplier_name": null,
+        "supplier_credit_code": null,
+        "buyer": null,
+        "signed_date": null,
+        "acceptance_date": "2026-02-20",
+        "amount_cny": null,
+        "service_summary": null,
+        "evidence": [
+          {
+            "document_id": "p001_contracts",
+            "page_number": 3,
+            "block_ids": [
+              "block_0003_0034"
+            ],
+            "source_text": "验收日期 2026-02-20",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "18ac5761-5a20-4834-83b1-37b1205414ca",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "e5ee31cd3c4257397f525f5e06eb1f10cb6b814723793e01383478fec4e7d6e2",
+    "output_hash": "8956b18a34f732e63f8cfbc938e60dd5ea30a76e8caeb90144fb1bc7d98ca991",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3701,
+      "completion_tokens": 252,
+      "total_tokens": 3953
+    },
+    "latency_ms": 7471,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

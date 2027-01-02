@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及项目负责人变更通知的相关内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "3fa819ee-38f5-4ddb-b7e7-c31d76982800",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "7ed68ece564192ef23e8d340a6437a5855f5b9a92f3bc9bf277ba62eb149aa7b",
+    "output_hash": "a2214e1b50748a15d3461562321bd6e7a66a2c86eedae2a828f796d0b232a789",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1960,
+      "completion_tokens": 35,
+      "total_tokens": 1995
+    },
+    "latency_ms": 1357,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "工作量确认",
+        "description": "具体工作量以采购人确认的任务单为准。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0029",
+          "block_0087_0030",
+          "block_0087_0031"
+        ],
+        "source_text": "之日起计算，具体工作量以采购人确认的任务单为准。本项目执行政府采购促进中小企业发展政策，符合",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "工作台账与报告",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0032"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。本合同项下全部",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "知识产权归属",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 87,
+        "block_ids": [
+          "block_0087_0033",
+          "block_0087_0034",
+          "block_0087_0035"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式",
+        "description": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0011",
+          "block_0088_0012"
+        ],
+        "source_text": "投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。投标文件应当按照招标文件规定的格式编制，内",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件解密",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0010",
+          "block_0088_0011",
+          "block_0088_0014"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。投标文件应当按照招标文件规定的格式编制，内容完整、签章齐全，字迹清晰可辨，不得涂改。本项目的评审委员会由采购人代表和评审专家组成，名单",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0015"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。乙方交付",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "成果整改要求",
+        "description": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0016",
+          "block_0088_0017"
+        ],
+        "source_text": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。乙方交付成果不符",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "争议解决方式",
+        "description": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "category": "technical",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0018"
+        ],
+        "source_text": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0005",
+          "block_0088_0007"
+        ],
+        "source_text": "账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。投标保证",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标价格限制",
+        "description": "投标人所报价格超过限价的，投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 88,
+        "block_ids": [
+          "block_0088_0009"
+        ],
+        "source_text": "投标人所报价格超过限价的，投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "8ae04937-01b9-440a-b191-a2c2e65d649b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "205a3be7a750e2d20a634d2a1c28cfd3eb83ad1df78a2f77038ab9a4ca0527ca",
+    "output_hash": "8a7e83315308886e1a7070433efd4f088842ee6ac18d69b6e62566ca67c936e0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3661,
+      "completion_tokens": 1595,
+      "total_tokens": 5256
+    },
+    "latency_ms": 48189,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

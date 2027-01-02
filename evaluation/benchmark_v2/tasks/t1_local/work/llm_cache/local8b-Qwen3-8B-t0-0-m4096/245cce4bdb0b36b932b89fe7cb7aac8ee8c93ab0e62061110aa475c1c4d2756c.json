@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未找到持有网络规划设计师证书的人员信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "e2d4f0a0-1fe6-4c6a-9a07-2c2e29bcda50",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5e694dc8fd03267a268b5caa65d14c237f049389f8272e5ca3b1dd1060a383fd",
+    "output_hash": "673fcfa2c4bae385fd5f81f7c2e1ac298f63678785b6c1041af8de6488d49f34",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1950,
+      "completion_tokens": 37,
+      "total_tokens": 1987
+    },
+    "latency_ms": 1399,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

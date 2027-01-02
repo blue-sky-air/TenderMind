@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与交付成果整改要求直接相关的证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "6bd5ea77-6b60-47bb-9478-8847661b4e4c",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "8f6c6acd72d0882cd19878dccfca032e491953b65009f524951aa8d1c3536ee2",
+    "output_hash": "b9d9347b5e6c399d547da3c78a3d44f1a28914703e824e23938ea8e9653b05f4",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1987,
+      "completion_tokens": 34,
+      "total_tokens": 2021
+    },
+    "latency_ms": 1326,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

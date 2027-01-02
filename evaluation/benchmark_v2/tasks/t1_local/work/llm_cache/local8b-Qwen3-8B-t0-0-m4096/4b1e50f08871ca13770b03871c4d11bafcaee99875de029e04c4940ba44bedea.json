@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及中小企业价格扣除政策，但未在候选证据中找到相关资质或声明材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "104e31ed-2824-4719-a244-362f9acee5e4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "48bb3c7b84871800755e0bc919ac23be28847f2e81d42b4aca155b9d2a1d2edc",
+    "output_hash": "644d4ea004bd633cfb489096240ea9136d27ab21efcb461e51fecab96870fe05",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1999,
+      "completion_tokens": 42,
+      "total_tokens": 2041
+    },
+    "latency_ms": 1540,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

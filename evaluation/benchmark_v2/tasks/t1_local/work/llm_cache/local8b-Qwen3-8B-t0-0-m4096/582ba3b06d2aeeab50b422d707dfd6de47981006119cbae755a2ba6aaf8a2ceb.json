@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中显示日志留存周期为180天，未达到要求的不少于365天。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0001",
+          "block_0004_0002",
+          "block_0004_0003"
+        ],
+        "source_text": "日志留存周期\n所投产品日志留存周期方面的指标为：留存180天。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_tech",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0034",
+          "block_0004_0035"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 4 页\n检测项 指标值\n日志留存周期 留存180天",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "6912dd12-d4e4-4650-b19b-5661122e9d7e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "cca3cb0c087e1ba3cbf550d506b210ef7b6e6161c79e62d49ec19cae2f5b0b01",
+    "output_hash": "7750ba04097c81666dba3b4db078835f93a307408786ec2d246403bfaed5cc19",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1900,
+      "completion_tokens": 238,
+      "total_tokens": 2138
+    },
+    "latency_ms": 6606,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

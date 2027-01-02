@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确显示技术负责人王雪晴持有高级工程师职称证书，证书编号为GJZ-2021-55231，由浙江省人力资源和社会保障厅颁发，有效期至2026-01-15。证书在投标截止日仍处于有效期内。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0003",
+          "block_0004_0004",
+          "block_0004_0005"
+        ],
+        "source_text": "王雪晴 · 技术负责人\n技术负责人由王雪晴担任，其持有高级工程师职称证书证书，证书编号为GJZ-2021-55231，由浙江\n省人力资源和社会保障厅颁发，有效期至2026-01-15。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0030",
+          "block_0004_0031"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编 · 第 4 页\n项目 内容\n姓名 王雪晴\n证书名称 高级工程师职称证书\n证书编号 GJZ-2021-55231\n发证机构 浙江省人力资源和社会保障厅\n有效期至 2026-01-15",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "84868809-1815-4544-a6be-44d8230ca1fd",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "6cac767ecbd910f57c80322710280cf0e4de88a6e90cc602c62966a70571efe9",
+    "output_hash": "996d59cee3894f4dd63a7ad531bbc8ed0e5a7811164fbee0e1ce4dbd958cce11",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1933,
+      "completion_tokens": 362,
+      "total_tokens": 2295
+    },
+    "latency_ms": 9867,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

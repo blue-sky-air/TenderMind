@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及关于不可抗力处理的相关内容，无法满足要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "59b4712e-abd2-4868-ba21-98c80b1b09dd",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e9331d3166dde71913551b05bf99dce995fad28b519fa6eae913f7a8f22ec340",
+    "output_hash": "385d1bb9dadc9333a4da31077fb53bd165499c46f1be980e95037ccb69eccab0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1969,
+      "completion_tokens": 40,
+      "total_tokens": 2009
+    },
+    "latency_ms": 1487,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

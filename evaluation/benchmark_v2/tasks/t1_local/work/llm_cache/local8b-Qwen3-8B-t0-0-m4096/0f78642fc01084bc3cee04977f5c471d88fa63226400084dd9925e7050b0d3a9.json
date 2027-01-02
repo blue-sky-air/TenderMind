@@ -1,0 +1,37 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中明确提到'国产操作系统适配 已通过国产操作系统兼容性认证'，与要求中的'须通过国产操作系统兼容性认证'一致。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 6,
+        "block_ids": [
+          "block_0006_0034",
+          "block_0006_0035"
+        ],
+        "source_text": "国产操作系统适配 已通过国产操作系统兼容性认证",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "29c0a301-d182-448c-bc40-5f2b51be8380",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "db5ac02c224e00c585088aa54030efc3e833c4656a1c0d9a6bb552f45777f768",
+    "output_hash": "3e5bde9b532145ee086874bd9c2681f2162f0c4412a5f038a3bc7a0629510146",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1948,
+      "completion_tokens": 125,
+      "total_tokens": 2073
+    },
+    "latency_ms": 3691,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

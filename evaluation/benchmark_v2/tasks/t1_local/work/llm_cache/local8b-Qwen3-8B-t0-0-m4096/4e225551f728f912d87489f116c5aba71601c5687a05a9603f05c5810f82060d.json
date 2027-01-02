@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "要求中明确指出本项目不接受联合体投标，而候选证据中未提及联合体相关内容，因此满足要求。",
+    "evidence": []
+  },
+  "run": {
+    "id": "e7c30e6b-6244-4ca2-9bfd-454571ca1cb3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "4e88235eb58d096d362f819fce6b43a871d5c7a0eb364cff03cb54a46e26a552",
+    "output_hash": "fc4b0b083a3bd15a3612968bc98ba0c4704e7dbab87c2c1f51348dbe3d3fda89",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1928,
+      "completion_tokens": 48,
+      "total_tokens": 1976
+    },
+    "latency_ms": 1684,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

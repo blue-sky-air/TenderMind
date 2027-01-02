@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与电子文档归档要求相关的有效证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "dcae4c92-c551-45f5-87c6-030ddea626b3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5ef6d594b31d5886e0f8127f2b221f8c3976931957117e119b76e888e80cf7a3",
+    "output_hash": "e69d890e0a3df9c131e2381a0388c3537f52b583ec12e02f48d8d4d3bcf63a9d",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1975,
+      "completion_tokens": 34,
+      "total_tokens": 2009
+    },
+    "latency_ms": 1325,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

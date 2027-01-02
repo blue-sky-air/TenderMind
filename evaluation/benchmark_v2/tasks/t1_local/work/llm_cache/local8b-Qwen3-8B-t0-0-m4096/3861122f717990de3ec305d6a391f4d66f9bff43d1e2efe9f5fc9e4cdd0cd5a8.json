@@ -1,0 +1,90 @@
+{
+  "value": {
+    "document_id": "p001_personnel",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0029"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编 · 第 7 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "注册信息安全专业人员证书",
+        "standard": null,
+        "certificate_no": "CISP-7741209",
+        "holder_name": "赵天宇",
+        "issuer": "中国信息安全测评中心",
+        "scope": null,
+        "valid_from": null,
+        "valid_until": "2027-04-12",
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 7,
+            "block_ids": [
+              "block_0007_0030"
+            ],
+            "source_text": "项目 内容\n姓名 赵天宇\n证书名称 注册信息安全专业人员证书\n证书编号 CISP-7741209\n发证机构 中国信息安全测评中心\n有效期至 2027-04-12",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [
+      {
+        "person_name": "赵天宇",
+        "role": "安全工程师",
+        "certificate_name": "注册信息安全专业人员证书",
+        "certificate_no": "CISP-7741209",
+        "issuer": "中国信息安全测评中心",
+        "issue_date": null,
+        "evidence": [
+          {
+            "document_id": "p001_personnel",
+            "page_number": 7,
+            "block_ids": [
+              "block_0007_0001",
+              "block_0007_0002",
+              "block_0007_0003"
+            ],
+            "source_text": "赵天宇 · 安全工程师\n安全工程师由赵天宇担任，其持有注册信息安全专业人员证书证书，证书编号为CISP-7741209，由\n中国信息安全测评中心颁发，有效期至2027-04-12。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "834ccba9-003f-4a0a-a70c-cf456c6f7f27",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "3a7cbd0749df33ba9b5264330f07ce88b913250257d4bfc06881727454a6c81d",
+    "output_hash": "acc71ac3491ec111f8b8019738bcc7b52fc8a7e7f5ca801654be7ed1cceff541",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3673,
+      "completion_tokens": 556,
+      "total_tokens": 4229
+    },
+    "latency_ms": 15494,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

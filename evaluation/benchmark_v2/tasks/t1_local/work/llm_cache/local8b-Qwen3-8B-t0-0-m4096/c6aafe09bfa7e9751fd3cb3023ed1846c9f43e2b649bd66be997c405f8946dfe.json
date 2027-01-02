@@ -1,0 +1,35 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅包含合同条款内容，未提供企业主体信息、证书、项目、人员、财务报告或技术参数等具体事实。"
+    ]
+  },
+  "run": {
+    "id": "e302be8e-2acc-4cda-beb9-ef207b4cdd92",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "106ba4e152be6ceba90956f253c1f89090b2d20f91d38aa7b850c1e3c40da4a0",
+    "output_hash": "ab9b030e5dd97b9580ffc062d8e939dedc383b155a39482ef015877730018f57",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3707,
+      "completion_tokens": 113,
+      "total_tokens": 3820
+    },
+    "latency_ms": 3806,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

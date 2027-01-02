@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求涉及评审委员会的组成和保密性，但提供的候选证据中未包含任何与评审委员会相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "d5efa6f4-1666-4ba8-bf64-8c74f7350d10",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "35d9a9a24fdf00cda86d0853d5f993f75de61cdd148f642df64c923a0c642e20",
+    "output_hash": "486d00488eaf6395144d75397c3ff19c4ceee61113f2cfa05285eeb4ac0d6a97",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1998,
+      "completion_tokens": 46,
+      "total_tokens": 2044
+    },
+    "latency_ms": 1638,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与投标人不得拒绝整改相关的证据材料。",
+    "evidence": []
+  },
+  "run": {
+    "id": "ce61726f-e8b4-46e3-bd4d-dfad4dcb204b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "d7599adbd5fbc1dd2782226b4842a55e47f4e85f4a118e320896edfea07efcab",
+    "output_hash": "38d86e86371358a83d0a70bd5d3feafda4dd00c622dd73e5ffe1e6b2955a2eb0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1952,
+      "completion_tokens": 33,
+      "total_tokens": 1985
+    },
+    "latency_ms": 1301,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

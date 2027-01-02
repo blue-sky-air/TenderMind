@@ -1,0 +1,216 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "价格扣除政策",
+        "description": "符合条件的小微企业可享受相应价格扣除。",
+        "category": "scoring",
+        "mandatory": false,
+        "document_id": "p001_tender",
+        "page_number": 75,
+        "block_ids": [
+          "block_0075_0035",
+          "block_0075_0036"
+        ],
+        "source_text": "增值税税额，含税价与不含税价不一致的，以含税价为准。本项目执行政府采购促进中小企业发展政策，符合条件的小微企业可享受相应价格扣除。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不接受联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0001"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。合同履行中",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同变更限制",
+        "description": "如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0002",
+          "block_0076_0012"
+        ],
+        "source_text": "如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。招标文件售价为零",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "不收取标书费",
+        "description": "本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0002",
+          "block_0076_0012",
+          "block_0076_0013"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "禁止转包",
+        "description": "中标人不得将本项目转包给他人。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0003",
+          "block_0076_0013"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "分包要求",
+        "description": "如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0003",
+          "block_0076_0013"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "评审委员会组成",
+        "description": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0004",
+          "block_0076_0005"
+        ],
+        "source_text": "本项目的评审委员会由采购人代表和评审专家组成，名单在评审开始前依法确定并保密。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标保证金要求",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0008",
+          "block_0076_0010"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "材料真实性要求",
+        "description": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "category": "qualification",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0009"
+        ],
+        "source_text": "投标人应保证所提交材料的真实性，发现虚假材料的，取消中标资格并记入不良行为记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人签订合同",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0011"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目工作台账",
+        "description": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0015",
+          "block_0076_0016"
+        ],
+        "source_text": "乙方应当建立项目工作台账，按月向甲方提交工作进展报告并配合阶段性检查验收。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "项目负责人变更",
+        "description": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "category": "business",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0016"
+        ],
+        "source_text": "乙方应指定项目负责人，负责人变更须提前五个工作日书面通知甲方并取得同意。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "争议解决方式",
+        "description": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "category": "scoring",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 76,
+        "block_ids": [
+          "block_0076_0017",
+          "block_0076_0018"
+        ],
+        "source_text": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁，或依法向人民法院提起诉讼。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "bb920d2b-4069-4b45-b6d8-aaf852a2ac6e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "39186f7e937f123e83e4f181a365a1f63fecff2ae2da37f7de2c0d0cf899dce1",
+    "output_hash": "a2181aa916283aabd202d3b83d57f0ce5044b8930dc2d498309dd9a8af70b696",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3680,
+      "completion_tokens": 1898,
+      "total_tokens": 5578
+    },
+    "latency_ms": 53125,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

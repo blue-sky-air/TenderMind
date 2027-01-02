@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与知识产权归属相关的有效证据，要求中提及的知识产权归属条款未在候选证据中体现。",
+    "evidence": []
+  },
+  "run": {
+    "id": "19480551-1353-4a5a-a6c5-9b1c7a80c525",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "08388f059b01f2e324ac055837d0586bec992683dc3cd1a11947e94f0a9963bd",
+    "output_hash": "c11a4ee9b64dea74a2c65d96a89138deffa76f9253595e7180be53e56e712784",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2026,
+      "completion_tokens": 45,
+      "total_tokens": 2071
+    },
+    "latency_ms": 1627,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

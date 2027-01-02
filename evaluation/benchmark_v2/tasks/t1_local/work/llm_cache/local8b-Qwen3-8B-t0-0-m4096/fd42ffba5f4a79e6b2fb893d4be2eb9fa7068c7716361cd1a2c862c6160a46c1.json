@@ -1,0 +1,51 @@
+{
+  "value": {
+    "block_ids": [
+      "block_0036_0016",
+      "block_0036_0017",
+      "block_0036_0018",
+      "block_0036_0019",
+      "block_0036_0020",
+      "block_0036_0021",
+      "block_0036_0022",
+      "block_0036_0023",
+      "block_0036_0024",
+      "block_0036_0025",
+      "block_0036_0026",
+      "block_0036_0027",
+      "block_0036_0028",
+      "block_0036_0029",
+      "block_0036_0030",
+      "block_0036_0031",
+      "block_0036_0032",
+      "block_0036_0033",
+      "block_0036_0034",
+      "block_0036_0035",
+      "block_0036_0036",
+      "block_0036_0037",
+      "block_0037_0001",
+      "block_0037_0002",
+      "block_0037_0003",
+      "block_0037_0004",
+      "block_0037_0005"
+    ]
+  },
+  "run": {
+    "id": "691a6f94-b057-4785-b892-d3dbe7da39e5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "select_requirement_candidates_v1",
+    "input_hash": "cb1aec6c9cfa8fdafaab0deb93c2d88e90f1cdf6bd3f4403a02be354f5d8a0ea",
+    "output_hash": "9d851d3a4a329b854892ae97c5f6430c52e3f7b5c55bd5048ede24a6a42dc437",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3026,
+      "completion_tokens": 356,
+      "total_tokens": 3382
+    },
+    "latency_ms": 10327,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

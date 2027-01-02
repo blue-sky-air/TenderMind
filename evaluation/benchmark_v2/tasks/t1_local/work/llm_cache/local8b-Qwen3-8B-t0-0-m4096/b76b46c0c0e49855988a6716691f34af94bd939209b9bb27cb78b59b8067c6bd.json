@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与信用记录核查相关的有效证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "902d559d-d031-4e36-ba45-c8d8af7ce9a4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "b7e4c314f929c0d874d10bdab9e14e67017115d3fc392ece185f55c01cbce572",
+    "output_hash": "366131f7862dc287d4cc93d8d3b6503935b212e968fbf2ec8fa7dc041092b1c3",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1799,
+      "completion_tokens": 33,
+      "total_tokens": 1832
+    },
+    "latency_ms": 1256,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

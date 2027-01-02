@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求相关的有效证据，材料中未提及合同履行中形成的电子文档归档至甲方指定系统的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "1e06311a-9169-482b-9f2a-e733f6d72845",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "03fbf304df7fc361185049a0432757a7df87e3b762860e1bc429a3216ac6bdbe",
+    "output_hash": "4f4e30c45344c2f479c886a663fe41a0babfc4fd0afe33b73714ddeb35f01c4a",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1928,
+      "completion_tokens": 48,
+      "total_tokens": 1976
+    },
+    "latency_ms": 1687,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

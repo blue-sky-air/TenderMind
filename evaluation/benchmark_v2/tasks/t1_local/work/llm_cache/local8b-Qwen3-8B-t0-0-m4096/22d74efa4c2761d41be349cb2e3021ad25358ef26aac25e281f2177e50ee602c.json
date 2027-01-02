@@ -1,0 +1,35 @@
+{
+  "value": {
+    "document_id": "p001_bank",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "fb58cf4b-5d0b-44ec-9ecc-0711c1473c95",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "bebcfbbcc2308b55ebfdd18ad96b515c161e76939b6a73d26c569dc904ae84fe",
+    "output_hash": "393642fb72ac464cc2c52b755e9bedcbac85f6f909954709aaf08747d421f258",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3658,
+      "completion_tokens": 103,
+      "total_tokens": 3761
+    },
+    "latency_ms": 3539,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

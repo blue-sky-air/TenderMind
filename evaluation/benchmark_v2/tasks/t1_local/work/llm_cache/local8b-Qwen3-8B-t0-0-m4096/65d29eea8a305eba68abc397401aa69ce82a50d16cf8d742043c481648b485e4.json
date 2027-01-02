@@ -1,0 +1,50 @@
+{
+  "value": {
+    "status": "partially_matched",
+    "reasoning": "证据中提供了两位项目经理的PMP证书信息，但未明确说明证书在投标截止日是否有效，且未提及证书是否在投标截止日仍处于有效期内。",
+    "evidence": [
+      {
+        "document_id": "p001_personnel",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0000",
+          "block_0001_0001",
+          "block_0001_0002"
+        ],
+        "source_text": "星澜智算科技有限公司 · 人员资格证书汇编\n李峻峰 · 项目经理\n项目经理由李峻峰担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-3398120，由美",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_personnel",
+        "page_number": 10,
+        "block_ids": [
+          "block_0010_0001",
+          "block_0010_0002",
+          "block_0010_0003"
+        ],
+        "source_text": "记录连续，劳动关系稳定。该人员入职以来先后参与多个同类项目，熟悉项目实施流程与交付标准。\n陈嘉树 · 项目经理\n项目经理由陈嘉树担任，其持有PMP项目管理专业人士资格证书，证书编号为PMP-2210563，由美",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "20ae5ea1-55bc-48bc-bc09-b15669478fc8",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "a0e6b3a4af0c588e7ebd359c0f5552045423d56bed37c47d2b50dcc89a186bfe",
+    "output_hash": "f166e454c8d2f00007227b011ee80dfa04f8a5bb43c1c301eec8bfdeccd757ac",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1931,
+      "completion_tokens": 322,
+      "total_tokens": 2253
+    },
+    "latency_ms": 8817,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

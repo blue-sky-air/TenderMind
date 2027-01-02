@@ -1,0 +1,81 @@
+{
+  "value": {
+    "document_id": "p001_tech",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 4,
+        "block_ids": [
+          "block_0004_0034"
+        ],
+        "source_text": "星澜智算科技有限公司 · 技术响应与服务能力汇编 · 第 4 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "日志留存周期",
+        "requirement": null,
+        "response": "留存180天",
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 4,
+            "block_ids": [
+              "block_0004_0035"
+            ],
+            "source_text": "检测项 指标值\n日志留存周期 留存180天\n检测依据 第三方检测机构出具报告，报告随投标文件附后",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "图形报表生成响应",
+        "requirement": "标准报表生成响应时间为3秒以内",
+        "response": null,
+        "evidence": [
+          {
+            "document_id": "p001_tech",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0003"
+            ],
+            "source_text": "所投产品图形报表生成响应方面的指标为：标准报表生成响应时间为3秒以内。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "1137d993-6161-4b56-b198-ecb8bce07260",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "52da1f305b330ff810708139c886d84bf54f74ee2f1a004c4541bc5b94185552",
+    "output_hash": "2983d66b0d9f9f278320fd3d3be8611cb6a11d9f2741019900649a21c6be65d3",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3749,
+      "completion_tokens": 399,
+      "total_tokens": 4148
+    },
+    "latency_ms": 11362,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

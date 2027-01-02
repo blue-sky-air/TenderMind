@@ -1,0 +1,74 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中多次提到'竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续'，'付款条件与节点成果完成情况挂钩'，'口头约定不作为结算依据'，符合'付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据'的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0004",
+          "block_0015_0005",
+          "block_0015_0006"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0022",
+          "block_0005_0023",
+          "block_0005_0024"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 15,
+        "block_ids": [
+          "block_0015_0029",
+          "block_0015_0030",
+          "block_0015_0031"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_contracts",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0023",
+          "block_0002_0024",
+          "block_0002_0025"
+        ],
+        "source_text": "竣工验收合格后，承包方应提交完整的验收资料并配合办理结算手续。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "3cd8cc99-cba9-4fae-9db4-c052c4a42e55",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "02b2cad9e0f61eaffeaa70085891382ffc5efe1d9b9c05874698194355a91cd5",
+    "output_hash": "6404074ae0a0facfd38b929654f87ee7bb3b35bf9358cfaa2c3bcbacfcd26597",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2012,
+      "completion_tokens": 443,
+      "total_tokens": 2455
+    },
+    "latency_ms": 12058,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

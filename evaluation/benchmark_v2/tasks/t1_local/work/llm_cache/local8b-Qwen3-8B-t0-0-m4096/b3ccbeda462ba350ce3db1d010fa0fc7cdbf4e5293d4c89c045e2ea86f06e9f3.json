@@ -1,0 +1,388 @@
+{
+  "value": {
+    "requirements": [
+      {
+        "name": "投标保证金提交",
+        "description": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0008",
+          "block_0007_0009"
+        ],
+        "source_text": "投标保证金应当从投标人基本账户转出，以银行保函方式提交的，保函有效期须覆盖投标有效期。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件售价",
+        "description": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0022",
+          "block_0007_0023"
+        ],
+        "source_text": "招标文件售价为零，本项目不收取标书费，投标人可通过公共资源交易平台免费下载。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标有效期",
+        "description": "投标有效期自投标截止之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0007",
+          "block_0007_0023"
+        ],
+        "source_text": "投标有效期自投标截止之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件格式",
+        "description": "投标人应当认真阅读招标文件全部内容。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0014"
+        ],
+        "source_text": "投标人应当认真阅读招标文件全部内容。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件内容",
+        "description": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0028",
+          "block_0007_0029"
+        ],
+        "source_text": "投标人报价中应当单独列示增值税税额，含税价与不含税价不一致的，以含税价为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件评审",
+        "description": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0019",
+          "block_0007_0021",
+          "block_0007_0029",
+          "block_0007_0035",
+          "block_0007_0036"
+        ],
+        "source_text": "评审期间投标人不得向评审委员会成员打听评审情况，否则按无效投标处理。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件价格限制",
+        "description": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0030",
+          "block_0007_0031"
+        ],
+        "source_text": "本项目设有最高投标限价，超过限价的投标按无效投标处理，限价在本文件前款中载明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件价格说明",
+        "description": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0031"
+        ],
+        "source_text": "投标人所报价格明显低于其他投标报价时，评审委员会有权要求其作出书面说明。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "投标文件诚信要求",
+        "description": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0032"
+        ],
+        "source_text": "投标人不得以任何方式串通投标、围标，不得以向评审人员行贿等不正当手段谋取中标。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人合同签订",
+        "description": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0033",
+          "block_0007_0034"
+        ],
+        "source_text": "中标人应当在中标通知书发出之日起十日内与采购人签订合同，不得提出额外附加条件。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "中标人合同履行",
+        "description": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0003",
+          "block_0008_0004",
+          "block_0008_0005"
+        ],
+        "source_text": "中标人不得将本项目转包给他人，如需分包应当事先取得采购人书面同意并对分包商负责。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行保密义务",
+        "description": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0008"
+        ],
+        "source_text": "乙方应对履行合同过程中知悉的甲方商业秘密承担保密义务，保密期限为合同终止后三年。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行监督检查",
+        "description": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0009"
+        ],
+        "source_text": "甲方有权对乙方履行情况进行监督检查，乙方应当予以配合并提供相关记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行电子文档归档",
+        "description": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0010"
+        ],
+        "source_text": "双方确认合同履行中形成的全部电子文档应当通过甲方指定的系统归档留存。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行争议解决",
+        "description": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0010"
+        ],
+        "source_text": "本合同争议解决方式为提交甲方所在地仲裁委员会仲裁。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行不可抗力",
+        "description": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0006",
+          "block_0008_0007"
+        ],
+        "source_text": "合同履行期间遇不可抗力致使合同无法履行的，双方协商处理，互不承担违约责任。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行违约责任",
+        "description": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0016"
+        ],
+        "source_text": "因乙方原因造成工期延误的，每延误一日按合同总价的万分之三向甲方支付违约金。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果知识产权",
+        "description": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0016"
+        ],
+        "source_text": "本合同项下全部成果的知识产权归甲方所有，乙方仅享有法律规定的署名权。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果整改",
+        "description": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0017"
+        ],
+        "source_text": "乙方交付成果不符合合同约定的，甲方有权要求限期整改，整改两次仍不合格的有权解除合同。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果验收",
+        "description": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0006"
+        ],
+        "source_text": "付款条件以甲方验收合格为前提，未经验收的阶段成果不作为支付依据。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果任务单",
+        "description": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0023",
+          "block_0007_0027"
+        ],
+        "source_text": "本项目合同履行期限自合同生效之日起计算，具体工作量以采购人确认的任务单为准。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果变更",
+        "description": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0025"
+        ],
+        "source_text": "合同履行中如需变更采购内容的，应当签订补充协议，变更金额不得超过原合同金额的百分之十。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果信用核查",
+        "description": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0022"
+        ],
+        "source_text": "投标人参加本项目投标前，应自行在中国政府采购网等公开渠道核查自身信用记录。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果联合体投标",
+        "description": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0024"
+        ],
+        "source_text": "本项目不接受联合体投标（本文件另有载明的除外），投标人应当以独立法人身份参加。",
+        "condition": null,
+        "extraction_warnings": []
+      },
+      {
+        "name": "合同履行成果采购人信息",
+        "description": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施，投标人应当认真阅读招标文件全部内容。",
+        "category": "submission",
+        "mandatory": true,
+        "document_id": "p001_tender",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0013"
+        ],
+        "source_text": "本项目采购人云州市大数据管理局，采购代理机构负责本次招标活动的组织与实施，投标人应当认真阅读招标文件全部内容。",
+        "condition": null,
+        "extraction_warnings": []
+      }
+    ]
+  },
+  "run": {
+    "id": "7411f30f-6580-4de4-813e-a6b1f7a9e6d5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_requirements_v2",
+    "input_hash": "a31cee8c74f3b575f01a10fae2bffd162fb2e4fd29196a01686cdcc925519f94",
+    "output_hash": "5de8b69e788db8f72990b62076d3229317cc7039d3b14fc80f21b3887765cfa0",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 5068,
+      "completion_tokens": 3541,
+      "total_tokens": 8609
+    },
+    "latency_ms": 102326,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

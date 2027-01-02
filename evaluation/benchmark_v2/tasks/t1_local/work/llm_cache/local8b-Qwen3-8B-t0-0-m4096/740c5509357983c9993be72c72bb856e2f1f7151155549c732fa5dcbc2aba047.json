@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求相关的证据材料，要求内容为评审期间投标人不得打听评审情况，但未在候选证据中发现相关声明或承诺。",
+    "evidence": []
+  },
+  "run": {
+    "id": "c29d5f65-2eb3-4816-b79a-1a70db2c9d9b",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "5a1fa931d2cc138c4b6c4dead01bf2be38dbbf05d89c8f6a3440a1be3df10398",
+    "output_hash": "5c96c46fe874b149e8c9ce5cd5a05765bbc422d71a2f6f131948167184bae7db",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1907,
+      "completion_tokens": 53,
+      "total_tokens": 1960
+    },
+    "latency_ms": 1783,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

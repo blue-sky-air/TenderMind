@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据中未提及关于不可抗力的条款，无法满足要求中关于合同履行期间不可抗力的约定。",
+    "evidence": []
+  },
+  "run": {
+    "id": "ef0915aa-7989-4a76-a3d0-9e237e0275eb",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "da852324b712b5a9957228e0633b54fb959ff6ea1de1a3e40b0e33de939d6950",
+    "output_hash": "51f2f0139ae3685f2f4bae2fcaac4e5a67ceae3436ff6eb20378c8caeaea291f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1967,
+      "completion_tokens": 49,
+      "total_tokens": 2016
+    },
+    "latency_ms": 1724,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

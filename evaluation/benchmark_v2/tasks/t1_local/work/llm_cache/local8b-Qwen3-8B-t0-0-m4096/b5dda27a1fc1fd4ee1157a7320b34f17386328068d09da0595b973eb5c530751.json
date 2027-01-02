@@ -1,0 +1,37 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选证据中明确提到'标准报表生成响应时间为3秒以内'，满足要求中'响应时间不超过5秒'的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0034",
+          "block_0005_0035"
+        ],
+        "source_text": "检测项 指标值\n图形报表生成响应 标准报表生成响应时间为3秒以内",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "ff47f156-4dec-4aa0-8e50-4f1957c36d08",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "8118e52399f61cdfcf52b246d6cef27e4e12d4d65d224eacb4feabfc3c8cf0a0",
+    "output_hash": "915bb8eef6547dcd7c8c018a64ae4f8aed870bf86e70dc2a79d022cf0aebedaf",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1836,
+      "completion_tokens": 131,
+      "total_tokens": 1967
+    },
+    "latency_ms": 3816,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

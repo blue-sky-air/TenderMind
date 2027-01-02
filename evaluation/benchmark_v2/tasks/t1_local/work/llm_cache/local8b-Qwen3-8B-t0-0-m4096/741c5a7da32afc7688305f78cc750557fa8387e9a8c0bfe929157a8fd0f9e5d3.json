@@ -1,0 +1,38 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中明确提到'本合同所称货物或服务范围以附件清单为准，未经采购人书面确认不得增减或替换'，与要求内容一致。",
+    "evidence": [
+      {
+        "document_id": "p001_tech",
+        "page_number": 7,
+        "block_ids": [
+          "block_0007_0006",
+          "block_0007_0007",
+          "block_0007_0008"
+        ],
+        "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "00c92a62-a043-4077-930d-b8d4377e2595",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "41496bb2b8ac5a2d4954a257bdadcb3f10c20903fe892072da6ce802e97a8b50",
+    "output_hash": "cdeb82a6fa7fe40e907c9a931979aae1b0acceb88c93a67b090193cd5b70dea5",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2023,
+      "completion_tokens": 212,
+      "total_tokens": 2235
+    },
+    "latency_ms": 5961,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

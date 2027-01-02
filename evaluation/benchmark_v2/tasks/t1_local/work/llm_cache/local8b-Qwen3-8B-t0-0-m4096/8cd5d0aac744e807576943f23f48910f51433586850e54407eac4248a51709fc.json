@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "mismatch",
+    "reasoning": "候选证据块中未提及争议解决方式的具体内容，无法满足要求中关于争议解决方式为提交甲方所在地仲裁委员会仲裁或依法向人民法院提起诉讼的条件。",
+    "evidence": []
+  },
+  "run": {
+    "id": "cec5e45c-679d-4919-8bd1-87f374ffea50",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "264bbcbd7756319b71a200a7825bcfe02c8ffc69a39daeda8c4697f6db5c01d0",
+    "output_hash": "10bfafc2dec7eef0bc0fefad384f13cd36583c82dcc05b4c947847b6f85364ec",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 2075,
+      "completion_tokens": 59,
+      "total_tokens": 2134
+    },
+    "latency_ms": 2018,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与合同履行中电子文档归档相关的证据。",
+    "evidence": []
+  },
+  "run": {
+    "id": "3a47abbf-252a-4794-b36f-4f7e97c32d5a",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "9d3f1a4b57163800a345e4778350b0b309379b2d9fec72126694ea11262be716",
+    "output_hash": "e5b033f53687d92b799556fbfac2d7ecf735ef4ddf13a6c670803c0c7a47b954",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1981,
+      "completion_tokens": 35,
+      "total_tokens": 2016
+    },
+    "latency_ms": 1360,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

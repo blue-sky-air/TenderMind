@@ -1,0 +1,70 @@
+{
+  "value": {
+    "document_id": "p001_contracts",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_contracts",
+        "page_number": 2,
+        "block_ids": [
+          "block_0002_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 业绩合同与验收报告汇编 · 第 2 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [
+      {
+        "project_name": "云州市不动产登记系统运维服务合同",
+        "contract_no": null,
+        "supplier_name": "星澜智算科技有限公司",
+        "supplier_credit_code": null,
+        "buyer": "云州市自然资源和规划局",
+        "signed_date": "2025-02-14",
+        "acceptance_date": "2026-02-20",
+        "amount_cny": 32000000.0,
+        "service_summary": "不动产登记系统年度运维与升级",
+        "evidence": [
+          {
+            "document_id": "p001_contracts",
+            "page_number": 2,
+            "block_ids": [
+              "block_0002_0033"
+            ],
+            "source_text": "项目 内容\n合同对方 云州市自然资源和规划局\n合同金额 3200万元\n签订日期 2025-02-14\n合同范围 不动产登记系统年度运维与升级",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": [
+      "材料仅提供摘要页，缺少完整报表附注及签章页"
+    ]
+  },
+  "run": {
+    "id": "99a356eb-8551-4029-a369-a1ab1ac043a1",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "3e239a52408faea9133aca8d419f1864add40bee9d559afb2bd52a8c0120d7f7",
+    "output_hash": "9634af7755e6f96a144cf179acc8234c098e95ae374cd9ddeaf6440842a9016b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3697,
+      "completion_tokens": 398,
+      "total_tokens": 4095
+    },
+    "latency_ms": 11317,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

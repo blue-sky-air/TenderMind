@@ -1,0 +1,67 @@
+{
+  "value": {
+    "document_id": "p001_certs",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 16,
+        "block_ids": [
+          "block_0016_0003"
+        ],
+        "source_text": "持证单位为星澜智算科技有限公司",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [
+      {
+        "certificate_type": "安全生产标准化三级证书",
+        "standard": null,
+        "certificate_no": "AQBZH-2022-0918",
+        "holder_name": "星澜智算科技有限公司",
+        "issuer": "浙江省应急管理厅",
+        "scope": "安全生产标准化三级",
+        "valid_from": null,
+        "valid_until": "2025-11-02",
+        "evidence": [
+          {
+            "document_id": "p001_certs",
+            "page_number": 16,
+            "block_ids": [
+              "block_0016_0003"
+            ],
+            "source_text": "持证单位为星澜智算科技有限公司，所持安全生产标准化三级证书证书编号为AQBZH-2022-0918，由浙江省应急管理厅颁发，覆盖范围为安全生产标准化三级，有效期至2025-11-02。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [],
+    "notes": []
+  },
+  "run": {
+    "id": "fc239640-8fad-4408-ae34-8983536631a4",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "924fd5e0909af9c1d0052c11794f1dac988f766e3acb52d397aaf5e1e505c6ad",
+    "output_hash": "37c95ee224e5ea421ec3881f8d107be36844c255825e3c8756bfc1d2eff61f63",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3815,
+      "completion_tokens": 352,
+      "total_tokens": 4167
+    },
+    "latency_ms": 10145,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

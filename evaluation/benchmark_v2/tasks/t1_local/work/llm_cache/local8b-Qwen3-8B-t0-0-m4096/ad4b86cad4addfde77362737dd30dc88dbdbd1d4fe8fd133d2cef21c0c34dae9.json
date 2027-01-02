@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与电子化评审相关的直接证据，且要求描述中未明确具体需提供的材料类型或内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "3f431cc5-fbcc-4fbf-965b-1ef9e422d7c3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "88bf5670057cc8e66fff3a450519c5df6d45799f9bb03ffedccd47fadc4a9500",
+    "output_hash": "e56cc07f335c0377cc75d5d6eaea97f84f5397039e62a7e93a253501b8c2eb20",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1825,
+      "completion_tokens": 46,
+      "total_tokens": 1871
+    },
+    "latency_ms": 1595,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

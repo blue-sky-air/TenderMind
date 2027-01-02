@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与要求'月向甲方提交工作进展报告并配合阶段性检查验收'直接相关的证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "909ea450-0668-4f61-b016-878c91fb2960",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "29320b25b2fbb63f444c526541382e29550a00dc3f4778079e8713e34c8083b1",
+    "output_hash": "ca6819cfc4efb16bcdb7e3d81c03873cff9f46b85fecd332249406ff66e7107f",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1910,
+      "completion_tokens": 45,
+      "total_tokens": 1955
+    },
+    "latency_ms": 1583,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

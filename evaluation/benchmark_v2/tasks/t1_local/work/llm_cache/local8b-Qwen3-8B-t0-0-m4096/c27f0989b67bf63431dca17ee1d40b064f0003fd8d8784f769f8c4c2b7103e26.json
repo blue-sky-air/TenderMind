@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与合同变更要求相关的证据块。",
+    "evidence": []
+  },
+  "run": {
+    "id": "27bf3d2f-93e3-46b9-85de-405d0961aea5",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "d59abf621ae5846dea25eff9a98d46e5f92155a692d99a95423bc6ac9564048a",
+    "output_hash": "c04ed28a1c3e2d00a0645b90b14cfd9fc8a6b3d50972cb0f814413d4155eaf31",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1945,
+      "completion_tokens": 32,
+      "total_tokens": 1977
+    },
+    "latency_ms": 1270,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

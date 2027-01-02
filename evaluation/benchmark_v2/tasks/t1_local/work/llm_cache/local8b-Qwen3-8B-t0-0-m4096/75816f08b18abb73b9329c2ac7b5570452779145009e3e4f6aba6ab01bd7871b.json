@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "要求中未提供任何证据材料，且候选证据块中未包含与价格明显低于其他报价的说明相关的内容。",
+    "evidence": []
+  },
+  "run": {
+    "id": "0173be0d-0da3-4e45-bd42-207039e460a3",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "3dba535a7169eb6de305ac53d55f6dc00e97e9efc17ec328aa195c5e0793096f",
+    "output_hash": "be7d9ddf3888e564a686e3e58988314444a84d7fb43b645d6542b87775dd418c",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1899,
+      "completion_tokens": 48,
+      "total_tokens": 1947
+    },
+    "latency_ms": 1656,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

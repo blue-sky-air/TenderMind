@@ -1,0 +1,49 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "证据中显示公司持有发明专利《一种多云资源统一调度方法》，专利号为ZL2021 1 1044822.6，权利人为星澜智算科技有限公司，满足不少于2项发明专利且权利人为投标人本身的要求。",
+    "evidence": [
+      {
+        "document_id": "p001_ip",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "一种多云资源统一调度方法\n公司持有发明专利《一种多云资源统一调度方法》，专利号为ZL2021 1 1044822.6，授权公告日为2\n023-05-16，权利人为星澜智算科技有限公司。",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_ip",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0032",
+          "block_0001_0033"
+        ],
+        "source_text": "星澜智算科技有限公司 · 知识产权证书汇编 · 第 1 页\n项目 内容\n专利名称 一种多云资源统一调度方法\n专利号 ZL2021 1 1044822.6\n授权公告日 2023-05-16\n权利人 星澜智算科技有限公司",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "d42ff4c5-bb9a-464f-9f5a-c0bc97161985",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "1cbccd4f0e0101d9f8dbcb3f94497ad2457a04648a838d2d45bf265a4f844d1b",
+    "output_hash": "3dff47711837ab922cee1b31defd03dfe9b18bf1cbca53a80b29d87b294aec25",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1919,
+      "completion_tokens": 354,
+      "total_tokens": 2273
+    },
+    "latency_ms": 9633,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

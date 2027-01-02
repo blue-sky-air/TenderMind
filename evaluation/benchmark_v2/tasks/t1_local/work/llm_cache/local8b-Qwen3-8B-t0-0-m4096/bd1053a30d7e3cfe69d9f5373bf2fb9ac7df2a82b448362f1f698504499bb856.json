@@ -1,0 +1,50 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中包含最近一期（2025年度）审计报告的营业收入和资产负债率数据，满足要求中对财务状况评分的审计报告营业收入与资产的引用。",
+    "evidence": [
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0033",
+          "block_0001_0034",
+          "block_0001_0035"
+        ],
+        "source_text": "单一客户收入占比未超过年度营业收入的百分之三十。管理层对财务报告的编制负责，保证财务报表真实\n星澜智算科技有限公司 · 财务审计报告汇编 · 第 1 页\n年度 营业收入(万元) 净利润(万元) 资产负债率\n2024 25400 1980 45%\n2025 28600 2410 42%",
+        "bbox": null,
+        "quality_flags": []
+      },
+      {
+        "document_id": "p001_finance",
+        "page_number": 1,
+        "block_ids": [
+          "block_0001_0001",
+          "block_0001_0002",
+          "block_0001_0003"
+        ],
+        "source_text": "财务审计报告汇编\n经审计，星澜智算科技有限公司2025年度营业收入为28600万元，净利润为2410万元，资产负债率为42%，审计机构为天健会计师事务所（特殊普通合伙）。",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "c8957cf3-5d29-4b32-b26c-a90d98d6acea",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "74cd25756799f6142aa41439fe9337bfa7583046c39a6f76f0247c7b7614db66",
+    "output_hash": "9c8ab7c7a848aadfaeb3be5fd4e037fa0d0b2cc33e91a0a03887a9fe0b01ee2b",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1961,
+      "completion_tokens": 363,
+      "total_tokens": 2324
+    },
+    "latency_ms": 9901,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

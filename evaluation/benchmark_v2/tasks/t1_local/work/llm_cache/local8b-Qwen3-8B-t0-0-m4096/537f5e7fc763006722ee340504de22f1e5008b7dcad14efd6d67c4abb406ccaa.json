@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "候选证据块中未提及特种设备安装改造维修许可证的相关信息。",
+    "evidence": []
+  },
+  "run": {
+    "id": "7d411dc4-c404-4417-a6d4-61d4f762fc13",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "e5bf5171b62703faf985c71e1508a55fdb3db301a704664014d5fe69b31bae3a",
+    "output_hash": "660030345b59296f9747a84bc5713e130df14b254ca993b1b67edbc340cdd1f3",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1950,
+      "completion_tokens": 37,
+      "total_tokens": 1987
+    },
+    "latency_ms": 1402,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

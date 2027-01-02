@@ -1,0 +1,37 @@
+{
+  "value": {
+    "status": "matched",
+    "reasoning": "候选块中提供了高新技术企业认定证书的详细信息，包括证书名称、编号、发证机构和有效期至2026-12-31，满足要求中提供证书复印件并核验有效期的条件。",
+    "evidence": [
+      {
+        "document_id": "p001_certs",
+        "page_number": 8,
+        "block_ids": [
+          "block_0008_0031",
+          "block_0008_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 资质与体系认证证书汇编 · 第 8 页\n项目 内容\n证书名称 高新技术企业认定\n证书编号 GR202331002145\n发证机构 浙江省高新技术企业认定管理工作领导小组办公室\n有效期至 2026-12-31\n覆盖范围 高新技术企业（软件与信息技术服务）",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ]
+  },
+  "run": {
+    "id": "66a362c9-d7e8-491f-9e2b-e5c5b1fe2ea1",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "930791d260878da4cc2d50b3665275352919afbbdb6804451a34c307467553c5",
+    "output_hash": "4b568297244cf2913ddb66f39380a246bf4c4dac17061cf259b91cf7357b1da7",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1923,
+      "completion_tokens": 221,
+      "total_tokens": 2144
+    },
+    "latency_ms": 6199,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,567 @@
+{
+  "value": {
+    "document_id": "p001_ip",
+    "company_name": "星澜智算科技有限公司",
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [
+      {
+        "document_id": "p001_ip",
+        "page_number": 5,
+        "block_ids": [
+          "block_0005_0032"
+        ],
+        "source_text": "星澜智算科技有限公司 · 知识产权证书汇编 · 第 5 页",
+        "bbox": null,
+        "quality_flags": []
+      }
+    ],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [],
+    "technical_parameters": [
+      {
+        "name": "系统部署支持私有化交付",
+        "requirement": null,
+        "response": "全部数据存储于客户自有环境，满足数据不出域要求",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0026"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0016"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "平台提供图形化运维界面",
+        "requirement": null,
+        "response": "支持告警分级推送、工单流转与处理过程全程留痕",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0028"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0006"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0015"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0017"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0019"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0020"
+            ],
+            "source_text": "平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0024"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。平台提供图形化运维界面，支持告警分级推送、工单流转与处理过程全程留痕。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0026"
+            ],
+            "source_text": "系统部署支持私有化交付，全部数据存储于客户自有环境，满足数据不出域要求。本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "服务团队实行属地响应",
+        "requirement": null,
+        "response": "接到故障通知后按约定时间到达现场并完成处置",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0028"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0031"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0001"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0002"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0003"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0012"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0013"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0014"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0024"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0026"
+            ],
+            "source_text": "服务团队实行属地响应，接到故障通知后按约定时间到达现场并完成处置。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "交付文档包括部署手册、操作手册与测试报告",
+        "requirement": null,
+        "response": "纸质与电子版各一套",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0029"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0030"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0004"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0021"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0023"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0031"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0032"
+            ],
+            "source_text": "交付文档包括部署手册、操作手册与测试报告，纸质与电子版各一套。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "本方案预留标准接口",
+        "requirement": null,
+        "response": "可与采购人现有业务系统对接，不改变既有系统架构",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0026"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0030"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0004"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0005"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0008"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0010"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0013"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0014"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0024"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0026"
+            ],
+            "source_text": "本方案预留标准接口，可与采购人现有业务系统对接，不改变既有系统架构。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "本方案采用成熟稳定的技术路线",
+        "requirement": null,
+        "response": "关键组件均选用通过行业认证的主流产品",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0007"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0017"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0026"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_ip",
+            "page_number": 6,
+            "block_ids": [
+              "block_0006_0032"
+            ],
+            "source_text": "本方案采用成熟稳定的技术路线，关键组件均选用通过行业认证的主流产品。",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "专利名称",
+        "requirement": null,
+        "response": "一种日志异常检测与告警方法",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0033"
+            ],
+            "source_text": "专利名称 一种日志异常检测与告警方法",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "专利号",
+        "requirement": null,
+        "response": "ZL2023 1 0877451.8",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0033"
+            ],
+            "source_text": "专利号 ZL2023 1 0877451.8",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "授权公告日",
+        "requirement": null,
+        "response": "2025-03-27",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0033"
+            ],
+            "source_text": "授权公告日 2025-03-27",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      },
+      {
+        "name": "权利人",
+        "requirement": null,
+        "response": "星澜智算科技有限公司",
+        "evidence": [
+          {
+            "document_id": "p001_ip",
+            "page_number": 5,
+            "block_ids": [
+              "block_0005_0033"
+            ],
+            "source_text": "权利人 星澜智算科技有限公司",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等完整性限制"
+    ]
+  },
+  "run": {
+    "id": "eb408d4f-9318-4e3d-93d6-8d518e32372e",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "9c073338f0a508074e34ee030a97079f442d2b3d6774199f2cda38b5ad5c8d99",
+    "output_hash": "80b11f97a17ed7c18287ab0d252e385db517d3d2f2400cbda481c0c1275fe6fc",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3745,
+      "completion_tokens": 3536,
+      "total_tokens": 7281
+    },
+    "latency_ms": 98546,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到与投标报价包含全部费用相关的证据",
+    "evidence": []
+  },
+  "run": {
+    "id": "34d97bc6-4429-43f2-901a-e123a116d5d6",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "10565cd000966dab093cf972a23d1c13a29aa6c054cd9e0a9e1ca8550463f7c7",
+    "output_hash": "b232d760e474dba152a47d062de41d6434a1ca3918764b2072cb9b31b6c862a9",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1998,
+      "completion_tokens": 33,
+      "total_tokens": 2031
+    },
+    "latency_ms": 1309,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

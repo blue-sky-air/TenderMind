@@ -1,0 +1,25 @@
+{
+  "value": {
+    "status": "missing",
+    "reasoning": "未找到任何证据块明确说明投标报价包含完成本项目全部工作内容所需的全部费用，采购人不再另行支付任何费用。",
+    "evidence": []
+  },
+  "run": {
+    "id": "0cb1070f-b51d-4d67-8021-4222e1eb3337",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "match_evidence_v3",
+    "input_hash": "995fb55a51b462cf72d01aa03adff3d4223c896539d5fe6d50a785ff8aa60495",
+    "output_hash": "0e38b7d2f670529d7f5e03d0b013d16b6a7911a5c294823f949f54c0a35ab3cc",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 1988,
+      "completion_tokens": 50,
+      "total_tokens": 2038
+    },
+    "latency_ms": 1742,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

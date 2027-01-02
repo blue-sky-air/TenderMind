@@ -1,0 +1,85 @@
+{
+  "value": {
+    "document_id": "p001_finance",
+    "company_name": null,
+    "credit_code": null,
+    "legal_representative": null,
+    "identity_evidence": [],
+    "certificates": [],
+    "projects": [],
+    "personnel": [],
+    "financial_reports": [
+      {
+        "fiscal_year": null,
+        "report_no": null,
+        "auditor": "具有证券期货相关业务资格的会计师事务所",
+        "opinion": "真实、完整，不存在重大遗漏",
+        "completeness": "材料只提供摘要页/缺少完整报表附注/缺少签章页等",
+        "evidence": [
+          {
+            "document_id": "p001_finance",
+            "page_number": 7,
+            "block_ids": [
+              "block_0007_0034"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。期后事项检查至审计报",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_finance",
+            "page_number": 8,
+            "block_ids": [
+              "block_0008_0014"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。报告期内公司收入结构",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_finance",
+            "page_number": 8,
+            "block_ids": [
+              "block_0008_0026"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依",
+            "bbox": null,
+            "quality_flags": []
+          },
+          {
+            "document_id": "p001_finance",
+            "page_number": 8,
+            "block_ids": [
+              "block_0008_0027"
+            ],
+            "source_text": "本报告由具有证券期货相关业务资格的会计师事务所依据企业会计准则审计。公司",
+            "bbox": null,
+            "quality_flags": []
+          }
+        ]
+      }
+    ],
+    "technical_parameters": [],
+    "notes": [
+      "材料只提供摘要页/缺少完整报表附注/缺少签章页等"
+    ]
+  },
+  "run": {
+    "id": "00d96153-4796-4cf7-8b81-6ffdbd70548d",
+    "provider": "openai_compatible",
+    "model": "Qwen3-8B",
+    "prompt_version": "extract_material_facts_v2",
+    "input_hash": "c0d99353b40ab9e418e1e28b509cdf8702e418eb71ec09a01000903fb2af714c",
+    "output_hash": "0f11f6518503ccea24927f069083b24dbf9ae98807108bb3075083879f8ff831",
+    "call_count": 1,
+    "token_usage": {
+      "prompt_tokens": 3664,
+      "completion_tokens": 470,
+      "total_tokens": 4134
+    },
+    "latency_ms": 13236,
+    "success": true,
+    "error_code": null,
+    "error_message": null
+  }
+}

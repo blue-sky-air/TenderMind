@@ -126,8 +126,10 @@ temp=0 且 vLLM 已实测逐字确定性，**保持 `--llm-runs 1`**；稳定性
 
 ## 7. 带回什么
 
-把 `data/tmp/benchmark_v2/reports/benchmark_v2_*.json`（Stage A/B 与各轮 C 的
-JSON）拷回本地即可汇总写报告。parsed_cache 不必带（可重解析）。
+把自己任务文件夹 `outputs/reports/benchmark_v2_*.json`（Stage A/B 与各轮 C 的
+JSON）拷回本地即可汇总写报告。`work/` 不必带：parsed_cache 可由 dataset PDF
+分钟级重解析；但 LLM 缓存与 checkpoint 不可再生——换机续跑等于从零重算已用机时
+（如 T1 p001 单项目约 4h），只拉仓库无法把进度带到新机，须在本机续跑或接受重算。
 
 ## 8. 时间预算对账（25h）
 

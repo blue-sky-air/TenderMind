@@ -68,7 +68,7 @@ evaluation/benchmark_v2/
 | 模型权重 | `_v100_probe/`、`models/`、`*.safetensors`、`*.bin`、`*.gguf`、`*.pt`、`*.pth`、`*.onnx` |
 | 虚拟环境 | `venv*/`、`.venv/`、`site-packages/` |
 | HF/模型缓存 | `~/.cache/huggingface/`、`hub/`、`checkpoints/` |
-| 解析缓存与中间产物 | 自己文件夹的 `work/`（含 `parsed_cache/` 逐文档解析 JSON、`llm_cache/` 调用缓存、`stage_c_checkpoints/` 断点检查文件，后者只用于本机续跑、同样不提交） |
+| 解析缓存与中间产物 | 自己文件夹的 `work/`（含 `parsed_cache/` 逐文档解析 JSON、`llm_cache/` 调用缓存、`stage_c_checkpoints/` 断点检查文件；三者均不进 git、只跟本机走——换机只拉仓库等于从零重算，解析缓存可由 dataset PDF 分钟级重建，LLM 缓存与 checkpoint 不带走） |
 | 日志 | `*.log`、`nohup.out`、`logs/`、终端截图 |
 | 密钥 | `.env`、任何含 API Key 的文件或截图（`.env` 已被根 .gitignore 忽略，不要强制提交） |
 | Python 缓存 | `__pycache__/`、`.pytest_cache/`、`*.pyc` |

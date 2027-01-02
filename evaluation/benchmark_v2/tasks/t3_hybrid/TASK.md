@@ -5,7 +5,7 @@
 
 ## 给执行 agent 的硬性注意事项（全量版，动手前通读）
 
-**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`，尤其 temperature 已回滚为设置驱动默认 0）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1 节自举 runner + 第 3 节预下载 0.6B + 第 4 节探测 ml-python → ③ 第 2 步先验本地 ML 加载（见下）再冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md`（token 数必填）→ ⑥ git 自查 → ⑦ 推分支提 PR。
+**执行协议（不要跳步）**：① 拉最新 main（须为含 PR #9 的最新 main（`d48de53` 或更新，`git log --oneline -3` 确认），尤其 temperature 已回滚为设置驱动默认 0、且含 PR #9 的 block_ids 去重修复）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1 节自举 runner + 第 3 节预下载 0.6B + 第 4 节探测 ml-python → ③ 第 2 步先验本地 ML 加载（见下）再冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md`（token 数必填）→ ⑥ git 自查 → ⑦ 推分支提 PR。
 
 **本档专属注意**：
 1. 本档不需要起本地 8B 服务（省机时）；但本地向量/重排子进程仍需 GPU 与 ml-python，机器上若有他人 8B 服务在跑（占约 29GB），先协调串行，不要硬挤显存。

@@ -6,7 +6,7 @@
 
 ## 给执行 agent 的硬性注意事项（全量版，动手前通读）
 
-**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1 节自举 runner 并核对远程 key（只看键名）→ ③ 第 1 步 Stage A+B（含 MinerU 全量解析，先落缓存）→ ④ 第 2 步 Stage C 全远程三项目 → ⑤ 回填 `outputs/RESULT.md`（含 Stage A/B 结论数字）→ ⑥ git 自查 → ⑦ 推分支提 PR。
+**执行协议（不要跳步）**：① 拉最新 main（须为含 PR #9 的最新 main（`d48de53` 或更新，`git log --oneline -3` 确认））开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 第 1 节自举 runner 并核对远程 key（只看键名）→ ③ 第 1 步 Stage A+B（含 MinerU 全量解析，先落缓存）→ ④ 第 2 步 Stage C 全远程三项目 → ⑤ 回填 `outputs/RESULT.md`（含 Stage A/B 结论数字）→ ⑥ git 自查 → ⑦ 推分支提 PR。
 
 **本档专属注意**：
 1. 不需要本地 8B 服务、不需要 ml-python（Stage B 的 `hybrid_local` 变体会 skipped，属正常，在 RESULT 写明即可）；本档耗时主要在远程等待与 MinerU 排队。

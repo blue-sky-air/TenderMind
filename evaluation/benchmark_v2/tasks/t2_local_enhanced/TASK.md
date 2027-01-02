@@ -5,7 +5,7 @@
 
 ## 给执行 agent 的硬性注意事项（全量版，动手前通读）
 
-**执行协议（不要跳步）**：① 拉最新 main（须含修复提交 `83d100f`）开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 完成第 1 节（runner 解释器）、第 2 节（本地服务栈）、第 3 节（0.6B 预下载）、第 4 节（ml-python 探测，记下实际路径）→ ③ 第 2 步冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md` → ⑥ git 自查 → ⑦ 推分支提 PR。
+**执行协议（不要跳步）**：① 拉最新 main（须为含 PR #9 的最新 main（`d48de53` 或更新，`git log --oneline -3` 确认））开个人分支 → ② 按 [../ENV_SETUP.md](../ENV_SETUP.md) 完成第 1 节（runner 解释器）、第 2 节（本地服务栈）、第 3 节（0.6B 预下载）、第 4 节（ml-python 探测，记下实际路径）→ ③ 第 2 步冒烟 → ④ 全量三项目 → ⑤ 回填 `outputs/RESULT.md` → ⑥ git 自查 → ⑦ 推分支提 PR。
 
 **本档专属注意**：
 1. 你有三套环境别混：runner 解释器（backend `.venv`，3.12）、ml-python（跑 torch 子进程，可用 3.11 系统环境）、vLLM venv（`_v100_probe/venv_vllm`）。命令里 `backend/.venv/bin/python` 与 `--ml-python <你探测到的路径>` 必须各用各的，不要互相代填。
@@ -13,7 +13,7 @@
    `backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py --stages B --projects p001 --ml-python <ML_PYTHON> --report-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/outputs/reports/stage_b_check --parse-cache-dir evaluation/benchmark_v2/tasks/t2_local_enhanced/work/parsed_cache`
    该报告里 `hybrid_local` 为 completed 数值（非 skipped）才进入第 2 步；若为 skipped，先按 ENV_SETUP 第 3 节查 HF 缓存 safetensors 是否齐备（`local_files_only` 下不会自动下载），再排查 ml-python——不要直接走兜底停工。
 3. 本地 8B 服务与 T1 共用同一规则：官方 `generation_config.json`、127.0.0.1:8000、served name `Qwen3-8B`；`.env` 中不要设置 `LLM_TEMPERATURE`/`LLM_MAX_TOKENS`（runner 按档注入 temp=0、max_tokens=4096）。
-4. 引擎拆分兜底对本档同样生效：个别长输出调用失败会被拆分/跳过继续推进（约 2 分钟的长调用属正常）；`work/`（解析缓存+LLM 缓存+checkpoint）任务完成前不要删。
+4. 引擎拆分兜底对本档同样生效：个别长输出调用失败会被拆分/跳过继续推进（约 2 分钟的长调用属正常）；另注意最新 main 已含 block_ids 去重修复（PR #9，防 LLM 重复引用块整单崩溃），旧代码重跑同响应会复现崩溃——务必先拉到最新 main。`work/`（解析缓存+LLM 缓存+checkpoint）任务完成前不要删；缓存与 checkpoint 不进 git、只跟着本机走，换机只拉仓库等于从零重算（解析可分钟级重建，LLM 结果不带走）。
 5. 与 T1 的可比性靠同参：不要改 chunk（runner 默认 6000）、temperature、max_tokens、超时；不要改服务端采样参数。
 6. 时间预期：本地 LLM 仍是主耗时（单项目约 2.5–3h、三项目约 8–9h，另加首次向量索引）；与 T1/T3/T4 共用同一台 V100 时必须串行（8B 服务占约 29GB 显存），各自独立机器才可并行。
 

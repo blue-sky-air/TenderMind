@@ -1,4 +1,4 @@
-# benchmark_v2 环境自举说明（四人开工前必做）
+# benchmark_v2 环境自举说明（三人开工前必做；T2 已取消）
 
 > 来源：`../docs/archive/TEST_FINDINGS.md`（2026-12-29 云端 V100 全流程实测）中 P0/P1 问题的整合版。
 > 原则：**照 TASK.md 原样执行之前先完成本页**。所有自举产物（`.venv`、`_v100_probe/`、
@@ -24,7 +24,7 @@ backend/.venv/bin/python -c "from app.core.config import Settings; print(Setting
 注意：`uv sync` 若提示找不到 Python 3.12，先确认 `command -v uv` 与
 `/usr/bin/python3.12` 是否存在（云端实测均存在），不要用系统 3.11 解释器凑合跑 runner。
 
-## 2. 本地推理栈 `_v100_probe/` 缺失时重建（仅 T1/T2 需要）
+## 2. 本地推理栈 `_v100_probe/` 缺失时重建（仅 T1 需要）
 
 `evaluation/benchmark_v2/_v100_probe/` 是之前实测机器的本地产物，**未进仓库、不随仓库分发**。
 缺失时按 `../docs/V100_INFERENCE_AGENT_BRIEF.md` 第 6.2 节重建（版本已在 V100 上实测）：
@@ -55,10 +55,10 @@ cd evaluation/benchmark_v2 && ./serve_local_llm.sh   # 或 bash ./serve_local_ll
 
 脚本监听回环地址 `127.0.0.1`（`HOST` 环境变量可改），不要对外暴露。
 
-## 3. 本地 0.6B 向量/重排模型必须预下载（T2/T3 关键，旧文档表述有误）
+## 3. 本地 0.6B 向量/重排模型必须预下载（T3 关键，旧文档表述有误）
 
 本地 ML worker 默认 `local_files_only=True`，**首次运行不会自动下载模型**。
-不预下载时 Stage B 的 `hybrid_local`、Stage C 的 `t2_local_enhanced`/`t3_hybrid`
+不预下载时 Stage B 的 `hybrid_local`、Stage C 的 `t3_hybrid`
 会以 `skipped: local ML unavailable: OSError: We couldn't connect...` 被跳过——
 这不是 ml-python 路径的问题，**先查 HF 缓存再换路径**（旧 TASK.md「首次运行会下载」的表述废止）。
 
@@ -104,7 +104,7 @@ done
 ## 6. 自举完成清单（开工前逐项勾）
 
 - [ ] `backend/.venv/bin/python` 存在且 Settings 导入校验通过（第 1 节）
-- [ ] T1/T2：`_v100_probe/venv_vllm` 与 `models/Qwen3-8B` 就位，服务能起（第 2 节）
-- [ ] T2/T3：0.6B 两模型已预下载且缓存中有 safetensors（第 3 节）
-- [ ] T2/T3：`<ML_PYTHON>` 已用探测脚本确认并记录（第 4 节）
+- [ ] T1：`_v100_probe/venv_vllm` 与 `models/Qwen3-8B` 就位，服务能起（第 2 节）
+- [ ] T3：0.6B 两模型已预下载且缓存中有 safetensors（第 3 节）
+- [ ] T3：`<ML_PYTHON>` 已用探测脚本确认并记录（第 4 节）
 - [ ] T3/T4：`.env` 中 `LLM_*` / `MINERU_*` / `SILICONFLOW_*` 键存在（只看键名，不打印值）

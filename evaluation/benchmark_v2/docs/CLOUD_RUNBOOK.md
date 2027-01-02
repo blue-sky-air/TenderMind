@@ -1,6 +1,6 @@
 # benchmark_v2 云端运行手册（V100 32GB）
 
-> 目标：在云端跑完四档端到端对比（25h+ 机时预算内），把报告 JSON 带回本地汇总成单份报告。
+> 目标：在云端跑完三档端到端对比（原四档，T2 本地增强已于 2027-01-02 取消），把报告 JSON 带回本地汇总成单份报告。
 > 数据集已随仓库同步：`evaluation/benchmark_v2/dataset/`（3 项目 / 646 页 / 213 条需求金标）。
 
 ## 0. 前置检查与环境自举（先做，约 10–20 分钟）
@@ -67,18 +67,21 @@ backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
   `data/tmp/benchmark_v2/parsed_cache/mineru/`，中断重跑不重复解析。
 - Stage B 产出 BM25 / 本地混合 / 远程混合三变体的 success@6、evidence recall、MRR。
 
-## 4. Stage C P0：四档全量（预计 17–21h，紧排 25h 预算）
+## 4. Stage C P0：三档全量（T2 本地增强已取消，机时按各档 TASK 估算）
 
 ```bash
 backend/.venv/bin/python evaluation/benchmark_v2/run_benchmark.py \
-  --stages C --tiers t1_local,t2_local_enhanced,t3_hybrid,t4_remote \
+  --stages C --tiers t1_local,t3_hybrid,t4_remote \
   --allow-external --ml-python <ML_PYTHON> --llm-runs 1 --resume
 ```
 
+> 注：`t2_local_enhanced` / `t2_local_14b` tier 在 runner 中保留（兼容旧 checkpoint），
+> 但现行任务不跑；T4 已完成（PR #8），T1 的 p001 已 completed，实际待跑为 T1 的 p002/p003 与 T3 全量。
+
 时间依据（本地冒烟实测，p001 远程混合档）：单项目单档 **37 分钟、806 次 LLM
 调用、221 万 tokens**（生产管线从 92 页招标文件实际抽取 886 条需求，远超金标
-72 条，匹配调用量按抽取量走）。本地 8B 在 25 tok/s 生成速度下，单项目
-t1+t2（共享抽取缓存）估算 4–5h。runner 按项目外层循环（p001 四档 → p002 → p003），
+72 条，匹配调用量按抽取量走）。本地 8B 在约 30 tok/s 下，单项目估算 4–5.5h（T1 p001 实测 3.96h）。
+runner 按项目外层循环（p001 三档 → p002 → p003），
 超时时已完成的项目结果仍完整可用。
 
 - `t3_hybrid` 依赖本地混合检索组件；若 ml-python 不可用，它会记录 skipped，
@@ -86,7 +89,7 @@ t1+t2（共享抽取缓存）估算 4–5h。runner 按项目外层循环（p001
 - 抽取调用按 (LLM 档, prompt, payload) 跨档缓存：同解析通道同模型的抽取不重跑；
   匹配调用因候选集不同按档重跑，这是本地档主要耗时项。
 - `--llm-runs` 必须保持 1（temp=0 且 vLLM 已实测逐字确定性，重复轮成本翻倍）。
-- 四档统一 `--max-prompt-block-chars` 默认 6000（runner 已内置，TASK.md 命令不需另加）：
+- 三档统一 `--max-prompt-block-chars` 默认 6000（runner 已内置，TASK.md 命令不需另加）：
   T1 实测 12000 时本地 8B 长输出尾部超时/枚举崩坏（见 t1_local/outputs/RESULT.md），
   缩小 chunk 后单次输出减半；指纹含该参数，改值会使旧 checkpoint 失效重跑（正常保护）。
 - 每档结果含 token 用量（远程档据此算钱）与逐条需求判定明细。
@@ -94,7 +97,9 @@ t1+t2（共享抽取缓存）估算 4–5h。runner 按项目外层循环（p001
   已完成的「档×项目」条目从 checkpoint 跳过、只有当前正在跑的一个条目可能重跑；
   解析缓存与 LLM 磁盘缓存同样复用。换数据集/模型/ml-python 时指纹自动失效从头跑（正常保护）。
 
-## 5. P1（可选）：14B-GPTQ 变体（仅当剩余机时 ≥6h，且只跑 p001）
+## 5. P1（已取消）：14B-GPTQ 变体
+
+> 随 T2 本地增强档一并取消（2027-01-02，机时不足），保留本节作历史记录，**不要执行**。
 
 先停 8B 服务（同一张卡不能并行两个大模型），下载 GPTQ 量化版后：
 
@@ -133,10 +138,10 @@ JSON）拷回本地即可汇总写报告。`work/` 不必带：parsed_cache 可�
 | 前置 + 冒烟 | 0.5–2h | F2 冒烟含本地端到端 1 项目（本地调用慢） |
 | Stage A（本地+MinerU） | 1–2h | 646 页本地解析分钟级；MinerU 33 份顺序解析 |
 | Stage B | 0.5h | 远程混合变体网络往返为主 |
-| Stage C P0 四档 | 15–18h | 远程两档约 37min/项目/档（实测）；本地两档共享抽取后约 4–5h/项目（25 tok/s 估算） |
-| P1 14B-GPTQ（仅 p001） | 4–6h（可选） | 13.8 tok/s，仅剩余 ≥6h 时跑 |
+| Stage C P0 三档 | 按各 TASK 估算 | T4 三项目实测共约 2.8h；T1 p001 实测 3.96h、p002/p003 各约 4.5–5.5h；T3 约 2–3h |
+| P1 14B-GPTQ | 已取消 | 随 T2 整档取消，不排机时 |
 | 缓冲/失败重试 | 靠上表低端与上限的差额 | 按项目外层顺序完成，超时可保留已完项目 |
 
-若机时吃紧，保底交付顺序：Stage A/B 全量 → Stage C 完成 p001 四档 →
-p002 四档 → p003 四档；任何时刻中断，已写入的报告 JSON（每档每项目一条记录）
+若机时吃紧，保底交付顺序：Stage A/B 全量 → Stage C 完成 p001 三档 →
+p002 三档 → p003 三档；任何时刻中断，已写入的报告 JSON（每档每项目一条记录）
 仍可汇总成报告。

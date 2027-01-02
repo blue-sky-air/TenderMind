@@ -668,3 +668,51 @@ def test_p1_lite_metadata_reaches_match_payload() -> None:
     assert requirement_payload["condition"]["entity_role"] == "performance_buyer"
     assert result.requirements[0].condition is not None
     assert result.requirements[0].condition["entity_role"] == "performance_buyer"
+
+
+def test_duplicate_block_ids_in_requirement_draft_are_deduped() -> None:
+    tender = _requirement_tender()
+    transport = TransportScript(
+        {
+            "select_requirement_candidates_v1": lambda payload: {"block_ids": ["b2", "b4"]},
+            "extract_requirements_v2": lambda payload: {
+                "requirements": [
+                    {
+                        "name": "营业执照副本",
+                        "description": "提供营业执照副本扫描件",
+                        "category": "qualification",
+                        "mandatory": True,
+                        "document_id": "tender_1",
+                        "page_number": 1,
+                        "block_ids": ["b2", "b2"],
+                        "source_text": "1. 投标人须提供有效的营业执照副本扫描件，并提供法定代表人授权委托书。",
+                        "condition": None,
+                        "extraction_warnings": [],
+                    }
+                ]
+            },
+            "extract_material_facts_v2": lambda payload: {"document_id": payload["document_id"]},
+            "match_evidence_v3": lambda payload: {
+                "status": "missing",
+                "reasoning": "not used",
+                "evidence": [],
+            },
+        }
+    )
+    engine = AnalysisEngine(
+        OpenAICompatibleProvider(make_settings(), transport=transport),
+        document_policies={"tender_1": make_document("tender_1", allowed=True)},
+    )
+    result, diagnostics = engine.analyze_with_diagnostics(
+        AnalysisInput(
+            project=make_project(),
+            tender=tender,
+            enterprise_materials=[],
+            base_date=date(2025, 8, 28),
+        )
+    )
+
+    assert result.requirements, "duplicate block_ids must not abort the run"
+    assert all(len(set(req.source.block_ids)) == len(req.source.block_ids) for req in result.requirements)
+    assert all(req.source.block_ids == ["b2"] for req in result.requirements)
+    assert not diagnostics.requirement_drafts_rejected

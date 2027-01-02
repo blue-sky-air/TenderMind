@@ -2,14 +2,14 @@
 
 - 执行机器/GPU：腾讯云 Cloud Studio 高性能工作空间（云端），Tesla V100-SXM2-32GB（32768 MiB），Python 3.12.3 / uv；vllm==0.8.5.post1、transformers==4.51.3、torch==2.6.0；runner 解释器由 `cd backend && uv sync --frozen` 自建并通过 `Settings().llm_model` 导入校验。
 - 本地服务：模型=Qwen/Qwen3-8B（revision `b968826d9c46dd6066d109eabc6255188de91218`，FP16，约 16.4GB）/端口=127.0.0.1:8000/served name=Qwen3-8B；`max_model_len=32768`；关思考模式（`chat_template_kwargs.enable_thinking=false`）；runner 请求体 `temperature=0`，`local8b` 标签硬编码 `llm_timeout_seconds=600.0`、`llm_max_retries=1`、不传 `max_tokens`。第二轮复跑前已将 `_v100_probe/models/Qwen3-8B/generation_config.json` 还原为官方原版（不含 `max_new_tokens` / `repetition_penalty` / `frequency_penalty`）；端点、served name 与所有仓库跟踪文件均未改动。
-- 冒烟结论（F2）：**不通过（阻塞未完成）**&#8203;；最后一次 smoke JSON 文件名：`benchmark_v2_20261230T123908.json`（6000 chunk 整合修复后的复跑）。`outputs/reports/smoke/` 下两轮全部历史过程 JSON/MD 均保留未删，作为排查证据。
-- 最终报告 JSON：无。两轮 F2 冒烟均未达到通过标准，按 TASK.md 第 2/5 步与 COMMON.md 第 7 节未启动全量三项目；`outputs/reports/` 下无全量报告。
+- 冒烟结论（F2）：**通过（2027-01-02 第四轮复跑，`status=completed`）**；最终 smoke JSON 文件名：`benchmark_v2_20270102T082840.json`（第二轮失败记录：`benchmark_v2_20261230T123908.json`，历史过程 JSON/MD 均保留未删）。详见文末「第四轮」。
+- 最终报告 JSON：全量三项目未跑（按执行者指示：冒烟完成后暂停，全量 p002/p003 未启动），`outputs/reports/` 下暂无全量报告；当前交付依据为 `outputs/reports/smoke/benchmark_v2_20270102T082840.json`，p001 已落 checkpoint（`work/stage_c_checkpoints/t1_local__p001.json`，指纹 `a3d42670…`），后续全量命令自带 `--resume` 将直接跳过 p001。
 
 ## 关键结果表
 
 | 项目 | 抽取数 | 抽取召回 | 状态准确率(matched子集) | 状态准确率(全量) | 耗时(s) |
 |---|---|---|---|---|---|
-| p001 | —（失败，未产出） | — | — | — | 2189.407（第二轮 smoke） |
+| p001 | 585 | 0.9444 | 0.4706 | 0.4444 | 14266.656（第四轮 smoke） |
 | p002 | —（未执行） | — | — | — | — |
 | p003 | —（未执行） | — | — | — | — |
 
@@ -61,3 +61,20 @@
 - 结论：阻塞未完成。三档尝试（600s、1800s、轻度重复惩罚、官方采样）均指向同一结构性瓶颈：本地 8B 在 `local8b` 固定请求参数下对特定输入产生超长重复输出，纯调参无法稳定消除。按新版 TASK.md 第 5 节与 COMMON.md 第 7 节停跑并如实提交，未再改动 dataset / prompt / chunk / 其余 tag。
 - 提交范围：`run_benchmark.py` 超时一行、`provider.py` 采样一行、`tasks/t1_local/outputs/` 下 RESULT.md 与全部 smoke 过程报告（含 `20261231T*`）；过程 JSON/MD 全部保留未删。
 - 建议整合人：从 runner 侧对该类长输出请求单独限制输出上限或放宽超时/提高吞吐，或统一采用官方 Qwen3 采样参数；`work/llm_cache/` 中 83 条成功缓存可直接复用续跑。
+
+## 第四轮：2027-01-02 冒烟通过（授权最小修复后）+ 全量按指示暂停
+
+- 代码基线：`main` 已含修复提交 `83d100f`（`local8b`: temperature=0.0、max_tokens=4096、timeout=600.0；引擎对 `LLMRequestError` 对半拆分兜底；缓存命名空间含 `t0-0-m4096`）；从最新 `main`（merge `df6b5ba`）切分支 `bench/t1_local-fullrun`。
+- 环境：Tesla V100-SXM2-32GB；`vllm 0.8.5.post1` + `transformers 4.51.3`；`Qwen3-8B`（官方 revision，FP16，`generation_config.json` 官方原版）；`127.0.0.1:8000`、served name `Qwen3-8B`、`max_model_len=32768`；`.env` 无 `LLM_TEMPERATURE`/`LLM_MAX_TOKENS`。
+- 过程：
+  1. 起服务后跑 F2 冒烟命令（`--projects p001`，报告进 `outputs/reports/smoke/`）。前 110 条缓存命中后，第 23 次新调用正常落盘，随后整单失败：
+     `ValidationError: block_ids must be unique, input_value=['block_0032_0002','block_0032_0002']`（`benchmark_v2_20270102T042153.json`，`seconds=2232.43`）。
+  2. 定位为 `engine._validate_requirement_draft` 构造 `EvidenceRef` 时未对 LLM 返回的重复 `block_ids` 去重，`RequirementDraft` 无唯一性校验，异常非 `LLMRequestError` 未被拆分兜底捕获；该响应已入缓存会稳定复现。
+  3. **经执行者明确授权做最小修复**：`backend/app/services/analysis/engine.py` 中对 `draft.block_ids` 按序去重后构造 `EvidenceRef` 与生成 warning codes（共 +4/-2 行级别的改动），并在 `backend/tests/analysis/test_requirement_extraction.py` 新增 1 个单测。详见 `outputs/FIX_NOTES.md`。未改 runner/prompt/dataset/服务端配置。
+  4. 单测：`pytest backend/tests/analysis/ -q` → 178 passed, 1 skipped；随后**原样重跑同一冒烟命令**（未删缓存、不改任何参数），命中 110 条磁盘缓存后完成。
+- 结果：`outputs/reports/smoke/benchmark_v2_20270102T082840.json`
+  - `t1_local::p001`：`status=completed`；`requirements_extracted=585`；`extraction_recall=0.9444`（68/72）；`status_accuracy_on_matched=0.4706`（19/39）；`status_accuracy_overall=0.4444`；`seconds=14266.656`（约 3.96h）；`token_usage_run={prompt:1504659, completion:278253, total:1782912}`；`_provider_usage::local8b` 另有 `cache_hits=110`、`disk_cache_hits=110`、`cache_misses=664`。
+  - 金标 72 条 actual_status 分布：pending_review 23、matched 22、missing 16、mismatch 5、partially_matched 2、None 4（pending_review 占 32%，非全 pending，符合冒烟通过标准）。
+  - checkpoint 已落盘：`work/stage_c_checkpoints/t1_local__p001.json`（指纹 `a3d426700fef8a60a127b221ece0dde745fb058f1f7f35e8f85b9ae35c1fe32f`）。
+- 全量三项目：**按执行者指示冒烟完成后暂停，p002/p003 未启动**；`outputs/reports/` 下无全量报告。后续继续时只需原样跑 TASK 第 3 步全量命令（自带 `--resume`），将自动跳过 p001 并补跑 p002/p003；`work/` 缓存全部保留。
+- 待办（如后续继续）：全量 p002/p003 完成后回填「关键结果表」与「最终报告 JSON」；本次未提交代码/报告（等待执行者指示）。

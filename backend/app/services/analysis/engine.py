@@ -815,10 +815,13 @@ class AnalysisEngine:
                 f"{draft.name}: cites block_id not present in provided candidate_blocks"
             )
             return []
+        # LLM output may repeat a candidate block id; dedupe in order so the
+        # EvidenceRef uniqueness validator cannot abort the whole run.
+        block_ids = list(dict.fromkeys(draft.block_ids))
         source = EvidenceRef(
             document_id=draft.document_id,
             page_number=draft.page_number,
-            block_ids=list(draft.block_ids),
+            block_ids=block_ids,
             source_text=draft.source_text,
         )
         try:
@@ -831,7 +834,7 @@ class AnalysisEngine:
         mandatory = draft.mandatory
         warnings = list(draft.extraction_warnings)
         warnings.extend(
-            self._requirement_warning_codes(request.tender, draft.page_number, draft.block_ids)
+            self._requirement_warning_codes(request.tender, draft.page_number, block_ids)
         )
         if category == RequirementCategory.scoring:
             if mandatory:
